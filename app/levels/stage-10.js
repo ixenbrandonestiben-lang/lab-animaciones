@@ -96,5 +96,103 @@ LAB.addLevels([
     "solution": {
       "js": "gsap.registerPlugin(ScrollTrigger);\n\ngsap.to('.satelite', {\n  x: 340,\n  rotation: 360,\n  ease: 'none',\n  scrollTrigger: {\n    trigger: '.pista',\n    start: 'top 75%',\n    end: 'bottom 25%',\n    scrub: 1\n  }\n});"
     }
+  },
+  {
+    "id": 93,
+    "stage": 10,
+    "title": "Escenario congelado",
+    "hook": "¿Cómo hacen las webs de Apple para congelar un producto en pantalla mientras todo cambia a tu alrededor?",
+    "concept": [
+      "<code>pin: true</code> clava una sección en su sitio mientras el usuario sigue haciendo scroll durante la distancia que tú definas (por ejemplo <code>end: \"+=500\"</code>).",
+      "Cuando termina la animación de la timeline, la sección se suelta y la página sigue bajando con normalidad."
+    ],
+    "analogy": "Es como clavar un lienzo en un caballete: pintas toda la escena en el mismo lugar y solo cuando acabas pasas a la siguiente sala.",
+    "observe": [
+      "Baja despacio: el portal morado se transforma, pero se escapa por arriba de la pantalla antes de que puedas verlo completo.",
+      "Necesita <code>pin: true</code> para quedarse fijo frente a ti."
+    ],
+    "mission": "Agrega <code>pin: true</code> dentro de <code>scrollTrigger</code> para clavar <code>.escenario</code> mientras ocurre toda la transformación.",
+    "steps": [
+      "Localiza <code>scrollTrigger: { ... }</code> en la timeline de la pestaña JS.",
+      "Agrega <code>pin: true</code> debajo de <code>scrub: 1</code>.",
+      "Haz scroll hacia abajo y mira cómo la escena queda clavada hasta completar el giro y el zoom."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "pin\\s*:\\s*true",
+        "hint": "Agrega pin: true dentro de scrollTrigger"
+      }
+    ],
+    "challenges": [
+      "Cambia end a \"+=900\" para alargar la historia y hacerla más cinematográfica.",
+      "Agrega un paso extra en la timeline que cambie el borde del portal a \"#22d3ee\".",
+      "Anima .etiqueta para que aparezca con scale: 1 justo al final de la timeline."
+    ],
+    "goldenRule": "pin: true + scrub: 1 + timeline es la fórmula secreta del storytelling de scroll.",
+    "libs": [
+      "gsap",
+      "ScrollTrigger"
+    ],
+    "html": "<section class=\"tapa\">\n  <h2>Baja para fijar el escenario ↓</h2>\n</section>\n<section class=\"escenario\">\n  <div class=\"portal\">\n    <div class=\"nucleo\">🌀</div>\n  </div>\n  <h3 class=\"etiqueta\">PORTAL ABIERTO</h3>\n</section>\n<section class=\"tapa\">\n  <h2>¡Escena liberada!</h2>\n</section>",
+    "css": "body { display: block; }\n.tapa {\n  height: 300px; display: grid; place-items: center; text-align: center;\n  color: #94a3b8;\n}\n.escenario {\n  height: 460px; display: grid; place-items: center; align-content: center; gap: 20px;\n  background: radial-gradient(circle, #24193d, #11131a 72%);\n  border-block: 1px solid #3c2a63;\n}\n.portal {\n  width: 130px; height: 130px; border-radius: 32px;\n  display: grid; place-items: center; font-size: 54px;\n  background: linear-gradient(135deg, #e879f9, #6366f1);\n  box-shadow: 0 0 42px rgba(232,121,249,.55);\n}\n.etiqueta {\n  margin: 0; font-size: 22px; letter-spacing: .2em; color: #e879f9; opacity: 0;\n}",
+    "js": "gsap.registerPlugin(ScrollTrigger);\n\nconst tl = gsap.timeline({\n  scrollTrigger: {\n    trigger: '.escenario',\n    start: 'top top',\n    end: '+=550',\n    scrub: 1\n    // Fija esta sección en pantalla aquí\n  }\n});\n\ntl.to('.portal', { rotation: 360, scale: 1.5, borderRadius: '50%' })\n  .to('.etiqueta', { opacity: 1, y: -6 });",
+    "solution": {
+      "js": "gsap.registerPlugin(ScrollTrigger);\n\nconst tl = gsap.timeline({\n  scrollTrigger: {\n    trigger: '.escenario',\n    start: 'top top',\n    end: '+=550',\n    scrub: 1,\n    pin: true\n  }\n});\n\ntl.to('.portal', { rotation: 360, scale: 1.5, borderRadius: '50%' })\n  .to('.etiqueta', { opacity: 1, y: -6 });"
+    }
+  },
+  {
+    "id": 94,
+    "stage": 10,
+    "title": "Romper palabras en chispas",
+    "hook": "¿Alguna vez viste un titular donde cada letra salta como si tuviera vida propia? No necesitas escribir 20 spans a mano.",
+    "concept": [
+      "<b>SplitText</b> parte cualquier texto en letras (<code>chars</code>), palabras (<code>words</code>) o líneas (<code>lines</code>) automáticamente.",
+      "Solo llamas a <code>const split = SplitText.create(\".titulo\", { type: \"chars\" })</code> y luego animas <code>split.chars</code> con <code>stagger</code>."
+    ],
+    "analogy": "Es como desarmar un collar de perlas en un segundo para poder lanzar cada perla por separado.",
+    "observe": [
+      "Ahora mismo el titular aparece entero como una sola foto plana.",
+      "Pulsa \"Repetir\" y nota lo diferente que será cuando cada letra entre por su cuenta."
+    ],
+    "mission": "Divide <code>.titulo</code> con <code>SplitText.create('.titulo', { type: 'chars' })</code> y anima <code>split.chars</code> con <code>stagger</code>.",
+    "steps": [
+      "Registra el plugin arriba con <code>gsap.registerPlugin(SplitText)</code>.",
+      "Crea <code>const split = SplitText.create('.titulo', { type: 'chars' });</code>.",
+      "Anima <code>split.chars</code> con <code>gsap.from(split.chars, { y: 40, opacity: 0, stagger: 0.04, ease: 'back.out(1.8)' })</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "registerPlugin\\s*\\([^)]*SplitText",
+        "hint": "Registra SplitText con gsap.registerPlugin(SplitText)"
+      },
+      {
+        "in": "js",
+        "re": "(SplitText\\.create|new\\s+SplitText)\\s*\\(",
+        "hint": "Usa SplitText.create() o new SplitText() sobre .titulo"
+      },
+      {
+        "in": "js",
+        "re": "\\.chars",
+        "hint": "Anima las letras usando split.chars"
+      }
+    ],
+    "challenges": [
+      "Agrega rotationX: -90 en gsap.from(split.chars, ...) para un giro 3D letra por letra.",
+      "Cambia stagger a { each: 0.04, from: \"random\" } para una entrada estilo hacker.",
+      "Prueba type: \"words\" y anima split.words para un efecto más sobrio y editorial."
+    ],
+    "goldenRule": "SplitText convierte cualquier frase plana en decenas de piezas animables en dos líneas.",
+    "libs": [
+      "gsap",
+      "SplitText"
+    ],
+    "html": "<div class=\"escena\">\n  <span class=\"sub\">TIPOGRAFÍA CINÉTICA</span>\n  <h1 class=\"titulo\">NIVEL LEYENDA</h1>\n  <button id=\"replay\">↻ Repetir letras</button>\n</div>",
+    "css": ".escena { display: grid; gap: 18px; place-items: center; text-align: center; }\n.sub { font-size: 11px; letter-spacing: .24em; color: #e879f9; font-weight: 800; }\n.titulo {\n  margin: 0; font-size: 46px; font-weight: 900; letter-spacing: .04em;\n  color: #f8fafc; text-shadow: 0 0 28px rgba(232,121,249,.4);\n}\nbutton {\n  padding: 10px 22px; border: 0; border-radius: 999px; cursor: pointer;\n  font-weight: 700; background: #e879f9; color: #16091f;\n}",
+    "js": "gsap.registerPlugin(SplitText);\n\nfunction animar() {\n  // Ahora anima todo el bloque junto. Cámbialo para usar SplitText y animar .chars\n  gsap.fromTo('.titulo', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 });\n}\n\nanimar();\ndocument.getElementById('replay').addEventListener('click', animar);",
+    "solution": {
+      "js": "gsap.registerPlugin(SplitText);\n\nconst split = SplitText.create('.titulo', { type: 'chars' });\n\nfunction animar() {\n  gsap.fromTo(split.chars,\n    { y: 42, opacity: 0, scale: 0.7 },\n    { y: 0, opacity: 1, scale: 1, duration: 0.6, stagger: 0.04, ease: 'back.out(1.8)' }\n  );\n}\n\nanimar();\ndocument.getElementById('replay').addEventListener('click', animar);"
+    }
   }
 ]);
