@@ -344,5 +344,165 @@ li::marker {
   </ul>
 </div>`
     }
+  },
+
+  {
+    id: 26,
+    stage: 3,
+    title: 'Lista numerada paso a paso',
+    vocab: { term: 'Ordered List', category: 'Estructura HTML' },
+    hook: 'En una receta o tutorial el orden sí importa: primero hierves el agua, luego sirves.',
+    concept: [
+      '<code>&lt;ol&gt;</code> (<i>ordered list</i>) funciona igual que <code>&lt;ul&gt;</code>, pero numera cada <code>&lt;li&gt;</code> automáticamente (1, 2, 3...).',
+      'Si cambias o agregas un paso en medio, HTML recalcula todos los números por ti.'
+    ],
+    analogy: '<code>&lt;ul&gt;</code> es una bolsa de compras; <code>&lt;ol&gt;</code> es el instructivo armado paso 1, 2 y 3.',
+    observe: [
+      'Ahora los pasos de la receta muestran puntos en vez de números.',
+      'En CSS ya pintamos los números de color dorado para <ol>.'
+    ],
+    mission: 'Cambia <ul> y </ul> por <ol> y </ol> para convertir los pasos en lista numerada.',
+    steps: [
+      'Reemplaza la etiqueta de apertura <ul> por <ol>.',
+      'Reemplaza la etiqueta de cierre </ul> por </ol>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<ol[^>]*>[\\s\\S]*<li[^>]*>[\\s\\S]*</ol>',
+        hint: 'Usa <ol> y </ol> alrededor de los elementos <li>'
+      },
+      {
+        in: 'html',
+        re: '<ul\\b',
+        not: true,
+        hint: 'Reemplaza <ul> por <ol>, no dejes el <ul> anterior'
+      }
+    ],
+    challenges: [
+      'Agrega un cuarto paso <li>Disfrutar</li> y mira cómo aparece el número 4 solo.',
+      'Agrega el atributo start="5" en <ol start="5"> para empezar desde 5.'
+    ],
+    goldenRule: 'Usa <code>&lt;ol&gt;</code> cuando el orden importa y <code>&lt;ul&gt;</code> cuando los elementos son equivalentes.',
+    libs: [],
+    html: `<div class="tarjeta">
+  <h2>Receta rápida</h2>
+  <ul>
+    <li>Hervir agua</li>
+    <li>Agregar café</li>
+    <li>Servir caliente</li>
+  </ul>
+</div>`,
+    css: `.tarjeta {
+  width: 260px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: #1a1f2e;
+  border: 1px solid #334155;
+}
+h2 {
+  margin: 0 0 12px;
+  color: #fbbf24;
+}
+ol {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+}
+ol li::marker {
+  color: #fbbf24;
+  font-weight: 700;
+}`,
+    js: ``,
+    solution: {
+      html: `<div class="tarjeta">
+  <h2>Receta rápida</h2>
+  <ol>
+    <li>Hervir agua</li>
+    <li>Agregar café</li>
+    <li>Servir caliente</li>
+  </ol>
+</div>`
+    }
+  },
+
+  {
+    id: 27,
+    stage: 3,
+    title: 'Listas dentro de listas',
+    vocab: { term: 'Nested List', category: 'Estructura HTML' },
+    hook: '¿Y si un tema tiene subtemas? Puedes meter una lista completa adentro de un solo elemento.',
+    concept: [
+      'Una <b>lista anidada</b> nace al colocar un nuevo <code>&lt;ul&gt;</code> justo dentro de un <code>&lt;li&gt;</code>, antes de su <code>&lt;/li&gt;</code>.',
+      'Mantén 2 espacios extra por cada nivel para ver al instante qué pertenece a qué.'
+    ],
+    analogy: 'Es como una carpeta dentro de otra carpeta en tu computadora.',
+    observe: [
+      'El temario muestra "Frontend" y "Backend" al mismo nivel.',
+      'CSS ya prepara círculos huecos para la sublista que pongas dentro de un <li>.'
+    ],
+    mission: 'Anida un <ul> con <li>HTML</li> y <li>CSS</li> dentro del <li> de Frontend.',
+    steps: [
+      'Abre una nueva línea después de Frontend (antes de </li>).',
+      'Agrega un <ul> con <li>HTML</li> y <li>CSS</li> bien indentado.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<li[^>]*>[\\s\\S]*<ul[^>]*>[\\s\\S]*<li[^>]*>[\\s\\S]*</ul>[\\s\\S]*</li>',
+        hint: 'Coloca el segundo <ul> dentro de un <li>, antes de cerrar </li>'
+      }
+    ],
+    challenges: [
+      'Agrega también una sublista dentro de Backend con Node y SQL.',
+      'Revisa que cada hijo tenga 2 espacios más que su padre.'
+    ],
+    goldenRule: 'Una sublista siempre vive dentro de un <code>&lt;li&gt;</code>, nunca suelta entre dos <code>&lt;li&gt;</code>.',
+    libs: [],
+    html: `<div class="tarjeta">
+  <h2>Temario Web</h2>
+  <ul>
+    <li>Frontend</li>
+    <li>Backend</li>
+  </ul>
+</div>`,
+    css: `.tarjeta {
+  width: 260px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: #1a1f2e;
+  border: 1px solid #334155;
+}
+h2 {
+  margin: 0 0 12px;
+  color: #c084fc;
+}
+ul {
+  margin: 4px 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+li ul {
+  color: #94a3b8;
+  list-style-type: circle;
+}`,
+    js: ``,
+    solution: {
+      html: `<div class="tarjeta">
+  <h2>Temario Web</h2>
+  <ul>
+    <li>
+      Frontend
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+      </ul>
+    </li>
+    <li>Backend</li>
+  </ul>
+</div>`
+    }
   }
 ]);
