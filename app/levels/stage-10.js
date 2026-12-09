@@ -873,5 +873,183 @@ LAB.addLevels([
   font-size: 14px;
 }`
     }
+  },
+
+  {
+    id: 100,
+    stage: 10,
+    title: 'JEFE: Landing Responsive Limpia',
+    vocab: { term: 'Responsive Hero Landing', category: 'Arquitectura Web' },
+    hook: 'Gran final del Mundo 2: une tokens :root, contenedor fluido, clamp(), botón interactivo y @media en una portada limpia.',
+    concept: [
+      'Una landing moderna no necesita cientos de líneas: basta con tokens ordenados en <code>:root</code>, un contenedor <code>.hero</code> con <code>max-width</code> y <code>padding</code>, título fluido con <code>clamp()</code> y ajustes puntuales en <code>@media</code>.',
+      'Todo limpio, legible y sin una sola unidad rígida que rompa pantallas pequeñas.'
+    ],
+    analogy: 'Es como ensamblar una navaja suiza de diseño: pocas piezas, bien nombradas, que se adaptan a cualquier bolsillo.',
+    observe: [
+      'La portada actual mide 680px rígidos, su título está fijo en 32px y no tiene variables :root.',
+      'El botón todavía no tiene estilos de hover ni transición.'
+    ],
+    mission: 'Define variables en :root, convierte .hero en fluido con max-width y padding, escala .hero-titulo con clamp(), completa el button (.hero-btn) y añade @media (max-width: 520px).',
+    steps: [
+      'Declara --primario y --superficie dentro de :root arriba del CSS.',
+      'En .hero, usa width: 100%;, max-width: 520px; y padding: 36px;.',
+      'En .hero-titulo, usa font-size: clamp(1.6rem, 4.5vw, 2.5rem);.',
+      'Completa .hero-btn y agrega @media (max-width: 520px) reduciendo el padding de .hero a 22px;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: ':root\\s*\\{[^}]*--[a-z-]+\\s*:',
+        hint: 'Declara tus variables CSS en :root'
+      },
+      {
+        in: 'css',
+        re: '\\.hero\\s*\\{[^}]*max-width\\s*:',
+        hint: 'Agrega max-width en .hero para hacerlo fluido'
+      },
+      {
+        in: 'css',
+        re: '\\.hero\\s*\\{[^}]*padding\\s*:',
+        hint: 'Define padding dentro de .hero'
+      },
+      {
+        in: 'css',
+        re: '\\.hero-titulo\\s*\\{[^}]*font-size\\s*:\\s*clamp\\(',
+        hint: 'Usa clamp() en el font-size de .hero-titulo'
+      },
+      {
+        in: 'css',
+        re: 'button|\\.hero-btn\\s*\\{',
+        hint: 'Mantén estilizado el botón principal'
+      },
+      {
+        in: 'css',
+        re: '@media\\s*\\([^)]+\\)\\s*\\{',
+        hint: 'Agrega una @media query al final para ajustar la vista móvil'
+      }
+    ],
+    challenges: [
+      'Cambia --primario en :root para probar un tema esmeralda (#34d399) o coral (#fb7185).',
+      'Agrega .hero-btn:focus-visible con outline para dejar el proyecto 100% accesible.'
+    ],
+    goldenRule: 'CSS limpio es código predecible: tokens en :root, contenedores fluidos, tipografía con clamp y breakpoints claros.',
+    libs: [],
+    html: `<section class="hero">
+  <span class="insignia">Versión 4.0</span>
+  <h1 class="hero-titulo">Diseña interfaces que respiran</h1>
+  <p class="hero-sub">Tokens en :root, tipografía con clamp y diseño móvil primero.</p>
+  <button class="hero-btn">Empezar proyecto</button>
+</section>`,
+    css: `.hero {
+  width: 680px;
+  padding: 36px;
+  border-radius: 20px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  text-align: center;
+}
+
+.insignia {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hero-titulo {
+  margin: 14px 0 10px;
+  font-size: 32px;
+  line-height: 1.15;
+  color: #f8fafc;
+}
+
+.hero-sub {
+  margin: 0 0 24px;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.hero-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}`,
+    js: ``,
+    solution: {
+      css: `:root {
+  --primario: #38bdf8;
+  --superficie: #1a1e2e;
+}
+
+.hero {
+  width: 100%;
+  max-width: 520px;
+  padding: 36px;
+  border-radius: 20px;
+  background: var(--superficie);
+  border: 1px solid #2d344d;
+  text-align: center;
+}
+
+.insignia {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--primario);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hero-titulo {
+  margin: 14px 0 10px;
+  font-size: clamp(1.6rem, 4.5vw, 2.5rem);
+  line-height: 1.15;
+  color: #f8fafc;
+}
+
+.hero-sub {
+  margin: 0 0 24px;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.hero-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  background: var(--primario);
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.hero-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.hero-btn:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .hero {
+    padding: 22px;
+  }
+}`
+    }
   }
 ]);
