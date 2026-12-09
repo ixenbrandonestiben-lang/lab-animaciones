@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Lab Animaciones</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="vendor/codemirror/codemirror.css">
+  <link rel="stylesheet" href="vendor/codemirror/material-darker.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ============ BARRA LATERAL ============ -->
+  <aside id="sidebar">
+    <button class="brand" id="goHome" title="Inicio">
+      <span class="brand-logo"><i></i><i></i><i></i></span>
+      <span class="brand-text">LAB<b>ANIM</b></span>
+    </button>
+
+    <div class="stats">
+      <div class="stat"><span id="statXP">0</span><small>XP</small></div>
+      <div class="stat"><span id="statStreak">0</span><small>racha 🔥</small></div>
+      <div class="stat"><span id="statDone">0</span><small>/100</small></div>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+
+    <nav id="stageList"></nav>
+
+    <div class="sidebar-foot">
+      <button class="ghost small" id="openSettings">⚙ Ajustes</button>
+    </div>
+  </aside>
+
+  <!-- ============ INICIO ============ -->
+  <main id="home" class="view">
+    <section class="hero">
+      <p class="eyebrow" id="greeting">Hola 👋</p>
+      <h1>Aprende animación <span class="grad">mirando y rompiendo</span>.</h1>
+      <p class="lead">100 niveles. Sprints de 20 minutos. Sin internet, sin distracciones. Cuando tu cerebro empiece a aburrirse, ya habrás terminado.</p>
+      <div class="hero-actions">
+        <button class="primary big" id="continueBtn">▶ Empezar misión de hoy</button>
+        <span class="hint" id="continueHint"></span>
+      </div>
+    </section>
+
+    <section class="method">
+      <div class="method-card">
+        <div class="num">5<small>min</small></div>
+        <h3>👀 MIRAR</h3>
+        <p>Toca la vista previa. Fíjate en lo que te indica el nivel. Nada de leer manuales.</p>
+      </div>
+      <div class="method-card">
+        <div class="num">15<small>min</small></div>
+        <h3>🔨 ROMPER</h3>
+        <p>Cambia números, borra líneas, exagera. Si algo se rompe, estás aprendiendo.</p>
+      </div>
+      <div class="method-card">
+        <div class="num">✓</div>
+        <h3>🏆 GANAR EL DÍA</h3>
+        <p>Cumple la misión y cierra la compu. Un nivel al día gana a diez niveles un domingo.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Tu mapa</h2>
+      <div id="stageGrid" class="stage-grid"></div>
+    </section>
+  </main>
+
+  <!-- ============ NIVEL ============ -->
+  <main id="level" class="view hidden">
+    <header class="topbar">
+      <div class="crumbs">
+        <span id="lvStage" class="pill"></span>
+        <h2 id="lvTitle"></h2>
+      </div>
+      <div class="sprint" id="sprint">
+        <button class="sprint-btn" id="sprintBtn" title="Iniciar sprint de 20 minutos">
+          <svg viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15"/><circle id="sprintRing" class="ring" cx="18" cy="18" r="15"/></svg>
+          <span id="sprintIcon">▶</span>
+        </button>
+        <div class="sprint-info">
+          <strong id="sprintPhase">Sprint de 20 min</strong>
+          <span id="sprintTime">5 mirar + 15 romper</span>
+        </div>
+      </div>
+      <div class="nav-btns">
+        <button class="ghost" id="prevBtn" title="Nivel anterior (Alt+←)">←</button>
+        <button class="ghost" id="nextBtn" title="Nivel siguiente (Alt+→)">→</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Lección -->
+      <section class="panel lesson">
+        <div class="tabs" id="lessonTabs">
+          <button data-tab="learn" class="active">💡 Entender</button>
+          <button data-tab="mission">🎯 Misión</button>
+          <button data-tab="extra">🔥 Retos</button>
+        </div>
+        <div class="lesson-body">
+          <div data-pane="learn" class="pane active">
+            <p class="hook" id="lvHook"></p>
+            <div id="lvConcept" class="concept"></div>
+            <div class="analogy"><span>🧠 Imagínalo así</span><p id="lvAnalogy"></p></div>
+            <h4>👀 Mira esto en la vista previa</h4>
+            <ul id="lvObserve" class="observe"></ul>
+            <button class="primary full" data-goto="mission">Ya miré → ir a la misión</button>
+          </div>
+          <div data-pane="mission" class="pane">
+            <div class="mission-box"><span>🎯 Tu misión</span><p id="lvMission"></p></div>
+            <ol id="lvSteps" class="steps"></ol>
+            <h4>Verificador en vivo</h4>
+            <ul id="lvChecks" class="checks"></ul>
+            <div class="golden"><span>⭐ Regla de oro</span><p id="lvGolden"></p></div>
+          </div>
+          <div data-pane="extra" class="pane">
+            <p class="muted">Retos anti-aburrimiento. Márcalos cuando los logres: <b>+25 XP</b> cada uno.</p>
+            <ul id="lvChallenges" class="challenges"></ul>
+            <div class="danger-zone">
+              <button class="ghost small" id="resetCode">↺ Volver al código inicial</button>
+              <button class="ghost small" id="showSolution">🔑 Ver solución</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editor -->
+      <section class="panel editor">
+        <div class="tabs" id="codeTabs">
+          <button data-code="html">HTML</button>
+          <button data-code="css" class="active">CSS</button>
+          <button data-code="js">JS</button>
+          <span class="tabs-spacer"></span>
+          <label class="toggle" title="Actualizar la vista previa mientras escribes"><input type="checkbox" id="autoRun" checked><span>auto</span></label>
+          <button class="run" id="runBtn" title="Ejecutar (Ctrl+Enter)">▶ Ejecutar</button>
+        </div>
+        <div class="editor-host" id="editorHost"></div>
+      </section>
+
+      <!-- Vista previa -->
+      <section class="panel preview">
+        <div class="tabs">
+          <span class="tab-title">👁 Vista previa</span>
+          <span class="tabs-spacer"></span>
+          <button class="ghost small" id="replayBtn" title="Reiniciar animación">⟲ Repetir</button>
+          <button class="ghost small" id="fullBtn" title="Pantalla completa">⛶</button>
+        </div>
+        <div class="frame-wrap" id="frameWrap">
+          <iframe id="frame" title="Vista previa"></iframe>
+        </div>
+        <div class="console" id="console"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ MODALES ============ -->
+  <div class="modal hidden" id="winModal">
+    <div class="modal-card win">
+      <div class="burst" id="burst"></div>
+      <div class="win-emoji" id="winEmoji">🏆</div>
+      <h2 id="winTitle">¡Nivel superado!</h2>
+      <p id="winText"></p>
+      <div class="win-xp" id="winXP">+100 XP</div>
+      <div class="modal-actions">
+        <button class="ghost" id="winStay">Seguir rompiendo este</button>
+        <button class="primary" id="winNext">Siguiente nivel →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="sprintModal">
+    <div class="modal-card">
+      <div class="win-emoji" id="sprintEmoji">⏱</div>
+      <h2 id="sprintTitle"></h2>
+      <p id="sprintText"></p>
+      <div class="modal-actions" id="sprintActions"></div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="settingsModal">
+    <div class="modal-card left">
+      <h2>⚙ Ajustes</h2>
+      <label class="row"><input type="checkbox" id="optUnlock"> Desbloquear todos los niveles <small>(modo libre)</small></label>
+      <label class="row"><input type="checkbox" id="optSound" checked> Sonidos de recompensa</label>
+      <label class="row">Duración del sprint
+        <select id="optSprint">
+          <option value="15">15 min (4 + 11)</option>
+          <option value="20" selected>20 min (5 + 15)</option>
+          <option value="25">25 min (5 + 20)</option>
+        </select>
+      </label>
+      <hr>
+      <div class="row gap">
+        <button class="ghost small" id="exportBtn">⤓ Exportar progreso</button>
+        <button class="ghost small" id="importBtn">⤒ Importar progreso</button>
+        <input type="file" id="importFile" accept=".json" hidden>
+      </div>
+      <button class="danger small" id="resetAll">Borrar todo el progreso</button>
+      <div class="modal-actions"><button class="primary" data-close>Listo</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Librerías locales -->
+  <script src="vendor/codemirror/codemirror.js"></script>
+  <script src="vendor/codemirror/mode/xml/xml.js"></script>
+  <script src="vendor/codemirror/mode/javascript/javascript.js"></script>
+  <script src="vendor/codemirror/mode/css/css.js"></script>
+  <script src="vendor/codemirror/mode/htmlmixed/htmlmixed.js"></script>
+  <script src="vendor/codemirror/addon/edit/closebrackets.js"></script>
+  <script src="vendor/codemirror/addon/edit/closetag.js"></script>
+  <script src="vendor/codemirror/addon/edit/matchbrackets.js"></script>
+  <script src="vendor/codemirror/addon/selection/active-line.js"></script>
+
+  <!-- Registro de contenido -->
+  <script>
+    window.LAB = { stages: [], levels: [],
+      addStages(s) { this.stages.push(...s); },
+      addLevels(l) { this.levels.push(...l); } };
+  </script>
+  <script src="levels/stages.js"></script>
+  <script src="levels/stage-01.js"></script>
+  <script src="levels/stage-02.js"></script>
+  <script src="levels/stage-03.js"></script>
+  <script src="levels/stage-04.js"></script>
+  <script src="levels/stage-05.js"></script>
+  <script src="levels/stage-06.js"></script>
+  <script src="levels/stage-07.js"></script>
+  <script src="levels/stage-08.js"></script>
+  <script src="levels/stage-09.js"></script>
+  <script src="levels/stage-10.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>

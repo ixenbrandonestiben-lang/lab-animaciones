@@ -1,0 +1,23 @@
+{
+  "name": "lab-animaciones",
+  "version": "0.1.0",
+  "description": "Entrenador offline de animaciones web (100 niveles)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "validate": "node tools/validate.js"
+  },
+  "keywords": [],
+  "author": "ixenbrandonestiben-lang",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.6.2"
+  },
+  "dependencies": {
+    "animejs": "^5.0.1",
+    "codemirror": "^5.65.21",
+    "gsap": "^3.15.1"
+  },
+  "repository": "https://github.com/ixenbrandonestiben-lang/lab-animaciones"
+}
