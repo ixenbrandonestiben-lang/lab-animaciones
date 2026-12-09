@@ -158,5 +158,45 @@ LAB.addLevels([
     "solution": {
       "css": ".etiqueta {\n  padding: 20px 44px;\n  border-radius: 14px;\n  font-size: 24px;\n  font-weight: 900;\n  letter-spacing: 2px;\n  color: #fff;\n  background: linear-gradient(135deg, #8b5cf6, #ec4899);\n  box-shadow: 0 14px 34px rgba(139, 92, 246, 0.4);\n  cursor: pointer;\n  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;\n}\n\n.etiqueta:hover {\n  box-shadow: 0 18px 44px rgba(236, 72, 153, 0.55);\n  transform: skewX(-16deg);\n}"
     }
+  },
+  {
+    "id": 15,
+    "stage": 2,
+    "title": "La bisagra secreta",
+    "hook": "Esta puerta gira desde el centro como un molino loco. Mueve su bisagra al borde izquierdo.",
+    "concept": [
+      "Por defecto, todo gira y escala desde su <b>centro exacto</b> (<code>50% 50%</code>).",
+      "<code>transform-origin</code> mueve ese punto de apoyo donde tú quieras: <code>left center</code>, <code>top right</code>, <code>bottom</code> o coordenadas como <code>0 50%</code>."
+    ],
+    "analogy": "Es poner la chincheta en una esquina de una hoja en vez de clavarla en el medio: al girarla se abre como una puerta.",
+    "observe": [
+      "Pasa el mouse sobre el marco oscuro: la puerta gira, pero rota sobre su propio centro y se sale del marco.",
+      "Mira la pequeña bisagra brillante a la izquierda: ahí debería estar el eje de giro."
+    ],
+    "mission": "Agrega transform-origin: left center; (o left / 0 50%) dentro de .puerta para que abra desde su borde izquierdo.",
+    "steps": [
+      "Busca la regla .puerta en el CSS.",
+      "Agrega transform-origin: left center; dentro de .puerta.",
+      "Vuelve a pasar el mouse sobre el marco y mira cómo ahora gira sobre la bisagra."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "transform-origin\\s*:\\s*(?:left|0(?:px|%)?)",
+        "hint": "Agrega transform-origin: left center; (o left) dentro de .puerta"
+      }
+    ],
+    "challenges": [
+      "Cambia left center por right center: ahora abre hacia el otro lado.",
+      "Prueba bottom left y gira -25deg: parece una tarjeta cayendo por su esquina."
+    ],
+    "goldenRule": "Antes de rotar o escalar algo que \"nace\" de un borde (puertas, agujas de reloj, menús), fija su transform-origin.",
+    "libs": [],
+    "html": "<div class=\"marco\">\n  <div class=\"puerta\">\n    <span class=\"bisagra\"></span>\n    <span class=\"manija\"></span>\n  </div>\n</div>",
+    "css": ".marco {\n  width: 150px;\n  height: 210px;\n  padding: 10px;\n  border-radius: 18px;\n  background: #0d1018;\n  border: 2px dashed #475569;\n  cursor: pointer;\n}\n\n.puerta {\n  position: relative;\n  width: 100%;\n  height: 100%;\n  border-radius: 12px;\n  background: linear-gradient(155deg, #a78bfa, #6366f1);\n  box-shadow: 0 14px 30px rgba(99, 102, 241, 0.4);\n  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);\n  /* 👇 Coloca el punto de bisagra en el borde izquierdo */\n}\n\n.marco:hover .puerta {\n  transform: rotate(-42deg);\n}\n\n.bisagra {\n  position: absolute;\n  left: -4px;\n  top: 50%;\n  transform: translateY(-50%);\n  width: 8px;\n  height: 36px;\n  border-radius: 99px;\n  background: #facc15;\n}\n\n.manija {\n  position: absolute;\n  right: 16px;\n  top: 50%;\n  transform: translateY(-50%);\n  width: 14px;\n  height: 14px;\n  border-radius: 50%;\n  background: #fef08a;\n  box-shadow: 0 0 12px rgba(254, 240, 138, 0.8);\n}",
+    "js": "",
+    "solution": {
+      "css": ".marco {\n  width: 150px;\n  height: 210px;\n  padding: 10px;\n  border-radius: 18px;\n  background: #0d1018;\n  border: 2px dashed #475569;\n  cursor: pointer;\n}\n\n.puerta {\n  position: relative;\n  width: 100%;\n  height: 100%;\n  border-radius: 12px;\n  background: linear-gradient(155deg, #a78bfa, #6366f1);\n  box-shadow: 0 14px 30px rgba(99, 102, 241, 0.4);\n  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);\n  transform-origin: left center;\n}\n\n.marco:hover .puerta {\n  transform: rotate(-42deg);\n}\n\n.bisagra {\n  position: absolute;\n  left: -4px;\n  top: 50%;\n  transform: translateY(-50%);\n  width: 8px;\n  height: 36px;\n  border-radius: 99px;\n  background: #facc15;\n}\n\n.manija {\n  position: absolute;\n  right: 16px;\n  top: 50%;\n  transform: translateY(-50%);\n  width: 14px;\n  height: 14px;\n  border-radius: 50%;\n  background: #fef08a;\n  box-shadow: 0 0 12px rgba(254, 240, 138, 0.8);\n}"
+    }
   }
 ]);
