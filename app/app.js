@@ -531,4 +531,243 @@ ${safeJs}
     byId('nextBtn').disabled = !getLevel(id + 1) || !isUnlocked(id + 1);
   }
 
+  // ---------- Sprint Timer (5 min mirar + 15 min romper) ----------
+  const RING_LEN = 94.25;
+  let sprintTimer = null;
+  let sprintRunning = false;
+  let sprintElapsed = 0;
+  let sprintPhaseShown = false;
+
+  function sprintConfig() {
+    const total = (Number(state.opts.sprintMin) || 20) * 60;
+    const observe = total <= 900 ? 240 : 300;
+    return { total, observe };
+  }
+
+  function formatMMSS(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  }
+
+  function updateSprintUI() {
+    const { total, observe } = sprintConfig();
+    const wrap = byId('sprint');
+    const ring = byId('sprintRing');
+    const phaseEl = byId('sprintPhase');
+    const timeEl = byId('sprintTime');
+    const iconEl = byId('sprintIcon');
+
+    if (!sprintRunning && sprintElapsed === 0) {
+      wrap.classList.remove('observe', 'break');
+      ring.style.strokeDashoffset = RING_LEN;
+      phaseEl.textContent = `Sprint de ${Math.round(total / 60)} min`;
+      timeEl.textContent = `${Math.round(observe / 60)} mirar + ${Math.round((total - observe) / 60)} romper`;
+      iconEl.textContent = '▶';
+      return;
+    }
+
+    const frac = Math.min(1, sprintElapsed / total);
+    ring.style.strokeDashoffset = (RING_LEN * (1 - frac)).toFixed(2);
+    iconEl.textContent = sprintRunning ? '⏸' : '▶';
+
+    if (sprintElapsed < observe) {
+      wrap.classList.add('observe');
+      wrap.classList.remove('break');
+      phaseEl.textContent = '👀 Fase MIRAR';
+      timeEl.textContent = `${formatMMSS(observe - sprintElapsed)} para tocar código`;
+    } else {
+      wrap.classList.remove('observe');
+      wrap.classList.add('break');
+      phaseEl.textContent = '🔨 Fase ROMPER';
+      timeEl.textContent = `${formatMMSS(total - sprintElapsed)} restantes`;
+    }
+  }
+
+  function openSprintModal(emoji, title, text, buttons) {
+    byId('sprintEmoji').textContent = emoji;
+    byId('sprintTitle').textContent = title;
+    byId('sprintText').textContent = text;
+    const act = byId('sprintActions');
+    act.innerHTML = '';
+    buttons.forEach(b => {
+      const btn = document.createElement('button');
+      btn.className = b.primary ? 'primary' : 'ghost';
+      btn.textContent = b.label;
+      btn.onclick = () => {
+        byId('sprintModal').classList.add('hidden');
+        if (b.onClick) b.onClick();
+      };
+      act.appendChild(btn);
+    });
+    byId('sprintModal').classList.remove('hidden');
+  }
+
+  function toggleSprint() {
+    if (sprintRunning) {
+      sprintRunning = false;
+      clearInterval(sprintTimer);
+      updateSprintUI();
+      return;
+    }
+    sprintRunning = true;
+    updateSprintUI();
+    sprintTimer = setInterval(() => {
+      sprintElapsed++;
+      const { total, observe } = sprintConfig();
+      if (sprintElapsed === observe && !sprintPhaseShown) {
+        sprintPhaseShown = true;
+        sfxPhase();
+        setLessonTab('mission');
+        toast('🔨 ¡Tiempo de ROMPER código! Pasa a la misión.');
+      }
+      if (sprintElapsed >= total) {
+        sprintRunning = false;
+        clearInterval(sprintTimer);
+        sprintElapsed = 0;
+        sprintPhaseShown = false;
+        sfxEnd();
+        openSprintModal(
+          '🧠',
+          '¡Sprint completado! Detente aquí.',
+          'Cumpliste tus 20 minutos antes de que llegue el aburrimiento. Cierra la app y deja que tu cerebro consolide lo que moviste hoy. Mañana vuelves con ganas.',
+          [
+            { label: 'Seguir 5 min más', primary: false },
+            { label: 'Volver al inicio (gané el día)', primary: true, onClick: () => showView('home') },
+          ]
+        );
+      }
+      updateSprintUI();
+    }, 1000);
+  }
+
+  // ---------- Eventos UI ----------
+  function bindEvents() {
+    byId('goHome').onclick = () => showView('home');
+    byId('sprintBtn').onclick = toggleSprint;
+    byId('runBtn').onclick = () => runPreview(true);
+    byId('replayBtn').onclick = () => runPreview(true);
+
+    byId('fullBtn').onclick = () => {
+      const w = byId('frameWrap');
+      w.classList.toggle('full');
+      if (w.classList.contains('full')) toast('Pulsa Esc para salir de pantalla completa');
+    };
+
+    byId('prevBtn').onclick = () => { if (currentLevel && currentLevel.id > 1) openLevel(currentLevel.id - 1); };
+    byId('nextBtn').onclick = () => {
+      if (currentLevel && isUnlocked(currentLevel.id + 1)) openLevel(currentLevel.id + 1);
+    };
+
+    $$('#lessonTabs button[data-tab]').forEach(b => b.onclick = () => setLessonTab(b.dataset.tab));
+    $$('#codeTabs button[data-code]').forEach(b => b.onclick = () => setCodeTab(b.dataset.code));
+    $$('[data-goto]').forEach(b => b.onclick = () => setLessonTab(b.dataset.goto));
+
+    byId('resetCode').onclick = () => {
+      if (!currentLevel) return;
+      workingCode = { html: currentLevel.html, css: currentLevel.css, js: currentLevel.js };
+      delete state.code[currentLevel.id];
+      save();
+      setCodeTab(activeLang);
+      evaluateChecks(false);
+      runPreview(true);
+      toast('Código reiniciado al punto de partida.');
+    };
+
+    byId('showSolution').onclick = () => {
+      if (!currentLevel || !currentLevel.solution) return;
+      workingCode = {
+        html: currentLevel.solution.html ?? currentLevel.html,
+        css: currentLevel.solution.css ?? currentLevel.css,
+        js: currentLevel.solution.js ?? currentLevel.js,
+      };
+      state.code[currentLevel.id] = { ...workingCode };
+      save();
+      setCodeTab(activeLang);
+      evaluateChecks(false);
+      runPreview(true);
+      toast('Solución cargada. ¡Ahora rómpela para entenderla!');
+    };
+
+    byId('winStay').onclick = () => byId('winModal').classList.add('hidden');
+
+    // Ajustes
+    byId('openSettings').onclick = () => {
+      byId('optUnlock').checked = Boolean(state.opts.unlock);
+      byId('optSound').checked = state.opts.sound !== false;
+      byId('optSprint').value = String(state.opts.sprintMin || 20);
+      byId('settingsModal').classList.remove('hidden');
+    };
+    byId('optUnlock').onchange = e => {
+      state.opts.unlock = e.target.checked;
+      save();
+      renderSidebar();
+      if (!byId('home').classList.contains('hidden')) renderHome();
+      if (currentLevel) byId('nextBtn').disabled = !getLevel(currentLevel.id + 1) || !isUnlocked(currentLevel.id + 1);
+    };
+    byId('optSound').onchange = e => { state.opts.sound = e.target.checked; save(); };
+    byId('optSprint').onchange = e => {
+      state.opts.sprintMin = Number(e.target.value) || 20;
+      save();
+      if (!sprintRunning && sprintElapsed === 0) updateSprintUI();
+    };
+
+    byId('exportBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `lab-animaciones-progreso-${todayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast('Progreso exportado.');
+    };
+    byId('importBtn').onclick = () => byId('importFile').click();
+    byId('importFile').onchange = async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        state = { ...defaultState(), ...parsed };
+        save();
+        renderSidebar();
+        renderHome();
+        toast('Progreso importado correctamente.');
+      } catch {
+        toast('Archivo inválido.');
+      }
+      e.target.value = '';
+    };
+    byId('resetAll').onclick = () => {
+      if (!confirm('¿Seguro que quieres borrar todo tu progreso y código guardado?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      byId('settingsModal').classList.add('hidden');
+      showView('home');
+      toast('Progreso reiniciado.');
+    };
+
+    $$('[data-close]').forEach(b => b.onclick = () => b.closest('.modal').classList.add('hidden'));
+    $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.add('hidden'); }));
+
+    // Atajos de teclado
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        byId('frameWrap').classList.remove('full');
+        $$('.modal').forEach(m => m.classList.add('hidden'));
+      }
+      if (e.altKey && e.key === 'ArrowLeft' && currentLevel && currentLevel.id > 1) {
+        e.preventDefault();
+        openLevel(currentLevel.id - 1);
+      }
+      if (e.altKey && e.key === 'ArrowRight' && currentLevel && isUnlocked(currentLevel.id + 1)) {
+        e.preventDefault();
+        openLevel(currentLevel.id + 1);
+      }
+    });
+  }
+
+  // ---------- Inicio ----------
+  initEditor();
+  bindEvents();
+  updateSprintUI();
+  showView('home');
 })();
