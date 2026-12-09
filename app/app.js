@@ -245,4 +245,290 @@
     renderSidebar();
   }
 
+  // ---------- CodeMirror Editor ----------
+  let cm = null;
+  let activeLang = 'css';
+  let currentLevel = null;
+  let workingCode = { html: '', css: '', js: '' };
+  let suppressChange = false;
+  let runDebounce = null;
+  let prevCheckPass = [];
+
+  const CM_MODES = { html: 'htmlmixed', css: 'css', js: 'javascript' };
+
+  function initEditor() {
+    cm = CodeMirror(byId('editorHost'), {
+      value: '',
+      mode: 'css',
+      theme: 'material-darker',
+      lineNumbers: true,
+      tabSize: 2,
+      indentUnit: 2,
+      lineWrapping: true,
+      autoCloseBrackets: true,
+      autoCloseTags: true,
+      matchBrackets: true,
+      styleActiveLine: true,
+      extraKeys: {
+        'Ctrl-Enter': () => runPreview(true),
+        'Cmd-Enter': () => runPreview(true),
+      },
+    });
+    cm.on('change', () => {
+      if (suppressChange || !currentLevel) return;
+      workingCode[activeLang] = cm.getValue();
+      state.code[currentLevel.id] = { ...workingCode };
+      save();
+      evaluateChecks(true);
+      if (byId('autoRun').checked) {
+        clearTimeout(runDebounce);
+        runDebounce = setTimeout(() => runPreview(false), 380);
+      }
+    });
+  }
+
+  function setCodeTab(lang) {
+    activeLang = lang;
+    $$('#codeTabs button[data-code]').forEach(b => b.classList.toggle('active', b.dataset.code === lang));
+    if (!cm) return;
+    suppressChange = true;
+    cm.setOption('mode', CM_MODES[lang]);
+    cm.setValue(workingCode[lang] || '');
+    cm.clearHistory();
+    suppressChange = false;
+    setTimeout(() => cm.refresh(), 10);
+  }
+
+  function setLessonTab(tab) {
+    $$('#lessonTabs button[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    $$('.lesson-body .pane').forEach(p => p.classList.toggle('active', p.dataset.pane === tab));
+  }
+
+  // ---------- Vista Previa en iframe ----------
+  const BASE_PREVIEW_CSS = `*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#11131a;color:#e8e8f0;font-family:system-ui,-apple-system,sans-serif}`;
+
+  const BASE_HREF = new URL('./', window.location.href).href;
+
+  function buildSrcdoc(level, code) {
+    const libs = (level.libs || []).map(k => VENDOR_PATHS[k]).filter(Boolean);
+    const libTags = libs.map(p => `<script src="${BASE_HREF}${p}"></script>`).join('\n');
+    const safeJs = (code.js || '').replace(/<\/script>/gi, '<\\/script>');
+    const safeCss = (code.css || '').replace(/<\/style>/gi, '<\\/style>');
+    return `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<base href="${BASE_HREF}">
+<style>${BASE_PREVIEW_CSS}</style>
+<style>${safeCss}</style>
+</head>
+<body>
+${code.html || ''}
+<script>
+(function(){
+  const send = (kind, msg) => parent.postMessage({ type: 'lab-console', kind, msg: String(msg) }, '*');
+  window.addEventListener('error', e => send('err', e.message + (e.lineno ? ' (línea ' + e.lineno + ')' : '')));
+  window.addEventListener('unhandledrejection', e => send('err', e.reason));
+  const origLog = console.log;
+  console.log = function(...args){
+    send('log', args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' '));
+    origLog.apply(console, args);
+  };
+})();
+</script>
+${libTags}
+<script>
+try {
+${safeJs}
+} catch (err) {
+  parent.postMessage({ type: 'lab-console', kind: 'err', msg: err && err.message ? err.message : String(err) }, '*');
+}
+</script>
+</body>
+</html>`;
+  }
+
+  function runPreview(clearConsole = true) {
+    if (!currentLevel) return;
+    if (clearConsole) byId('console').innerHTML = '';
+    const frame = byId('frame');
+    frame.srcdoc = buildSrcdoc(currentLevel, workingCode);
+  }
+
+  window.addEventListener('message', e => {
+    if (!e.data || e.data.type !== 'lab-console') return;
+    const con = byId('console');
+    const line = document.createElement('div');
+    line.className = e.data.kind === 'err' ? 'err' : 'log';
+    line.textContent = (e.data.kind === 'err' ? '⚠ ' : '› ') + e.data.msg;
+    con.appendChild(line);
+    con.scrollTop = con.scrollHeight;
+  });
+
+  // ---------- Verificador de misión ----------
+  function testCheck(ch, code) {
+    try {
+      const ok = new RegExp(ch.re, ch.flags ?? 'i').test(code[ch.in] || '');
+      return ch.not ? !ok : ok;
+    } catch {
+      return false;
+    }
+  }
+
+  function evaluateChecks(allowCelebrate) {
+    if (!currentLevel) return;
+    const checks = currentLevel.checks || [];
+    const results = checks.map(ch => testCheck(ch, workingCode));
+    const list = byId('lvChecks');
+    const items = $$('li', list);
+
+    results.forEach((ok, i) => {
+      if (items[i]) {
+        items[i].classList.toggle('ok', ok);
+        items[i].querySelector('.ic').textContent = ok ? '✓' : '·';
+      }
+      if (allowCelebrate && ok && !prevCheckPass[i]) sfxCheck();
+    });
+    prevCheckPass = results;
+
+    if (allowCelebrate && results.length && results.every(Boolean)) {
+      if (!state.done.includes(currentLevel.id)) {
+        state.done.push(currentLevel.id);
+        const xpGain = currentLevel.id % 10 === 0 ? 200 : 100;
+        state.xp += xpGain;
+        touchStreak();
+        save();
+        renderSidebar();
+        showWinModal(xpGain);
+      }
+    }
+  }
+
+  function showWinModal(xpGain) {
+    sfxWin();
+    const isBoss = currentLevel.id % 10 === 0;
+    byId('winEmoji').textContent = isBoss ? '👑' : '🏆';
+    byId('winTitle').textContent = isBoss ? `¡JEFE ${currentLevel.id} derrotado!` : `¡Nivel ${currentLevel.id} superado!`;
+    byId('winText').textContent = WIN_QUOTES[currentLevel.id % WIN_QUOTES.length];
+    byId('winXP').textContent = `+${xpGain} XP`;
+
+    const nextLv = getLevel(currentLevel.id + 1);
+    const nextBtn = byId('winNext');
+    nextBtn.textContent = nextLv ? `Siguiente: Nivel ${nextLv.id} →` : 'Volver al inicio';
+    nextBtn.onclick = () => {
+      byId('winModal').classList.add('hidden');
+      if (nextLv) openLevel(nextLv.id); else showView('home');
+    };
+
+    // Confetti
+    const burst = byId('burst');
+    burst.innerHTML = '';
+    const colors = ['#22d3ee', '#a78bfa', '#f472b6', '#34d399', '#fbbf24', '#fb923c'];
+    for (let i = 0; i < 32; i++) {
+      const p = document.createElement('i');
+      const ang = (Math.PI * 2 * i) / 32 + (Math.random() - 0.5) * 0.3;
+      const dist = 90 + Math.random() * 140;
+      p.style.background = colors[i % colors.length];
+      p.style.setProperty('--dx', `${Math.cos(ang) * dist}px`);
+      p.style.setProperty('--dy', `${Math.sin(ang) * dist - 40}px`);
+      p.style.setProperty('--r', `${Math.round(Math.random() * 540 - 270)}deg`);
+      burst.appendChild(p);
+    }
+
+    byId('winModal').classList.remove('hidden');
+  }
+
+  // ---------- Abrir nivel ----------
+  function defaultTabForLevel(lv) {
+    const chIn = lv.checks?.[0]?.in;
+    if (chIn) return chIn;
+    if (lv.js && lv.js.trim()) return 'js';
+    return 'css';
+  }
+
+  function openLevel(id) {
+    const lv = getLevel(id);
+    if (!lv) return;
+    currentLevel = lv;
+    state.lastLevel = id;
+    state.openStage = lv.stage;
+    save();
+
+    const st = getStage(lv.stage);
+    document.documentElement.style.setProperty('--stage', st ? st.color : '#22d3ee');
+
+    byId('lvStage').textContent = `Etapa ${lv.stage} · Nivel ${lv.id}/100`;
+    byId('lvTitle').textContent = lv.title;
+    byId('lvHook').textContent = lv.hook;
+    byId('lvConcept').innerHTML = (lv.concept || []).map(p => `<p>${p}</p>`).join('');
+    byId('lvAnalogy').innerHTML = lv.analogy || '';
+    byId('lvObserve').innerHTML = (lv.observe || []).map(o => `<li>${o}</li>`).join('');
+    byId('lvMission').innerHTML = lv.mission || '';
+    byId('lvSteps').innerHTML = (lv.steps || []).map(s => `<li>${s}</li>`).join('');
+    byId('lvSteps').classList.toggle('hidden', !(lv.steps && lv.steps.length));
+    byId('lvGolden').innerHTML = lv.goldenRule || '';
+
+    // Checks
+    byId('lvChecks').innerHTML = (lv.checks || []).map(c =>
+      `<li><span class="ic">·</span><span>${c.hint}</span></li>`
+    ).join('');
+
+    // Retos anti-aburrimiento
+    const doneCh = new Set(state.challenges[lv.id] || []);
+    const chList = byId('lvChallenges');
+    chList.innerHTML = '';
+    (lv.challenges || []).forEach((text, idx) => {
+      const li = document.createElement('li');
+      const lab = document.createElement('label');
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = doneCh.has(idx);
+      cb.addEventListener('change', () => {
+        const arr = new Set(state.challenges[lv.id] || []);
+        if (cb.checked) {
+          if (!arr.has(idx)) {
+            arr.add(idx);
+            state.xp += 25;
+            sfxCheck();
+            toast('+25 XP por reto completado 🔥');
+          }
+        } else {
+          arr.delete(idx);
+          state.xp = Math.max(0, state.xp - 25);
+        }
+        state.challenges[lv.id] = [...arr];
+        save();
+        renderStats();
+      });
+      const sp = document.createElement('span');
+      sp.innerHTML = text;
+      lab.append(cb, sp);
+      li.appendChild(lab);
+      chList.appendChild(li);
+    });
+
+    // Código guardado o inicial
+    const saved = state.code[lv.id];
+    workingCode = saved
+      ? { html: saved.html ?? lv.html, css: saved.css ?? lv.css, js: saved.js ?? lv.js }
+      : { html: lv.html, css: lv.css, js: lv.js };
+
+    // Marcar pestañas con punto si tienen código
+    $$('#codeTabs button[data-code]').forEach(b => {
+      const k = b.dataset.code;
+      const has = Boolean((workingCode[k] || '').trim());
+      b.textContent = k.toUpperCase() + (has ? '' : '');
+    });
+
+    prevCheckPass = (lv.checks || []).map(ch => testCheck(ch, workingCode));
+    showView('level');
+    setLessonTab('learn');
+    setCodeTab(defaultTabForLevel(lv));
+    evaluateChecks(false);
+    runPreview(true);
+
+    byId('prevBtn').disabled = !getLevel(id - 1);
+    byId('nextBtn').disabled = !getLevel(id + 1) || !isUnlocked(id + 1);
+  }
+
 })();
