@@ -1,6 +1,6 @@
 {
   "name": "lab-animaciones",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Entrenador offline de animaciones web (100 niveles)",
   "main": "main.js",
   "scripts": {
