@@ -195,5 +195,53 @@ LAB.addLevels([
     "solution": {
       "js": "function lanzar() {\n  gsap.fromTo('.cubo',\n    { scale: 0.2, opacity: 0, y: 24 },\n    {\n      scale: 1,\n      opacity: 1,\n      y: 0,\n      duration: 0.6,\n      ease: 'back.out(1.8)',\n      stagger: { each: 0.06, from: 'center', grid: [3, 5] }\n    }\n  );\n}\n\nlanzar();\ndocument.getElementById('ola').addEventListener('click', lanzar);"
     }
+  },
+  {
+    "id": 85,
+    "stage": 9,
+    "title": "El pulso infinito",
+    "hook": "Un núcleo de energía que late una sola vez parece apagado. ¿Lo haces respirar para siempre?",
+    "concept": [
+      "<code>repeat: -1</code> repite la animación sin parar (si pones <code>repeat: 2</code>, se repite 2 veces extra).",
+      "<code>yoyo: true</code> hace que en cada vuelta regrese suavemente hacia atrás, en lugar de saltar de golpe al inicio."
+    ],
+    "analogy": "Sin <code>yoyo</code> es un disco rayado que vuelve a empezar de golpe; con <code>yoyo</code> es un péndulo que va y viene.",
+    "observe": [
+      "El núcleo brilla y crece una vez... y luego se congela para siempre.",
+      "Los anillos esperan a que el latido sea continuo."
+    ],
+    "mission": "Agrega <code>repeat: -1</code> y <code>yoyo: true</code> en el <code>gsap.to()</code> del núcleo para que lata sin parar.",
+    "steps": [
+      "Abre la pestaña JS y busca <code>gsap.to('.nucleo', ...)</code>.",
+      "Añade <code>repeat: -1</code> para hacerlo infinito.",
+      "Añade <code>yoyo: true</code> para que crezca y se encoja con suavidad."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "repeat\\s*:\\s*-1",
+        "hint": "Agrega repeat: -1 para repetir infinitamente"
+      },
+      {
+        "in": "js",
+        "re": "yoyo\\s*:\\s*true",
+        "hint": "Agrega yoyo: true para ir y volver sin saltos"
+      }
+    ],
+    "challenges": [
+      "Agrega repeatDelay: 0.25 para dar una micro-pausa entre latidos.",
+      "Cambia ease a \"sine.inOut\" para una respiración más meditativa.",
+      "Anima también .aro con scale: 1.5, opacity: 0 y repeat: -1 (sin yoyo) para ondas de radar."
+    ],
+    "goldenRule": "repeat: -1 da vida eterna; yoyo: true elimina el salto brusco al reiniciar.",
+    "libs": [
+      "gsap"
+    ],
+    "html": "<div class=\"reactor\">\n  <div class=\"aro\"></div>\n  <div class=\"nucleo\">⚡</div>\n</div>",
+    "css": ".reactor { position: relative; width: 200px; height: 200px; display: grid; place-items: center; }\n.aro {\n  position: absolute; inset: 22px; border-radius: 50%;\n  border: 2px solid #86efac66;\n}\n.nucleo {\n  width: 96px; height: 96px; border-radius: 50%;\n  display: grid; place-items: center; font-size: 38px;\n  background: radial-gradient(circle at 35% 35%, #bbf7d0, #22c55e 65%, #14532d);\n  box-shadow: 0 0 28px rgba(134,239,172,.55);\n}",
+    "js": "gsap.to('.nucleo', {\n  scale: 1.24,\n  boxShadow: '0 0 58px rgba(134,239,172,.95)',\n  duration: 0.75,\n  ease: 'power1.inOut'\n});",
+    "solution": {
+      "js": "gsap.to('.nucleo', {\n  scale: 1.24,\n  boxShadow: '0 0 58px rgba(134,239,172,.95)',\n  duration: 0.75,\n  ease: 'power1.inOut',\n  repeat: -1,\n  yoyo: true\n});"
+    }
   }
 ]);
