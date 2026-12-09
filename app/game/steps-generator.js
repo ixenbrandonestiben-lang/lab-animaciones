@@ -1,4 +1,4 @@
-// Generador del plan de 3 rondas para los 200 niveles (desde editor vacio + Calco Fantasma).
+// Generador del plan de 3 rondas para los 200 niveles (orden estricto HTML -> CSS -> JS + validacion estricta).
 (() => {
   'use strict';
 
@@ -15,7 +15,15 @@
 
   function makeStepTest(level, check) {
     if (!check.not) {
-      return code => testRegex(code, check);
+      return code => {
+        if (!testRegex(code, check)) return false;
+        const v = window.LAB?.validator;
+        if (!v) return true;
+        const syn = check.in === 'html' ? v.checkHtmlSyntax(code.html || '')
+          : check.in === 'css' ? v.checkCssSyntax(code.css || '')
+          : v.checkJsSyntax(code.js || '');
+        return syn.ok;
+      };
     }
     const positives = (level.checks || []).filter(c => !c.not);
     return code => {
@@ -133,253 +141,84 @@
     };
   }
 
-  // Pasos artesanales desde cero para Etapa 5 (ex Etapa 1: Transiciones CSS, niveles 41 al 50)
-  function stage5Handcrafted(level) {
+  // Pasos estrictos para niveles 1-40 (Calco Completo: 1 paso por pestaña requerida, exigiendo calco completo)
+  function buildCalcoFullSteps(level) {
     const sol = levelSolution(level);
-    const localIdx = level.id - 40; // 1..10
     const steps = [];
+    const tier = 'full';
 
-    if (localIdx === 1) {
-      steps.push(
-        {
+    const makeTabTest = lang => code => {
+      const v = window.LAB?.validator;
+      if (v) {
+        const res = v.evaluateTab(lang, code[lang] || '', sol[lang] || '', tier);
+        if (!res.complete) return false;
+      } else {
+        if (!(code[lang] || '').trim()) return false;
+      }
+      const tabChecks = (level.checks || []).filter(ch => ch.in === lang);
+      return tabChecks.every(ch => makeStepTest(level, ch)(code));
+    };
+
+    if (sol.html.trim()) {
+      const htmlOnly = !sol.css.trim() && !sol.js.trim();
+      const firstTag = (sol.html.match(/<([a-z][a-z0-9]*)/i) || [])[1] || 'h1';
+      if (htmlOnly) {
+        steps.push({
           tab: 'html',
-          title: 'Crea la caja en HTML',
-          instruction: 'Escribe un <code>&lt;div class="caja"&gt;Tócame&lt;/div&gt;</code> en HTML (guíate del calco).',
-          voiceLine: 'Paso uno en HTML. Crea una etiqueta div con la clase caja.',
-          snippet: `<div class="caja"><span>Tócame</span></div>`,
-          test: c => /<div[^>]*class\s*=\s*["'][^"']*\bcaja\b/i.test(c.html),
-        },
-        {
-          tab: 'css',
-          title: 'Dale tamaño y color en CSS',
-          instruction: 'En CSS crea <code>.caja { ... }</code> con <code>width</code>, <code>height</code> y <code>background</code>.',
-          voiceLine: 'Paso dos en CSS. Dale ancho, alto y color de fondo a punto caja.',
-          snippet: `.caja {\n  width: 150px;\n  height: 150px;\n  background: #22d3ee;\n  border-radius: 26px;\n  display: grid;\n  place-items: center;\n}`,
-          test: c => /\.caja\s*\{[^}]*(width|height)[^}]*background|\.caja\s*\{[^}]*background[^}]*(width|height)/is.test(c.css),
-        },
-        {
-          tab: 'css',
-          title: 'Haz que reaccione al mouse',
-          instruction: 'Agrega <code>.caja:hover { transform: scale(1.22) rotate(12deg); }</code>.',
-          voiceLine: 'Paso tres. Haz que punto caja crezca y gire con dos puntos hover.',
-          snippet: `.caja:hover {\n  transform: scale(1.22) rotate(12deg);\n}`,
-          test: c => /\.caja:hover\s*\{[^}]*transform\s*:/is.test(c.css),
-        }
-      );
-    } else if (localIdx === 2) {
-      steps.push(
-        {
-          tab: 'html',
-          title: 'Arma la pista y las dos bolas',
-          instruction: 'Crea <code>.pista</code> con <code>.bola.nerviosa</code> y <code>.bola.perezosa</code>.',
-          voiceLine: 'Paso uno en HTML. Crea la pista con una bola nerviosa y una bola perezosa.',
-          snippet: sol.html,
-          canInsertScaffold: true,
-          scaffoldCode: sol.html,
-          test: c => /class\s*=\s*["'][^"']*\bpista\b/i.test(c.html) && /nerviosa/i.test(c.html) && /perezosa/i.test(c.html),
-        },
-        {
-          tab: 'css',
-          title: 'Dibuja la pista y las bolas',
-          instruction: 'En CSS da estilo a <code>.pista</code> y <code>.bola</code> (ancho, alto, color).',
-          voiceLine: 'Paso dos en CSS. Dale forma a punto pista y a punto bola.',
-          snippet: `.pista { width: 320px; padding: 16px; background: #1a1f2e; border-radius: 16px; }\n.bola { width: 42px; height: 42px; border-radius: 50%; background: #22d3ee; }`,
-          canInsertScaffold: true,
-          scaffoldCode: sol.css,
-          test: c => /\.bola\s*\{[^}]*(width|height)/is.test(c.css) && /\.pista\s*\{/is.test(c.css),
-        },
-        {
-          tab: 'css',
-          title: 'Mueve las bolas al hacer hover',
-          instruction: 'Crea <code>.pista:hover .bola { transform: translateX(220px); }</code> y agrega <code>transition: 0.12s;</code> a <code>.nerviosa</code>.',
-          voiceLine: 'Paso tres. Mueve las bolas al pasar el mouse y dale cero punto doce segundos a la nerviosa.',
-          snippet: `.nerviosa { transition: 0.12s; }\n.pista:hover .bola { transform: translateX(220px); }`,
-          test: c => /\.pista:hover[^{]*\{[^}]*transform\s*:/is.test(c.css) && /\.nerviosa\s*\{[^}]*transition\s*:/is.test(c.css),
-        }
-      );
-    } else if (localIdx === 3) {
-      steps.push(
-        {
-          tab: 'html',
-          title: 'Crea la pista de carreras',
-          instruction: 'Crea <code>.pista</code> con las naves <code>.nave.robot</code>, <code>.nave.cohete</code> y <code>.nave.freno</code>.',
-          voiceLine: 'Paso uno en HTML. Crea la pista con tres naves.',
-          snippet: sol.html,
-          canInsertScaffold: true,
-          scaffoldCode: sol.html,
-          test: c => /pista/i.test(c.html) && /cohete/i.test(c.html) && /freno/i.test(c.html),
-        },
-        {
-          tab: 'css',
-          title: 'Estiliza la pista y el movimiento',
-          instruction: 'En CSS dale estilo a <code>.pista</code>, <code>.nave</code> y agrega <code>.pista:hover .nave { transform: translateX(220px); }</code>.',
-          voiceLine: 'Paso dos en CSS. Dibuja la pista y haz que las naves avancen.',
-          snippet: sol.css,
-          canInsertScaffold: true,
-          scaffoldCode: sol.css,
-          test: c => /\.nave\s*\{/is.test(c.css) && /:hover[^{]*\{[^}]*transform\s*:/is.test(c.css),
-        }
-      );
-    } else if (localIdx === 4) {
-      steps.push(
-        {
-          tab: 'html',
-          title: 'Crea el botón de gelatina',
-          instruction: 'En HTML escribe <code>&lt;button class="gelatina"&gt;BOOM&lt;/button&gt;</code>.',
-          voiceLine: 'Paso uno en HTML. Crea un botón con la clase gelatina.',
-          snippet: `<button class="gelatina">💥 BOOM</button>`,
-          test: c => /class\s*=\s*["'][^"']*\bgelatina\b/i.test(c.html),
-        },
-        {
-          tab: 'css',
-          title: 'Diseña el botón y su :hover',
-          instruction: 'Estiliza <code>.gelatina</code> y haz que crezca en <code>.gelatina:hover</code>.',
-          voiceLine: 'Paso dos en CSS. Dale estilo a punto gelatina y haz que crezca con dos puntos hover.',
-          snippet: sol.css,
-          test: c => /\.gelatina\s*\{[^}]*(background|padding)/is.test(c.css) && /\.gelatina:hover\s*\{[^}]*transform\s*:/is.test(c.css),
-        }
-      );
-    } else if (localIdx === 5) {
-      steps.push(
-        {
-          tab: 'html',
-          title: 'Crea el portal',
-          instruction: 'Escribe <code>&lt;div class="portal"&gt;PORTAL&lt;/div&gt;</code> en HTML.',
-          voiceLine: 'Paso uno en HTML. Crea un div con la clase portal.',
-          snippet: `<div class="portal">PORTAL</div>`,
-          test: c => /class\s*=\s*["'][^"']*\bportal\b/i.test(c.html),
-        },
-        {
-          tab: 'css',
-          title: 'Pinta el portal y su estado :hover',
-          instruction: 'Estiliza <code>.portal</code> y cambia tamaño + color en <code>.portal:hover</code>.',
-          voiceLine: 'Paso dos en CSS. Pinta punto portal y cambia su color y escala al pasar el mouse.',
-          snippet: sol.css,
-          test: c => /\.portal\s*\{[^}]*background/is.test(c.css) && /\.portal:hover\s*\{[^}]*transform/is.test(c.css),
-        }
-      );
-    } else if (localIdx === 6) {
-      steps.push(
-        {
-          tab: 'html',
-          title: 'Crea las 5 barras del ecualizador',
-          instruction: 'Crea un <code>&lt;div class="ecualizador"&gt;</code> con 5 <code>&lt;div class="barra"&gt;&lt;/div&gt;</code> dentro.',
-          voiceLine: 'Paso uno en HTML. Crea el ecualizador con cinco barras adentro.',
-          snippet: sol.html,
-          canInsertScaffold: true,
-          scaffoldCode: sol.html,
-          test: c => /ecualizador/i.test(c.html) && (c.html.match(/barra/gi) || []).length >= 3,
-        },
-        {
-          tab: 'css',
-          title: 'Estiliza las barras y el :hover',
-          instruction: 'Alinea <code>.ecualizador</code> con flex y anima <code>.barra</code> en <code>:hover</code>.',
-          voiceLine: 'Paso dos en CSS. Alinea las barras y haz que se estiren al pasar el mouse.',
-          snippet: sol.css,
-          canInsertScaffold: true,
-          scaffoldCode: sol.css,
-          test: c => /\.barra\s*\{[^}]*(width|height)/is.test(c.css) && /:hover[^{]*\{[^}]*transform/is.test(c.css),
-        }
-      );
-    } else if (localIdx === 7) {
-      steps.push(
-        {
-          tab: 'html',
-          title: 'Crea el botón PLAY',
-          instruction: 'Escribe <code>&lt;button class="btn"&gt;▶ PLAY&lt;/button&gt;</code> en HTML.',
-          voiceLine: 'Paso uno en HTML. Crea el botón con la clase b t n.',
-          snippet: `<button class="btn">▶ PLAY</button>`,
-          test: c => /<button[^>]*class\s*=\s*["'][^"']*\bbtn\b/i.test(c.html),
-        },
-        {
-          tab: 'css',
-          title: 'Dale aspecto 3D con sombra',
-          instruction: 'Estiliza <code>.btn</code> con <code>background</code>, <code>padding</code>, <code>box-shadow</code> y <code>transition</code>.',
-          voiceLine: 'Paso dos en CSS. Dale sombra abajo para que parezca un botón físico.',
-          snippet: sol.css,
-          test: c => /\.btn\s*\{[^}]*(background|padding)/is.test(c.css) && /\.btn\s*\{[^}]*transition\s*:/is.test(c.css),
-        }
-      );
-    } else if (localIdx === 8) {
-      steps.push(
-        {
-          tab: 'html',
-          title: 'Crea la tarjeta con su cohete',
-          instruction: 'Crea <code>.card</code> con un hijo <code>.cohete</code> adentro.',
-          voiceLine: 'Paso uno en HTML. Crea una tarjeta card con el cohete adentro.',
-          snippet: sol.html,
-          canInsertScaffold: true,
-          scaffoldCode: sol.html,
-          test: c => /class\s*=\s*["'][^"']*\bcard\b/i.test(c.html) && /class\s*=\s*["'][^"']*\bcohete\b/i.test(c.html),
-        },
-        {
-          tab: 'css',
-          title: 'Prepara la tarjeta y el cohete',
-          instruction: 'Estiliza <code>.card</code> y pon <code>transition</code> en <code>.cohete</code>.',
-          voiceLine: 'Paso dos en CSS. Pinta la tarjeta y dale transición al cohete.',
-          snippet: sol.css,
-          canInsertScaffold: true,
-          scaffoldCode: sol.css,
-          test: c => /\.card\s*\{/is.test(c.css) && /\.cohete\s*\{[^}]*transition/is.test(c.css),
-        }
-      );
-    } else if (localIdx === 9) {
-      steps.push(
-        {
-          tab: 'html',
-          title: 'Crea el enlace',
-          instruction: 'Escribe <code>&lt;a class="link" href="#"&gt;Explorar el futuro&lt;/a&gt;</code> en HTML.',
-          voiceLine: 'Paso uno en HTML. Crea un enlace con la clase link.',
-          snippet: sol.html,
-          test: c => /<a[^>]*class\s*=\s*["'][^"']*\blink\b/i.test(c.html),
-        },
-        {
-          tab: 'css',
-          title: 'Prepara la posición del enlace',
-          instruction: 'Estiliza <code>.link</code> con <code>position: relative;</code>.',
-          voiceLine: 'Paso dos en CSS. Pon position relative en punto link.',
-          snippet: sol.css,
-          test: c => /\.link\s*\{[^}]*position\s*:\s*relative/is.test(c.css),
-        }
-      );
-    } else if (localIdx === 10) {
-      steps.push(
-        {
-          tab: 'html',
-          title: 'Forja el botón del Jefe',
-          instruction: 'Crea <code>&lt;button class="pro-btn"&gt;&lt;span&gt;⚡ Desbloquear&lt;/span&gt;&lt;/button&gt;</code>.',
-          voiceLine: 'Batalla de jefe. Paso uno en HTML: crea el botón pro guion btn con un span adentro.',
-          snippet: sol.html,
-          test: c => /class\s*=\s*["'][^"']*\bpro-btn\b/i.test(c.html) && /<span/i.test(c.html),
-        },
-        {
-          tab: 'css',
-          title: 'Cuerpo y relleno oculto ::before',
-          instruction: 'Estiliza <code>.pro-btn</code> (<code>overflow: hidden;</code>) y <code>.pro-btn::before</code>.',
-          voiceLine: 'Paso dos en CSS. Prepara el cuerpo del botón y el relleno de before.',
-          snippet: sol.css,
-          canInsertScaffold: true,
-          scaffoldCode: sol.css,
-          test: c => /\.pro-btn\s*\{[^}]*overflow\s*:\s*hidden/is.test(c.css) && /\.pro-btn::?before\s*\{[^}]*content\s*:/is.test(c.css),
-        }
-      );
+          title: `Abre la etiqueta <${firstTag}>`,
+          instruction: `Empieza escribiendo la apertura <code>&lt;${firstTag}&gt;</code> sobre el código fantasma.`,
+          voiceLine: `Paso uno en HTML. Abre la etiqueta ${firstTag} copiando el calco.`,
+          snippet: sol.html.trim(),
+          test: code => new RegExp(`<${firstTag}\\b`, 'i').test(code.html || ''),
+        });
+      }
+      steps.push({
+        tab: 'html',
+        title: 'Copia completo el HTML',
+        instruction: 'Copia todas las líneas HTML del calco fantasma (sin dejar etiquetas sin cerrar).',
+        voiceLine: 'Completa todo el código HTML del calco fantasma.',
+        snippet: sol.html.trim(),
+        test: makeTabTest('html'),
+      });
     }
 
-    (level.checks || []).forEach(ch => {
+    if (sol.css.trim()) {
       steps.push({
-        tab: ch.in,
-        title: ch.not ? 'Ajuste fino final' : 'Completa el hechizo',
-        instruction: ch.hint,
-        voiceLine: ch.hint,
-        snippet: extractSnippet(sol[ch.in], ch.re, ch.flags),
-        test: makeStepTest(level, ch),
+        tab: 'css',
+        title: 'Copia completo el CSS',
+        instruction: 'Pasa a la pestaña <b>CSS</b> y copia todas las propiedades del calco hasta cerrar <code>}</code>.',
+        voiceLine: 'Ahora ve a la pestaña CSS y copia todas las líneas sobre el calco fantasma.',
+        snippet: sol.css.trim(),
+        test: makeTabTest('css'),
       });
-    });
+    }
+
+    if (sol.js.trim()) {
+      steps.push({
+        tab: 'js',
+        title: 'Copia el código JavaScript',
+        instruction: 'Pasa a la pestaña <b>JS</b> y completa todo el código fantasma.',
+        voiceLine: 'Por último pasa a JavaScript y completa el código.',
+        snippet: sol.js.trim(),
+        test: makeTabTest('js'),
+      });
+    }
+
+    // Blindar el último paso con la validación completa del nivel
+    if (steps.length) {
+      const last = steps[steps.length - 1];
+      const prevTest = last.test;
+      last.test = code => {
+        if (!prevTest(code)) return false;
+        const v = window.LAB?.validator;
+        return v ? v.evaluateRound2Complete(level, code, tier, 0).allDone : true;
+      };
+    }
 
     return steps;
   }
 
-  // Generador inteligente para cualquier nivel (1-200)
+  // Generador inteligente para niveles 41 a 200 (orden estricto HTML -> CSS -> JS)
   function generateSmartSteps(level) {
     const sol = levelSolution(level);
     const steps = [];
@@ -388,9 +227,9 @@
     const jsTrim = (sol.js || '').trim();
     const htmlLines = htmlTrim ? htmlTrim.split('\n').length : 0;
     const cssLines = cssTrim ? cssTrim.split('\n').length : 0;
-    const isCalcoTier = level.id <= 40;
+    const tierMode = window.LAB?.ghost?.getDifficulty(level.id)?.mode || 'partial';
 
-    // --- PASO 1: HTML desde cero ---
+    // 1. HTML primero
     if (htmlTrim) {
       const hasCanvas = /<canvas/i.test(sol.html);
       const hasSvg = /<svg/i.test(sol.html);
@@ -401,90 +240,82 @@
       const firstTag = (sol.html.match(/<([a-z][a-z0-9]*)/i) || [])[1] || 'div';
 
       let reStr = `<${firstTag}`;
-      let hintText = isCalcoTier
-        ? 'Copia el código fantasma en HTML que ves de fondo en el editor.'
-        : 'Crea la estructura HTML del nivel.';
-
+      let hintText = 'Crea la estructura HTML del nivel.';
       if (hasCanvas) {
         const cid = idMatches[0];
         reStr = cid ? `<canvas[^>]*id\\s*=\\s*["']${cid}["']` : '<canvas';
-        hintText = cid
-          ? `Crea un <code>&lt;canvas id="${cid}"&gt;&lt;/canvas&gt;</code> en el editor HTML.`
-          : 'Crea un elemento <code>&lt;canvas&gt;&lt;/canvas&gt;</code> en el editor HTML.';
+        hintText = cid ? `Crea un <code>&lt;canvas id="${cid}"&gt;&lt;/canvas&gt;</code> en HTML.` : 'Crea un <code>&lt;canvas&gt;&lt;/canvas&gt;</code> en HTML.';
       } else if (hasSvg) {
         reStr = '<svg';
-        hintText = 'Crea el contenedor <code>&lt;svg viewBox="..."&gt;...&lt;/svg&gt;</code> con su figura dentro.';
+        hintText = 'Crea el contenedor <code>&lt;svg viewBox="..."&gt;...&lt;/svg&gt;</code>.';
       } else if (clsMatches.length) {
         const mainCls = clsMatches[0];
         const secondCls = clsMatches.find(c => c !== mainCls && (sol.js.includes(c) || sol.css.includes(c)));
         reStr = secondCls
           ? `class\\s*=\\s*["'][^"']*\\b${mainCls}\\b[\\s\\S]*class\\s*=\\s*["'][^"']*\\b${secondCls}\\b`
           : `class\\s*=\\s*["'][^"']*\\b${mainCls}\\b`;
-        hintText = isCalcoTier
-          ? `Copia el HTML del fondo (creando <code>.${mainCls}</code>).`
-          : secondCls
+        hintText = secondCls
           ? `Crea <code>.${mainCls}</code> y <code>.${secondCls}</code> en HTML.`
           : `Crea un elemento con <code>class="${mainCls}"</code> en HTML.`;
       } else if (idMatches.length) {
         reStr = `id\\s*=\\s*["']${idMatches[0]}["']`;
         hintText = `Crea el elemento con <code>id="${idMatches[0]}"</code> en HTML.`;
-      } else if (firstTag) {
-        hintText = isCalcoTier
-          ? `Copia el código HTML fantasma empezando con <code>&lt;${firstTag}&gt;</code>.`
-          : `Crea la etiqueta <code>&lt;${firstTag}&gt;</code> en HTML.`;
       }
 
-      const htmlTest = c => Boolean((c.html || '').trim()) && new RegExp(reStr, 'i').test(c.html);
-      const htmlAlreadySoleCheck = (level.checks || []).length === 1 && level.checks[0].in === 'html' && !cssTrim && !jsTrim;
+      const htmlTest = c => {
+        if (!(c.html || '').trim()) return false;
+        if (!new RegExp(reStr, 'i').test(c.html)) return false;
+        const v = window.LAB?.validator;
+        if (!v) return true;
+        return v.evaluateTab('html', c.html, htmlTrim, tierMode).complete;
+      };
 
-      if (htmlAlreadySoleCheck) {
-        // Nivel puramente HTML de 1 check: divide en etiqueta de apertura + check completo
-        const openTest = c => new RegExp(`<${firstTag}\\b`, 'i').test(c.html || '');
-        if (openTest(sol) && !openTest(EMPTY)) {
-          steps.push({
-            tab: 'html',
-            title: `Abre tu etiqueta <${firstTag}>`,
-            instruction: `Empieza escribiendo <code>&lt;${firstTag}&gt;</code> copiando el texto fantasma del editor.`,
-            voiceLine: `Paso uno en HTML. Escribe la etiqueta de apertura ${firstTag} guiándote del código fantasma.`,
-            snippet: htmlTrim,
-            test: openTest,
-          });
-        }
-      } else if (htmlTest(sol) && !htmlTest(EMPTY)) {
+      if (htmlTest(sol) && !htmlTest(EMPTY)) {
         steps.push({
           tab: 'html',
-          title: isCalcoTier ? 'Copia la estructura HTML' : 'Construye el HTML desde cero',
+          title: 'Construye el HTML completo',
           instruction: hintText,
           voiceLine: `Paso uno en HTML. ${hintText}`,
           snippet: htmlTrim,
-          canInsertScaffold: htmlLines > 7 && level.id > 40,
+          canInsertScaffold: htmlLines > 7,
           scaffoldCode: htmlTrim,
           test: htmlTest,
         });
       }
     }
 
-    // --- PASO 2: CSS base ---
+    (level.checks || []).filter(ch => ch.in === 'html').forEach(ch => {
+      const test = makeStepTest(level, ch);
+      if (test(sol) && !test(EMPTY)) {
+        steps.push({
+          tab: 'html',
+          title: 'Completa el atributo o etiqueta HTML',
+          instruction: ch.hint,
+          voiceLine: ch.hint,
+          snippet: extractSnippet(sol.html, ch.re, ch.flags),
+          test,
+        });
+      }
+    });
+
+    // 2. CSS después
     if (cssTrim) {
       const cssCheckRe = '\\{[^}]*(width|height|background|color|border|display|padding|margin|position|perspective|font-size|stroke|fill|min-height|gap|box-shadow|opacity|filter)\\s*:';
-      const cssBaseTest = c => new RegExp(cssCheckRe, 'is').test(c.css || '');
-      const hasCssMissionCheck = (level.checks || []).some(ch => ch.in === 'css' && !ch.not);
-      // En niveles donde CSS solo tiene 1 regla corta y ya es el check de la mision (etapa 2), no duplicar si solo hay 1 propiedad
-      const cssRulesCount = (cssTrim.match(/\{/g) || []).length;
-      const skipExtraCss = level.stage === 2 && cssRulesCount === 1 && (level.checks || []).length === 1 && level.checks[0].in === 'css';
+      const cssBaseTest = c => {
+        if (!new RegExp(cssCheckRe, 'is').test(c.css || '')) return false;
+        const v = window.LAB?.validator;
+        return v ? v.checkCssSyntax(c.css || '').ok : true;
+      };
 
-      if (!skipExtraCss && cssBaseTest(sol) && !cssBaseTest(EMPTY)) {
+      if (cssBaseTest(sol) && !cssBaseTest(EMPTY)) {
         const firstSel = (sol.css.match(/([.#a-zA-Z][^{,\n]*)\s*\{/) || [])[1]?.trim() || 'tu elemento';
-        const cssInstr = isCalcoTier
-          ? `Pasa a CSS y copia el estilo de <code>${firstSel}</code> sobre el texto fantasma.`
-          : `En CSS estiliza <code>${firstSel}</code> con dimensiones, posición o color.`;
         steps.push({
           tab: 'css',
           title: 'Pinta y da forma en CSS',
-          instruction: cssInstr,
-          voiceLine: `Ahora pasa a CSS. Dale forma a ${firstSel}.`,
+          instruction: `En CSS estiliza <code>${firstSel}</code> y cierra sus llaves.`,
+          voiceLine: `Ahora pasa a CSS y da forma a ${firstSel}.`,
           snippet: sol.css.split('\n').slice(0, Math.min(12, cssLines)).join('\n').trim(),
-          canInsertScaffold: (cssLines > 16 || (!hasCssMissionCheck && cssLines > 6)) && level.id > 40,
+          canInsertScaffold: cssLines > 16,
           scaffoldCode: cssTrim,
           test: cssBaseTest,
         });
@@ -499,28 +330,50 @@
           : motionToken.startsWith('.')
           ? `\\${motionToken.split('.')[1]}\\s*\\{`
           : '(transition|transform|:hover|@keyframes)';
-        const motionTest = c => new RegExp(motionRe, 'i').test(c.css || '');
+        const motionTest = c => {
+          if (!new RegExp(motionRe, 'i').test(c.css || '')) return false;
+          const v = window.LAB?.validator;
+          return v ? v.evaluateTab('css', c.css || '', cssTrim, tierMode).complete : true;
+        };
         if (motionTest(sol) && !motionTest(EMPTY)) {
           steps.push({
             tab: 'css',
-            title: 'Prepara el estado o transición CSS',
-            instruction: `Agrega en CSS la regla (<code>${motionToken}</code>) que activará JavaScript.`,
+            title: 'Prepara el estilo o transición CSS',
+            instruction: `Completa en CSS la regla (<code>${motionToken}</code>) que usará JavaScript.`,
             voiceLine: `En CSS, prepara ${motionToken}.`,
             snippet: extractSnippet(sol.css, motionRe, 'i'),
-            canInsertScaffold: cssLines > 14 && level.id > 40,
+            canInsertScaffold: cssLines > 14,
             scaffoldCode: cssTrim,
             test: motionTest,
           });
         }
       }
+
+      (level.checks || []).filter(ch => ch.in === 'css').forEach(ch => {
+        const test = makeStepTest(level, ch);
+        if (test(sol) && !test(EMPTY)) {
+          steps.push({
+            tab: 'css',
+            title: ch.not ? 'Ajuste fino CSS' : 'Completa la animación CSS',
+            instruction: ch.hint,
+            voiceLine: ch.hint,
+            snippet: extractSnippet(sol.css, ch.re, ch.flags),
+            test,
+          });
+        }
+      });
     }
 
-    // --- PASO 3: JS conexion inicial ---
+    // 3. JS al final
     if (jsTrim) {
       const hasDomQuery = /document\.(querySelector|getElementById)/.test(sol.js);
       const alreadyChecked = (level.checks || []).some(ch => ch.in === 'js' && /querySelector|getElementById|getContext/.test(ch.re));
       if (hasDomQuery && !alreadyChecked && sol.js.split('\n').length >= 4) {
-        const jsConnTest = c => /document\.(querySelector|querySelectorAll|getElementById)\s*\(/i.test(c.js || '');
+        const jsConnTest = c => {
+          if (!/document\.(querySelector|querySelectorAll|getElementById)\s*\(/i.test(c.js || '')) return false;
+          const v = window.LAB?.validator;
+          return v ? v.checkJsSyntax(c.js || '').ok : true;
+        };
         if (jsConnTest(sol) && !jsConnTest(EMPTY)) {
           steps.push({
             tab: 'js',
@@ -528,39 +381,39 @@
             instruction: 'En JS selecciona tus elementos usando <code>document.querySelector(...)</code> o <code>getElementById(...)</code>.',
             voiceLine: 'Pasa a JavaScript y conecta tus elementos del HTML.',
             snippet: sol.js.split('\n').slice(0, 4).join('\n').trim(),
-            canInsertScaffold: sol.js.split('\n').length > 26 && level.id > 40,
+            canInsertScaffold: sol.js.split('\n').length > 26,
             scaffoldCode: jsTrim,
             test: jsConnTest,
           });
         }
       }
+
+      (level.checks || []).filter(ch => ch.in === 'js').forEach((ch, idx, arr) => {
+        const test = makeStepTest(level, ch);
+        if (test(sol) && !test(EMPTY)) {
+          steps.push({
+            tab: 'js',
+            title: idx === arr.length - 1 ? 'Completa la lógica final' : 'Activa la mecánica JS',
+            instruction: ch.hint,
+            voiceLine: ch.hint,
+            snippet: extractSnippet(sol.js, ch.re, ch.flags),
+            canInsertScaffold: sol.js.split('\n').length > 30,
+            scaffoldCode: jsTrim,
+            test,
+          });
+        }
+      });
     }
 
-    // --- PASOS FINALES: las misiones reales del nivel ---
-    (level.checks || []).forEach((ch, idx) => {
-      const test = makeStepTest(level, ch);
-      if (!test(sol) || test(EMPTY)) return;
-      steps.push({
-        tab: ch.in,
-        title: idx === level.checks.length - 1 ? 'Completa la animación final' : 'Activa la mecánica',
-        instruction: ch.hint,
-        voiceLine: ch.hint,
-        snippet: extractSnippet(sol[ch.in], ch.re, ch.flags),
-        canInsertScaffold: ch.in === 'js' && sol.js.split('\n').length > 30 && level.id > 40,
-        scaffoldCode: (sol[ch.in] || '').trim(),
-        test,
-      });
-    });
-
-    if (steps.length < 2 && cssTrim && !steps.some(s => s.tab === 'css')) {
-      steps.splice(1, 0, {
-        tab: 'css',
-        title: 'Estiliza la escena',
-        instruction: 'Agrega los estilos en CSS siguiendo el calco fantasma.',
-        voiceLine: 'Agrega los estilos en CSS.',
-        snippet: cssTrim,
-        test: c => (c.css || '').trim().length > 6,
-      });
+    // Asegurar que el último paso valide el nivel completo (todas las pestañas + sintaxis + checks)
+    if (steps.length) {
+      const last = steps[steps.length - 1];
+      const prevTest = last.test;
+      last.test = code => {
+        if (!prevTest(code)) return false;
+        const v = window.LAB?.validator;
+        return v ? v.evaluateRound2Complete(level, code, tierMode, 0).allDone : true;
+      };
     }
 
     return steps;
@@ -570,7 +423,7 @@
     const isBoss = level.id % 10 === 0;
     const sol = levelSolution(level);
     const round1 = buildRound1(level);
-    const round2 = level.stage === 5 ? stage5Handcrafted(level) : generateSmartSteps(level);
+    const round2 = level.id <= 40 ? buildCalcoFullSteps(level) : generateSmartSteps(level);
 
     const round3 = {
       goal: level.mission,
