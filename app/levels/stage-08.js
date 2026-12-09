@@ -368,5 +368,51 @@ LAB.addLevels([
     "solution": {
       "js": "const slider = document.getElementById('slider');\nconst btnPlay = document.getElementById('play');\nconst btnPause = document.getElementById('pause');\n\nconst anim = anime.animate('.cohete', {\n  x: [0, 230],\n  y: [0, -28, 0],\n  rotate: [-15, 15, -15],\n  duration: 2400,\n  ease: 'inOutSine',\n  loop: true,\n  alternate: true,\n  onUpdate: (self) => {\n    slider.value = Math.round(self.progress * 100);\n  }\n});\n\nbtnPlay.addEventListener('click', () => anim.play());\nbtnPause.addEventListener('click', () => anim.pause());\nslider.addEventListener('input', () => {\n  anim.pause();\n  anim.seek(anim.duration * (slider.value / 100));\n});"
     }
+  },
+  {
+    "id": 79,
+    "stage": 8,
+    "title": "Trazos vivos y formas mutantes en SVG",
+    "hook": "¿Recuerdas sufrir calculando stroke-dasharray? anime.js lo hace con 2 superpoderes SVG.",
+    "concept": [
+      "<code>anime.svg.createDrawable(\".trazo\")</code> prepara cualquier línea SVG para dibujarse animando <code>draw: [\"0 0\", \"0 1\"]</code>.",
+      "<code>anime.svg.morphTo(\"#destino\")</code> transforma el atributo <code>d</code> de un <code>&lt;path&gt;</code> en otro suavemente, sin importar cuántos puntos tengan."
+    ],
+    "analogy": "<code>createDrawable</code> es un marcador invisible que dibuja el contorno; <code>morphTo</code> es plastilina líquida que cambia de figura.",
+    "observe": [
+      "El emblema SVG ya respira con un leve pulso de escala.",
+      "Su anillo exterior está fijo y la estrella central nunca cambia de forma (aunque la forma destino ya vive oculta en el SVG)."
+    ],
+    "mission": "Dibuja el anillo usando <code>anime.svg.createDrawable(\".anillo\")</code> con <code>draw</code>, y transforma <code>#formaA</code> en <code>#formaB</code> con <code>anime.svg.morphTo(\"#formaB\")</code>.",
+    "steps": [
+      "Llama a <code>anime.animate(anime.svg.createDrawable(\".anillo\"), { draw: [\"0 0\", \"0 1\"], duration: 1600, loop: true, alternate: true, ease: \"inOutSine\" });</code>.",
+      "Llama a <code>anime.animate(\"#formaA\", { d: anime.svg.morphTo(\"#formaB\"), duration: 1400, loop: true, alternate: true, ease: \"inOutQuad\" });</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "createDrawable\\s*\\(",
+        "hint": "Usa anime.svg.createDrawable(\".anillo\") para animar el trazo SVG"
+      },
+      {
+        "in": "js",
+        "re": "morphTo\\s*\\(",
+        "hint": "Usa anime.svg.morphTo(\"#formaB\") en la propiedad d de #formaA"
+      }
+    ],
+    "challenges": [
+      "Cambia <code>draw: [\"0 0\", \"0 1\"]</code> por <code>draw: [\"0 0.25\", \"0.75 1\"]</code> para que un segmento luminoso recorra el anillo.",
+      "Agrega <code>fill: [\"#60a5fa\", \"#f472b6\"]</code> en la animación del morph para que también cambie de color al mutar."
+    ],
+    "goldenRule": "createDrawable dibuja trazos sin medir longitudes; morphTo funde cualquier path en otro.",
+    "libs": [
+      "anime"
+    ],
+    "html": "<svg viewBox=\"0 0 220 220\" width=\"240\" height=\"240\" class=\"emblema\">\n  <circle class=\"anillo\" cx=\"110\" cy=\"110\" r=\"92\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"5\" stroke-linecap=\"round\" />\n  <path id=\"formaA\" fill=\"#60a5fa\" d=\"M110 38 L131 82 L180 88 L144 121 L153 170 L110 146 L67 170 L76 121 L40 88 L89 82 Z\" />\n  <path id=\"formaB\" opacity=\"0\" d=\"M110 35 L178 110 L110 185 L42 110 Z\" />\n</svg>",
+    "css": ".emblema {\n  filter: drop-shadow(0 0 22px rgba(96, 165, 250, 0.45));\n}",
+    "js": "// Pulso suave inicial\nanime.animate('.emblema', {\n  scale: [0.96, 1.04],\n  duration: 1800,\n  ease: 'inOutSine',\n  loop: true,\n  alternate: true\n});\n\n// TU TURNO:\n// 1) Dibuja el contorno .anillo usando el helper SVG de dibujo\n// 2) Transforma #formaA hacia #formaB usando el helper SVG de morfosis\n",
+    "solution": {
+      "js": "anime.animate('.emblema', {\n  scale: [0.96, 1.04],\n  duration: 1800,\n  ease: 'inOutSine',\n  loop: true,\n  alternate: true\n});\n\nanime.animate(anime.svg.createDrawable('.anillo'), {\n  draw: ['0 0', '0 1'],\n  duration: 1600,\n  ease: 'inOutSine',\n  loop: true,\n  alternate: true\n});\n\nanime.animate('#formaA', {\n  d: anime.svg.morphTo('#formaB'),\n  fill: ['#60a5fa', '#f472b6'],\n  duration: 1400,\n  ease: 'inOutQuad',\n  loop: true,\n  alternate: true\n});"
+    }
   }
 ]);
