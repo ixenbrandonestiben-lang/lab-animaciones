@@ -320,5 +320,231 @@ LAB.addLevels([
   text-align: center;
 }`
     }
+  },
+
+  {
+    id: 76,
+    stage: 8,
+    title: 'Estilos de borde con border y border-left',
+    vocab: { term: 'Border Stroke', category: 'Box Model' },
+    hook: 'Tus tres cajas no tienen marco. ¿Probamos línea sólida, zona punteada y barra lateral de acento?',
+    concept: [
+      '<code>border</code> lleva tres datos en orden: grosor, estilo y color (ejemplo: <code>2px solid #22d3ee</code>).',
+      'Además de <code>solid</code> (continuo), existen estilos como <code>dashed</code> (guiones), y puedes pintar un solo lado con <code>border-left</code>.'
+    ],
+    analogy: 'Un borde puede ser un marco completo de cuadro, la línea punteada de un cupón recortable o una franja señalizadora en un solo costado.',
+    observe: [
+      'Las tres cajas tienen fondo y padding, pero todavía no muestran bordes.',
+      'Verás en vivo cómo un mismo Box Model cambia de propósito según el estilo de su borde.'
+    ],
+    mission: 'Agrega border: 2px solid #22d3ee; a .caja-solida, border: 2px dashed #a855f7; a .caja-punteada y border-left: 5px solid #facc15; a .nota-acento.',
+    steps: [
+      'En .caja-solida agrega border: 2px solid #22d3ee;.',
+      'En .caja-punteada agrega border: 2px dashed #a855f7;.',
+      'En .nota-acento agrega border-left: 5px solid #facc15;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.caja-solida\\s*\\{[^}]*border\\s*:\\s*\\d+px\\s+solid\\s+[^;\\s}]+',
+        hint: 'Agrega border: 2px solid #22d3ee; en .caja-solida'
+      },
+      {
+        in: 'css',
+        re: '\\.caja-punteada\\s*\\{[^}]*border\\s*:\\s*\\d+px\\s+dashed\\s+[^;\\s}]+',
+        hint: 'Agrega border: 2px dashed #a855f7; en .caja-punteada'
+      },
+      {
+        in: 'css',
+        re: '\\.nota-acento\\s*\\{[^}]*border-left\\s*:\\s*\\d+px\\s+solid\\s+[^;\\s}]+',
+        hint: 'Agrega border-left: 5px solid #facc15; en .nota-acento'
+      }
+    ],
+    challenges: [
+      'Prueba cambiar dashed por dotted en .caja-punteada para ver puntos redondos en lugar de guiones.',
+      'Cambia border-left en .nota-acento a 8px solid #34d399 y crea un aviso de éxito.'
+    ],
+    goldenRule: 'border: grosor estilo color; dibuja marcos completos, o usa border-left para acentos laterales.',
+    libs: [],
+    html: `<div class="muro">
+  <div class="pieza caja-solida">Borde sólido 2px</div>
+  <div class="pieza caja-punteada">Zona punteada dashed</div>
+  <div class="pieza nota-acento">Aviso con barra lateral</div>
+</div>`,
+    css: `.muro {
+  width: 300px;
+  display: grid;
+  gap: 14px;
+}
+
+.pieza {
+  padding: 16px 20px;
+  background-color: #1e293b;
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+.caja-solida {
+  border-radius: 10px;
+}
+
+.caja-punteada {
+  border-radius: 10px;
+}
+
+.nota-acento {
+  border-radius: 6px;
+}`,
+    js: ``,
+    solution: {
+      css: `.muro {
+  width: 300px;
+  display: grid;
+  gap: 14px;
+}
+
+.pieza {
+  padding: 16px 20px;
+  background-color: #1e293b;
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+.caja-solida {
+  border-radius: 10px;
+  border: 2px solid #22d3ee;
+}
+
+.caja-punteada {
+  border-radius: 10px;
+  border: 2px dashed #a855f7;
+}
+
+.nota-acento {
+  border-radius: 6px;
+  border-left: 5px solid #facc15;
+}`
+    }
+  },
+
+  {
+    id: 77,
+    stage: 8,
+    title: 'Esquinas, píldoras y círculos con border-radius',
+    vocab: { term: 'Border Radius', category: 'Estética UI' },
+    hook: 'Todas las cajas nacen con esquinas de 90 grados. ¿Las transformamos en tarjeta suave, píldora y círculo perfecto?',
+    concept: [
+      '<code>border-radius</code> redondea las cuatro esquinas de una caja.',
+      'Con <code>16px</code> logras tarjetas modernas; con <code>999px</code> creas píldoras redondeadas; y con <code>50%</code> sobre un cuadrado exacto obtienes un círculo perfecto.'
+    ],
+    analogy: 'Es como pasar una lija por las esquinas de una madera: un poco suaviza la punta, mucho la vuelve cápsula, y al 50% en un cuadrado hace una moneda.',
+    observe: [
+      'Las tres figuras tienen esquinas filosas ahora mismo.',
+      'Fíjate en .circulo: ya tiene width: 90px; y height: 90px; iguales para que 50% forme un círculo real.'
+    ],
+    mission: 'Redondea .tarjeta con 16px, .pildora con 999px y .circulo con 50% usando border-radius.',
+    steps: [
+      'En .tarjeta agrega border-radius: 16px;.',
+      'En .pildora agrega border-radius: 999px;.',
+      'En .circulo agrega border-radius: 50%;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.tarjeta\\s*\\{[^}]*border-radius\\s*:\\s*16px',
+        hint: 'Agrega border-radius: 16px; dentro de .tarjeta'
+      },
+      {
+        in: 'css',
+        re: '\\.pildora\\s*\\{[^}]*border-radius\\s*:\\s*999px',
+        hint: 'Agrega border-radius: 999px; dentro de .pildora'
+      },
+      {
+        in: 'css',
+        re: '\\.circulo\\s*\\{[^}]*border-radius\\s*:\\s*50%',
+        hint: 'Agrega border-radius: 50%; dentro de .circulo'
+      }
+    ],
+    challenges: [
+      'Cambia .tarjeta a border-radius: 28px 4px 28px 4px; para redondear solo dos esquinas opuestas.',
+      'Prueba cambiar el height de .circulo a 50px dejando 50% para ver cómo nace un óvalo.'
+    ],
+    goldenRule: '16px = tarjeta amigable, 999px = píldora infinita, 50% en un cuadrado = círculo perfecto.',
+    libs: [],
+    html: `<div class="galeria">
+  <div class="tarjeta">Tarjeta 16px</div>
+  <div class="pildora">Píldora 999px</div>
+  <div class="circulo">50%</div>
+</div>`,
+    css: `.galeria {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+
+.tarjeta {
+  width: 240px;
+  padding: 18px;
+  background-color: #1e293b;
+  border: 2px solid #38bdf8;
+  color: #f8fafc;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pildora {
+  padding: 10px 26px;
+  background-color: #a855f7;
+  color: #f8fafc;
+  font-weight: 800;
+}
+
+.circulo {
+  width: 90px;
+  height: 90px;
+  display: grid;
+  place-items: center;
+  background-color: #22d3ee;
+  color: #0f172a;
+  font-weight: 900;
+}`,
+    js: ``,
+    solution: {
+      css: `.galeria {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+
+.tarjeta {
+  width: 240px;
+  padding: 18px;
+  border-radius: 16px;
+  background-color: #1e293b;
+  border: 2px solid #38bdf8;
+  color: #f8fafc;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pildora {
+  padding: 10px 26px;
+  border-radius: 999px;
+  background-color: #a855f7;
+  color: #f8fafc;
+  font-weight: 800;
+}
+
+.circulo {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background-color: #22d3ee;
+  color: #0f172a;
+  font-weight: 900;
+}`
+    }
   }
 ]);
