@@ -123,5 +123,195 @@ LAB.addLevels([
   text-decoration: none;
 }`
     }
+  },
+
+  {
+    id: 82,
+    stage: 9,
+    title: 'Lo mejor de dos mundos',
+    vocab: { term: 'Inline-Block', category: 'Layout CSS' },
+    hook: 'Estos tres badges ignoran su ancho de 96px porque son inline. ¿Les devolvemos el poder de medir sin separarlos?',
+    concept: [
+      'Un elemento <code>display: inline</code> ignora <code>width</code> y <code>height</code>.',
+      'Con <code>display: inline-block</code> los elementos siguen en la misma fila, pero ya respetan <code>width</code>, <code>height</code> y <code>padding</code> vertical.'
+    ],
+    analogy: 'Es como sentar varios cubos de madera lado a lado en la misma repisa: comparten fila pero conservan su tamaño exacto.',
+    observe: [
+      'Las tres píldoras HTML, CSS y UI están juntas, pero apretadas sin respetar width: 96px.',
+      'En el código CSS ya existe width: 96px; esperando a activarse.'
+    ],
+    mission: 'Cambia display: inline; por display: inline-block; en .insignia para que los badges conserven su ancho de 96px en la misma línea.',
+    steps: [
+      'Localiza la regla .insignia en CSS.',
+      'Reemplaza display: inline; por display: inline-block;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.insignia\\s*\\{[^}]*display\\s*:\\s*inline-block\\s*;',
+        hint: 'Cambia display: inline; a display: inline-block; en .insignia'
+      }
+    ],
+    challenges: [
+      'Cambia width a 120px y añade margin: 0 6px; para darles más aire entre sí.',
+      'Prueba cambiarlo temporalmente a display: block; para ver cómo se apilan.'
+    ],
+    goldenRule: 'Usa inline-block cuando quieras elementos en fila que respeten ancho y relleno vertical.',
+    libs: [],
+    html: `<div class="fila-badges">
+  <span class="insignia">HTML</span>
+  <span class="insignia">CSS</span>
+  <span class="insignia">UI</span>
+</div>`,
+    css: `.fila-badges {
+  padding: 20px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  text-align: center;
+}
+
+.insignia {
+  display: inline;
+  width: 96px;
+  padding: 10px 0;
+  margin: 0 4px;
+  border-radius: 999px;
+  background: #0f172a;
+  border: 1px solid #38bdf8;
+  color: #38bdf8;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}`,
+    js: ``,
+    solution: {
+      css: `.fila-badges {
+  padding: 20px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  text-align: center;
+}
+
+.insignia {
+  display: inline-block;
+  width: 96px;
+  padding: 10px 0;
+  margin: 0 4px;
+  border-radius: 999px;
+  background: #0f172a;
+  border: 1px solid #38bdf8;
+  color: #38bdf8;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}`
+    }
+  },
+
+  {
+    id: 83,
+    stage: 9,
+    title: 'Desaparecer o guardar el asiento',
+    vocab: { term: 'Visibility Modes', category: 'Layout CSS' },
+    hook: 'Hay dos formas de ocultar una ficha: borrarla del mapa o volverla fantasma dejando su lugar vacío.',
+    concept: [
+      '<code>display: none</code> saca el elemento del flujo: los vecinos se recorren y ocupan su lugar.',
+      '<code>visibility: hidden</code> lo vuelve invisible, pero mantiene intacto el espacio que ocupaba.'
+    ],
+    analogy: 'display: none es retirar una silla de la mesa; visibility: hidden es ponerle una capa de invisibilidad sin mover la silla.',
+    observe: [
+      'Ves cuatro fichas en fila: A, B, C y D.',
+      'B y C solo están un poco opacas por ahora.'
+    ],
+    mission: 'Aplica display: none; a .oculta-sin-espacio y visibility: hidden; a .oculta-con-hueco para comprobar la diferencia.',
+    steps: [
+      'En .oculta-sin-espacio, reemplaza opacity: 0.4; por display: none;.',
+      'En .oculta-con-hueco, reemplaza opacity: 0.4; por visibility: hidden;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.oculta-sin-espacio\\s*\\{[^}]*display\\s*:\\s*none\\s*;',
+        hint: 'Agrega display: none; en .oculta-sin-espacio'
+      },
+      {
+        in: 'css',
+        re: '\\.oculta-con-hueco\\s*\\{[^}]*visibility\\s*:\\s*hidden\\s*;',
+        hint: 'Agrega visibility: hidden; en .oculta-con-hueco'
+      }
+    ],
+    challenges: [
+      'Intercambia ambas propiedades para ver cómo se mueve la fila.',
+      'Prueba visibility: visible; en .oculta-con-hueco para recuperarla sin mover a D.'
+    ],
+    goldenRule: 'Usa display: none para colapsar espacio y visibility: hidden cuando necesites conservar la alineación.',
+    libs: [],
+    html: `<div class="tablero">
+  <div class="ficha">A</div>
+  <div class="ficha oculta-sin-espacio">B</div>
+  <div class="ficha oculta-con-hueco">C</div>
+  <div class="ficha">D</div>
+</div>`,
+    css: `.tablero {
+  display: flex;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
+
+.ficha {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.oculta-sin-espacio {
+  opacity: 0.4;
+}
+
+.oculta-con-hueco {
+  opacity: 0.4;
+}`,
+    js: ``,
+    solution: {
+      css: `.tablero {
+  display: flex;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
+
+.ficha {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.oculta-sin-espacio {
+  display: none;
+}
+
+.oculta-con-hueco {
+  visibility: hidden;
+}`
+    }
   }
 ]);
