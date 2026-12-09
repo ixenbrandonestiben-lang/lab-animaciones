@@ -175,5 +175,49 @@ LAB.addLevels([
     "solution": {
       "css": ".wrap {\n  display: grid;\n  place-items: center;\n  gap: 28px;\n}\n\n.medalla {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  padding: 18px 28px;\n  border-radius: 18px;\n  background: linear-gradient(135deg, #ec4899, #8b5cf6);\n  box-shadow: 0 14px 36px rgba(236, 72, 153, 0.45);\n  font-size: 18px;\n  opacity: 0.2;\n  transform: translateY(36px) scale(0.85);\n  animation: aparecer 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;\n}\n\n.icono { font-size: 28px; }\n\nbutton {\n  padding: 10px 20px;\n  border: 1px solid #3f4663;\n  border-radius: 999px;\n  background: #1b1f2e;\n  color: #e8e8f0;\n  font-weight: 600;\n  cursor: pointer;\n}\n\nbutton:hover { background: #262c42; }\n\n@keyframes aparecer {\n  from { opacity: 0; transform: translateY(40px) scale(0.8); }\n  to   { opacity: 1; transform: translateY(0) scale(1); }\n}"
     }
+  },
+  {
+    "id": 25,
+    "stage": 3,
+    "title": "Loader de 3 puntos",
+    "hook": "Tres bolitas saltando a la vez aburren. Desfásalas una décima de segundo y nace la magia.",
+    "concept": [
+      "Con <code>animation-delay</code> haces que cada elemento arranque un poquito después del anterior, creando un efecto ola.",
+      "Truco pro: un delay <b>negativo</b> (ej. <code>-0.3s</code>) arranca la animación ya empezada, sin que el usuario espere al principio."
+    ],
+    "analogy": "Es como la ola en un estadio: todos hacen el mismo salto, pero cada fila espera una fracción de segundo.",
+    "observe": [
+      "Mira los 3 puntos neón: suben y bajan al mismo tiempo como soldados.",
+      "Fíjate que cada punto ya tiene su clase: <code>.p1</code>, <code>.p2</code> y <code>.p3</code>."
+    ],
+    "mission": "Agrega <code>animation-delay</code> distintos a <code>.p2</code> y <code>.p3</code> (por ejemplo <code>0.15s</code> y <code>0.3s</code>, o negativos) para convertirlos en una ola.",
+    "steps": [
+      "En <code>.p2</code>, agrega <code>animation-delay: 0.15s;</code> (o <code>-0.3s</code>).",
+      "En <code>.p3</code>, agrega <code>animation-delay: 0.3s;</code> (o <code>-0.15s</code>)."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "animation-delay\\s*:",
+        "hint": "Agrega animation-delay para desfasar los puntos"
+      },
+      {
+        "in": "css",
+        "re": "animation-delay\\s*:[^;]+;[\\s\\S]*animation-delay\\s*:",
+        "hint": "Usa animation-delay en al menos dos puntos (.p2 y .p3)"
+      }
+    ],
+    "challenges": [
+      "Prueba delays negativos: <code>-0.4s</code> en <code>.p1</code>, <code>-0.2s</code> en <code>.p2</code> y <code>0s</code> en <code>.p3</code>. ¡Arranca en movimiento al instante!",
+      "Cambia la duración a <code>0.5s</code> para un loader hiperactivo."
+    ],
+    "goldenRule": "La misma animación con delays escalonados crea ritmo de grupo; con delays negativos arranca sin pausa inicial.",
+    "libs": [],
+    "html": "<div class=\"loader\">\n  <span class=\"punto p1\"></span>\n  <span class=\"punto p2\"></span>\n  <span class=\"punto p3\"></span>\n</div>",
+    "css": ".loader {\n  display: flex;\n  gap: 16px;\n  padding: 22px 34px;\n  border-radius: 999px;\n  background: #1a1e2e;\n  border: 1px solid #2d344e;\n}\n\n.punto {\n  width: 22px;\n  height: 22px;\n  border-radius: 50%;\n  animation: saltar 0.8s ease-in-out infinite alternate;\n}\n\n.p1 {\n  background: #f472b6;\n  box-shadow: 0 0 18px #f472b6;\n}\n\n.p2 {\n  background: #a78bfa;\n  box-shadow: 0 0 18px #a78bfa;\n}\n\n.p3 {\n  background: #22d3ee;\n  box-shadow: 0 0 18px #22d3ee;\n}\n\n@keyframes saltar {\n  from { transform: translateY(0) scale(0.9); opacity: 0.55; }\n  to   { transform: translateY(-20px) scale(1.15); opacity: 1; }\n}",
+    "js": "",
+    "solution": {
+      "css": ".loader {\n  display: flex;\n  gap: 16px;\n  padding: 22px 34px;\n  border-radius: 999px;\n  background: #1a1e2e;\n  border: 1px solid #2d344e;\n}\n\n.punto {\n  width: 22px;\n  height: 22px;\n  border-radius: 50%;\n  animation: saltar 0.8s ease-in-out infinite alternate;\n}\n\n.p1 {\n  background: #f472b6;\n  box-shadow: 0 0 18px #f472b6;\n  animation-delay: -0.3s;\n}\n\n.p2 {\n  background: #a78bfa;\n  box-shadow: 0 0 18px #a78bfa;\n  animation-delay: -0.15s;\n}\n\n.p3 {\n  background: #22d3ee;\n  box-shadow: 0 0 18px #22d3ee;\n  animation-delay: 0s;\n}\n\n@keyframes saltar {\n  from { transform: translateY(0) scale(0.9); opacity: 0.55; }\n  to   { transform: translateY(-20px) scale(1.15); opacity: 1; }\n}"
+    }
   }
 ]);
