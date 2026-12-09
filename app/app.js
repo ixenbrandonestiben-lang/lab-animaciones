@@ -238,6 +238,34 @@
     }
   }
 
+  function checkWorldUnlock(completedLevelId) {
+    return (LAB.worlds || []).find(w => w.unlockReq === completedLevelId) || null;
+  }
+
+  function showWorldUnlockModal(world) {
+    const modal = byId('worldUnlockModal');
+    if (!modal || !world) return;
+    sfxWorldUnlock();
+    applyWorldTheme(world.id);
+    activeHomeWorld = world.id;
+    byId('wuIcon').textContent = world.icon;
+    byId('wuTitle').textContent = `Mundo ${world.id}: ${world.name}`;
+    byId('wuSubtitle').textContent = `${world.subtitle} · Escenario ${world.themeName}`;
+    byId('wuDesc').textContent = world.desc;
+    const targetLv = world.levelRange ? world.levelRange[0] : (currentLevel ? currentLevel.id + 1 : 1);
+    byId('wuGoBtn').onclick = () => {
+      modal.classList.add('hidden');
+      openLevel(targetLv);
+    };
+    byId('wuStayBtn').onclick = () => {
+      modal.classList.add('hidden');
+      renderSidebar();
+      if (!byId('home').classList.contains('hidden')) renderHome();
+    };
+    modal.classList.remove('hidden');
+    LAB.voice.speak(`¡Felicidades! Desbloqueaste el Mundo ${world.id}: ${world.name}. El escenario evolucionó a ${world.themeName}.`, { force: true });
+  }
+
   // ---------- Toast ----------
   let toastTimer;
   function toast(msg) {
@@ -984,7 +1012,8 @@ ${safeJs}
           const earnedStars = r3UsedHint ? 2 : 3;
           const prevStars = state.stars[currentLevel.id] || 0;
           state.stars[currentLevel.id] = Math.max(prevStars, earnedStars);
-          if (!state.done.includes(currentLevel.id)) state.done.push(currentLevel.id);
+          const isFirstWin = !state.done.includes(currentLevel.id);
+          if (isFirstWin) state.done.push(currentLevel.id);
           if (!state.unlockedSpells.includes(currentLevel.id)) state.unlockedSpells.push(currentLevel.id);
           const xpGain = (currentLevel.id % 10 === 0 ? 250 : 150) + combo * 15;
           state.xp += xpGain;
@@ -992,7 +1021,8 @@ ${safeJs}
           save();
           renderSidebar();
           runPreview(false);
-          showWinModal({ stars: earnedStars, xpGain, spell: null, fromRound: 3 });
+          const unlockedWorld = isFirstWin ? checkWorldUnlock(currentLevel.id) : null;
+          showWinModal({ stars: earnedStars, xpGain, spell: null, fromRound: 3, unlockedWorld });
           return;
         }
         if (!autoFinish) toast('✅ Revisión limpia: sin errores.');
@@ -1065,11 +1095,13 @@ ${safeJs}
     const spell = LAB.grimorio.getSpell(currentLevel.id);
     if (spellUnlocked && spell) LAB.grimorio.showUnlockBanner(spell);
 
+    const unlockedWorld = isFirstWin ? checkWorldUnlock(currentLevel.id) : null;
     showWinModal({
       stars: earnedStars,
       xpGain,
       spell: spellUnlocked ? spell : null,
       fromRound: 2,
+      unlockedWorld,
     });
   }
 
@@ -1230,7 +1262,7 @@ ${safeJs}
   }
 
   // ---------- Modal de Victoria + Ventana Explicativa ----------
-  function showWinModal({ stars, xpGain, spell, fromRound }) {
+  function showWinModal({ stars, xpGain, spell, fromRound, unlockedWorld = null }) {
     sfxWin();
     const isBoss = currentPlan.isBoss;
     byId('winStars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
@@ -1288,7 +1320,10 @@ ${safeJs}
     const stayBtn = document.createElement('button');
     stayBtn.className = 'ghost';
     stayBtn.textContent = 'Seguir jugando';
-    stayBtn.onclick = () => byId('winModal').classList.add('hidden');
+    stayBtn.onclick = () => {
+      byId('winModal').classList.add('hidden');
+      if (unlockedWorld) showWorldUnlockModal(unlockedWorld);
+    };
     actions.appendChild(stayBtn);
 
     if (fromRound === 2) {
@@ -1305,10 +1340,18 @@ ${safeJs}
     const nextLv = getLevel(currentLevel.id + 1);
     const nextBtn = document.createElement('button');
     nextBtn.className = 'primary';
-    nextBtn.textContent = nextLv ? `Siguiente: Nivel ${nextLv.id} →` : 'Volver al inicio';
+    nextBtn.textContent = unlockedWorld
+      ? `🌍 ¡Desbloqueaste Mundo ${unlockedWorld.id}! →`
+      : (nextLv ? `Siguiente: Nivel ${nextLv.id} →` : 'Volver al inicio');
     nextBtn.onclick = () => {
       byId('winModal').classList.add('hidden');
-      if (nextLv) openLevel(nextLv.id); else showView('home');
+      if (unlockedWorld) {
+        showWorldUnlockModal(unlockedWorld);
+      } else if (nextLv) {
+        openLevel(nextLv.id);
+      } else {
+        showView('home');
+      }
     };
     actions.appendChild(nextBtn);
 
