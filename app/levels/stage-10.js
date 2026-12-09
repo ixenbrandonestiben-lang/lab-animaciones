@@ -490,5 +490,185 @@ LAB.addLevels([
   color: #94a3b8;
 }`
     }
+  },
+
+  {
+    id: 96,
+    stage: 10,
+    title: 'Proporción perfecta con aspect-ratio',
+    vocab: { term: 'Aspect Ratio', category: 'Layout CSS' },
+    hook: 'Estas tarjetas tienen un alto fijo de 60px y parecen aplastadas. Dales proporción de cine sin calcular alturas a mano.',
+    concept: [
+      '<code>aspect-ratio</code> le dice al navegador la relación entre ancho y alto (por ejemplo <code>16 / 9</code> o <code>1 / 1</code>).',
+      'Si el ancho cambia en distintos dispositivos, el alto se recalcula automáticamente para que la forma nunca se deforme.'
+    ],
+    analogy: 'Es como ampliar o reducir una fotografía manteniendo la esquina bloqueada: cambia de tamaño pero nunca se estira.',
+    observe: [
+      'Las dos miniaturas están forzadas a height: 60px y lucen como tiras delgadas.',
+      'El contenedor ya es flexible con flex: 1 en cada miniatura.'
+    ],
+    mission: 'Quita height: 60px; de .miniatura y agrega aspect-ratio: 16 / 9;.',
+    steps: [
+      'Elimina la línea height: 60px; en .miniatura.',
+      'Agrega aspect-ratio: 16 / 9; en su lugar.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.miniatura\\s*\\{[^}]*aspect-ratio\\s*:\\s*16\\s*/\\s*9\\s*;',
+        hint: 'Agrega aspect-ratio: 16 / 9; en .miniatura'
+      },
+      {
+        in: 'css',
+        not: true,
+        re: '\\.miniatura\\s*\\{[^}]*height\\s*:\\s*\\d+px\\s*;',
+        hint: 'Elimina el height fijo en px de .miniatura'
+      }
+    ],
+    challenges: [
+      'Prueba aspect-ratio: 1 / 1; para convertirlas en cuadrados perfectos.',
+      'Cambia max-width de .galeria-mini a 320px y comprueba cómo se encogen conservando el 16:9.'
+    ],
+    goldenRule: 'Usa aspect-ratio para que videos, miniaturas y tarjetas mantengan su geometría en cualquier ancho.',
+    libs: [],
+    html: `<div class="galeria-mini">
+  <div class="miniatura">16 : 9</div>
+  <div class="miniatura">16 : 9</div>
+</div>`,
+    css: `.galeria-mini {
+  display: flex;
+  gap: 16px;
+  width: 90%;
+  max-width: 480px;
+}
+
+.miniatura {
+  flex: 1;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  border: 1px solid #38bdf8;
+  color: #38bdf8;
+  font-weight: 800;
+}`,
+    js: ``,
+    solution: {
+      css: `.galeria-mini {
+  display: flex;
+  gap: 16px;
+  width: 90%;
+  max-width: 480px;
+}
+
+.miniatura {
+  flex: 1;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  border: 1px solid #38bdf8;
+  color: #38bdf8;
+  font-weight: 800;
+}`
+    }
+  },
+
+  {
+    id: 97,
+    stage: 10,
+    title: 'Tu primera @media query',
+    vocab: { term: 'Media Query Breakpoint', category: 'Diseño Responsive' },
+    hook: 'Dos columnas lucen bien en escritorio, pero en teléfono se aprietan. Crea una regla que solo se active en pantallas chicas.',
+    concept: [
+      'Una <code>@media (max-width: 520px)</code> aplica estilos únicamente cuando la ventana mide 520px o menos.',
+      'Así puedes pasar de dos columnas a una sola y reducir el <code>padding</code> en dispositivos pequeños.'
+    ],
+    analogy: 'Es como un traje convertible: mientras hay espacio lleva dos carriles; cuando el camino se estrecha, se pliega en un solo carril.',
+    observe: [
+      'La rejilla tiene grid-template-columns: 1fr 1fr y padding: 24px.',
+      'Todavía no existe ninguna regla @media debajo.'
+    ],
+    mission: 'Agrega @media (max-width: 520px) al final del CSS para cambiar .rejilla a grid-template-columns: 1fr; y padding: 12px;.',
+    steps: [
+      'Al final del CSS, escribe @media (max-width: 520px) { ... }.',
+      'Dentro, coloca una regla para .rejilla con grid-template-columns: 1fr; y padding: 12px;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '@media\\s*\\(\\s*max-width\\s*:\\s*520px\\s*\\)\\s*\\{[\\s\\S]*\\.rejilla\\s*\\{[^}]*grid-template-columns\\s*:\\s*1fr\\s*;',
+        hint: 'Dentro de @media (max-width: 520px), cambia .rejilla a grid-template-columns: 1fr;'
+      },
+      {
+        in: 'css',
+        re: '@media\\s*\\(\\s*max-width\\s*:\\s*520px\\s*\\)\\s*\\{[\\s\\S]*\\.rejilla\\s*\\{[^}]*padding\\s*:\\s*12px\\s*;',
+        hint: 'Reduce el padding de .rejilla a 12px dentro de @media (max-width: 520px)'
+      }
+    ],
+    challenges: [
+      'Cambia temporalmente 520px por 900px para ver el modo de una columna en la vista previa.',
+      'Agrega gap: 10px; dentro de la media query para compactar más la vista móvil.'
+    ],
+    goldenRule: 'Usa @media cuando el diseño necesite cambiar de estructura, no solo de tamaño.',
+    libs: [],
+    html: `<section class="rejilla">
+  <div class="modulo">Módulo A</div>
+  <div class="modulo">Módulo B</div>
+</section>`,
+    css: `.rejilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 90%;
+  max-width: 520px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
+
+.modulo {
+  padding: 22px;
+  border-radius: 12px;
+  background: #0f172a;
+  border: 1px solid #38bdf8;
+  text-align: center;
+  font-weight: 700;
+  color: #f8fafc;
+}`,
+    js: ``,
+    solution: {
+      css: `.rejilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 90%;
+  max-width: 520px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
+
+.modulo {
+  padding: 22px;
+  border-radius: 12px;
+  background: #0f172a;
+  border: 1px solid #38bdf8;
+  text-align: center;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+@media (max-width: 520px) {
+  .rejilla {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+}`
+    }
   }
 ]);
