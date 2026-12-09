@@ -1,1260 +1,1317 @@
-// Etapa 7 · El Lienzo Mágico (Canvas + Partículas) — niveles 61 a 70
+// Etapa 7 · El Motor Autónomo (CSS Keyframes) — niveles 61-70
 LAB.addLevels([
   {
     id: 61,
     stage: 7,
-    title: 'Tu primer planeta en el lienzo',
-    hook: '¿Y si en vez de mover cajas HTML, pintaras píxeles directos a 60 fps?',
+    title: 'El fantasma que flota',
+    hook: 'Hasta ahora tus cosas solo se mueven si las tocas. ¿Y si cobran vida solas?',
     concept: [
-      'Un <code>&lt;canvas&gt;</code> es una hoja en blanco donde JavaScript dibuja con un pincel llamado <b>contexto 2D</b> (<code>ctx</code>).',
-      'Para pintar un círculo abres un trazo con <code>beginPath()</code>, trazas un arco completo con <code>arc(x, y, radio, 0, Math.PI * 2)</code> y lo rellenas con <code>fill()</code>.'
+      'Con <code>@keyframes</code> escribes el guion de una película cuadro por cuadro (de <code>0%</code> a <code>100%</code>).',
+      'Luego le pegas ese guion a un elemento con la propiedad <code>animation</code> y ya tiene motor propio.'
     ],
-    analogy: 'Piensa en <code>ctx</code> como un compás con tinta neón: primero apoyas la punta (<code>beginPath</code>), das la vuelta entera (<code>arc</code>) y luego coloreas adentro (<code>fill</code>).',
+    analogy: 'Es como un juguete de cuerda: defines los pasos una vez y se mueve sin que le pongas el dedo encima.',
     observe: [
-      'Mira el lienzo espacial: ya tiene estrellas y una estación cuadrada pintadas con <code>fillRect</code>.',
-      'El centro está vacío esperando un planeta luminoso.'
+      'Mira al fantasma: brilla y reacciona si le pasas el mouse, pero está quieto en el aire.',
+      'Fíjate en la sombra debajo: está esperando a que empiece a levitar.'
     ],
-    mission: 'Dibuja un planeta circular en el centro del canvas usando <code>ctx.beginPath()</code>, <code>ctx.arc(...)</code> y <code>ctx.fill()</code>.',
+    mission: 'Crea un <code>@keyframes flotar</code> que mueva el fantasma arriba y abajo con <code>translateY</code>, y aplícalo a <code>.fantasma</code> con <code>animation</code>.',
     steps: [
-      'Elige un color vivo para el planeta con <code>ctx.fillStyle = "#f87171"</code>.',
-      'Abre el trazo con <code>ctx.beginPath()</code> y dibuja el círculo con <code>ctx.arc(260, 175, 58, 0, Math.PI * 2)</code>.',
-      'Rellénalo llamando a <code>ctx.fill()</code>.'
+      'Al final del CSS, escribe <code>@keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-22px); } }</code>.',
+      'Dentro de <code>.fantasma</code>, agrega <code>animation: flotar 2.4s ease-in-out infinite;</code>.'
     ],
     checks: [
-      { in: 'js', re: 'beginPath\\s*\\(', hint: 'Llama a ctx.beginPath() antes de trazar el círculo' },
-      { in: 'js', re: 'arc\\s*\\(', hint: 'Usa ctx.arc(x, y, radio, 0, Math.PI * 2) para dibujar el círculo' },
-      { in: 'js', re: 'fill\\s*\\(', hint: 'Llama a ctx.fill() para pintar el interior del círculo' }
+      { in: 'css', re: '@keyframes\\s+[\\w-]+', hint: 'Define una regla @keyframes con un nombre (ej. @keyframes flotar)' },
+      { in: 'css', re: 'animation\\s*:', hint: 'Aplica la propiedad animation dentro de .fantasma' },
+      { in: 'css', re: 'translateY\\s*\\(', hint: 'Usa translateY(...) dentro de tus @keyframes para que suba y baje' }
     ],
     challenges: [
-      'Agrega un segundo círculo más pequeño arriba a la derecha como si fuera una luna.',
-      'Añade <code>ctx.shadowBlur = 30; ctx.shadowColor = "#f87171";</code> antes de <code>fill()</code> para darle aura neón.'
+      'Cambia <code>-22px</code> por <code>-45px</code> y agrega un leve <code>rotate(6deg)</code> en el <code>50%</code>.',
+      'Anima también <code>.sombra</code> para que se haga más chica cuando el fantasma sube.'
     ],
-    goldenRule: 'En Canvas, un círculo siempre son tres pasos: beginPath, arc y fill.',
+    goldenRule: 'transition reacciona a ti; @keyframes + animation vive solo.',
     libs: [],
-    html: `<canvas id="lienzo" width="520" height="350"></canvas>`,
-    css: `canvas {
-  background: radial-gradient(circle at 50% 45%, #1c2238, #0b0d14);
-  border: 1px solid #2b324a;
-  border-radius: 16px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-  max-width: 100%;
+    html: `<div class="escena">
+  <div class="fantasma">
+    <div class="ojos"><span></span><span></span></div>
+    <div class="cola"><i></i><i></i><i></i></div>
+  </div>
+  <div class="sombra"></div>
+</div>`,
+    css: `.escena {
+  display: grid;
+  place-items: center;
+  gap: 26px;
+}
+
+.fantasma {
+  position: relative;
+  width: 110px;
+  height: 126px;
+  border-radius: 55px 55px 18px 18px;
+  background: linear-gradient(180deg, #fff 0%, #f9a8d4 100%);
+  box-shadow: 0 0 36px rgba(244, 114, 182, 0.55);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: filter 0.3s;
+}
+
+.fantasma:hover {
+  filter: brightness(1.15);
+}
+
+.ojos {
+  display: flex;
+  gap: 20px;
+  margin-top: -18px;
+}
+
+.ojos span {
+  width: 15px;
+  height: 20px;
+  border-radius: 50%;
+  background: #11131a;
+  box-shadow: inset 3px 3px 0 #fff;
+}
+
+.cola {
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cola i {
+  width: 36px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f9a8d4;
+}
+
+.sombra {
+  width: 84px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(244, 114, 182, 0.25);
+  filter: blur(4px);
 }`,
-    js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-
-// Estrellas de fondo (cuadritos diminutos)
-for (let i = 0; i < 65; i++) {
-  ctx.fillStyle = i % 3 === 0 ? '#93c5fd' : '#e2e8f0';
-  const x = (i * 73) % canvas.width;
-  const y = (i * 47) % canvas.height;
-  ctx.fillRect(x, y, 2, 2);
-}
-
-// Estación espacial cuadrada
-ctx.fillStyle = '#38bdf8';
-ctx.fillRect(90, 80, 26, 26);
-
-// TU TURNO: pinta el planeta circular en el centro (260, 175)
-`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-
-// Estrellas de fondo (cuadritos diminutos)
-for (let i = 0; i < 65; i++) {
-  ctx.fillStyle = i % 3 === 0 ? '#93c5fd' : '#e2e8f0';
-  const x = (i * 73) % canvas.width;
-  const y = (i * 47) % canvas.height;
-  ctx.fillRect(x, y, 2, 2);
+      css: `.escena {
+  display: grid;
+  place-items: center;
+  gap: 26px;
 }
 
-// Estación espacial cuadrada
-ctx.fillStyle = '#38bdf8';
-ctx.fillRect(90, 80, 26, 26);
+.fantasma {
+  position: relative;
+  width: 110px;
+  height: 126px;
+  border-radius: 55px 55px 18px 18px;
+  background: linear-gradient(180deg, #fff 0%, #f9a8d4 100%);
+  box-shadow: 0 0 36px rgba(244, 114, 182, 0.55);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: filter 0.3s;
+  animation: flotar 2.4s ease-in-out infinite;
+}
 
-// Planeta circular con brillo neón
-ctx.shadowBlur = 32;
-ctx.shadowColor = '#f87171';
-ctx.fillStyle = '#f87171';
-ctx.beginPath();
-ctx.arc(260, 175, 58, 0, Math.PI * 2);
-ctx.fill();`
+.fantasma:hover {
+  filter: brightness(1.15);
+}
+
+.ojos {
+  display: flex;
+  gap: 20px;
+  margin-top: -18px;
+}
+
+.ojos span {
+  width: 15px;
+  height: 20px;
+  border-radius: 50%;
+  background: #11131a;
+  box-shadow: inset 3px 3px 0 #fff;
+}
+
+.cola {
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cola i {
+  width: 36px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f9a8d4;
+}
+
+.sombra {
+  width: 84px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(244, 114, 182, 0.25);
+  filter: blur(4px);
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-22px); }
+}`
     }
   },
-
   {
     id: 62,
     stage: 7,
-    title: 'El borrador de 60 fotos por segundo',
-    hook: '¿Por qué esta pelota parece un gusano pintando toda la pantalla?',
+    title: 'Latido de corazón',
+    hook: 'Un corazón real no crece y se encoge aburrido: hace "¡pum-pum... pausa!".',
     concept: [
-      'Canvas no "mueve" objetos: pinta tinta encima de lo que ya estaba.',
-      'Para crear ilusión de movimiento necesitas borrar el lienzo al inicio de cada cuadro con <code>ctx.clearRect(0, 0, canvas.width, canvas.height)</code>.'
+      'En <code>@keyframes</code> no estás limitado a principio y fin: puedes poner todos los porcentajes que quieras (<code>14%</code>, <code>28%</code>, <code>42%</code>, <code>70%</code>...).',
+      'Cada porcentaje es una parada exacta en el tiempo. Así creas ritmos con personalidad.'
     ],
-    analogy: 'Es como una pizarra mágica: si no borras el dibujo anterior antes de pintar el siguiente, todas las fotos se enciman.',
+    analogy: 'Es como una partitura musical: los porcentajes dicen exactamente en qué golpe suena el tambor y cuándo hay silencio.',
     observe: [
-      'Mira la bola neón rebotando: deja un rastro sólido que mancha todo el lienzo.',
-      'En cada frame cambiamos <code>x</code> e <code>y</code>, pero nunca limpiamos la pintura vieja.'
+      'Mira el corazón ahora: solo tiene <code>0%</code> y <code>100%</code>, así que se infla lento y regresa de golpe.',
+      'Imagina el ritmo real: golpe rápido, baja un poco, segundo golpe más fuerte y descanso largo.'
     ],
-    mission: 'Agrega <code>ctx.clearRect(0, 0, canvas.width, canvas.height)</code> al inicio de la función <code>dibujar()</code> para que la pelota se mueva limpia.',
+    mission: 'Agrega paradas intermedias (como <code>14%</code>, <code>28%</code>, <code>42%</code> y <code>70%</code>) en <code>@keyframes latir</code> para lograr el doble latido con pausa.',
     steps: [
-      'Ubica el comentario <code>// Borra el cuadro anterior aquí</code> dentro de <code>dibujar()</code>.',
-      'Escribe <code>ctx.clearRect(0, 0, canvas.width, canvas.height);</code> justo ahí.'
+      'En <code>@keyframes latir</code>, deja <code>0%</code> y <code>100%</code> en <code>scale(1)</code>.',
+      'Agrega <code>14% { transform: scale(1.25); }</code> y <code>28% { transform: scale(1); }</code> para el primer golpe.',
+      'Agrega <code>42% { transform: scale(1.32); }</code> y <code>70% { transform: scale(1); }</code> para el segundo golpe y el descanso.'
     ],
     checks: [
-      { in: 'js', re: 'clearRect\\s*\\(', hint: 'Llama a ctx.clearRect(0, 0, canvas.width, canvas.height) dentro de dibujar()' }
+      { in: 'css', re: '(1[0-9]|2[0-9]|3[0-9])%', hint: 'Agrega un porcentaje temprano (ej. 14% o 25%) dentro de @keyframes latir' },
+      { in: 'css', re: '(4[0-9]|5[0-9]|6[0-9]|7[0-9])%', hint: 'Agrega otro porcentaje intermedio (ej. 42% o 70%) para el segundo golpe y la pausa' }
     ],
     challenges: [
-      'Sube la velocidad a <code>vx = 7; vy = 5;</code> y mira si sigue viéndose nítida.',
-      'Cambia el color de la pelota cada vez que rebote contra una pared.'
+      'Baja la duración de <code>1.3s</code> a <code>0.6s</code>: ¡taquicardia instantánea!',
+      'Aumenta el <code>drop-shadow</code> justo en el <code>42%</code> para que brille con cada latido.'
     ],
-    goldenRule: 'Animar en Canvas es un bucle eterno: borrar, actualizar posición y volver a pintar.',
+    goldenRule: 'Los porcentajes intermedios convierten un movimiento robótico en un ritmo vivo.',
     libs: [],
-    html: `<canvas id="lienzo" width="520" height="350"></canvas>`,
-    css: `canvas {
-  background: #0d101b;
-  border: 1px solid #2b324a;
-  border-radius: 16px;
-  max-width: 100%;
+    html: `<div class="monitor">
+  <div class="corazon"></div>
+  <span class="bpm">72 BPM</span>
+</div>`,
+    css: `.monitor {
+  display: grid;
+  place-items: center;
+  gap: 34px;
+}
+
+.corazon {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  background: #f43f5e;
+  transform: rotate(-45deg);
+  filter: drop-shadow(0 0 24px rgba(244, 63, 94, 0.7));
+  animation: latir 1.3s ease-in-out infinite;
+}
+
+.corazon::before,
+.corazon::after {
+  content: '';
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #f43f5e;
+}
+
+.corazon::before { top: -42px; left: 0; }
+.corazon::after  { top: 0; left: 42px; }
+
+.bpm {
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #fda4af;
+  font-weight: 700;
+}
+
+@keyframes latir {
+  0%   { transform: rotate(-45deg) scale(1); }
+  100% { transform: rotate(-45deg) scale(1.28); }
 }`,
-    js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-
-let x = 120, y = 120;
-let vx = 4, vy = 3.2;
-const radio = 22;
-
-function dibujar() {
-  // Borra el cuadro anterior aquí
-
-  x += vx;
-  y += vy;
-  if (x + radio > canvas.width || x - radio < 0) vx *= -1;
-  if (y + radio > canvas.height || y - radio < 0) vy *= -1;
-
-  ctx.shadowBlur = 20;
-  ctx.shadowColor = '#fb7185';
-  ctx.fillStyle = '#fb7185';
-  ctx.beginPath();
-  ctx.arc(x, y, radio, 0, Math.PI * 2);
-  ctx.fill();
-
-  requestAnimationFrame(dibujar);
-}
-
-dibujar();`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-
-let x = 120, y = 120;
-let vx = 4, vy = 3.2;
-const radio = 22;
-
-function dibujar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  x += vx;
-  y += vy;
-  if (x + radio > canvas.width || x - radio < 0) vx *= -1;
-  if (y + radio > canvas.height || y - radio < 0) vy *= -1;
-
-  ctx.shadowBlur = 20;
-  ctx.shadowColor = '#fb7185';
-  ctx.fillStyle = '#fb7185';
-  ctx.beginPath();
-  ctx.arc(x, y, radio, 0, Math.PI * 2);
-  ctx.fill();
-
-  requestAnimationFrame(dibujar);
+      css: `.monitor {
+  display: grid;
+  place-items: center;
+  gap: 34px;
 }
 
-dibujar();`
+.corazon {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  background: #f43f5e;
+  transform: rotate(-45deg);
+  filter: drop-shadow(0 0 24px rgba(244, 63, 94, 0.7));
+  animation: latir 1.3s ease-in-out infinite;
+}
+
+.corazon::before,
+.corazon::after {
+  content: '';
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #f43f5e;
+}
+
+.corazon::before { top: -42px; left: 0; }
+.corazon::after  { top: 0; left: 42px; }
+
+.bpm {
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #fda4af;
+  font-weight: 700;
+}
+
+@keyframes latir {
+  0%, 100% { transform: rotate(-45deg) scale(1); }
+  14%      { transform: rotate(-45deg) scale(1.24); }
+  28%      { transform: rotate(-45deg) scale(1); }
+  42%      { transform: rotate(-45deg) scale(1.32); }
+  70%      { transform: rotate(-45deg) scale(1); }
+}`
     }
   },
-
   {
     id: 63,
     stage: 7,
-    title: 'Enjambre de cien luciérnagas',
-    hook: 'Mover 1 punto es fácil. ¿Qué tal mover 80 a la vez sin escribir 80 variables?',
+    title: 'Ping-pong sin teletransporte',
+    hook: '¿Ves ese salto feo cuando la esfera llega al final? Arreglémoslo en dos palabras.',
     concept: [
-      'En lugar de crear <code>x1, x2, x3...</code>, guardamos cada luciérnaga como un objeto <code>{ x, y, vx, vy, r }</code> dentro de un <b>array</b>.',
-      'Con un bucle <code>for</code> creamos decenas en 5 líneas, y en cada frame recorremos la lista para mover y pintar todas.'
+      '<code>animation-iteration-count</code> decide cuántas veces se repite la animación: un número (como <code>3</code>) o <code>infinite</code> para siempre.',
+      '<code>animation-direction: alternate</code> hace que en las vueltas pares se reproduzca al revés: ida y vuelta suave, sin cortar.'
     ],
-    analogy: 'Un array es una caja de huevos: en vez de cargar un huevo por mano, mueves toda la caja de un solo viaje.',
+    analogy: 'Sin alternate es un tren que se teletransporta a la estación inicial; con alternate es una pelota de ping-pong.',
     observe: [
-      'Ahora solo flotan 3 luciérnagas solitarias porque se escribieron a mano.',
-      'Fíjate cómo el bucle dentro de <code>animar()</code> ya sabe dibujar todas las que estén en el array <code>bichos</code>.'
+      'Observa la esfera neón: cruza la pista 3 veces, se teletransporta al inicio en cada vuelta y luego se rinde.',
+      'Fíjate en lo brusco que se ve el corte al llegar a la derecha.'
     ],
-    mission: 'Usa un bucle <code>for</code> y <code>bichos.push(...)</code> para agregar 60 luciérnagas aleatorias al enjambre.',
+    mission: 'Haz que la esfera rebote de lado a lado para siempre usando <code>infinite</code> y <code>alternate</code> en <code>.esfera</code>.',
     steps: [
-      'Debajo del array <code>bichos</code>, abre un bucle <code>for (let i = 0; i &lt; 60; i++)</code>.',
-      'Dentro, llama a <code>bichos.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 2.5, vy: (Math.random() - 0.5) * 2.5, r: 2 + Math.random() * 4 })</code>.'
+      'En <code>.esfera</code>, cambia <code>animation-iteration-count: 3;</code> por <code>infinite</code>.',
+      'Agrega <code>animation-direction: alternate;</code> (o escríbelo todo junto en <code>animation</code>).'
     ],
     checks: [
-      { in: 'js', re: 'for\\s*\\([^)]*;|Array\\.from', hint: 'Usa un bucle for (let i = 0; i < 60; i++) para generar muchas luciérnagas' },
-      { in: 'js', re: '\\.push\\s*\\(', hint: 'Agrega cada luciérnaga nueva al array con bichos.push({...})' }
+      { in: 'css', re: 'infinite', hint: 'Cambia el número de repeticiones a infinite' },
+      { in: 'css', re: 'alternate', hint: 'Agrega alternate para que regrese suavemente de derecha a izquierda' }
     ],
     challenges: [
-      'Sube el bucle a 250 luciérnagas y comprueba lo suave que sigue corriendo Canvas.',
-      'Dale a cada luciérnaga su propia propiedad <code>color</code> elegida al azar entre amarillo, cyan y coral.'
+      'Prueba <code>alternate-reverse</code>: ahora arranca desde la derecha.',
+      'Cambia <code>ease-in-out</code> por <code>cubic-bezier(0.68, -0.4, 0.32, 1.4)</code> para que rebote contra los topes.'
     ],
-    goldenRule: 'Un objeto describe a un personaje; un array + un bucle crea un ejército.',
+    goldenRule: 'infinite mantiene el motor encendido; alternate elimina el salto al volver.',
     libs: [],
-    html: `<canvas id="lienzo" width="520" height="350"></canvas>`,
-    css: `canvas {
-  background: radial-gradient(circle at 50% 80%, #16222a, #090c14);
-  border: 1px solid #263147;
-  border-radius: 16px;
-  max-width: 100%;
+    html: `<div class="pista">
+  <div class="esfera"></div>
+</div>`,
+    css: `.pista {
+  position: relative;
+  width: 320px;
+  height: 54px;
+  padding: 7px;
+  border-radius: 999px;
+  background: #1b1f2e;
+  border: 2px solid #313854;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.6);
+}
+
+.esfera {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, #f472b6 55%, #a855f7);
+  box-shadow: 0 0 22px #f472b6;
+  animation-name: cruzar;
+  animation-duration: 1.1s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 3;
+}
+
+@keyframes cruzar {
+  from { transform: translateX(0); }
+  to   { transform: translateX(266px); }
 }`,
-    js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-
-const bichos = [
-  { x: 140, y: 120, vx: 1.5, vy: 1.1, r: 4 },
-  { x: 260, y: 200, vx: -1.2, vy: 1.4, r: 5 },
-  { x: 380, y: 150, vx: 1.1, vy: -1.6, r: 3.5 }
-];
-
-// TU TURNO: llena el array con 60 luciérnagas aleatorias usando un bucle
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (const b of bichos) {
-    b.x += b.vx;
-    b.y += b.vy;
-    if (b.x < 0 || b.x > canvas.width) b.vx *= -1;
-    if (b.y < 0 || b.y > canvas.height) b.vy *= -1;
-
-    ctx.shadowBlur = 14;
-    ctx.shadowColor = '#fde047';
-    ctx.fillStyle = '#fef08a';
-    ctx.beginPath();
-    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  requestAnimationFrame(animar);
-}
-
-animar();`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-
-const bichos = [];
-for (let i = 0; i < 60; i++) {
-  bichos.push({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height,
-    vx: (Math.random() - 0.5) * 2.6,
-    vy: (Math.random() - 0.5) * 2.6,
-    r: 2 + Math.random() * 4
-  });
+      css: `.pista {
+  position: relative;
+  width: 320px;
+  height: 54px;
+  padding: 7px;
+  border-radius: 999px;
+  background: #1b1f2e;
+  border: 2px solid #313854;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.6);
 }
 
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (const b of bichos) {
-    b.x += b.vx;
-    b.y += b.vy;
-    if (b.x < 0 || b.x > canvas.width) b.vx *= -1;
-    if (b.y < 0 || b.y > canvas.height) b.vy *= -1;
-
-    ctx.shadowBlur = 14;
-    ctx.shadowColor = '#fde047';
-    ctx.fillStyle = '#fef08a';
-    ctx.beginPath();
-    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  requestAnimationFrame(animar);
+.esfera {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, #f472b6 55%, #a855f7);
+  box-shadow: 0 0 22px #f472b6;
+  animation-name: cruzar;
+  animation-duration: 1.1s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
 }
 
-animar();`
+@keyframes cruzar {
+  from { transform: translateX(0); }
+  to   { transform: translateX(266px); }
+}`
     }
   },
-
   {
     id: 64,
     stage: 7,
-    title: 'Chispas con fecha de caducidad',
-    hook: 'Si creas chispas sin parar y nunca mueren, tu navegador explota. ¿Cómo las apagamos con estilo?',
+    title: 'Quedarse en la meta',
+    hook: 'La medalla entra triunfal... y al segundo siguiente se cae de vuelta. ¿Por qué?',
     concept: [
-      'Cada partícula nace con <code>vida = 1</code> (100% visible) y en cada frame le restamos un poquito.',
-      'Usamos <code>ctx.globalAlpha = p.vida</code> para que se vuelva transparente al envejecer, y sacamos del array las que llegan a <code>0</code>.'
+      'Cuando una animación termina, CSS le quita los estilos del <code>@keyframes</code> y el elemento regresa a como estaba antes.',
+      'Con <code>animation-fill-mode: forwards</code> le dices: "cuando llegues al 100%, quédate ahí".'
     ],
-    analogy: 'Son como las chispas de una bengala: salen brillantes, se apagan despacio en el aire y desaparecen sin dejar basura.',
+    analogy: 'Es como ponerle freno de mano al estacionarte en una subida: sin él, el auto se desliza hacia atrás.',
     observe: [
-      'La fuente central dispara chispas hacia arriba con gravedad.',
-      'Fíjate que nunca se desvanecen y el contador de partículas sigue subiendo sin control.'
+      'Presiona el botón "Repetir" y mira cómo la medalla sube y brilla... pero al terminar vuelve a caerse apagada.',
+      'Ese "regreso" ocurre porque falta <code>fill-mode</code>.'
     ],
-    mission: 'Haz que cada partícula pierda vida en cada cuadro, aplícala a <code>ctx.globalAlpha</code> y elimina las muertas con <code>filter()</code> o <code>splice()</code>.',
+    mission: 'Agrega <code>animation-fill-mode: forwards;</code> (o <code>forwards</code> en <code>animation</code>) a <code>.medalla</code> para que se quede arriba al terminar.',
     steps: [
-      'Dentro del bucle, resta vida: <code>p.vida -= 0.015;</code>.',
-      'Antes de dibujar el círculo, aplica <code>ctx.globalAlpha = Math.max(0, p.vida);</code> (y vuelve a <code>1</code> al terminar).',
-      'Al final del bucle, limpia el array: <code>particulas = particulas.filter(p =&gt; p.vida &gt; 0);</code>.'
+      'Ubica la regla <code>.medalla</code> en el CSS.',
+      'Agrega <code>animation-fill-mode: forwards;</code> y pulsa "Repetir" para verla quedarse en la cima.'
     ],
     checks: [
-      { in: 'js', re: 'globalAlpha', hint: 'Usa ctx.globalAlpha = p.vida para desvanecer cada chispa' },
-      { in: 'js', re: '\\.(filter|splice)\\s*\\(', hint: 'Elimina las partículas con vida <= 0 usando .filter() o .splice()' }
+      { in: 'css', re: 'forwards|both', hint: 'Agrega forwards (en animation-fill-mode o dentro de animation) para mantener el final' }
     ],
     challenges: [
-      'Haz que el radio también se encoja según su vida: <code>p.r * p.vida</code>.',
-      'Cambia la gravedad a negativa (<code>p.vy -= 0.05</code>) para convertir la fuente en humo que sube.'
+      'Agrega <code>animation-delay: 0.6s;</code> y cambia <code>forwards</code> por <code>both</code>: ahora también respeta el <code>0%</code> durante la espera.',
+      'Añade un giro de <code>rotate(-6deg)</code> a <code>rotate(0deg)</code> en <code>@keyframes aparecer</code>.'
     ],
-    goldenRule: 'Toda partícula tiene ciclo de vida: nacer, envejecer, desvanecerse y limpiarse de memoria.',
+    goldenRule: 'Sin forwards, toda animación de entrada se deshace sola al terminar.',
     libs: [],
-    html: `<canvas id="lienzo" width="520" height="350"></canvas>`,
-    css: `canvas {
-  background: #0b0e17;
-  border: 1px solid #2b324a;
-  border-radius: 16px;
-  max-width: 100%;
+    html: `<div class="wrap">
+  <div class="medalla" id="medalla">
+    <span class="icono">🏆</span>
+    <strong>¡NIVEL SUPERADO!</strong>
+  </div>
+  <button id="btn">↻ Repetir</button>
+</div>`,
+    css: `.wrap {
+  display: grid;
+  place-items: center;
+  gap: 28px;
+}
+
+.medalla {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 28px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  box-shadow: 0 14px 36px rgba(236, 72, 153, 0.45);
+  font-size: 18px;
+  opacity: 0.2;
+  transform: translateY(36px) scale(0.85);
+  animation: aparecer 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.icono { font-size: 28px; }
+
+button {
+  padding: 10px 20px;
+  border: 1px solid #3f4663;
+  border-radius: 999px;
+  background: #1b1f2e;
+  color: #e8e8f0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover { background: #262c42; }
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(40px) scale(0.8); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }`,
-    js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-const colores = ['#f87171', '#fb923c', '#facc15', '#38bdf8'];
-let particulas = [];
-
-function crearChispa() {
-  particulas.push({
-    x: canvas.width / 2,
-    y: canvas.height - 40,
-    vx: (Math.random() - 0.5) * 5,
-    vy: -4 - Math.random() * 5,
-    r: 3 + Math.random() * 4,
-    color: colores[Math.floor(Math.random() * colores.length)],
-    vida: 1
-  });
-}
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  // Nacen 3 chispas por frame
-  for (let i = 0; i < 3; i++) crearChispa();
-
-  for (const p of particulas) {
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vy += 0.14; // gravedad
-
-    // TU TURNO: resta vida a cada chispa y aplica transparencia al pincel
-
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // TU TURNO: elimina las partículas muertas del array
-
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = '13px system-ui';
-  ctx.fillText('Partículas activas: ' + particulas.length, 16, 26);
-
-  requestAnimationFrame(animar);
-}
-
-animar();`,
+    js: `const m = document.getElementById('medalla');
+document.getElementById('btn').onclick = () => {
+  m.style.animation = 'none';
+  m.offsetHeight;
+  m.style.animation = '';
+};`,
     solution: {
-      js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-const colores = ['#f87171', '#fb923c', '#facc15', '#38bdf8'];
-let particulas = [];
-
-function crearChispa() {
-  particulas.push({
-    x: canvas.width / 2,
-    y: canvas.height - 40,
-    vx: (Math.random() - 0.5) * 5,
-    vy: -4 - Math.random() * 5,
-    r: 3 + Math.random() * 4,
-    color: colores[Math.floor(Math.random() * colores.length)],
-    vida: 1
-  });
+      css: `.wrap {
+  display: grid;
+  place-items: center;
+  gap: 28px;
 }
 
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (let i = 0; i < 3; i++) crearChispa();
-
-  for (const p of particulas) {
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vy += 0.14;
-    p.vida -= 0.015;
-
-    ctx.globalAlpha = Math.max(0, p.vida);
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  ctx.globalAlpha = 1;
-  particulas = particulas.filter(p => p.vida > 0);
-
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = '13px system-ui';
-  ctx.fillText('Partículas activas: ' + particulas.length, 16, 26);
-
-  requestAnimationFrame(animar);
+.medalla {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 28px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  box-shadow: 0 14px 36px rgba(236, 72, 153, 0.45);
+  font-size: 18px;
+  opacity: 0.2;
+  transform: translateY(36px) scale(0.85);
+  animation: aparecer 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-animar();`
+.icono { font-size: 28px; }
+
+button {
+  padding: 10px 20px;
+  border: 1px solid #3f4663;
+  border-radius: 999px;
+  background: #1b1f2e;
+  color: #e8e8f0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover { background: #262c42; }
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(40px) scale(0.8); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}`
     }
   },
-
   {
     id: 65,
     stage: 7,
-    title: 'Bomba de confeti al hacer click',
-    hook: 'El lienzo ya sabe explotar... ahora pon el detonador en tu dedo.',
+    title: 'Loader de 3 puntos',
+    hook: 'Tres bolitas saltando a la vez aburren. Desfásalas una décima de segundo y nace la magia.',
     concept: [
-      'Para saber dónde hiciste click <b>dentro</b> del canvas, restas su esquina usando <code>canvas.getBoundingClientRect()</code>.',
-      'Con esas coordenadas exactas <code>(x, y)</code> disparas 40 partículas en todas direcciones.'
+      'Con <code>animation-delay</code> haces que cada elemento arranque un poquito después del anterior, creando un efecto ola.',
+      'Truco pro: un delay <b>negativo</b> (ej. <code>-0.3s</code>) arranca la animación ya empezada, sin que el usuario espere al principio.'
     ],
-    analogy: 'Es como apuntar con un láser sobre un mapa: necesitas saber dónde empieza el mapa para traducir tu dedo a coordenadas exactas.',
+    analogy: 'Es como la ola en un estadio: todos hacen el mismo salto, pero cada fila espera una fracción de segundo.',
     observe: [
-      'Cada 2 segundos hay una explosión automática en el centro.',
-      'Prueba hacer click en las esquinas: todavía no pasa nada.'
+      'Mira los 3 puntos neón: suben y bajan al mismo tiempo como soldados.',
+      'Fíjate que cada punto ya tiene su clase: <code>.p1</code>, <code>.p2</code> y <code>.p3</code>.'
     ],
-    mission: 'Escucha el evento <code>click</code> en el canvas, calcula <code>(x, y)</code> con <code>getBoundingClientRect()</code> y llama a <code>explotar(x, y)</code>.',
+    mission: 'Agrega <code>animation-delay</code> distintos a <code>.p2</code> y <code>.p3</code> (por ejemplo <code>0.15s</code> y <code>0.3s</code>, o negativos) para convertirlos en una ola.',
     steps: [
-      'Agrega <code>canvas.addEventListener("click", (e) =&gt; { ... })</code>.',
-      'Calcula <code>const rect = canvas.getBoundingClientRect();</code>.',
-      'Obtén <code>x = (e.clientX - rect.left) * (canvas.width / rect.width)</code> y lo mismo para <code>y</code>, luego llama <code>explotar(x, y)</code>.'
+      'En <code>.p2</code>, agrega <code>animation-delay: 0.15s;</code> (o <code>-0.3s</code>).',
+      'En <code>.p3</code>, agrega <code>animation-delay: 0.3s;</code> (o <code>-0.15s</code>).'
     ],
     checks: [
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"](click|pointerdown|mousedown)[\'"]', hint: 'Escucha el evento click (o pointerdown) en el canvas' },
-      { in: 'js', re: 'getBoundingClientRect\\s*\\(', hint: 'Usa canvas.getBoundingClientRect() para calcular la posición exacta del click' }
+      { in: 'css', re: 'animation-delay\\s*:', hint: 'Agrega animation-delay para desfasar los puntos' },
+      { in: 'css', re: 'animation-delay\\s*:[^;]+;[\\s\\S]*animation-delay\\s*:', hint: 'Usa animation-delay en al menos dos puntos (.p2 y .p3)' }
     ],
     challenges: [
-      'Cambia <code>click</code> por <code>mousemove</code> y dibuja un pincel explosivo al arrastrar.',
-      'Multiplica la cantidad de partículas a 100 por click para una fiesta total.'
+      'Prueba delays negativos: <code>-0.4s</code> en <code>.p1</code>, <code>-0.2s</code> en <code>.p2</code> y <code>0s</code> en <code>.p3</code>. ¡Arranca en movimiento al instante!',
+      'Cambia la duración a <code>0.5s</code> para un loader hiperactivo.'
     ],
-    goldenRule: 'Siempre resta getBoundingClientRect() para traducir el mouse de la ventana al canvas.',
+    goldenRule: 'La misma animación con delays escalonados crea ritmo de grupo; con delays negativos arranca sin pausa inicial.',
     libs: [],
-    html: `<canvas id="lienzo" width="520" height="350"></canvas>`,
-    css: `canvas {
-  background: #0d101b;
-  border: 1px solid #2b324a;
-  border-radius: 16px;
-  cursor: crosshair;
-  max-width: 100%;
+    html: `<div class="loader">
+  <span class="punto p1"></span>
+  <span class="punto p2"></span>
+  <span class="punto p3"></span>
+</div>`,
+    css: `.loader {
+  display: flex;
+  gap: 16px;
+  padding: 22px 34px;
+  border-radius: 999px;
+  background: #1a1e2e;
+  border: 1px solid #2d344e;
+}
+
+.punto {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  animation: saltar 0.8s ease-in-out infinite alternate;
+}
+
+.p1 {
+  background: #f472b6;
+  box-shadow: 0 0 18px #f472b6;
+}
+
+.p2 {
+  background: #a78bfa;
+  box-shadow: 0 0 18px #a78bfa;
+}
+
+.p3 {
+  background: #22d3ee;
+  box-shadow: 0 0 18px #22d3ee;
+}
+
+@keyframes saltar {
+  from { transform: translateY(0) scale(0.9); opacity: 0.55; }
+  to   { transform: translateY(-20px) scale(1.15); opacity: 1; }
 }`,
-    js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-const paleta = ['#f43f5e', '#fb923c', '#facc15', '#34d399', '#38bdf8', '#c084fc'];
-let chispas = [];
-
-function explotar(x, y) {
-  for (let i = 0; i < 45; i++) {
-    const ang = Math.random() * Math.PI * 2;
-    const vel = 1.5 + Math.random() * 5.5;
-    chispas.push({
-      x, y,
-      vx: Math.cos(ang) * vel,
-      vy: Math.sin(ang) * vel,
-      r: 2.5 + Math.random() * 3.5,
-      color: paleta[Math.floor(Math.random() * paleta.length)],
-      vida: 1
-    });
-  }
-}
-
-// Demo automática en el centro
-explotar(260, 175);
-setInterval(() => explotar(260, 175), 2200);
-
-// TU TURNO: dispara explotar(x, y) donde el usuario haga click
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (const c of chispas) {
-    c.x += c.vx;
-    c.y += c.vy;
-    c.vx *= 0.98;
-    c.vy = c.vy * 0.98 + 0.12;
-    c.vida -= 0.018;
-
-    ctx.globalAlpha = Math.max(0, c.vida);
-    ctx.fillStyle = c.color;
-    ctx.beginPath();
-    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-  chispas = chispas.filter(c => c.vida > 0);
-
-  ctx.fillStyle = '#64748b';
-  ctx.font = '13px system-ui';
-  ctx.fillText('Haz click en cualquier punto del lienzo', 16, 26);
-
-  requestAnimationFrame(animar);
-}
-
-animar();`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-const paleta = ['#f43f5e', '#fb923c', '#facc15', '#34d399', '#38bdf8', '#c084fc'];
-let chispas = [];
-
-function explotar(x, y) {
-  for (let i = 0; i < 45; i++) {
-    const ang = Math.random() * Math.PI * 2;
-    const vel = 1.5 + Math.random() * 5.5;
-    chispas.push({
-      x, y,
-      vx: Math.cos(ang) * vel,
-      vy: Math.sin(ang) * vel,
-      r: 2.5 + Math.random() * 3.5,
-      color: paleta[Math.floor(Math.random() * paleta.length)],
-      vida: 1
-    });
-  }
+      css: `.loader {
+  display: flex;
+  gap: 16px;
+  padding: 22px 34px;
+  border-radius: 999px;
+  background: #1a1e2e;
+  border: 1px solid #2d344e;
 }
 
-explotar(260, 175);
-
-canvas.addEventListener('click', (e) => {
-  const rect = canvas.getBoundingClientRect();
-  const x = (e.clientX - rect.left) * (canvas.width / rect.width);
-  const y = (e.clientY - rect.top) * (canvas.height / rect.height);
-  explotar(x, y);
-});
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (const c of chispas) {
-    c.x += c.vx;
-    c.y += c.vy;
-    c.vx *= 0.98;
-    c.vy = c.vy * 0.98 + 0.12;
-    c.vida -= 0.018;
-
-    ctx.globalAlpha = Math.max(0, c.vida);
-    ctx.fillStyle = c.color;
-    ctx.beginPath();
-    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-  chispas = chispas.filter(c => c.vida > 0);
-
-  ctx.fillStyle = '#64748b';
-  ctx.font = '13px system-ui';
-  ctx.fillText('Haz click en cualquier punto del lienzo', 16, 26);
-
-  requestAnimationFrame(animar);
+.punto {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  animation: saltar 0.8s ease-in-out infinite alternate;
 }
 
-animar();`
+.p1 {
+  background: #f472b6;
+  box-shadow: 0 0 18px #f472b6;
+  animation-delay: -0.3s;
+}
+
+.p2 {
+  background: #a78bfa;
+  box-shadow: 0 0 18px #a78bfa;
+  animation-delay: -0.15s;
+}
+
+.p3 {
+  background: #22d3ee;
+  box-shadow: 0 0 18px #22d3ee;
+  animation-delay: 0s;
+}
+
+@keyframes saltar {
+  from { transform: translateY(0) scale(0.9); opacity: 0.55; }
+  to   { transform: translateY(-20px) scale(1.15); opacity: 1; }
+}`
     }
   },
-
   {
     id: 66,
     stage: 7,
-    title: 'Estelas de cometa en el cielo',
-    hook: '¿Quieres colas luminosas dignas de videojuego con solo 2 líneas de código?',
+    title: 'Máquina de escribir con steps()',
+    hook: '¿Y si en vez de suavizar el movimiento, lo cortamos en saltos exactos?',
     concept: [
-      '<code>clearRect</code> borra el 100% del cuadro anterior. ¿Y si solo borraras el <b>15%</b>?',
-      'Pintar un rectángulo oscuro semitransparente con <code>rgba(11, 14, 23, 0.14)</code> apaga el pasado poco a poco y regala estelas automáticas.'
+      'Normalmente CSS suaviza todo entre 0% y 100%. Pero <code>steps(N)</code> divide la animación en <b>N saltos secos</b>, sin puntos intermedios.',
+      'Es el secreto detrás de textos tipo máquina de escribir, cursores que parpadean y sprites de videojuegos retro.'
     ],
-    analogy: 'Es como fotografiar autos de noche con la cámara abierta un segundo: las luces dejan cintas brillantes que se van apagando.',
+    analogy: 'Es la diferencia entre una rampa suave y una escalera: con steps() bajas escalón por escalón.',
     observe: [
-      'Cinco cometas de colores vuelan en curvas suaves por el cielo.',
-      'Como usamos <code>clearRect</code>, solo ves bolitas sueltas sin cola.'
+      'Mira la terminal: las letras aparecen cortadas por la mitad como si corrieran una cortina.',
+      'La frase <code>> HOLA, CIBERMUNDO</code> tiene exactamente 18 caracteres (contando espacios).'
     ],
-    mission: 'Reemplaza <code>ctx.clearRect(...)</code> por un fondo semitransparente con <code>rgba(...)</code> y <code>ctx.fillRect(0, 0, canvas.width, canvas.height)</code>.',
+    mission: 'Cambia <code>linear</code> por <code>steps(18)</code> en la animación de <code>.texto</code> para que aparezca letra por letra.',
     steps: [
-      'Borra la línea de <code>ctx.clearRect(...)</code>.',
-      'En su lugar escribe <code>ctx.fillStyle = "rgba(11, 14, 23, 0.14)";</code>.',
-      'Pinta todo el lienzo con <code>ctx.fillRect(0, 0, canvas.width, canvas.height);</code>.'
+      'En <code>.texto</code>, busca <code>escribir 2.6s linear infinite alternate</code>.',
+      'Reemplaza <code>linear</code> por <code>steps(18)</code> y mira cómo cada letra entra entera.'
     ],
     checks: [
-      { in: 'js', re: 'clearRect', not: true, hint: 'Quita ctx.clearRect para que no borre la estela de golpe' },
-      { in: 'js', re: 'rgba\\s*\\([^)]*,\\s*0?\\.\\d+\\s*\\)', hint: 'Usa un color rgba con opacidad baja, por ejemplo rgba(11, 14, 23, 0.14)' },
-      { in: 'js', re: 'fillRect\\s*\\(', hint: 'Pinta el velo semitransparente con ctx.fillRect(0, 0, canvas.width, canvas.height)' }
+      { in: 'css', re: 'steps\\s*\\(\\s*\\d+', hint: 'Usa steps(18) (u otro número de pasos) en la animación de .texto' }
     ],
     challenges: [
-      'Baja la opacidad a <code>0.04</code> para lograr estelas gigantes que casi pintan cuadros abstractos.',
-      'Súbela a <code>0.35</code> para colas cortas y rápidas.'
+      'Cambia también el cursor (<code>parpadear</code>) para que use <code>steps(2)</code> en vez de <code>ease</code>.',
+      'Prueba <code>steps(4)</code> en <code>.texto</code> y mira cómo escribe por bloques de palabras.'
     ],
-    goldenRule: 'Un velo semitransparente en cada frame convierte cualquier punto en un cometa.',
+    goldenRule: 'Usa steps(N) cuando quieras saltos discretos en lugar de deslizamiento suave.',
     libs: [],
-    html: `<canvas id="lienzo" width="520" height="350"></canvas>`,
-    css: `canvas {
-  background: #0b0e17;
+    html: `<div class="terminal">
+  <div class="barra"><i></i><i></i><i></i></div>
+  <div class="linea">
+    <span class="texto">&gt; HOLA, CIBERMUNDO</span>
+  </div>
+</div>`,
+    css: `.terminal {
+  width: 340px;
+  border-radius: 14px;
+  background: #0d1017;
   border: 1px solid #2b324a;
-  border-radius: 16px;
-  max-width: 100%;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.barra {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #171b26;
+}
+
+.barra i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3b425e;
+}
+.barra i:first-child { background: #f43f5e; }
+.barra i:nth-child(2) { background: #fbbf24; }
+.barra i:nth-child(3) { background: #34d399; }
+
+.linea {
+  padding: 26px 20px;
+}
+
+.texto {
+  display: inline-block;
+  font-family: ui-monospace, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: #f472b6;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #22d3ee;
+  width: 0;
+  animation: escribir 2.6s linear infinite alternate;
+}
+
+@keyframes escribir {
+  from { width: 0; }
+  to   { width: 18ch; }
 }`,
-    js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-
-const cometas = [
-  { a: 0,   vel: 0.035, rx: 190, ry: 110, color: '#f87171', r: 6 },
-  { a: 1.3, vel: 0.042, rx: 150, ry: 130, color: '#38bdf8', r: 5 },
-  { a: 2.6, vel: -0.03, rx: 210, ry: 85,  color: '#facc15', r: 5.5 },
-  { a: 4.1, vel: 0.05,  rx: 120, ry: 120, color: '#c084fc', r: 4.5 },
-  { a: 5.2, vel: -0.045,rx: 175, ry: 95,  color: '#34d399', r: 5 }
-];
-
-function animar() {
-  // Reemplaza clearRect por fillStyle rgba + fillRect
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (const c of cometas) {
-    c.a += c.vel;
-    const x = canvas.width / 2 + Math.cos(c.a) * c.rx;
-    const y = canvas.height / 2 + Math.sin(c.a * 1.5) * c.ry;
-
-    ctx.fillStyle = c.color;
-    ctx.beginPath();
-    ctx.arc(x, y, c.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  requestAnimationFrame(animar);
-}
-
-animar();`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-
-const cometas = [
-  { a: 0,   vel: 0.035, rx: 190, ry: 110, color: '#f87171', r: 6 },
-  { a: 1.3, vel: 0.042, rx: 150, ry: 130, color: '#38bdf8', r: 5 },
-  { a: 2.6, vel: -0.03, rx: 210, ry: 85,  color: '#facc15', r: 5.5 },
-  { a: 4.1, vel: 0.05,  rx: 120, ry: 120, color: '#c084fc', r: 4.5 },
-  { a: 5.2, vel: -0.045,rx: 175, ry: 95,  color: '#34d399', r: 5 }
-];
-
-function animar() {
-  ctx.fillStyle = 'rgba(11, 14, 23, 0.14)';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  for (const c of cometas) {
-    c.a += c.vel;
-    const x = canvas.width / 2 + Math.cos(c.a) * c.rx;
-    const y = canvas.height / 2 + Math.sin(c.a * 1.5) * c.ry;
-
-    ctx.fillStyle = c.color;
-    ctx.beginPath();
-    ctx.arc(x, y, c.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  requestAnimationFrame(animar);
+      css: `.terminal {
+  width: 340px;
+  border-radius: 14px;
+  background: #0d1017;
+  border: 1px solid #2b324a;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
 }
 
-animar();`
+.barra {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #171b26;
+}
+
+.barra i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3b425e;
+}
+.barra i:first-child { background: #f43f5e; }
+.barra i:nth-child(2) { background: #fbbf24; }
+.barra i:nth-child(3) { background: #34d399; }
+
+.linea {
+  padding: 26px 20px;
+}
+
+.texto {
+  display: inline-block;
+  font-family: ui-monospace, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: #f472b6;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #22d3ee;
+  width: 0;
+  animation: escribir 2.6s steps(18) infinite alternate;
+}
+
+@keyframes escribir {
+  from { width: 0; }
+  to   { width: 18ch; }
+}`
     }
   },
-
   {
     id: 67,
     stage: 7,
-    title: 'El campo de fuerza repulsor',
-    hook: '¿Puedes hacer que 90 partículas sientan pánico cuando acercas el cursor?',
+    title: 'Dos motores en una pieza',
+    hook: '¿Y si una gema flota lento... mientras su aura cambia de color rápido?',
     concept: [
-      'Para saber qué tan cerca está una partícula del mouse medimos la distancia: <code>const dist = Math.hypot(p.x - mouse.x, p.y - mouse.y)</code>.',
-      'Si <code>dist &lt; 90</code>, la empujamos en dirección contraria sumando a su velocidad <code>p.vx</code> y <code>p.vy</code>.'
+      'Un mismo elemento puede correr <b>varias animaciones a la vez</b>: solo sepáralas con una coma dentro de <code>animation</code>.',
+      'Regla clave: que cada animación toque propiedades distintas (por ejemplo, una <code>transform</code> y otra <code>filter</code>) para no pelearse.'
     ],
-    analogy: 'Es como acercar dos imanes con el mismo polo: cuanto más los juntas, más fuerte se empujan.',
+    analogy: 'Es como caminar y mascar chicle al mismo tiempo: cada acción lleva su propio ritmo sin estorbarse.',
     observe: [
-      'Mueve el mouse sobre el lienzo: aparece un aro rojo que representa tu campo de fuerza.',
-      'Por ahora las bolitas pasan por encima del aro como si no existiera.'
+      'La gema ya flota suavemente gracias a <code>@keyframes flotar</code>.',
+      'Abajo en el CSS ya existe <code>@keyframes aura</code>, pero todavía nadie la está usando.'
     ],
-    mission: 'Calcula la distancia entre cada partícula y el mouse con <code>Math.hypot(dx, dy)</code> y empuja <code>p.vx</code> y <code>p.vy</code> cuando esté a menos de 90 px.',
+    mission: 'Combina <code>flotar</code> y <code>aura</code> en la propiedad <code>animation</code> de <code>.gema</code> separándolas con una coma.',
     steps: [
-      'Calcula <code>const dx = p.x - mouse.x; const dy = p.y - mouse.y;</code> y <code>const dist = Math.hypot(dx, dy);</code>.',
-      'Si <code>dist &lt; 90 &amp;&amp; dist &gt; 0</code>, calcula <code>const fuerza = (90 - dist) / 90;</code>.',
-      'Empuja la partícula: <code>p.vx += (dx / dist) * fuerza * 1.4;</code> y <code>p.vy += (dy / dist) * fuerza * 1.4;</code>.'
+      'En <code>.gema</code>, busca la línea <code>animation: flotar 2.4s ease-in-out infinite alternate;</code>.',
+      'Antes del punto y coma, agrega <code>, aura 3s linear infinite</code>.'
     ],
     checks: [
-      { in: 'js', re: 'Math\\.(hypot|sqrt)\\s*\\(', hint: 'Calcula la distancia al mouse con Math.hypot(dx, dy) o Math.sqrt(...)' },
-      { in: 'js', re: 'p\\.vx\\s*[+-]=', hint: 'Empuja la partícula modificando p.vx cuando esté cerca del mouse' }
+      { in: 'css', re: 'animation\\s*:[^;]*(flotar[^;]*,[^;]*aura|aura[^;]*,[^;]*flotar)', hint: 'Combina flotar y aura en animation separadas por coma (,)' }
     ],
     challenges: [
-      'Cambia <code>+=</code> por <code>-=</code> para invertir el imán y convertir el mouse en un agujero negro.',
-      'Sube el radio del campo de fuerza de 90 a 150 píxeles.'
+      'Crea una tercera animación <code>@keyframes borde</code> que cambie <code>border-radius</code> y súmala con otra coma.',
+      'Pon duraciones que no sean múltiplos (ej. <code>2.3s</code> y <code>3.7s</code>) para que el movimiento nunca se sienta repetitivo.'
     ],
-    goldenRule: 'Restar posiciones te da la dirección; Math.hypot te dice la distancia exacta.',
+    goldenRule: 'Separa animaciones con coma y dales propiedades distintas para sumar movimientos con ritmos independientes.',
     libs: [],
-    html: `<canvas id="lienzo" width="520" height="350"></canvas>`,
-    css: `canvas {
-  background: #0b0e17;
-  border: 1px solid #2b324a;
-  border-radius: 16px;
-  cursor: none;
-  max-width: 100%;
+    html: `<div class="gema"></div>`,
+    css: `.gema {
+  width: 116px;
+  height: 116px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #f472b6, #a855f7 55%, #22d3ee);
+  box-shadow: 0 0 38px rgba(244, 114, 182, 0.75);
+  animation: flotar 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes flotar {
+  from { transform: translateY(14px) rotate(45deg) scale(0.95); }
+  to   { transform: translateY(-18px) rotate(45deg) scale(1.06); }
+}
+
+@keyframes aura {
+  from { filter: hue-rotate(0deg) brightness(1); }
+  to   { filter: hue-rotate(360deg) brightness(1.2); }
 }`,
-    js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-const mouse = { x: -999, y: -999 };
-
-canvas.addEventListener('mousemove', (e) => {
-  const r = canvas.getBoundingClientRect();
-  mouse.x = (e.clientX - r.left) * (canvas.width / r.width);
-  mouse.y = (e.clientY - r.top) * (canvas.height / r.height);
-});
-canvas.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });
-
-const puntos = Array.from({ length: 90 }, () => ({
-  x: Math.random() * canvas.width,
-  y: Math.random() * canvas.height,
-  vx: (Math.random() - 0.5) * 1.6,
-  vy: (Math.random() - 0.5) * 1.6,
-  r: 3 + Math.random() * 3
-}));
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (const p of puntos) {
-    // TU TURNO: calcula la distancia al mouse y empuja la partícula si está a menos de 90 px
-
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vx *= 0.97;
-    p.vy *= 0.97;
-    if (Math.abs(p.vx) < 0.35) p.vx = (Math.random() - 0.5) * 1.4;
-    if (Math.abs(p.vy) < 0.35) p.vy = (Math.random() - 0.5) * 1.4;
-
-    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-    ctx.fillStyle = '#38bdf8';
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  if (mouse.x > 0) {
-    ctx.strokeStyle = 'rgba(248, 113, 113, 0.55)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(mouse.x, mouse.y, 90, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-
-  requestAnimationFrame(animar);
-}
-
-animar();`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-const mouse = { x: -999, y: -999 };
-
-canvas.addEventListener('mousemove', (e) => {
-  const r = canvas.getBoundingClientRect();
-  mouse.x = (e.clientX - r.left) * (canvas.width / r.width);
-  mouse.y = (e.clientY - r.top) * (canvas.height / r.height);
-});
-canvas.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });
-
-const puntos = Array.from({ length: 90 }, () => ({
-  x: Math.random() * canvas.width,
-  y: Math.random() * canvas.height,
-  vx: (Math.random() - 0.5) * 1.6,
-  vy: (Math.random() - 0.5) * 1.6,
-  r: 3 + Math.random() * 3
-}));
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (const p of puntos) {
-    const dx = p.x - mouse.x;
-    const dy = p.y - mouse.y;
-    const dist = Math.hypot(dx, dy);
-    if (dist < 90 && dist > 0) {
-      const fuerza = (90 - dist) / 90;
-      p.vx += (dx / dist) * fuerza * 1.6;
-      p.vy += (dy / dist) * fuerza * 1.6;
-    }
-
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vx *= 0.97;
-    p.vy *= 0.97;
-    if (Math.abs(p.vx) < 0.4) p.vx += (Math.random() - 0.5) * 0.2;
-    if (Math.abs(p.vy) < 0.4) p.vy += (Math.random() - 0.5) * 0.2;
-
-    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-    ctx.fillStyle = '#38bdf8';
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  if (mouse.x > 0) {
-    ctx.strokeStyle = 'rgba(248, 113, 113, 0.55)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(mouse.x, mouse.y, 90, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-
-  requestAnimationFrame(animar);
+      css: `.gema {
+  width: 116px;
+  height: 116px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #f472b6, #a855f7 55%, #22d3ee);
+  box-shadow: 0 0 38px rgba(244, 114, 182, 0.75);
+  animation:
+    flotar 2.4s ease-in-out infinite alternate,
+    aura 3s linear infinite;
 }
 
-animar();`
+@keyframes flotar {
+  from { transform: translateY(14px) rotate(45deg) scale(0.95); }
+  to   { transform: translateY(-18px) rotate(45deg) scale(1.06); }
+}
+
+@keyframes aura {
+  from { filter: hue-rotate(0deg) brightness(1); }
+  to   { filter: hue-rotate(360deg) brightness(1.2); }
+}`
     }
   },
-
   {
     id: 68,
     stage: 7,
-    title: 'Red de estrellas conectadas',
-    hook: '¿Has visto esos fondos futuristas con puntos que tejen telarañas al acercarse? Se hacen en 10 líneas.',
+    title: 'Congelar el tiempo con hover',
+    hook: 'Pon tu mano sobre el vinilo y detenlo justo donde va, sin reiniciar nada.',
     concept: [
-      'Comparamos cada estrella <code>i</code> con las siguientes <code>j = i + 1</code> usando un doble bucle.',
-      'Si la distancia entre ellas es menor a <code>100</code>, trazamos una línea con <code>moveTo</code>, <code>lineTo</code> y <code>stroke</code>.'
+      '<code>animation-play-state</code> es el botón de pausa de CSS: solo tiene dos valores, <code>running</code> y <code>paused</code>.',
+      'A diferencia de quitar la animación, pausarla congela el cuadro exacto y continúa desde ahí al soltar.'
     ],
-    analogy: 'Es como amigos en una fiesta: cuando dos se acercan lo suficiente, se saludan con un hilo de luz que se borra al alejarse.',
+    analogy: 'Es como presionar pausa en un video: no te devuelve al minuto 0:00, solo congela la imagen.',
     observe: [
-      'Hay 42 estrellas flotando suavemente por el cielo oscuro.',
-      'Cuando dos pasan muy cerca, todavía no se conectan entre sí.'
+      'El vinilo neón gira sin parar.',
+      'Pasa el mouse encima: brilla un poco más, pero sigue girando sin hacerte caso.'
     ],
-    mission: 'Conecta los pares de estrellas cercanas (<code>dist &lt; 100</code>) dibujando líneas con <code>ctx.moveTo</code>, <code>ctx.lineTo</code> y <code>ctx.stroke</code>.',
+    mission: 'Agrega <code>animation-play-state: paused;</code> dentro de <code>.vinilo:hover</code> para congelar el disco al pasar el mouse.',
     steps: [
-      'Después de mover los puntos, recorre pares con <code>for (let i = 0; i &lt; estrellas.length; i++)</code> y dentro <code>for (let j = i + 1; j &lt; estrellas.length; j++)</code>.',
-      'Mide <code>const dist = Math.hypot(a.x - b.x, a.y - b.y)</code>.',
-      'Si <code>dist &lt; 100</code>, dibuja: <code>ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();</code>.'
+      'Encuentra la regla <code>.vinilo:hover</code> en el CSS.',
+      'Agrega <code>animation-play-state: paused;</code> y prueba pasar y quitar el mouse sobre el disco.'
     ],
     checks: [
-      { in: 'js', re: 'moveTo\\s*\\(', hint: 'Empieza cada línea en la primera estrella con ctx.moveTo(a.x, a.y)' },
-      { in: 'js', re: 'lineTo\\s*\\(', hint: 'Lleva la línea hasta la segunda estrella con ctx.lineTo(b.x, b.y)' },
-      { in: 'js', re: 'stroke\\s*\\(', hint: 'Pinta el trazo llamando a ctx.stroke()' }
+      { in: 'css', re: ':hover[\\s\\S]*?animation-play-state\\s*:\\s*paused', hint: 'Agrega animation-play-state: paused; dentro de .vinilo:hover' }
     ],
     challenges: [
-      'Haz que la opacidad de la línea dependa de la distancia: <code>1 - dist / 100</code> para que aparezca suave.',
-      'Aumenta la distancia máxima a 140 y mira cómo se forma una red densa.'
+      'Invierte la idea: pon <code>animation-play-state: paused;</code> en <code>.vinilo</code> y <code>running</code> en <code>:hover</code> (solo gira si lo tocas).',
+      'Cambia la duración a <code>0.8s</code> para un modo turbo difícil de atrapar.'
     ],
-    goldenRule: 'Un doble bucle con j = i + 1 compara todos los pares una sola vez sin repetir trabajo.',
+    goldenRule: 'animation-play-state: paused congela cualquier animación en su cuadro exacto.',
     libs: [],
-    html: `<canvas id="lienzo" width="520" height="350"></canvas>`,
-    css: `canvas {
-  background: radial-gradient(circle at 50% 50%, #151b2e, #090b12);
-  border: 1px solid #2b324a;
-  border-radius: 16px;
-  max-width: 100%;
+    html: `<div class="toca">
+  <div class="vinilo">
+    <div class="etiqueta">DJ</div>
+  </div>
+  <p>Pasa el mouse para pausar</p>
+</div>`,
+    css: `.toca {
+  display: grid;
+  place-items: center;
+  gap: 18px;
+}
+
+.vinilo {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #111 0 28%, transparent 29%),
+    repeating-radial-gradient(circle, #1d2233 0 4px, #121521 4px 8px);
+  border: 3px solid #f472b6;
+  box-shadow: 0 0 30px rgba(244, 114, 182, 0.4);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  animation: girar 3.5s linear infinite;
+}
+
+.vinilo::before {
+  content: '';
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border-top: 3px solid rgba(34, 211, 238, 0.8);
+  border-right: 3px solid transparent;
+}
+
+.vinilo:hover {
+  box-shadow: 0 0 44px rgba(34, 211, 238, 0.75);
+}
+
+.etiqueta {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f472b6, #a855f7);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: #11131a;
+  letter-spacing: 1px;
+}
+
+p {
+  margin: 0;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
 }`,
-    js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-
-const estrellas = Array.from({ length: 42 }, () => ({
-  x: Math.random() * canvas.width,
-  y: Math.random() * canvas.height,
-  vx: (Math.random() - 0.5) * 1.4,
-  vy: (Math.random() - 0.5) * 1.4
-}));
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (const e of estrellas) {
-    e.x += e.vx;
-    e.y += e.vy;
-    if (e.x < 0 || e.x > canvas.width) e.vx *= -1;
-    if (e.y < 0 || e.y > canvas.height) e.vy *= -1;
-  }
-
-  // TU TURNO: doble bucle para unir estrellas a menos de 100 px con moveTo, lineTo y stroke
-
-  for (const e of estrellas) {
-    ctx.fillStyle = '#f8fafc';
-    ctx.beginPath();
-    ctx.arc(e.x, e.y, 2.8, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  requestAnimationFrame(animar);
-}
-
-animar();`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-
-const estrellas = Array.from({ length: 42 }, () => ({
-  x: Math.random() * canvas.width,
-  y: Math.random() * canvas.height,
-  vx: (Math.random() - 0.5) * 1.4,
-  vy: (Math.random() - 0.5) * 1.4
-}));
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (const e of estrellas) {
-    e.x += e.vx;
-    e.y += e.vy;
-    if (e.x < 0 || e.x > canvas.width) e.vx *= -1;
-    if (e.y < 0 || e.y > canvas.height) e.vy *= -1;
-  }
-
-  for (let i = 0; i < estrellas.length; i++) {
-    for (let j = i + 1; j < estrellas.length; j++) {
-      const a = estrellas[i];
-      const b = estrellas[j];
-      const dist = Math.hypot(a.x - b.x, a.y - b.y);
-      if (dist < 100) {
-        ctx.strokeStyle = \`rgba(248, 113, 113, \${(1 - dist / 100) * 0.8})\`;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.stroke();
-      }
-    }
-  }
-
-  for (const e of estrellas) {
-    ctx.fillStyle = '#f8fafc';
-    ctx.beginPath();
-    ctx.arc(e.x, e.y, 2.8, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  requestAnimationFrame(animar);
+      css: `.toca {
+  display: grid;
+  place-items: center;
+  gap: 18px;
 }
 
-animar();`
+.vinilo {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #111 0 28%, transparent 29%),
+    repeating-radial-gradient(circle, #1d2233 0 4px, #121521 4px 8px);
+  border: 3px solid #f472b6;
+  box-shadow: 0 0 30px rgba(244, 114, 182, 0.4);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  animation: girar 3.5s linear infinite;
+}
+
+.vinilo::before {
+  content: '';
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border-top: 3px solid rgba(34, 211, 238, 0.8);
+  border-right: 3px solid transparent;
+}
+
+.vinilo:hover {
+  box-shadow: 0 0 44px rgba(34, 211, 238, 0.75);
+  animation-play-state: paused;
+}
+
+.etiqueta {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f472b6, #a855f7);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: #11131a;
+  letter-spacing: 1px;
+}
+
+p {
+  margin: 0;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}`
     }
   },
-
   {
     id: 69,
     stage: 7,
-    title: 'Órbitas perfectas con seno y coseno',
-    hook: '¿Miedo a la trigonometría del colegio? Aquí solo sirve para hacer círculos y olas hipnóticas.',
+    title: 'Ecualizador con --i y calc()',
+    hook: '¿Escribir 8 reglas de delay a mano? Jamás. Una sola fórmula lo hace por ti.',
     concept: [
-      '<code>Math.cos(angulo)</code> te da el movimiento horizontal de un círculo y <code>Math.sin(angulo)</code> te da el vertical.',
-      'Solo sumas un poquito al ángulo en cada frame y multiplicas por el radio: <code>x = cx + Math.cos(a) * radio</code>.'
+      'En el HTML cada barra tiene su número de turno en una variable CSS: <code>style="--i:0"</code>, <code>--i:1</code>, <code>--i:2</code>...',
+      'Con <code>calc(var(--i) * 0.1s)</code> CSS multiplica el turno de cada barra automáticamente. ¡Sirve igual para 8 o para 80 elementos!'
     ],
-    analogy: 'Imagina la manecilla de un reloj: el ángulo es la hora, <code>cos</code> te dice qué tan a la derecha apunta y <code>sin</code> qué tan arriba o abajo.',
+    analogy: 'Es como dar boletos numerados en la fila: con una sola instrucción ("espera tu número × 1 segundo") todos saben cuándo salir.',
     observe: [
-      'El sol brilla en el centro y sus tres anillos de órbita están trazados.',
-      'Los tres planetas están congelados en fila a la derecha esperando girar.'
+      'Mira las 8 barras del ecualizador: suben y bajan todas juntas como un muro plano.',
+      'Revisa el HTML: cada <code>&lt;span&gt;</code> ya trae su propio <code>--i</code> del 0 al 7.'
     ],
-    mission: 'Usa <code>Math.cos(p.angulo)</code> para la <code>x</code> y <code>Math.sin(p.angulo)</code> para la <code>y</code> de cada planeta para poner el sistema solar en órbita.',
+    mission: 'Agrega <code>animation-delay: calc(var(--i) * -0.12s);</code> (o positivo, ej. <code>0.1s</code>) dentro de <code>.barra</code> para convertir el muro en una ola musical.',
     steps: [
-      'Dentro del bucle de <code>planetas</code>, aumenta el ángulo: <code>p.angulo += p.vel;</code>.',
-      'Reemplaza <code>const x = cx + p.dist;</code> por <code>const x = cx + Math.cos(p.angulo) * p.dist;</code>.',
-      'Reemplaza <code>const y = cy;</code> por <code>const y = cy + Math.sin(p.angulo) * p.dist;</code>.'
+      'Ubica la regla <code>.barra</code> en el CSS.',
+      'Agrega <code>animation-delay: calc(var(--i) * -0.12s);</code> y observa cómo las 8 barras cobran ritmo.'
     ],
     checks: [
-      { in: 'js', re: 'Math\\.cos\\s*\\(', hint: 'Usa Math.cos(p.angulo) para calcular la coordenada x del planeta' },
-      { in: 'js', re: 'Math\\.sin\\s*\\(', hint: 'Usa Math.sin(p.angulo) para calcular la coordenada y del planeta' }
+      { in: 'css', re: 'animation-delay\\s*:\\s*calc\\s*\\(', hint: 'Usa animation-delay: calc(...) dentro de .barra' },
+      { in: 'css', re: 'var\\s*\\(\\s*--i\\s*\\)', hint: 'Usa var(--i) dentro de calc() para escalonar cada barra' }
     ],
     challenges: [
-      'Multiplica <code>p.dist</code> por <code>0.6</code> solo en la <code>y</code> para convertir las órbitas en elipses 3D.',
-      'Agrega una luna que orbite alrededor del segundo planeta usando su <code>x</code> e <code>y</code> como centro.'
+      'Cambia <code>-0.12s</code> por <code>-0.25s</code> para una onda más abierta.',
+      'Usa <code>filter: hue-rotate(calc(var(--i) * 24deg));</code> en <code>.barra</code> para crear un arcoíris automático.'
     ],
-    goldenRule: 'coseno mueve en X, seno mueve en Y; juntos dibujan cualquier órbita u onda.',
+    goldenRule: 'Una variable --i + calc() reemplaza decenas de reglas repetitivas.',
     libs: [],
-    html: `<canvas id="lienzo" width="520" height="350"></canvas>`,
-    css: `canvas {
-  background: radial-gradient(circle at 50% 50%, #17152b, #080910);
+    html: `<div class="eq">
+  <span class="barra" style="--i:0"></span>
+  <span class="barra" style="--i:1"></span>
+  <span class="barra" style="--i:2"></span>
+  <span class="barra" style="--i:3"></span>
+  <span class="barra" style="--i:4"></span>
+  <span class="barra" style="--i:5"></span>
+  <span class="barra" style="--i:6"></span>
+  <span class="barra" style="--i:7"></span>
+</div>`,
+    css: `.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 150px;
+  padding: 24px 28px;
+  border-radius: 20px;
+  background: #171b28;
   border: 1px solid #2b324a;
-  border-radius: 16px;
-  max-width: 100%;
+}
+
+.barra {
+  width: 18px;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(to top, #f472b6, #a78bfa, #22d3ee);
+  box-shadow: 0 0 14px rgba(244, 114, 182, 0.45);
+  transform-origin: bottom;
+  animation: pulso 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes pulso {
+  from { transform: scaleY(0.18); opacity: 0.6; }
+  to   { transform: scaleY(1); opacity: 1; }
 }`,
-    js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-const cx = canvas.width / 2;
-const cy = canvas.height / 2;
-
-const planetas = [
-  { dist: 65,  r: 8,  vel: 0.035, angulo: 0, color: '#38bdf8' },
-  { dist: 110, r: 12, vel: 0.022, angulo: 2, color: '#f87171' },
-  { dist: 155, r: 10, vel: 0.014, angulo: 4, color: '#c084fc' }
-];
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  // Sol central
-  ctx.shadowBlur = 35;
-  ctx.shadowColor = '#facc15';
-  ctx.fillStyle = '#fde047';
-  ctx.beginPath();
-  ctx.arc(cx, cy, 24, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.shadowBlur = 0;
-
-  for (const p of planetas) {
-    // Anillo guía
-    ctx.strokeStyle = 'rgba(255,255,255,0.09)';
-    ctx.beginPath();
-    ctx.arc(cx, cy, p.dist, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // TU TURNO: avanza p.angulo y usa Math.cos y Math.sin
-    const x = cx + p.dist;
-    const y = cy;
-
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(x, y, p.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  requestAnimationFrame(animar);
-}
-
-animar();`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-const cx = canvas.width / 2;
-const cy = canvas.height / 2;
-
-const planetas = [
-  { dist: 65,  r: 8,  vel: 0.035, angulo: 0, color: '#38bdf8' },
-  { dist: 110, r: 12, vel: 0.022, angulo: 2, color: '#f87171' },
-  { dist: 155, r: 10, vel: 0.014, angulo: 4, color: '#c084fc' }
-];
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.shadowBlur = 35;
-  ctx.shadowColor = '#facc15';
-  ctx.fillStyle = '#fde047';
-  ctx.beginPath();
-  ctx.arc(cx, cy, 24, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.shadowBlur = 0;
-
-  for (const p of planetas) {
-    ctx.strokeStyle = 'rgba(255,255,255,0.09)';
-    ctx.beginPath();
-    ctx.arc(cx, cy, p.dist, 0, Math.PI * 2);
-    ctx.stroke();
-
-    p.angulo += p.vel;
-    const x = cx + Math.cos(p.angulo) * p.dist;
-    const y = cy + Math.sin(p.angulo) * p.dist;
-
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(x, y, p.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  requestAnimationFrame(animar);
+      css: `.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 150px;
+  padding: 24px 28px;
+  border-radius: 20px;
+  background: #171b28;
+  border: 1px solid #2b324a;
 }
 
-animar();`
+.barra {
+  width: 18px;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(to top, #f472b6, #a78bfa, #22d3ee);
+  box-shadow: 0 0 14px rgba(244, 114, 182, 0.45);
+  transform-origin: bottom;
+  animation: pulso 0.9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.12s);
+}
+
+@keyframes pulso {
+  from { transform: scaleY(0.18); opacity: 0.6; }
+  to   { transform: scaleY(1); opacity: 1; }
+}`
     }
   },
-
   {
     id: 70,
     stage: 7,
-    title: 'JEFE: Show de fuegos artificiales',
-    hook: 'Es hora de juntar TODO lo de Canvas en un espectáculo interactivo nocturno.',
+    title: 'JEFE: Escena espacial viva',
+    hook: 'Hora de juntar todo el motor autónomo: cohete, estrellas escalonadas y botón de pausa.',
     concept: [
-      'Un fuego artificial tiene dos fases: un <b>cohete</b> que sube dejando estela y una <b>explosión</b> de 50 chispas en círculo con <code>cos</code> y <code>sin</code>.',
-      'El velo <code>rgba</code> crea las colas de luz, la gravedad curva las chispas hacia abajo y <code>globalAlpha</code> las apaga suavemente.'
+      'En una escena real cada elemento tiene su propio ritmo: el planeta flota lento, la llama parpadea rápido y las estrellas titilan desfasadas con <code>--i</code>.',
+      'Y con <code>.escena:hover *</code> puedes congelar todo el universo de golpe.'
     ],
-    analogy: 'Eres el director pirotécnico: cada click lanza un cohete y tú programaste la física exacta de su estallido.',
+    analogy: 'Eres el director de un diorama vivo: cada pieza tiene su cuerda, y tu mouse es el interruptor maestro.',
     observe: [
-      'Los cohetes ya suben desde abajo cada vez que haces click (y automáticamente cada 1.6s).',
-      'Al llegar arriba desaparecen en silencio sin estela ni explosión.'
+      'Mira la ventana espacial: el planeta ya orbita y la llama del cohete ya parpadea.',
+      'Pero el cohete está inmóvil, las estrellas parpadean todas igual y pasar el mouse no congela la escena.'
     ],
-    mission: 'Completa el show: cambia <code>clearRect</code> por un velo <code>rgba</code> para estelas, crea las chispas radiales con <code>Math.cos</code>/<code>Math.sin</code> dentro de <code>estallar()</code> y desvanécelas con <code>ctx.globalAlpha</code>.',
+    mission: 'Completa la escena: 1) anima <code>.cohete</code> para que flote, 2) desfasa <code>.estrella</code> con <code>calc(var(--i) * ...)</code> y 3) pausa todo en <code>.escena:hover *</code> con <code>animation-play-state: paused</code>.',
     steps: [
-      'En <code>animar()</code>, sustituye <code>clearRect</code> por <code>ctx.fillStyle = "rgba(9, 11, 20, 0.2)"; ctx.fillRect(0, 0, canvas.width, canvas.height);</code>.',
-      'En <code>estallar(x, y, color)</code>, usa un bucle de 50 chispas con ángulo aleatorio y velocidades <code>Math.cos(ang) * vel</code> y <code>Math.sin(ang) * vel</code>.',
-      'Al dibujar las chispas, aplica <code>ctx.globalAlpha = Math.max(0, ch.vida)</code> y restablece a <code>1</code> al final.'
+      'En <code>.cohete</code>, agrega <code>animation: navegar 2.2s ease-in-out infinite alternate;</code> (ya tienes <code>@keyframes navegar</code> listo abajo).',
+      'En <code>.estrella</code>, agrega <code>animation-delay: calc(var(--i) * -0.4s);</code>.',
+      'Agrega la regla <code>.escena:hover * { animation-play-state: paused; }</code>.'
     ],
     checks: [
-      { in: 'js', re: 'rgba\\s*\\([^)]*,\\s*0?\\.\\d+\\s*\\)', hint: 'Usa fillStyle con rgba semitransparente para dejar estelas luminosas' },
-      { in: 'js', re: 'Math\\.cos\\s*\\(', hint: 'Usa Math.cos y Math.sin dentro de estallar() para repartir las chispas en círculo' },
-      { in: 'js', re: 'globalAlpha', hint: 'Aplica ctx.globalAlpha para que las chispas se apaguen poco a poco' }
+      { in: 'css', re: '\\.cohete[\\s\\S]*?animation\\s*:', hint: 'Aplica animation a .cohete para que flote por el espacio' },
+      { in: 'css', re: 'calc\\s*\\([^)]*var\\s*\\(\\s*--i\\s*\\)', hint: 'Usa calc(var(--i) * ...) en .estrella para desfasar su parpadeo' },
+      { in: 'css', re: 'animation-play-state\\s*:\\s*paused', hint: 'Pausa la escena al pasar el mouse con animation-play-state: paused' }
     ],
     challenges: [
-      'Haz que cada explosión tenga un segundo anillo interior más lento y de color blanco.',
-      'Dispara 3 cohetes seguidos en abanico con un solo click.'
+      'Agrega una estrella fugaz que cruce la ventana cada 4 segundos usando un nuevo <code>@keyframes</code>.',
+      'Haz que la llama use <code>steps(3)</code> para un fuego estilo pixel-art.'
     ],
-    goldenRule: 'Cuando combinas arrays, estelas, trigonometría y vida útil, un simple canvas se vuelve cine.',
+    goldenRule: 'Una gran escena animada es solo varias piezas simples con ritmos distintos trabajando juntas.',
     libs: [],
-    html: `<canvas id="lienzo" width="520" height="350"></canvas>`,
-    css: `canvas {
-  background: #090b14;
-  border: 1px solid #2b324a;
-  border-radius: 16px;
+    html: `<div class="escena">
+  <span class="estrella" style="--i:0; top:18%; left:16%"></span>
+  <span class="estrella" style="--i:1; top:28%; left:76%"></span>
+  <span class="estrella" style="--i:2; top:68%; left:22%"></span>
+  <span class="estrella" style="--i:3; top:78%; left:78%"></span>
+  <span class="estrella" style="--i:4; top:14%; left:54%"></span>
+  <span class="estrella" style="--i:5; top:52%; left:86%"></span>
+
+  <div class="planeta"></div>
+
+  <div class="cohete">
+    <div class="cuerpo"><span class="ventana"></span></div>
+    <div class="llama"></div>
+  </div>
+</div>`,
+    css: `.escena {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #1e1b4b, #0b0e18 72%);
+  border: 3px solid #313958;
+  box-shadow: 0 0 50px rgba(244, 114, 182, 0.25);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
   cursor: pointer;
-  max-width: 100%;
+}
+
+.estrella {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px #fff;
+  animation: titilar 1.8s ease-in-out infinite alternate;
+}
+
+.planeta {
+  position: absolute;
+  top: 44px;
+  right: 48px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22d3ee, #6366f1);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+  animation: orbitar 4s ease-in-out infinite alternate;
+}
+
+.planeta::after {
+  content: '';
+  position: absolute;
+  inset: 14px -14px;
+  border: 3px solid rgba(244, 114, 182, 0.75);
+  border-radius: 50%;
+  transform: rotate(-22deg);
+}
+
+.cohete {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.cuerpo {
+  width: 54px;
+  height: 92px;
+  border-radius: 50% 50% 18px 18px;
+  background: linear-gradient(180deg, #f472b6 0 24%, #f8fafc 24% 100%);
+  box-shadow: 0 0 24px rgba(244, 114, 182, 0.45);
+  display: grid;
+  place-items: center;
+}
+
+.ventana {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #22d3ee;
+  border: 4px solid #334155;
+  margin-top: 8px;
+}
+
+.llama {
+  width: 24px;
+  height: 36px;
+  margin-top: -4px;
+  border-radius: 0 0 50% 50%;
+  background: linear-gradient(180deg, #fde047, #fb923c, #f43f5e);
+  filter: blur(1px);
+  transform-origin: top;
+  animation: fuego 0.22s ease-in-out infinite alternate;
+}
+
+@keyframes titilar {
+  from { opacity: 0.2; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1.3); }
+}
+
+@keyframes orbitar {
+  from { transform: translateY(-6px); }
+  to   { transform: translateY(10px); }
+}
+
+@keyframes navegar {
+  from { transform: translateY(12px) rotate(-4deg); }
+  to   { transform: translateY(-16px) rotate(4deg); }
+}
+
+@keyframes fuego {
+  from { transform: scaleY(0.75) scaleX(0.9); }
+  to   { transform: scaleY(1.2) scaleX(1.05); }
 }`,
-    js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-const colores = ['#f87171', '#fb923c', '#facc15', '#34d399', '#38bdf8', '#e879f9'];
-
-let cohetes = [];
-let chispas = [];
-
-function lanzar(tx, ty) {
-  cohetes.push({
-    x: tx,
-    y: canvas.height,
-    ty,
-    vy: -7.5,
-    color: colores[Math.floor(Math.random() * colores.length)]
-  });
-}
-
-function estallar(x, y, color) {
-  // TU TURNO: agrega 50 chispas en círculo usando Math.cos y Math.sin
-}
-
-canvas.addEventListener('click', (e) => {
-  const r = canvas.getBoundingClientRect();
-  const x = (e.clientX - r.left) * (canvas.width / r.width);
-  const y = (e.clientY - r.top) * (canvas.height / r.height);
-  lanzar(x, y);
-});
-
-lanzar(260, 120);
-setInterval(() => lanzar(80 + Math.random() * 360, 70 + Math.random() * 130), 1600);
-
-function animar() {
-  // TU TURNO: cambia clearRect por un velo rgba semitransparente
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (const c of cohetes) {
-    c.y += c.vy;
-    ctx.fillStyle = '#fff';
-    ctx.beginPath();
-    ctx.arc(c.x, c.y, 3, 0, Math.PI * 2);
-    ctx.fill();
-    if (c.y <= c.ty) {
-      c.listo = true;
-      estallar(c.x, c.y, c.color);
-    }
-  }
-  cohetes = cohetes.filter(c => !c.listo);
-
-  for (const ch of chispas) {
-    ch.x += ch.vx;
-    ch.y += ch.vy;
-    ch.vx *= 0.97;
-    ch.vy = ch.vy * 0.97 + 0.08;
-    ch.vida -= 0.016;
-
-    // TU TURNO: desvanece cada chispa según su vida restante
-    ctx.fillStyle = ch.color;
-    ctx.beginPath();
-    ctx.arc(ch.x, ch.y, 2.6, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  chispas = chispas.filter(ch => ch.vida > 0);
-
-  requestAnimationFrame(animar);
-}
-
-animar();`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-const colores = ['#f87171', '#fb923c', '#facc15', '#34d399', '#38bdf8', '#e879f9'];
-
-let cohetes = [];
-let chispas = [];
-
-function lanzar(tx, ty) {
-  cohetes.push({
-    x: tx,
-    y: canvas.height,
-    ty,
-    vy: -7.5,
-    color: colores[Math.floor(Math.random() * colores.length)]
-  });
+      css: `.escena {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #1e1b4b, #0b0e18 72%);
+  border: 3px solid #313958;
+  box-shadow: 0 0 50px rgba(244, 114, 182, 0.25);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
 }
 
-function estallar(x, y, color) {
-  for (let i = 0; i < 55; i++) {
-    const ang = Math.random() * Math.PI * 2;
-    const vel = 1 + Math.random() * 5.2;
-    chispas.push({
-      x, y,
-      vx: Math.cos(ang) * vel,
-      vy: Math.sin(ang) * vel,
-      color,
-      vida: 1
-    });
-  }
+.escena:hover * {
+  animation-play-state: paused;
 }
 
-canvas.addEventListener('click', (e) => {
-  const r = canvas.getBoundingClientRect();
-  const x = (e.clientX - r.left) * (canvas.width / r.width);
-  const y = (e.clientY - r.top) * (canvas.height / r.height);
-  lanzar(x, y);
-});
-
-lanzar(260, 120);
-setInterval(() => lanzar(80 + Math.random() * 360, 70 + Math.random() * 130), 1600);
-
-function animar() {
-  ctx.fillStyle = 'rgba(9, 11, 20, 0.2)';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  for (const c of cohetes) {
-    c.y += c.vy;
-    ctx.fillStyle = '#fff';
-    ctx.beginPath();
-    ctx.arc(c.x, c.y, 3, 0, Math.PI * 2);
-    ctx.fill();
-    if (c.y <= c.ty) {
-      c.listo = true;
-      estallar(c.x, c.y, c.color);
-    }
-  }
-  cohetes = cohetes.filter(c => !c.listo);
-
-  for (const ch of chispas) {
-    ch.x += ch.vx;
-    ch.y += ch.vy;
-    ch.vx *= 0.97;
-    ch.vy = ch.vy * 0.97 + 0.08;
-    ch.vida -= 0.016;
-
-    ctx.globalAlpha = Math.max(0, ch.vida);
-    ctx.fillStyle = ch.color;
-    ctx.beginPath();
-    ctx.arc(ch.x, ch.y, 2.6, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-  chispas = chispas.filter(ch => ch.vida > 0);
-
-  requestAnimationFrame(animar);
+.estrella {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px #fff;
+  animation: titilar 1.8s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.4s);
 }
 
-animar();`
+.planeta {
+  position: absolute;
+  top: 44px;
+  right: 48px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22d3ee, #6366f1);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+  animation: orbitar 4s ease-in-out infinite alternate;
+}
+
+.planeta::after {
+  content: '';
+  position: absolute;
+  inset: 14px -14px;
+  border: 3px solid rgba(244, 114, 182, 0.75);
+  border-radius: 50%;
+  transform: rotate(-22deg);
+}
+
+.cohete {
+  position: relative;
+  display: grid;
+  place-items: center;
+  animation: navegar 2.2s ease-in-out infinite alternate;
+}
+
+.cuerpo {
+  width: 54px;
+  height: 92px;
+  border-radius: 50% 50% 18px 18px;
+  background: linear-gradient(180deg, #f472b6 0 24%, #f8fafc 24% 100%);
+  box-shadow: 0 0 24px rgba(244, 114, 182, 0.45);
+  display: grid;
+  place-items: center;
+}
+
+.ventana {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #22d3ee;
+  border: 4px solid #334155;
+  margin-top: 8px;
+}
+
+.llama {
+  width: 24px;
+  height: 36px;
+  margin-top: -4px;
+  border-radius: 0 0 50% 50%;
+  background: linear-gradient(180deg, #fde047, #fb923c, #f43f5e);
+  filter: blur(1px);
+  transform-origin: top;
+  animation: fuego 0.22s ease-in-out infinite alternate;
+}
+
+@keyframes titilar {
+  from { opacity: 0.2; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1.3); }
+}
+
+@keyframes orbitar {
+  from { transform: translateY(-6px); }
+  to   { transform: translateY(10px); }
+}
+
+@keyframes navegar {
+  from { transform: translateY(12px) rotate(-4deg); }
+  to   { transform: translateY(-16px) rotate(4deg); }
+}
+
+@keyframes fuego {
+  from { transform: scaleY(0.75) scaleX(0.9); }
+  to   { transform: scaleY(1.2) scaleX(1.05); }
+}`
     }
   }
 ]);

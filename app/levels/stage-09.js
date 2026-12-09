@@ -1,831 +1,988 @@
-// Etapa 9 · El Director de Orquesta (GSAP) — niveles 81 a 90
+// Etapa 9 · Pensar en Código (JS · Cero absoluto) — niveles 81-90
 LAB.addLevels([
   {
     id: 81,
     stage: 9,
-    title: 'El primer golpe de batuta',
-    hook: '¿Puedes mover, girar y agrandar una nave con UNA sola línea de GSAP?',
+    title: 'Tu primera caja de memoria: let y const',
+    hook: '¿Cómo recuerda un videojuego tu nombre y cuánta vida te queda sin olvidarlo al segundo?',
     concept: [
-      '<b>GSAP</b> es el motor favorito de los estudios profesionales porque anima casi cualquier cosa con fluidez brutal.',
-      '<code>gsap.to(elemento, { ... })</code> le dice a un objeto: "ve desde donde estás ahora hasta este destino".'
+      'En JavaScript, una <b>variable</b> es una caja con nombre donde guardas un dato para usarlo después.',
+      'Usa <code>const</code> para cajas que <b>nunca cambian</b> (como tu nombre) y <code>let</code> para cajas que <b>sí cambian</b> (como tu energía o puntaje).'
     ],
-    analogy: 'Es como dar una orden a un dron: solo le dices el punto de llegada y él calcula todo el vuelo.',
+    analogy: 'Imagina dos frascos: <code>const</code> tiene la tapa sellada con pegamento; <code>let</code> tiene tapa de rosca para cambiar lo de adentro cuando quieras.',
     observe: [
-      'La cápsula neón ya se desliza hacia la derecha al cargar.',
-      'Pulsa "Relanzar" para ver el viaje de nuevo: le falta girar y crecer en el camino.'
+      'En la tarjeta ves al piloto "Novato" con <code>40%</code> de energía en la barra.',
+      'Mira el código JS: tanto <code>piloto</code> como <code>energia</code> usan <code>let</code> arriba.'
     ],
-    mission: 'Agrega <code>rotation: 360</code> y <code>scale: 1.25</code> dentro del <code>gsap.to()</code> de <code>.nave</code>.',
+    mission: 'Cambia <code>let piloto</code> por <code>const piloto</code> con tu propio nombre y reasigna <code>energia = 95;</code> en una línea nueva (sin repetir <code>let</code>).',
     steps: [
-      'Localiza la llamada <code>gsap.to(\'.nave\', { ... })</code> en la pestaña JS.',
-      'Añade <code>rotation: 360</code> para que dé una vuelta completa.',
-      'Añade <code>scale: 1.25</code> para que crezca al despegar.'
+      'En la primera línea, cambia <code>let piloto = \'Novato\';</code> por <code>const piloto = \'Nova\';</code> (o el nombre que quieras).',
+      'Debajo de <code>let energia = 40;</code>, escribe <code>energia = 95;</code> sin volver a escribir la palabra <code>let</code>.',
+      'Mira cómo sube la barra y cambia tu tarjeta al instante.'
     ],
     checks: [
-      { in: 'js', re: 'gsap\\.to\\s*\\(', hint: 'Usa gsap.to() para animar .nave' },
-      { in: 'js', re: 'rotat(e|ion)\\s*:\\s*[^,\\s}]+', hint: 'Agrega rotation: 360 dentro de gsap.to()' },
-      { in: 'js', re: 'scale\\s*:\\s*[^,\\s}]+', hint: 'Agrega scale: 1.25 dentro de gsap.to()' }
+      { in: 'js', re: '\\bconst\\s+piloto\\s*=', hint: 'Usa const piloto = "..." para que el nombre quede fijo' },
+      { in: 'js', re: '\\n\\s*energia\\s*=\\s*\\d+', hint: 'Cambia el valor escribiendo energia = 95; en una línea aparte (sin repetir let)' }
     ],
     challenges: [
-      'Cambia rotation a -720: ¡doble giro en reversa!',
-      'Agrega borderRadius: "50%" para que se transforme en esfera mientras vuela.',
-      'Baja duration a 0.35 para un despegue súper agresivo.'
+      'Intenta escribir <code>piloto = \'Otro\';</code> después de usar <code>const</code> y observa en la consola por qué JS te protege de cambiarlo.',
+      'Prueba poner <code>energia = 15;</code> para ver la barra casi vacía, o <code>100</code> para llenarla al máximo.'
     ],
-    goldenRule: 'gsap.to() anima desde el estado actual hasta el estado que tú pidas.',
-    libs: ['gsap'],
-    html: `<div class="escena">
-  <div class="pista">
-    <div class="nave">🚀</div>
+    goldenRule: 'Usa const por defecto para todo; usa let solo cuando el valor vaya a cambiar después.',
+    libs: [],
+    html: `<div class="ficha">
+  <div class="arriba">
+    <div class="avatar">🧑‍🚀</div>
+    <div>
+      <div class="etiqueta">PILOTO ACTIVO</div>
+      <div class="piloto">---</div>
+    </div>
   </div>
-  <button id="replay">↻ Relanzar</button>
+  <div class="fila-dato">
+    <span>Energía de traje</span>
+    <span class="energia">0%</span>
+  </div>
+  <div class="pista"><div class="barra"></div></div>
 </div>`,
-    css: `.escena { display: grid; gap: 24px; place-items: center; }
+    css: `.ficha {
+  width: 340px;
+  padding: 24px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #1b2030, #131622);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+.arriba {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+}
+.etiqueta {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #facc15;
+  font-weight: 700;
+}
+.piloto {
+  font-size: 24px;
+  font-weight: 800;
+  color: #f8fafc;
+}
+.fila-dato {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #cbd5e1;
+  margin-bottom: 8px;
+}
+.energia {
+  font-weight: 800;
+  color: #22d3ee;
+}
 .pista {
-  width: 440px; height: 120px; padding: 0 28px;
-  border-radius: 20px; display: flex; align-items: center;
-  background: linear-gradient(135deg, #161b2e, #1d2540);
-  border: 1px solid #2e3a5c; box-shadow: inset 0 0 30px rgba(34,211,238,.08);
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
 }
-.nave {
-  width: 68px; height: 68px; border-radius: 18px;
-  display: grid; place-items: center; font-size: 32px;
-  background: linear-gradient(135deg, #86efac, #22d3ee);
-  box-shadow: 0 0 28px rgba(134,239,172,.45);
-}
-button {
-  padding: 10px 22px; border: 0; border-radius: 999px; cursor: pointer;
-  font-weight: 700; background: #86efac; color: #0b1320;
-}
-button:hover { filter: brightness(1.1); }`,
-    js: `function despegar() {
-  gsap.set('.nave', { clearProps: 'all' });
-  gsap.to('.nave', {
-    x: 290,
-    duration: 1.1,
-    ease: 'power2.out'
-  });
-}
+.barra {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #facc15, #22d3ee);
+  transition: width 0.5s ease;
+}`,
+    js: `let piloto = 'Novato';
+let energia = 40;
 
-despegar();
-document.getElementById('replay').addEventListener('click', despegar);`,
+// Reasigna energia aquí abajo con un número nuevo (sin escribir let otra vez):
+
+
+// Conexión con la tarjeta en pantalla
+document.querySelector('.piloto').textContent = piloto;
+document.querySelector('.energia').textContent = energia + '%';
+document.querySelector('.barra').style.width = energia + '%';`,
     solution: {
-      js: `function despegar() {
-  gsap.set('.nave', { clearProps: 'all' });
-  gsap.to('.nave', {
-    x: 290,
-    rotation: 360,
-    scale: 1.25,
-    duration: 1.1,
-    ease: 'power2.out'
-  });
-}
+      js: `const piloto = 'Nova';
+let energia = 40;
 
-despegar();
-document.getElementById('replay').addEventListener('click', despegar);`
+energia = 95;
+
+// Conexión con la tarjeta en pantalla
+document.querySelector('.piloto').textContent = piloto;
+document.querySelector('.energia').textContent = energia + '%';
+document.querySelector('.barra').style.width = energia + '%';`
     }
   },
 
   {
     id: 82,
     stage: 9,
-    title: 'Llegar desde el futuro',
-    hook: '¿Y si en vez de empujar un objeto, le dices de dónde viene?',
+    title: 'Sumar puntos en vivo: puntos = puntos + 1 (++)',
+    hook: '¿Por qué en código se vale escribir algo tan raro como "puntos = puntos + 1"?',
     concept: [
-      '<code>gsap.from()</code> arranca en valores inventados y aterriza en el diseño normal del CSS.',
-      '<code>gsap.fromTo(el, inicio, fin)</code> te da control total: tú eliges el punto de partida y el de llegada.'
+      'En matemáticas <code>x = x + 1</code> es imposible, pero en programación el signo <code>=</code> significa <b>"guarda esto en la caja"</b>.',
+      'Primero JavaScript lee lo que ya había en <code>puntos</code>, le suma 1, y guarda el resultado nuevo. Para sumar exactamente 1 existe el atajo <code>puntos++</code>.'
     ],
-    analogy: 'Con <code>from</code> le dices al actor "entra desde la sombra y quédate en tu marca". Con <code>fromTo</code> le marcas tanto la salida como la meta.',
+    analogy: 'Es como un marcador manual de estadio: tomas el número actual, lo giras +1 y lo dejas puesto en el mismo lugar.',
     observe: [
-      'El título entra desde arriba gracias a <code>gsap.from()</code>.',
-      'La tarjeta VIP se queda quieta: todavía no tiene su entrada espectacular.'
+      'El marcador arcade empieza en <code>10</code> puntos y la barra llega solo a la mitad.',
+      'Queremos subir el marcador sumando sobre el valor que ya teníamos.'
     ],
-    mission: 'Usa <code>gsap.fromTo()</code> para animar <code>.tarjeta</code> desde <code>opacity: 0</code> y <code>scale: 0.5</code> hasta <code>opacity: 1</code> y <code>scale: 1</code>.',
+    mission: 'Súmale puntos a la variable usando <code>puntos = puntos + 5;</code> (o cualquier número) y luego suma 1 punto extra con el atajo <code>puntos++;</code>.',
     steps: [
-      'Dentro de <code>entrar()</code>, agrega una llamada <code>gsap.fromTo(\'.tarjeta\', { ... }, { ... })</code>.',
-      'En el primer objeto pon <code>opacity: 0, scale: 0.5, y: 40</code>.',
-      'En el segundo objeto pon <code>opacity: 1, scale: 1, y: 0, duration: 0.9, ease: \'back.out(1.5)\'</code>.'
+      'Debajo de <code>let puntos = 10;</code>, escribe <code>puntos = puntos + 5;</code>.',
+      'En la línea siguiente escribe <code>puntos++;</code> para subir 1 más.',
+      'Observa cómo el número y la barra avanzan juntos.'
     ],
     checks: [
-      { in: 'js', re: 'gsap\\.fromTo\\s*\\(', hint: 'Usa gsap.fromTo() para animar .tarjeta' },
-      { in: 'js', re: 'opacity\\s*:\\s*0', hint: 'Empieza con opacity: 0 en el primer objeto de fromTo' },
-      { in: 'js', re: 'scale\\s*:\\s*0?\\.\\d+', hint: 'Empieza con un scale menor que 1 (por ejemplo scale: 0.5)' }
+      { in: 'js', re: 'puntos\\s*=\\s*puntos\\s*\\+\\s*\\d+|puntos\\s*\\+=\\s*\\d+', hint: 'Suma puntos sobre el valor actual: puntos = puntos + 5;' },
+      { in: 'js', re: 'puntos\\s*\\+\\+|\\+\\+\\s*puntos', hint: 'Usa el atajo puntos++ para sumar 1 punto extra' }
     ],
     challenges: [
-      'Agrega rotation: -12 en el inicio y rotation: 0 en el final para una entrada con estilo.',
-      'Cambia el final de .tarjeta a scale: 1.06 para que termine un poco más grande.',
-      'Pulsa "Repetir entrada" varias veces seguidas y observa cómo fromTo nunca se queda a medias.'
+      'Escribe <code>puntos++;</code> tres veces seguidas y mira cómo sube el combo.',
+      'Prueba restar puntos con <code>puntos = puntos - 3;</code> o el atajo <code>puntos--;</code>.'
     ],
-    goldenRule: 'Usa from() para entradas rápidas y fromTo() cuando quieres cero sorpresas en ambos extremos.',
-    libs: ['gsap'],
-    html: `<div class="escena">
-  <h2 class="titulo">ACCESO CONCEDIDO</h2>
-  <div class="tarjeta">
-    <span class="chip">VIP · 09</span>
-    <div class="nombre">Pase Galáctico</div>
-    <p>Control total de inicio y destino.</p>
-  </div>
-  <button id="replay">↻ Repetir entrada</button>
+    goldenRule: 'El signo = no compara: toma el resultado de la derecha y lo guarda en la caja de la izquierda.',
+    libs: [],
+    html: `<div class="arcade">
+  <div class="titulo">ARCADE SCORE</div>
+  <div class="puntos">0</div>
+  <div class="meta">Meta: 20 pts</div>
+  <div class="pista"><div class="barra"></div></div>
 </div>`,
-    css: `.escena { display: grid; gap: 18px; place-items: center; text-align: center; }
+    css: `.arcade {
+  width: 310px;
+  padding: 26px;
+  border-radius: 22px;
+  text-align: center;
+  background: radial-gradient(circle at top, #221c3a, #131520);
+  border: 2px solid #a78bfa;
+  box-shadow: 0 0 36px rgba(167, 139, 250, 0.25);
+}
 .titulo {
-  margin: 0; font-size: 14px; letter-spacing: .28em; color: #86efac;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: #facc15;
+  font-weight: 800;
 }
-.tarjeta {
-  width: 300px; padding: 24px; border-radius: 22px; text-align: left;
-  background: linear-gradient(145deg, #1b2238, #14192b);
-  border: 1px solid #334168; box-shadow: 0 20px 50px rgba(0,0,0,.45);
+.puntos {
+  font-size: 68px;
+  font-weight: 900;
+  line-height: 1.1;
+  margin: 10px 0;
+  color: #38bdf8;
+  text-shadow: 0 0 24px rgba(56, 189, 248, 0.5);
 }
-.chip {
-  display: inline-block; padding: 4px 10px; border-radius: 999px;
-  font-size: 11px; font-weight: 700; background: #22d3ee22; color: #22d3ee;
+.meta {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 12px;
 }
-.nombre { font-size: 22px; font-weight: 800; margin: 12px 0 6px; }
-.tarjeta p { margin: 0; font-size: 13px; color: #94a3b8; }
-button {
-  padding: 9px 20px; border: 0; border-radius: 999px; cursor: pointer;
-  font-weight: 700; background: #22d3ee; color: #09131c;
+.pista {
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.barra {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #a78bfa, #38bdf8, #34d399);
 }`,
-    js: `function entrar() {
-  gsap.from('.titulo', { y: -24, opacity: 0, duration: 0.6, ease: 'power2.out' });
-  // Anima .tarjeta aquí desde un inicio exacto hasta su destino
-}
+    js: `let puntos = 10;
 
-entrar();
-document.getElementById('replay').addEventListener('click', entrar);`,
+// Suma más puntos usando la misma variable y luego usa el atajo de +1:
+
+
+// Conexión con el marcador en pantalla
+document.querySelector('.puntos').textContent = puntos;
+document.querySelector('.barra').style.width = Math.min(puntos * 5, 100) + '%';`,
     solution: {
-      js: `function entrar() {
-  gsap.from('.titulo', { y: -24, opacity: 0, duration: 0.6, ease: 'power2.out' });
-  gsap.fromTo('.tarjeta',
-    { opacity: 0, scale: 0.5, y: 40 },
-    { opacity: 1, scale: 1, y: 0, duration: 0.9, ease: 'back.out(1.5)' }
-  );
-}
+      js: `let puntos = 10;
 
-entrar();
-document.getElementById('replay').addEventListener('click', entrar);`
+puntos = puntos + 5;
+puntos++;
+
+// Conexión con el marcador en pantalla
+document.querySelector('.puntos').textContent = puntos;
+document.querySelector('.barra').style.width = Math.min(puntos * 5, 100) + '%';`
     }
   },
 
   {
     id: 83,
     stage: 9,
-    title: 'Muelle, goma y rebote',
-    hook: 'Tres fichas recorren la misma distancia... ¿por qué solo una parece viva?',
+    title: 'Textos con variables dentro: template strings',
+    hook: '¿Cansado de pegar textos y variables con decenas de signos + y espacios perdidos?',
     concept: [
-      'Un <b>ease</b> es la personalidad de la velocidad: cómo acelera y cómo frena un objeto.',
-      'GSAP incluye curvas con física increíble de serie: <code>back.out</code> (se pasa un poco y vuelve), <code>elastic.out</code> (banda elástica) y <code>bounce.out</code> (pelota que rebota).'
+      'Si usas comillas invertidas <code>` `</code> (<b>backticks</b>) en lugar de comillas normales, puedes meter cualquier variable directo dentro del texto con <code>\${nombre}</code>.',
+      'A esto se le llama <b>template string</b> (plantilla de texto): lees la frase tal cual aparecerá en pantalla.'
     ],
-    analogy: 'Imagina cerrar tres puertas: una con tope suave, una con resorte de goma y una que rebota contra el marco.',
+    analogy: 'Es como un diploma impreso con espacios en blanco: solo rellenas el hueco con el nombre y listo.',
     observe: [
-      'La ficha verde (<code>back.out</code>) se pasa de la meta y regresa con actitud.',
-      'Las otras dos van planas y aburridas con <code>none</code>.'
+      'La pantalla de la nave dice un genérico <code>"Hola viajero"</code>.',
+      'Arriba ya tienes listas las variables <code>rango</code>, <code>nombre</code> y <code>misiones</code>, pero nadie las está usando.'
     ],
-    mission: 'Cambia el <code>ease</code> de <code>.f2</code> a <code>elastic.out(1, 0.4)</code> y el de <code>.f3</code> a <code>bounce.out</code>.',
+    mission: 'Cambia el valor de <code>saludo</code> por un template string con backticks (<code>` `</code>) que incluya <code>\${nombre}</code> junto con <code>\${rango}</code> o <code>\${misiones}</code>.',
     steps: [
-      'En el segundo <code>gsap.to(\'.f2\', ...)</code>, reemplaza <code>\'none\'</code> por <code>\'elastic.out(1, 0.4)\'</code>.',
-      'En el tercer <code>gsap.to(\'.f3\', ...)</code>, reemplaza <code>\'none\'</code> por <code>\'bounce.out\'</code>.',
-      'Pulsa "Correr otra vez" para comparar las tres personalidades.'
+      'Borra <code>\'Hola viajero\'</code> y pon dos comillas invertidas: <code>``</code>.',
+      'Escribe dentro una frase personalizada, por ejemplo: <code>\`Bienvenida \${rango} \${nombre}, llevas \${misiones} misiones\`</code>.',
+      'Mira cómo la consola espacial muestra tus datos combinados.'
     ],
     checks: [
-      { in: 'js', re: 'elastic\\.', hint: 'Usa un ease elastic (como elastic.out(1, 0.4)) en .f2' },
-      { in: 'js', re: 'bounce\\.', hint: 'Usa un ease bounce (como bounce.out) en .f3' }
+      { in: 'js', re: '\\`[^`]*\\$\\{[^}]+\\}[^`]*\\`', hint: 'Usa comillas invertidas (` `) con al menos una variable dentro usando ${...}' },
+      { in: 'js', re: '\\$\\{\\s*nombre\\s*\\}', hint: 'Incluye ${nombre} dentro de tu template string' }
     ],
     challenges: [
-      'Prueba back.out(3) en .f1: el impulso extra se vuelve caricaturesco.',
-      'Cambia elastic.out(1, 0.4) a elastic.out(1.4, 0.25) para un resorte más loco.',
-      'Cambia .out por .inOut en cualquiera y mira cómo se siente al despegar.'
+      'Cambia el valor de <code>nombre</code> arriba y mira cómo la frase completa se actualiza sola.',
+      'Prueba hacer operaciones dentro de las llaves, como <code>\${misiones + 1}</code>.'
     ],
-    goldenRule: 'El mismo movimiento con distinto ease cambia por completo la emoción que siente el usuario.',
-    libs: ['gsap'],
-    html: `<div class="panel">
-  <div class="carril"><span>back</span><div class="ficha f1"></div></div>
-  <div class="carril"><span>elastic</span><div class="ficha f2"></div></div>
-  <div class="carril"><span>bounce</span><div class="ficha f3"></div></div>
-  <button id="go">▶ Correr otra vez</button>
+    goldenRule: 'Siempre que mezcles texto y variables, usa backticks (` `) y ${variable}.',
+    libs: [],
+    html: `<div class="consola">
+  <div class="barra-top"><span>●</span><span>●</span><span>●</span> TRANSMISIÓN ENTRANTE</div>
+  <div class="saludo">...</div>
 </div>`,
-    css: `.panel { width: 460px; display: grid; gap: 14px; }
-.carril {
-  position: relative; height: 56px; padding: 0 14px; border-radius: 14px;
-  background: #171c2d; border: 1px solid #29324d;
-  display: flex; align-items: center;
+    css: `.consola {
+  width: 390px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
 }
-.carril span {
-  position: absolute; right: 16px; font-size: 12px; font-weight: 700;
-  color: #64748b; text-transform: uppercase; letter-spacing: .12em;
+.barra-top {
+  padding: 10px 16px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
-.ficha { width: 38px; height: 38px; border-radius: 12px; }
-.f1 { background: #86efac; box-shadow: 0 0 18px #86efac66; }
-.f2 { background: #38bdf8; box-shadow: 0 0 18px #38bdf866; }
-.f3 { background: #f472b6; box-shadow: 0 0 18px #f472b666; }
-button {
-  justify-self: center; margin-top: 6px; padding: 10px 22px; border: 0;
-  border-radius: 999px; font-weight: 700; cursor: pointer;
-  background: #e8e8f0; color: #11131a;
+.barra-top span {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22d3ee;
+}
+.saludo {
+  padding: 26px 20px;
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: #f8fafc;
 }`,
-    js: `function correr() {
-  gsap.set('.ficha', { x: 0 });
-  gsap.to('.f1', { x: 320, duration: 1.4, ease: 'back.out(1.7)' });
-  gsap.to('.f2', { x: 320, duration: 1.4, ease: 'none' });
-  gsap.to('.f3', { x: 320, duration: 1.4, ease: 'none' });
-}
+    js: `const rango = 'Capitana';
+const nombre = 'Lyra';
+const misiones = 7;
 
-correr();
-document.getElementById('go').addEventListener('click', correr);`,
+// Cambia este texto fijo por una plantilla con backticks y variables dentro:
+const saludo = 'Hola viajero';
+
+document.querySelector('.saludo').textContent = saludo;`,
     solution: {
-      js: `function correr() {
-  gsap.set('.ficha', { x: 0 });
-  gsap.to('.f1', { x: 320, duration: 1.4, ease: 'back.out(1.7)' });
-  gsap.to('.f2', { x: 320, duration: 1.4, ease: 'elastic.out(1, 0.4)' });
-  gsap.to('.f3', { x: 320, duration: 1.4, ease: 'bounce.out' });
-}
+      js: `const rango = 'Capitana';
+const nombre = 'Lyra';
+const misiones = 7;
 
-correr();
-document.getElementById('go').addEventListener('click', correr);`
+const saludo = \`Bienvenida \${rango} \${nombre}, llevas \${misiones} misiones.\`;
+
+document.querySelector('.saludo').textContent = saludo;`
     }
   },
 
   {
     id: 84,
     stage: 9,
-    title: 'La ola del estadio',
-    hook: '¿Por qué 15 bloques saltando a la vez aburren, pero con 0.06s de retraso hipnotizan?',
+    title: 'Tomar decisiones: if / else',
+    hook: '¿Cómo sabe un semáforo o una alarma de reactor cuándo ponerse en rojo?',
     concept: [
-      '<code>stagger</code> escalona el arranque de varios elementos automáticamente sin escribir bucles ni delays a mano.',
-      'Puedes pasar un número simple (<code>stagger: 0.08</code>) o un objeto como <code>{ each: 0.06, from: "center" }</code> para que la ola nazca desde el medio.'
+      'Con <code>if (condición) { ... }</code> tu código hace una pregunta de Sí o No antes de actuar.',
+      'Si la respuesta es verdadera, ejecuta lo que está dentro de <code>if</code>. Si es falsa, salta al bloque <code>else { ... }</code>.'
     ],
-    analogy: 'Es la ola en un estadio de fútbol: cada persona se levanta una fracción de segundo después de la anterior.',
+    analogy: 'Es como salir de casa: <b>si</b> está lloviendo (<code>if</code>) llevas paraguas; <b>si no</b> (<code>else</code>) llevas lentes de sol.',
     observe: [
-      'Las 15 fichas saltan en bloque como un ladrillo rígido.',
-      'Al añadir <code>stagger</code>, el mismo código se convierte en una coreografía.'
+      'El reactor marca <code>85°C</code>, pero la etiqueta sigue diciendo "Normal" en verde.',
+      'Falta que el código decida qué mostrar cuando la temperatura supera los <code>70</code> grados.'
     ],
-    mission: 'Agrega la propiedad <code>stagger</code> dentro de <code>gsap.fromTo()</code> para que las fichas salten una tras otra.',
+    mission: 'Escribe un <code>if / else</code> que revise si <code>temperatura &gt; 70</code>: si se cumple, pon <code>estado = \'¡PELIGRO!\'</code> y <code>color = \'#f87171\'</code>; en el <code>else</code>, pon <code>estado = \'SEGURO\'</code> y <code>color = \'#34d399\'</code>.',
     steps: [
-      'Busca el objeto final de <code>gsap.fromTo(\'.cubo\', ...)</code>.',
-      'Añade <code>stagger: 0.07</code> (o <code>stagger: { each: 0.06, from: \'center\' }</code>).',
-      'Pulsa "Lanzar ola" para disfrutar el efecto dominó.'
+      'Escribe <code>if (temperatura &gt; 70) { ... }</code> y dentro cambia <code>estado</code> a <code>\'¡PELIGRO!\'</code> y <code>color</code> a <code>\'#f87171\'</code>.',
+      'Justo después agrega <code>else { ... }</code> con <code>estado = \'SEGURO\'</code> y <code>color = \'#34d399\'</code>.',
+      'Prueba cambiar <code>temperatura</code> de <code>85</code> a <code>40</code> para ver ambos caminos.'
     ],
     checks: [
-      { in: 'js', re: 'stagger\\s*:', hint: 'Agrega la propiedad stagger dentro de gsap.fromTo()' }
+      { in: 'js', re: '\\bif\\s*\\([^)]*>[^)]*\\)', hint: 'Escribe una condición con if (temperatura > 70) { ... }' },
+      { in: 'js', re: '\\belse\\s*\\{', hint: 'Agrega un bloque else { ... } para el caso contrario' }
     ],
     challenges: [
-      'Usa stagger: { each: 0.06, from: "center", grid: [3, 5] } para una explosión radial 2D.',
-      'Prueba from: "edges" para que la ola cierre desde las esquinas hacia el centro.',
-      'Agrega rotation: 180 para que cada ficha gire al levantarse.'
+      'Cambia <code>const temperatura = 85</code> a <code>45</code> para comprobar que entra en el <code>else</code>.',
+      'Agrega un <code>else if (temperatura &gt; 50)</code> en medio para tener un estado amarillo <code>"PRECAUCIÓN"</code>.'
     ],
-    goldenRule: 'Nunca hagas entrar diez elementos al mismo milisegundo: stagger convierte ruido en ritmo.',
-    libs: ['gsap'],
-    html: `<div class="wrap">
-  <div class="grid">
-    <div class="cubo"></div><div class="cubo"></div><div class="cubo"></div><div class="cubo"></div><div class="cubo"></div>
-    <div class="cubo"></div><div class="cubo"></div><div class="cubo"></div><div class="cubo"></div><div class="cubo"></div>
-    <div class="cubo"></div><div class="cubo"></div><div class="cubo"></div><div class="cubo"></div><div class="cubo"></div>
-  </div>
-  <button id="ola">🌊 Lanzar ola</button>
+    goldenRule: 'if evalúa una pregunta: si da verdadero entra al primer bloque; si da falso entra al else.',
+    libs: [],
+    html: `<div class="reactor">
+  <div class="etiqueta">NÚCLEO TÉRMICO</div>
+  <div class="temp">0°C</div>
+  <div class="estado">---</div>
 </div>`,
-    css: `.wrap { display: grid; gap: 24px; place-items: center; }
-.grid { display: grid; grid-template-columns: repeat(5, 52px); gap: 12px; }
-.cubo {
-  width: 52px; height: 52px; border-radius: 14px;
-  background: linear-gradient(135deg, #86efac, #38bdf8);
-  box-shadow: 0 8px 20px rgba(56,189,248,.28);
+    css: `.reactor {
+  width: 280px;
+  padding: 28px;
+  border-radius: 24px;
+  text-align: center;
+  background: #161925;
+  border: 3px solid #34d399;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.3s ease;
 }
-button {
-  padding: 10px 22px; border: 0; border-radius: 999px; cursor: pointer;
-  font-weight: 700; background: #86efac; color: #09131c;
+.etiqueta {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #94a3b8;
+  font-weight: 700;
+}
+.temp {
+  font-size: 56px;
+  font-weight: 900;
+  margin: 10px 0 6px;
+  color: #f8fafc;
+}
+.estado {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
 }`,
-    js: `function lanzar() {
-  gsap.fromTo('.cubo',
-    { scale: 0.2, opacity: 0, y: 24 },
-    { scale: 1, opacity: 1, y: 0, duration: 0.6, ease: 'back.out(1.8)' }
-  );
-}
+    js: `const temperatura = 85;
+let estado = 'Normal';
+let color = '#34d399';
 
-lanzar();
-document.getElementById('ola').addEventListener('click', lanzar);`,
+// Escribe aquí tu decisión según el valor de temperatura:
+
+
+// Conexión con la pantalla del reactor
+document.querySelector('.temp').textContent = temperatura + '°C';
+document.querySelector('.estado').textContent = estado;
+document.querySelector('.estado').style.color = color;
+document.querySelector('.reactor').style.borderColor = color;`,
     solution: {
-      js: `function lanzar() {
-  gsap.fromTo('.cubo',
-    { scale: 0.2, opacity: 0, y: 24 },
-    {
-      scale: 1,
-      opacity: 1,
-      y: 0,
-      duration: 0.6,
-      ease: 'back.out(1.8)',
-      stagger: { each: 0.06, from: 'center', grid: [3, 5] }
-    }
-  );
+      js: `const temperatura = 85;
+let estado = 'Normal';
+let color = '#34d399';
+
+if (temperatura > 70) {
+  estado = '¡PELIGRO!';
+  color = '#f87171';
+} else {
+  estado = 'SEGURO';
+  color = '#34d399';
 }
 
-lanzar();
-document.getElementById('ola').addEventListener('click', lanzar);`
+// Conexión con la pantalla del reactor
+document.querySelector('.temp').textContent = temperatura + '°C';
+document.querySelector('.estado').textContent = estado;
+document.querySelector('.estado').style.color = color;
+document.querySelector('.reactor').style.borderColor = color;`
     }
   },
 
   {
     id: 85,
     stage: 9,
-    title: 'El pulso infinito',
-    hook: 'Un núcleo de energía que late una sola vez parece apagado. ¿Lo haces respirar para siempre?',
+    title: 'Tu primer poder reutilizable: function',
+    hook: '¿Para qué escribir el mismo código 5 veces si puedes empaquetarlo en una sola palabra?',
     concept: [
-      '<code>repeat: -1</code> repite la animación sin parar (si pones <code>repeat: 2</code>, se repite 2 veces extra).',
-      '<code>yoyo: true</code> hace que en cada vuelta regrese suavemente hacia atrás, en lugar de saltar de golpe al inicio.'
+      'Una <b>función</b> es un bloque de código con nombre que guardas para usarlo todas las veces que quieras.',
+      'Primero la <b>creas</b> con <code>function nombre() { ... }</code> y luego la <b>llamas</b> escribiendo <code>nombre()</code>.'
     ],
-    analogy: 'Sin <code>yoyo</code> es un disco rayado que vuelve a empezar de golpe; con <code>yoyo</code> es un péndulo que va y viene.',
+    analogy: 'Es como grabar un macro o un hechizo: lo escribes una vez en tu libro y luego solo dices su nombre para lanzarlo.',
     observe: [
-      'El núcleo brilla y crece una vez... y luego se congela para siempre.',
-      'Los anillos esperan a que el latido sea continuo.'
+      'En el cielo nocturno solo hay una estrella inicial.',
+      'Si creas una función que agregue una estrella cada vez que la llamas, podrás llenar el cielo en 3 líneas.'
     ],
-    mission: 'Agrega <code>repeat: -1</code> y <code>yoyo: true</code> en el <code>gsap.to()</code> del núcleo para que lata sin parar.',
+    mission: 'Crea una función llamada <code>agregarEstrella()</code> que sume <code>\'⭐ \'</code> a <code>estrellas</code>, y luego llámala al menos dos veces debajo.',
     steps: [
-      'Abre la pestaña JS y busca <code>gsap.to(\'.nucleo\', ...)</code>.',
-      'Añade <code>repeat: -1</code> para hacerlo infinito.',
-      'Añade <code>yoyo: true</code> para que crezca y se encoja con suavidad.'
+      'Declara <code>function agregarEstrella() { estrellas = estrellas + \'⭐ \'; }</code>.',
+      'Fuera y debajo de la función, escribe <code>agregarEstrella();</code> dos o tres veces.',
+      'Mira cómo se multiplica la lluvia de estrellas en pantalla.'
     ],
     checks: [
-      { in: 'js', re: 'repeat\\s*:\\s*-1', hint: 'Agrega repeat: -1 para repetir infinitamente' },
-      { in: 'js', re: 'yoyo\\s*:\\s*true', hint: 'Agrega yoyo: true para ir y volver sin saltos' }
+      { in: 'js', re: 'function\\s+agregarEstrella\\s*\\(\\s*\\)', hint: 'Declara la función escribiendo function agregarEstrella() { ... }' },
+      { in: 'js', re: '\\n\\s*agregarEstrella\\s*\\(\\s*\\)', hint: 'Llama a tu función en una nueva línea con agregarEstrella()' }
     ],
     challenges: [
-      'Agrega repeatDelay: 0.25 para dar una micro-pausa entre latidos.',
-      'Cambia ease a "sine.inOut" para una respiración más meditativa.',
-      'Anima también .aro con scale: 1.5, opacity: 0 y repeat: -1 (sin yoyo) para ondas de radar.'
+      'Llama a <code>agregarEstrella()</code> 5 veces seguidas para llenar la constelación.',
+      'Cambia el emoji por <code>\'⚡ \'</code> o mezcla dos líneas dentro de tu función.'
     ],
-    goldenRule: 'repeat: -1 da vida eterna; yoyo: true elimina el salto brusco al reiniciar.',
-    libs: ['gsap'],
-    html: `<div class="reactor">
-  <div class="aro"></div>
-  <div class="nucleo">⚡</div>
+    goldenRule: 'Crear una función no la ejecuta: tienes que llamarla por su nombre con () para que actúe.',
+    libs: [],
+    html: `<div class="panel">
+  <div class="titulo">CONSTELACIÓN</div>
+  <div class="cielo"></div>
 </div>`,
-    css: `.reactor { position: relative; width: 200px; height: 200px; display: grid; place-items: center; }
-.aro {
-  position: absolute; inset: 22px; border-radius: 50%;
-  border: 2px solid #86efac66;
+    css: `.panel {
+  width: 360px;
+  padding: 26px;
+  border-radius: 22px;
+  text-align: center;
+  background: radial-gradient(circle at top, #1e293b, #0f172a);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
 }
-.nucleo {
-  width: 96px; height: 96px; border-radius: 50%;
-  display: grid; place-items: center; font-size: 38px;
-  background: radial-gradient(circle at 35% 35%, #bbf7d0, #22c55e 65%, #14532d);
-  box-shadow: 0 0 28px rgba(134,239,172,.55);
+.titulo {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: #facc15;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+.cielo {
+  min-height: 64px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.3);
+  font-size: 30px;
+  letter-spacing: 4px;
+  display: grid;
+  place-items: center;
 }`,
-    js: `gsap.to('.nucleo', {
-  scale: 1.24,
-  boxShadow: '0 0 58px rgba(134,239,172,.95)',
-  duration: 0.75,
-  ease: 'power1.inOut'
-});`,
+    js: `let estrellas = '⭐ ';
+
+// 1. Crea aquí la función agregarEstrella para sumar una estrella a la variable:
+
+
+// 2. Invoca tu función varias veces aquí abajo:
+
+
+document.querySelector('.cielo').textContent = estrellas;`,
     solution: {
-      js: `gsap.to('.nucleo', {
-  scale: 1.24,
-  boxShadow: '0 0 58px rgba(134,239,172,.95)',
-  duration: 0.75,
-  ease: 'power1.inOut',
-  repeat: -1,
-  yoyo: true
-});`
+      js: `let estrellas = '⭐ ';
+
+function agregarEstrella() {
+  estrellas = estrellas + '⭐ ';
+}
+
+agregarEstrella();
+agregarEstrella();
+agregarEstrella();
+
+document.querySelector('.cielo').textContent = estrellas;`
     }
   },
 
   {
     id: 86,
     stage: 9,
-    title: 'La escena en cadena',
-    hook: '¿Por qué calcular delays a mano cuando puedes dirigir una película entera en orden?',
+    title: 'Recetas con ingredientes: parámetros y return',
+    hook: '¿Cómo hace una misma función para calcular un golpe suave y un golpe crítico distinto?',
     concept: [
-      '<code>gsap.timeline()</code> es un carril de tiempo donde encadenas animaciones una detrás de otra.',
-      'Cuando termina la primera, arranca la segunda automáticamente. Si cambias la duración de una, todo lo demás se ajusta solo.'
+      'Los <b>parámetros</b> son los ingredientes que recibe una función entre paréntesis: <code>function calcularDano(fuerza, multiplicador)</code>.',
+      'La palabra <code>return</code> devuelve el resultado final hacia afuera para que puedas guardarlo en una variable.'
     ],
-    analogy: 'Es una ficha de dominó tras otra: solo empujas la primera y GSAP se encarga de la secuencia exacta.',
+    analogy: 'Una licuadora es una función: los parámetros son la fruta que metes arriba, y <code>return</code> es el jugo que sale en el vaso.',
     observe: [
-      'Ahora mismo el badge, el título y el botón salen todos atropellados al mismo tiempo.',
-      'Pulsa "Repetir" y nota el desorden visual.'
+      'Las dos tarjetas de ataque muestran <code>10</code> de daño fijo.',
+      'Queremos una función reutilizable que multiplique cualquier fuerza por cualquier multiplicador.'
     ],
-    mission: 'Crea una <code>gsap.timeline()</code> y encadena las entradas de <code>.paso1</code>, <code>.paso2</code> y <code>.paso3</code> una tras otra.',
+    mission: 'Crea <code>function calcularDano(fuerza, multiplicador)</code> que devuelva <code>return fuerza * multiplicador;</code> y úsala para calcular <code>golpeBasico</code> y <code>golpeCritico</code>.',
     steps: [
-      'Crea <code>const tl = gsap.timeline();</code> dentro de <code>reproducir()</code>.',
-      'Encadena <code>tl.from(\'.paso1\', ...).from(\'.paso2\', ...).from(\'.paso3\', ...)</code>.',
-      'Asegúrate de quitar los <code>gsap.from</code> sueltos para que no choquen.'
+      'Escribe <code>function calcularDano(fuerza, multiplicador) { return fuerza * multiplicador; }</code>.',
+      'Cambia <code>const golpeBasico = 10;</code> por <code>const golpeBasico = calcularDano(15, 2);</code>.',
+      'Cambia <code>const golpeCritico = 10;</code> por <code>const golpeCritico = calcularDano(15, 5);</code>.'
     ],
     checks: [
-      { in: 'js', re: 'gsap\\.timeline\\s*\\(', hint: 'Crea una línea de tiempo con gsap.timeline()' },
-      { in: 'js', re: '\\.(to|from|fromTo)\\s*\\([\\s\\S]*\\.(to|from|fromTo)\\s*\\(', hint: 'Encadena al menos dos animaciones en tu timeline' }
+      { in: 'js', re: 'function\\s+calcularDano\\s*\\([^)]+,[^)]+\\)', hint: 'Crea function calcularDano(fuerza, multiplicador) con dos parámetros' },
+      { in: 'js', re: '\\breturn\\b', hint: 'Usa return dentro de la función para devolver el resultado' },
+      { in: 'js', re: '=\\s*calcularDano\\s*\\(', hint: 'Guarda el resultado de llamar a calcularDano(...) en tus variables' }
     ],
     challenges: [
-      'Pasa { defaults: { duration: 0.5, ease: "power3.out" } } a gsap.timeline() para no repetir duration ni ease.',
-      'Agrega un cuarto paso que haga vibrar el botón al final con scale: 1.08.',
-      'Prueba tl.timeScale(1.8) para acelerar toda la escena sin tocar ninguna duración.'
+      'Cambia los números que pasas a <code>calcularDano(25, 4)</code> y mira cómo cambia la tarjeta al instante.',
+      'Suma <code>+ 10</code> dentro del <code>return</code> para dar un bono fijo a todos los ataques.'
     ],
-    goldenRule: 'Si más de dos cosas ocurren en secuencia, usa gsap.timeline(): nunca más hagas cuentas con delay.',
-    libs: ['gsap'],
-    html: `<div class="escena">
-  <div class="paso1">NIVEL DESBLOQUEADO</div>
-  <h1 class="paso2">Director de Orquesta</h1>
-  <button class="paso3" id="replay">↻ Repetir escena</button>
+    goldenRule: 'Los parámetros entran por los paréntesis (); el resultado sale por return.',
+    libs: [],
+    html: `<div class="tablero">
+  <div class="carta">
+    <div class="tipo">⚔️ GOLPE BÁSICO</div>
+    <div class="valor basico">0</div>
+  </div>
+  <div class="carta crit">
+    <div class="tipo">💥 GOLPE CRÍTICO</div>
+    <div class="valor critico">0</div>
+  </div>
 </div>`,
-    css: `.escena { display: grid; gap: 16px; place-items: center; text-align: center; }
-.paso1 {
-  padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800;
-  letter-spacing: .16em; background: #86efac22; color: #86efac; border: 1px solid #86efac55;
+    css: `.tablero {
+  display: flex;
+  gap: 18px;
 }
-.paso2 { margin: 0; font-size: 36px; line-height: 1.1; }
-.paso3 {
-  padding: 11px 24px; border: 0; border-radius: 12px; cursor: pointer;
-  font-weight: 700; font-size: 15px;
-  background: linear-gradient(135deg, #86efac, #22d3ee); color: #09131c;
+.carta {
+  width: 170px;
+  padding: 22px 16px;
+  border-radius: 20px;
+  text-align: center;
+  background: #161b2a;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+}
+.carta.crit {
+  border-color: #f43f5e;
+  box-shadow: 0 16px 32px rgba(244, 63, 94, 0.22);
+}
+.tipo {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #cbd5e1;
+  margin-bottom: 10px;
+}
+.valor {
+  font-size: 52px;
+  font-weight: 900;
+  color: #38bdf8;
+}
+.carta.crit .valor {
+  color: #fb7185;
 }`,
-    js: `function reproducir() {
-  gsap.set(['.paso1', '.paso2', '.paso3'], { clearProps: 'all' });
-  // Ahora salen todos a la vez. Encadénalos con una línea de tiempo
-  gsap.from('.paso1', { y: -20, opacity: 0, duration: 0.5 });
-  gsap.from('.paso2', { scale: 0.7, opacity: 0, duration: 0.6, ease: 'back.out(1.6)' });
-  gsap.from('.paso3', { y: 24, opacity: 0, duration: 0.5 });
-}
+    js: `// Crea aquí tu función con dos ingredientes (fuerza, multiplicador) y devuelve la multiplicación:
 
-reproducir();
-document.getElementById('replay').addEventListener('click', reproducir);`,
+
+// Usa tu función en estas dos líneas:
+const golpeBasico = 10;
+const golpeCritico = 10;
+
+document.querySelector('.basico').textContent = golpeBasico;
+document.querySelector('.critico').textContent = golpeCritico;`,
     solution: {
-      js: `function reproducir() {
-  gsap.set(['.paso1', '.paso2', '.paso3'], { clearProps: 'all' });
-  const tl = gsap.timeline();
-  tl.from('.paso1', { y: -20, opacity: 0, duration: 0.45 })
-    .from('.paso2', { scale: 0.7, opacity: 0, duration: 0.55, ease: 'back.out(1.6)' })
-    .from('.paso3', { y: 24, opacity: 0, duration: 0.45 });
+      js: `function calcularDano(fuerza, multiplicador) {
+  return fuerza * multiplicador;
 }
 
-reproducir();
-document.getElementById('replay').addEventListener('click', reproducir);`
+const golpeBasico = calcularDano(15, 2);
+const golpeCritico = calcularDano(15, 5);
+
+document.querySelector('.basico').textContent = golpeBasico;
+document.querySelector('.critico').textContent = golpeCritico;`
     }
   },
 
   {
     id: 87,
     stage: 9,
-    title: 'El truco del solape',
-    hook: 'Esperar a que cada pieza se detenga por completo hace que tu UI se sienta lenta. ¿Cómo se arregla?',
+    title: 'Listas de cosas: Array ([ ... ])',
+    hook: '¿Tienes 50 objetos en tu mochila? No crees 50 variables distintas.',
     concept: [
-      'El tercer argumento de <code>tl.to()</code> o <code>tl.from()</code> es la <b>posición en el tiempo</b>.',
-      '<code>"-=0.35"</code> arranca 0.35s ANTES de que acabe el paso anterior. <code>"<"</code> arranca a la vez que el paso anterior. Y <code>tl.addLabel("nombre")</code> crea un marcador para saltar o sincronizar.'
+      'Un <b>Array</b> (lista) guarda muchos datos ordenados dentro de una sola variable usando corchetes <code>[ ]</code> y comas.',
+      'Cuidado: JavaScript empieza a contar desde <b>0</b>! Así que el primer elemento es <code>mochila[0]</code> y el total de elementos se lee con <code>mochila.length</code>.'
     ],
-    analogy: 'Es como un buen diálogo de cine: un personaje empieza a hablar justo antes de que el otro termine la última sílaba.',
+    analogy: 'Un array es un pastillero semanal con casillas numeradas: la primera casilla es la número 0, la segunda la 1, y así.',
     observe: [
-      'Mira la entrada del anillo, el ícono y el texto: cada uno espera demasiado al anterior.',
-      'Con solapes pequeños, la misma escena se vuelve eléctrica.'
+      'La barra de inventario muestra 3 ranuras usando variables sueltas (<code>item1</code>, <code>item2</code>, <code>item3</code>).',
+      'El contador de abajo aún no usa el tamaño real de una lista.'
     ],
-    mission: 'Agrega un marcador con <code>tl.addLabel()</code> y usa un solape como <code>\'-=0.35\'</code> o <code>\'<\'</code> para que los pasos se encabalguen.',
+    mission: 'Crea un array llamado <code>mochila</code> con al menos 3 objetos entre corchetes <code>[...]</code>, muestra <code>mochila[0]</code> y <code>mochila[1]</code> en las ranuras, y usa <code>mochila.length</code> en <code>.total</code>.',
     steps: [
-      'Agrega <code>.addLabel(\'climax\')</code> antes del paso del ícono o del texto.',
-      'Pasa <code>\'-=0.35\'</code> (o <code>\'<\'</code>) como tercer argumento en al menos un <code>.from()</code>.',
-      'Pulsa "Ver ritmo" y compara lo ágil que se siente ahora.'
+      'Reemplaza las 3 variables sueltas por: <code>const mochila = [\'🗡️ Espada\', \'🛡️ Escudo\', \'🧪 Poción\'];</code>.',
+      'Asigna <code>mochila[0]</code> a <code>.slot-0</code> y <code>mochila[1]</code> a <code>.slot-1</code> (y <code>mochila[2]</code> a <code>.slot-2</code>).',
+      'En <code>.total</code>, muestra <code>mochila.length + \' objetos en mochila\'</code>.'
     ],
     checks: [
-      { in: 'js', re: 'addLabel\\s*\\(', hint: 'Agrega una etiqueta con .addLabel("climax") en tu timeline' },
-      { in: 'js', re: '[\'"]\\s*(<|-=\\d*\\.?\\d+)\\s*[\'"]', hint: 'Usa "<" o "-=0.35" como parámetro de posición en un paso de la timeline' }
+      { in: 'js', re: '\\bmochila\\s*=\\s*\\[[^\\]]+,[^\\]]+\\]', hint: 'Crea el array mochila = ["...", "...", "..."] con corchetes' },
+      { in: 'js', re: 'mochila\\s*\\[\\s*0\\s*\\]', hint: 'Lee el primer elemento de la lista usando mochila[0]' },
+      { in: 'js', re: 'mochila\\.length', hint: 'Usa mochila.length para contar cuántos elementos hay en el array' }
     ],
     challenges: [
-      'Pon "<" en el texto para que entre exactamente al mismo tiempo que el ícono.',
-      'Usa "climax+=0.15" en el subtítulo para referenciar tu etiqueta por nombre.',
-      'Compara "-=0.1" vs "-=0.5" y encuentra el punto exacto donde se siente más profesional.'
+      'Agrega un cuarto objeto a <code>mochila</code> (como <code>\'💎 Gema\'</code>) y mira cómo <code>mochila.length</code> sube solo a 4.',
+      'Usa <code>mochila.push(\'🗝️ Llave\')</code> debajo del array para meter un objeto extra en vivo.'
     ],
-    goldenRule: 'El secreto de las animaciones fluidas es el solape: empieza el siguiente paso antes de que muera el anterior.',
-    libs: ['gsap'],
-    html: `<div class="stage">
-  <div class="emblema">
-    <div class="aro"></div>
-    <div class="icono">⚡</div>
+    goldenRule: 'Un array agrupa listas entre [ ]; el primer lugar siempre es [0] y el tamaño es .length.',
+    libs: [],
+    html: `<div class="inventario">
+  <div class="titulo">MOCHILA DEL HÉROE</div>
+  <div class="slots">
+    <div class="slot slot-0">---</div>
+    <div class="slot slot-1">---</div>
+    <div class="slot slot-2">---</div>
   </div>
-  <h2 class="titulo">MODO TURBO</h2>
-  <p class="sub">Sincronizado al milisegundo</p>
-  <button id="replay">↻ Ver ritmo</button>
+  <div class="total">0 objetos</div>
 </div>`,
-    css: `.stage { display: grid; gap: 12px; place-items: center; text-align: center; }
-.emblema { position: relative; width: 110px; height: 110px; display: grid; place-items: center; }
-.aro {
-  position: absolute; inset: 0; border-radius: 50%;
-  border: 4px solid #86efac; box-shadow: 0 0 24px #86efac55;
+    css: `.inventario {
+  width: 400px;
+  padding: 22px;
+  border-radius: 20px;
+  background: #151926;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  text-align: center;
 }
-.icono { font-size: 44px; }
-.titulo { margin: 4px 0 0; font-size: 28px; letter-spacing: .12em; }
-.sub { margin: 0 0 8px; color: #94a3b8; font-size: 14px; }
-button {
-  padding: 9px 20px; border: 0; border-radius: 999px; cursor: pointer;
-  font-weight: 700; background: #86efac; color: #09131c;
+.titulo {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: #facc15;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+.slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.slot {
+  padding: 14px 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 14px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+.total {
+  font-size: 13px;
+  color: #38bdf8;
+  font-weight: 700;
 }`,
-    js: `function animar() {
-  gsap.set(['.aro', '.icono', '.titulo', '.sub'], { clearProps: 'all' });
-  const tl = gsap.timeline({ defaults: { duration: 0.6, ease: 'power3.out' } });
-  tl.from('.aro', { scale: 0, rotation: -90, opacity: 0 })
-    .from('.icono', { scale: 0, ease: 'back.out(2)' })
-    .from('.titulo', { y: 24, opacity: 0 })
-    .from('.sub', { y: 16, opacity: 0 });
-}
+    js: `// Reemplaza estas variables sueltas por un único array llamado mochila:
+const item1 = '🗡️ Espada';
+const item2 = '🛡️ Escudo';
+const item3 = '🧪 Poción';
 
-animar();
-document.getElementById('replay').addEventListener('click', animar);`,
+document.querySelector('.slot-0').textContent = item1;
+document.querySelector('.slot-1').textContent = item2;
+document.querySelector('.slot-2').textContent = item3;
+document.querySelector('.total').textContent = '3 objetos (variables sueltas)';`,
     solution: {
-      js: `function animar() {
-  gsap.set(['.aro', '.icono', '.titulo', '.sub'], { clearProps: 'all' });
-  const tl = gsap.timeline({ defaults: { duration: 0.6, ease: 'power3.out' } });
-  tl.from('.aro', { scale: 0, rotation: -90, opacity: 0 })
-    .addLabel('climax')
-    .from('.icono', { scale: 0, ease: 'back.out(2)' }, '-=0.35')
-    .from('.titulo', { y: 24, opacity: 0 }, '-=0.35')
-    .from('.sub', { y: 16, opacity: 0 }, '<');
-}
+      js: `const mochila = ['🗡️ Espada', '🛡️ Escudo', '🧪 Poción'];
 
-animar();
-document.getElementById('replay').addEventListener('click', animar);`
+document.querySelector('.slot-0').textContent = mochila[0];
+document.querySelector('.slot-1').textContent = mochila[1];
+document.querySelector('.slot-2').textContent = mochila[2];
+document.querySelector('.total').textContent = mochila.length + ' objetos en mochila';`
     }
   },
 
   {
     id: 88,
     stage: 9,
-    title: 'Tu propio control remoto',
-    hook: 'Una timeline no es un GIF tonto: puedes pausarla, rebobinarla o lanzarla cuando quieras.',
+    title: 'Recorrer toda la lista: forEach',
+    hook: '¿Y si tu lista tiene 200 poderes? No vas a escribir [0], [1], [2]... a mano.',
     concept: [
-      'Guardar tu timeline en una variable (<code>const tl = gsap.timeline()</code>) te da mandos reales: <code>tl.play()</code>, <code>tl.pause()</code>, <code>tl.reverse()</code> y <code>tl.restart()</code>.',
-      'Rebobinar con <code>reverse()</code> reproduce toda la película hacia atrás sin escribir una sola línea extra.'
+      'El método <code>.forEach()</code> recorre un array de principio a fin y ejecuta tu código una vez por cada elemento.',
+      'Tú le das un nombre temporal al elemento actual (por ejemplo <code>poder</code>) y JavaScript se encarga de pasar por todos sin saltarse ninguno.'
     ],
-    analogy: 'Es el control remoto de un reproductor de video, pero para cualquier elemento de tu página.',
+    analogy: 'Es como pasar lista en el salón de clases: el profesor llama a cada alumno uno por uno hasta terminar la fila.',
     observe: [
-      'La puerta blindada se abre sola al cargar y el botón "Abrir" ya funciona.',
-      'Prueba "Pausar" y "Cerrar (reversa)": todavía no hacen nada.'
+      'El array <code>poderes</code> tiene 4 elementos, pero en pantalla solo aparece <code>🔥 Fuego</code>.',
+      'Eso pasa porque abajo solo llamamos a <code>agregarChip(poderes[0])</code> a mano.'
     ],
-    mission: 'Conecta el botón <code>#btnPause</code> a <code>tl.pause()</code> y el botón <code>#btnRev</code> a <code>tl.reverse()</code>.',
+    mission: 'Reemplaza la línea <code>agregarChip(poderes[0]);</code> usando <code>poderes.forEach((poder) => { agregarChip(poder); });</code> para dibujar los 4 poderes automáticamente.',
     steps: [
-      'En el click de <code>#btnPause</code>, llama a <code>tl.pause()</code>.',
-      'En el click de <code>#btnRev</code>, llama a <code>tl.reverse()</code>.',
-      'Prueba abrir, pausar a mitad de camino y cerrar en reversa.'
+      'Borra la línea <code>agregarChip(poderes[0]);</code>.',
+      'Escribe <code>poderes.forEach((poder) => { agregarChip(poder); });</code>.',
+      'Comprueba que aparecen los 4 chips de colores en la lista.'
     ],
     checks: [
-      { in: 'js', re: '\\.pause\\s*\\(\\s*\\)', hint: 'Llama a tl.pause() al hacer click en el botón de pausa' },
-      { in: 'js', re: '\\.reverse\\s*\\(\\s*\\)', hint: 'Llama a tl.reverse() al hacer click en el botón de reversa' }
+      { in: 'js', re: 'poderes\\.forEach\\s*\\(', hint: 'Recorre el array llamando a poderes.forEach((poder) => { ... })' },
+      { in: 'js', re: 'agregarChip\\s*\\(\\s*[a-zA-Z_][a-zA-Z0-9_]*\\s*\\)', hint: 'Dentro del recorrido, llama a agregarChip(poder)' }
     ],
     challenges: [
-      'Agrega tl.timeScale(2) dentro de #btnRev para que cierre el doble de rápido que abre.',
-      'Cambia #btnPlay para que haga tl.timeScale(1).play() y siempre abra a velocidad normal.',
-      'Añade un botón extra que llame a tl.restart() para empezar siempre desde cero.'
+      'Agrega más poderes al array <code>poderes</code> (como <code>\'🌑 Sombra\'</code> y <code>\'✨ Luz\'</code>) y mira que aparecen solos sin tocar el resto del código.',
+      'Cambia el color de los <code>.chip</code> en CSS para darles otro estilo.'
     ],
-    goldenRule: 'Una timeline guardada en una variable es interactiva: play, pause y reverse son gratis.',
-    libs: ['gsap'],
-    html: `<div class="escena">
-  <div class="boveda">
-    <div class="tesoro">💎</div>
-    <div class="puerta izq"></div>
-    <div class="puerta der"></div>
-  </div>
-  <div class="controles">
-    <button id="btnPlay">▶ Abrir</button>
-    <button id="btnPause">⏸ Pausar</button>
-    <button id="btnRev">◀ Cerrar</button>
-  </div>
+    goldenRule: 'Siempre que quieras hacer lo mismo con cada elemento de una lista, usa .forEach().',
+    libs: [],
+    html: `<div class="caja-poderes">
+  <div class="titulo">PODERES DESBLOQUEADOS</div>
+  <div class="lista"></div>
 </div>`,
-    css: `.escena { display: grid; gap: 22px; place-items: center; }
-.boveda {
-  position: relative; width: 320px; height: 170px; border-radius: 20px;
-  overflow: hidden; display: grid; place-items: center;
-  background: radial-gradient(circle, #1e293b, #0f172a);
-  border: 2px solid #334155;
+    css: `.caja-poderes {
+  width: 390px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #151927;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  text-align: center;
 }
-.tesoro { font-size: 56px; filter: drop-shadow(0 0 24px #38bdf8); }
-.puerta {
-  position: absolute; top: 0; bottom: 0; width: 50%;
-  background: linear-gradient(180deg, #27324d, #182034);
-  border: 1px solid #475569;
+.titulo {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: #38bdf8;
+  font-weight: 800;
+  margin-bottom: 16px;
 }
-.izq { left: 0; }
-.der { right: 0; }
-.controles { display: flex; gap: 10px; }
-button {
-  padding: 10px 16px; border: 0; border-radius: 12px; cursor: pointer;
-  font-weight: 700; background: #1e293b; color: #e8e8f0; border: 1px solid #334155;
+.lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
 }
-button:hover { border-color: #86efac; color: #86efac; }`,
-    js: `const tl = gsap.timeline();
-tl.to('.izq', { xPercent: -100, duration: 0.9, ease: 'power2.inOut' })
-  .to('.der', { xPercent: 100, duration: 0.9, ease: 'power2.inOut' }, '<')
-  .from('.tesoro', { scale: 0.3, rotation: -35, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, '-=0.35');
+.chip {
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  color: #fef08a;
+  font-weight: 700;
+  font-size: 15px;
+}`,
+    js: `const poderes = ['🔥 Fuego', '❄️ Hielo', '⚡ Rayo', '🌪️ Viento'];
 
-document.getElementById('btnPlay').addEventListener('click', () => tl.play());
-document.getElementById('btnPause').addEventListener('click', () => {
-  // Pausa la timeline aquí
-});
-document.getElementById('btnRev').addEventListener('click', () => {
-  // Reproduce la timeline en reversa aquí
-});`,
+// Ahora solo dibujamos el primero a mano. Recorre toda la lista automáticamente:
+agregarChip(poderes[0]);
+
+// --- Ayudante visual (no necesitas modificar esto) ---
+function agregarChip(texto) {
+  const span = document.createElement('span');
+  span.className = 'chip';
+  span.textContent = texto;
+  document.querySelector('.lista').appendChild(span);
+}`,
     solution: {
-      js: `const tl = gsap.timeline();
-tl.to('.izq', { xPercent: -100, duration: 0.9, ease: 'power2.inOut' })
-  .to('.der', { xPercent: 100, duration: 0.9, ease: 'power2.inOut' }, '<')
-  .from('.tesoro', { scale: 0.3, rotation: -35, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, '-=0.35');
+      js: `const poderes = ['🔥 Fuego', '❄️ Hielo', '⚡ Rayo', '🌪️ Viento'];
 
-document.getElementById('btnPlay').addEventListener('click', () => tl.play());
-document.getElementById('btnPause').addEventListener('click', () => tl.pause());
-document.getElementById('btnRev').addEventListener('click', () => tl.reverse());`
+poderes.forEach((poder) => {
+  agregarChip(poder);
+});
+
+// --- Ayudante visual (no necesitas modificar esto) ---
+function agregarChip(texto) {
+  const span = document.createElement('span');
+  span.className = 'chip';
+  span.textContent = texto;
+  document.querySelector('.lista').appendChild(span);
+}`
     }
   },
 
   {
     id: 89,
     stage: 9,
-    title: 'El imán de 60 fps',
-    hook: '¿Qué pasa si creas un gsap.to() nuevo en cada pixel que mueves el mouse? Que el navegador suda. Hay un truco pro.',
+    title: 'Fichas completas: Object ({ nombre, poder })',
+    hook: 'Un array guarda una lista, pero ¿cómo guardas todos los datos de un personaje juntos?',
     concept: [
-      '<code>gsap.quickTo(elemento, propiedad, opciones)</code> prepara una animación ultra rápida que puedes actualizar 60 veces por segundo sin desperdiciar memoria.',
-      'Es la herramienta exacta para cursores personalizados, luces magnéticas y elementos que persiguen al puntero.'
+      'Un <b>Object</b> (objeto) agrupa propiedades con nombre y valor usando llaves <code>{ clave: valor }</code>.',
+      'Para leer un dato del objeto usas un punto: <code>heroe.nombre</code> o <code>heroe.nivel</code>. ¡Súper limpio y fácil de leer!'
     ],
-    analogy: 'En vez de contratar un taxi nuevo cada metro que caminas, llevas un chofer listo que solo ajusta el volante.',
+    analogy: 'Si un array es una fila de casilleros numerados, un objeto es una ficha de personaje con etiquetas: Nombre, Poder y Nivel.',
     observe: [
-      'Mueve el mouse por el recuadro: el punto central te sigue al instante, pero se ve rígido.',
-      'El halo brillante está congelado en la esquina esperando a que lo conectes con <code>quickTo</code>.'
+      'La carta del héroe Kael funciona, pero sus datos están regados en 3 variables separadas.',
+      'Si tuvieras 10 héroes así, el código sería un desastre.'
     ],
-    mission: 'Crea <code>xTo</code> y <code>yTo</code> con <code>gsap.quickTo(\'.halo\', \'x\', ...)</code> y <code>gsap.quickTo(\'.halo\', \'y\', ...)</code>, y llámalos al mover el puntero.',
+    mission: 'Agrupa los datos en un objeto llamado <code>heroe</code> con propiedades <code>nombre</code>, <code>poder</code> y <code>nivel</code>, y léelos abajo con <code>heroe.nombre</code>, <code>heroe.poder</code> y <code>heroe.nivel</code>.',
     steps: [
-      'Define <code>const xTo = gsap.quickTo(\'.halo\', \'x\', { duration: 0.45, ease: \'power3\' });</code>.',
-      'Define <code>const yTo = gsap.quickTo(\'.halo\', \'y\', { duration: 0.45, ease: \'power3\' });</code>.',
-      'Dentro del evento <code>pointermove</code>, llama a <code>xTo(x)</code> y <code>yTo(y)</code>.'
+      'Crea <code>const heroe = { nombre: \'Kael\', poder: \'Rayo Solar\', nivel: 12 };</code>.',
+      'En las líneas de pantalla, reemplaza <code>nombre</code> por <code>heroe.nombre</code>, <code>poder</code> por <code>heroe.poder</code> y <code>nivel</code> por <code>heroe.nivel</code>.',
+      'Comprueba que la ficha sigue luciendo perfecta.'
     ],
     checks: [
-      { in: 'js', re: 'gsap\\.quickTo\\s*\\(', hint: 'Crea funciones rápidas con gsap.quickTo()' },
-      { in: 'js', re: 'quickTo\\s*\\([^)]*[\'"]x[\'"]', hint: 'Crea un quickTo para la propiedad "x"' },
-      { in: 'js', re: 'quickTo\\s*\\([^)]*[\'"]y[\'"]', hint: 'Crea un quickTo para la propiedad "y"' }
+      { in: 'js', re: '\\bheroe\\s*=\\s*\\{[^}]*nombre\\s*:', hint: 'Crea el objeto heroe = { nombre: "...", poder: "...", nivel: 12 }' },
+      { in: 'js', re: 'heroe\\.nombre', hint: 'Lee el nombre usando notación de punto: heroe.nombre' },
+      { in: 'js', re: 'heroe\\.poder', hint: 'Lee el poder usando heroe.poder' }
     ],
     challenges: [
-      'Sube duration a 1.0 para que el halo sea más perezoso y soñador.',
-      'Baja duration a 0.12 para un seguimiento tipo mira láser.',
-      'Agrega un click en .arena que haga pulsar .halo con gsap.fromTo(".halo", { scale: 1.6 }, { scale: 1, duration: 0.4 }).'
+      'Agrega una cuarta propiedad <code>icono: \'⚡\'</code> dentro de <code>heroe</code> y muéstrala en <code>.icono</code>.',
+      'Sube <code>heroe.nivel++</code> antes de mostrarlo en pantalla.'
     ],
-    goldenRule: 'Para eventos que disparan sin parar (como mousemove), usa siempre gsap.quickTo().',
-    libs: ['gsap'],
-    html: `<div class="arena">
-  <span class="pista">Mueve el mouse aquí adentro</span>
-  <div class="halo"></div>
-  <div class="punto"></div>
+    goldenRule: 'Usa objetos { clave: valor } para describir una cosa completa y léela con objeto.clave.',
+    libs: [],
+    html: `<div class="carta">
+  <div class="icono">⚡</div>
+  <div class="nombre">---</div>
+  <div class="poder">---</div>
+  <div class="nivel">Nv. 0</div>
 </div>`,
-    css: `.arena {
-  position: relative; width: 480px; height: 320px; border-radius: 24px;
-  overflow: hidden; cursor: none; display: grid; place-items: center;
-  background: radial-gradient(circle at 50% 0%, #1d2642, #111524);
-  border: 1px solid #2e3a5c;
+    css: `.carta {
+  width: 270px;
+  padding: 26px 22px;
+  border-radius: 22px;
+  text-align: center;
+  background: linear-gradient(165deg, #1e2438, #121521);
+  border: 2px solid #facc15;
+  box-shadow: 0 20px 45px rgba(250, 204, 21, 0.16);
 }
-.pista { color: #64748b; font-size: 14px; pointer-events: none; user-select: none; }
-.halo, .punto {
-  position: absolute; top: 0; left: 0; pointer-events: none;
-  border-radius: 50%; transform: translate(-50%, -50%);
+.icono {
+  font-size: 46px;
+  margin-bottom: 10px;
 }
-.halo {
-  width: 72px; height: 72px;
-  border: 2px solid #86efac; background: rgba(134,239,172,.14);
-  box-shadow: 0 0 32px rgba(134,239,172,.45);
+.nombre {
+  font-size: 26px;
+  font-weight: 900;
+  color: #f8fafc;
 }
-.punto {
-  width: 12px; height: 12px; background: #22d3ee;
-  box-shadow: 0 0 14px #22d3ee;
+.poder {
+  font-size: 14px;
+  color: #38bdf8;
+  font-weight: 700;
+  margin: 6px 0 16px;
+}
+.nivel {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #facc15;
+  color: #11131a;
+  font-weight: 900;
+  font-size: 13px;
 }`,
-    js: `const arena = document.querySelector('.arena');
-gsap.set(['.halo', '.punto'], { xPercent: -50, yPercent: -50, x: 240, y: 160 });
+    js: `// Variables sueltas: júntalas en un solo objeto llamado "heroe"
+const nombre = 'Kael';
+const poder = 'Rayo Solar';
+const nivel = 12;
 
-// Crea aquí xTo y yTo para mover .halo suavemente en X e Y
-
-arena.addEventListener('pointermove', (e) => {
-  const rect = arena.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  gsap.set('.punto', { x, y });
-  // Llama a xTo(x) y yTo(y) aquí
-});`,
+document.querySelector('.nombre').textContent = nombre;
+document.querySelector('.poder').textContent = poder;
+document.querySelector('.nivel').textContent = 'Nv. ' + nivel;`,
     solution: {
-      js: `const arena = document.querySelector('.arena');
-gsap.set(['.halo', '.punto'], { xPercent: -50, yPercent: -50, x: 240, y: 160 });
+      js: `const heroe = {
+  nombre: 'Kael',
+  poder: 'Rayo Solar',
+  nivel: 12
+};
 
-const xTo = gsap.quickTo('.halo', 'x', { duration: 0.45, ease: 'power3' });
-const yTo = gsap.quickTo('.halo', 'y', { duration: 0.45, ease: 'power3' });
-
-arena.addEventListener('pointermove', (e) => {
-  const rect = arena.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  gsap.set('.punto', { x, y });
-  xTo(x);
-  yTo(y);
-});`
+document.querySelector('.nombre').textContent = heroe.nombre;
+document.querySelector('.poder').textContent = heroe.poder;
+document.querySelector('.nivel').textContent = 'Nv. ' + heroe.nivel;`
     }
   },
 
   {
     id: 90,
     stage: 9,
-    title: 'JEFE: Hero de landing page',
-    hook: 'Tienes 3 segundos para enamorar a un visitante cuando entra a tu web. ¡Dirige toda la entrada!',
+    title: 'JEFE: Generador de escuadrón en pantalla',
+    hook: 'Es hora de juntar todo: variables, objetos, listas, decisiones y funciones en una pantalla real.',
     concept: [
-      'Un <b>hero animado</b> combina todo lo de esta etapa: una <code>gsap.timeline()</code>, solapes ágiles (<code>-=0.3</code>), <code>stagger</code> en los botones y un bucle suave con <code>repeat: -1, yoyo: true</code> en la pieza flotante.',
-      'Así es exactamente como arrancan las páginas de producto que ves en premios de diseño.'
+      'En aplicaciones reales casi nunca dibujas tarjetas a mano: guardas un <b>array de objetos</b> <code>[ {...}, {...} ]</code> y lo recorres con <code>forEach</code>.',
+      'Con un <code>if / else</code> dentro del recorrido, cada tarjeta decide sola si merece una insignia especial de <b>Élite</b>.'
     ],
-    analogy: 'Eres el director de la escena inicial de una película: primero el sello, luego el titular, después el botón y el fondo ya respira.',
+    analogy: 'Es como una imprenta automática de credenciales: metes la lista del equipo y la máquina imprime todas las tarjetas con su rango.',
     observe: [
-      'La tarjeta holográfica de la derecha ya flota suavemente en bucle infinito.',
-      'El bloque de texto y los botones aparecen de golpe sin coreografía.'
+      'En pantalla aparece solo la capitana Nova como ejemplo.',
+      'El ayudante <code>dibujarTarjeta(miembro, rango)</code> ya está conectado y listo para recibir cada objeto.'
     ],
-    mission: 'Crea una <code>gsap.timeline()</code> que anime <code>.badge</code>, <code>.titulo</code>, <code>.desc</code> y <code>.btn</code> (con <code>stagger</code> y al menos un solape como <code>\'-=0.3\'</code> o <code>\'<\'</code>).',
+    mission: 'Crea un array de objetos llamado <code>escuadron</code> con al menos 3 personajes (<code>{ icono, nombre, rol, nivel }</code>), recórrelo con <code>escuadron.forEach(...)</code>, usa un <code>if</code> para dar el rango <code>"⭐ Élite"</code> si <code>nivel >= 10</code>, y llama a <code>dibujarTarjeta(miembro, rango)</code>.',
     steps: [
-      'Dentro de <code>entrarHero()</code>, crea <code>const tl = gsap.timeline({ defaults: { ease: \'power3.out\' } });</code>.',
-      'Anima <code>.badge</code>, <code>.titulo</code> y <code>.desc</code> entrando desde abajo con opacidad 0 y solape <code>\'-=0.3\'</code>.',
-      'Anima <code>.btn</code> con <code>stagger: 0.12</code> para que los dos botones entren uno tras otro.'
+      'Crea <code>const escuadron = [ { icono: \'🚀\', nombre: \'Nova\', rol: \'Piloto\', nivel: 12 }, ... ];</code> con 3 integrantes.',
+      'Recorre el array con <code>escuadron.forEach((miembro) => { ... });</code>.',
+      'Dentro, decide el rango con <code>if (miembro.nivel >= 10)</code> y llama a <code>dibujarTarjeta(miembro, rango)</code>.'
     ],
     checks: [
-      { in: 'js', re: 'gsap\\.timeline\\s*\\(', hint: 'Usa gsap.timeline() para coreografiar el hero' },
-      { in: 'js', re: 'stagger\\s*:', hint: 'Usa stagger para escalonar la entrada de los botones .btn' },
-      { in: 'js', re: '[\'"]\\s*(<|-=\\d*\\.?\\d+)\\s*[\'"]', hint: 'Solapa al menos dos pasos con "-=0.3" o "<"' }
+      { in: 'js', re: '\\bescuadron\\s*=\\s*\\[\\s*\\{', hint: 'Crea un array de objetos llamado escuadron = [ { ... }, { ... } ]' },
+      { in: 'js', re: 'escuadron\\.forEach\\s*\\(', hint: 'Recorre la lista completa con escuadron.forEach((miembro) => { ... })' },
+      { in: 'js', re: '\\bif\\s*\\(', hint: 'Usa if para decidir si el miembro es Élite según su nivel' }
     ],
     challenges: [
-      'Haz que .card-demo entre con scale: 0.85 y rotation: 6 antes de ponerse a flotar.',
-      'Conecta un gsap.quickTo() en .hero para que .brillo siga suavemente al mouse.',
-      'Agrega un botón de "Reproducir en cámara lenta" usando tl.timeScale(0.4).restart().'
+      'Agrega un cuarto miembro al array <code>escuadron</code> y mira cómo se acomoda en el grid.',
+      'Muestra el total de integrantes en el título usando <code>escuadron.length</code> y un template string.'
     ],
-    goldenRule: 'Una gran entrada dura menos de 1.5 segundos: timeline + solape + stagger = nivel estudio.',
-    libs: ['gsap'],
-    html: `<section class="hero">
-  <div class="col">
-    <span class="badge">✦ NUEVA TEMPORADA</span>
-    <h1 class="titulo">Domina el ritmo de la web</h1>
-    <p class="desc">Coordina texto, botones y luz en una sola línea de tiempo sin sudar.</p>
-    <div class="acciones">
-      <button class="btn primario" id="replay">↻ Ver entrada</button>
-      <button class="btn secundario">Explorar</button>
-    </div>
-  </div>
-  <div class="card-demo">
-    <div class="brillo"></div>
-    <div class="orbe">🎛️</div>
-    <span>GSAP · 60 FPS</span>
-  </div>
-</section>`,
-    css: `.hero {
-  width: 540px; padding: 28px; border-radius: 26px;
-  display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 22px; align-items: center;
-  background: linear-gradient(145deg, #161b2e, #101422);
-  border: 1px solid #2b3554; box-shadow: 0 24px 60px rgba(0,0,0,.5);
+    goldenRule: 'Array de objetos + forEach + if/else es la fórmula base para construir cualquier lista en la web.',
+    libs: [],
+    html: `<div class="panel">
+  <div class="cabecera">ESCUADRÓN ESTELAR</div>
+  <div class="grid"></div>
+</div>`,
+    css: `.panel {
+  width: 500px;
+  text-align: center;
 }
+.cabecera {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: #facc15;
+  font-weight: 900;
+  margin-bottom: 18px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.card {
+  padding: 18px 12px;
+  border-radius: 18px;
+  background: linear-gradient(165deg, #1b2235, #121623);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+}
+.card.elite {
+  border-color: #facc15;
+  box-shadow: 0 14px 30px rgba(250, 204, 21, 0.18);
+}
+.ico { font-size: 36px; margin-bottom: 8px; }
+.nom { font-size: 17px; font-weight: 800; color: #f8fafc; }
+.rol { font-size: 12px; color: #94a3b8; margin: 4px 0 10px; }
 .badge {
-  display: inline-block; padding: 5px 12px; border-radius: 999px;
-  font-size: 11px; font-weight: 800; letter-spacing: .12em;
-  background: #86efac22; color: #86efac; border: 1px solid #86efac44;
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
 }
-.titulo { margin: 12px 0 8px; font-size: 30px; line-height: 1.08; }
-.desc { margin: 0 0 18px; font-size: 13px; line-height: 1.5; color: #94a3b8; }
-.acciones { display: flex; gap: 10px; }
-.btn {
-  padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer;
-}
-.primario { border: 0; background: #86efac; color: #09131c; }
-.secundario { background: transparent; color: #e8e8f0; border: 1px solid #3b476b; }
-.card-demo {
-  position: relative; height: 220px; border-radius: 20px; overflow: hidden;
-  display: grid; place-items: center; align-content: center; gap: 10px;
-  background: linear-gradient(160deg, #223052, #151c33);
-  border: 1px solid #3c4d7a; font-size: 12px; font-weight: 700; color: #86efac;
-}
-.orbe { font-size: 52px; filter: drop-shadow(0 0 20px #86efac88); }
-.brillo {
-  position: absolute; width: 140px; height: 140px; border-radius: 50%;
-  background: radial-gradient(circle, #22d3ee44, transparent 70%);
-  top: -20px; right: -20px; pointer-events: none;
+.card.elite .badge {
+  background: rgba(250, 204, 21, 0.2);
+  color: #facc15;
 }`,
-    js: `// Flotación continua de la tarjeta (ya activa)
-gsap.to('.card-demo', {
-  y: -10,
-  duration: 2,
-  ease: 'sine.inOut',
-  repeat: -1,
-  yoyo: true
-});
+    js: `// Por ahora solo dibujamos un personaje suelto.
+// Cámbialo por un array "escuadron" de 3 objetos, recórrelo y decide su rango:
+const ejemplo = { icono: '🚀', nombre: 'Nova', rol: 'Piloto', nivel: 12 };
+dibujarTarjeta(ejemplo, '⭐ Élite · Nv. ' + ejemplo.nivel);
 
-function entrarHero() {
-  gsap.set(['.badge', '.titulo', '.desc', '.btn'], { clearProps: 'all' });
-  // Crea aquí tu línea de tiempo con solape y escalonado en .btn
-}
-
-entrarHero();
-document.getElementById('replay').addEventListener('click', entrarHero);`,
+// --- Ayudante visual (no necesitas modificar esto) ---
+function dibujarTarjeta(miembro, textoRango) {
+  const card = document.createElement('div');
+  card.className = miembro.nivel >= 10 ? 'card elite' : 'card';
+  card.innerHTML = \`
+    <div class="ico">\${miembro.icono}</div>
+    <div class="nom">\${miembro.nombre}</div>
+    <div class="rol">\${miembro.rol}</div>
+    <div class="badge">\${textoRango}</div>
+  \`;
+  document.querySelector('.grid').appendChild(card);
+}`,
     solution: {
-      js: `gsap.to('.card-demo', {
-  y: -10,
-  duration: 2,
-  ease: 'sine.inOut',
-  repeat: -1,
-  yoyo: true
+      js: `const escuadron = [
+  { icono: '🚀', nombre: 'Nova', rol: 'Piloto', nivel: 12 },
+  { icono: '🛡️', nombre: 'Titan', rol: 'Defensa', nivel: 8 },
+  { icono: '⚡', nombre: 'Spark', rol: 'Ingeniera', nivel: 15 }
+];
+
+escuadron.forEach((miembro) => {
+  let rango = '';
+  if (miembro.nivel >= 10) {
+    rango = \`⭐ Élite · Nv. \${miembro.nivel}\`;
+  } else {
+    rango = \`Recluta · Nv. \${miembro.nivel}\`;
+  }
+  dibujarTarjeta(miembro, rango);
 });
 
-function entrarHero() {
-  gsap.set(['.badge', '.titulo', '.desc', '.btn'], { clearProps: 'all' });
-  const tl = gsap.timeline({ defaults: { duration: 0.6, ease: 'power3.out' } });
-  tl.from('.badge', { y: 18, opacity: 0 })
-    .from('.titulo', { y: 26, opacity: 0 }, '-=0.35')
-    .from('.desc', { y: 20, opacity: 0 }, '-=0.35')
-    .from('.btn', { y: 18, opacity: 0, stagger: 0.12 }, '-=0.3');
-}
-
-entrarHero();
-document.getElementById('replay').addEventListener('click', entrarHero);`
+// --- Ayudante visual (no necesitas modificar esto) ---
+function dibujarTarjeta(miembro, textoRango) {
+  const card = document.createElement('div');
+  card.className = miembro.nivel >= 10 ? 'card elite' : 'card';
+  card.innerHTML = \`
+    <div class="ico">\${miembro.icono}</div>
+    <div class="nom">\${miembro.nombre}</div>
+    <div class="rol">\${miembro.rol}</div>
+    <div class="badge">\${textoRango}</div>
+  \`;
+  document.querySelector('.grid').appendChild(card);
+}`
     }
   }
 ]);
