@@ -182,5 +182,51 @@ LAB.addLevels([
     "solution": {
       "js": "anime.animate('.barra', {\n  scaleY: [1, 3.1],\n  duration: 600,\n  delay: anime.stagger(85),\n  ease: 'inOutSine',\n  loop: true,\n  alternate: true\n});"
     }
+  },
+  {
+    "id": 75,
+    "stage": 8,
+    "title": "Onda expansiva en cuadrícula",
+    "hook": "¿Y si en vez de una fila, lanzaras una piedra en el centro de un tablero 2D?",
+    "concept": [
+      "<code>anime.stagger</code> entiende cuadrículas reales si le pasas el tamaño en columnas y filas: <code>{ grid: [7, 5], from: \"center\" }</code>.",
+      "Calcula la distancia radial de cada ficha al centro y dispara una onda circular perfecta."
+    ],
+    "analogy": "Es exactamente como tirar una gota en un estanque tranquilo: los anillos se abren desde el centro hacia los bordes.",
+    "observe": [
+      "El tablero de 7 columnas por 5 filas ya se anima, pero en fila india de izquierda a derecha.",
+      "Mira qué cambia cuando le dices a <code>stagger</code> que es una cuadrícula."
+    ],
+    "mission": "Pasa las opciones <code>{ grid: [7, 5], from: \"center\" }</code> como segundo argumento de <code>anime.stagger(...)</code>.",
+    "steps": [
+      "Busca <code>delay: anime.stagger(40),</code> en el panel JS.",
+      "Cámbialo por <code>delay: anime.stagger(75, { grid: [7, 5], from: \"center\" }),</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "grid\\s*:\\s*\\[",
+        "hint": "Agrega grid: [7, 5] dentro de las opciones de anime.stagger"
+      },
+      {
+        "in": "js",
+        "re": "from\\s*:\\s*['\"]center['\"]",
+        "hint": "Agrega from: \"center\" para que la onda nazca desde el medio"
+      }
+    ],
+    "challenges": [
+      "Cambia <code>from: \"center\"</code> por <code>from: 0</code> (la esquina superior izquierda) o <code>from: 34</code>.",
+      "Agrega <code>axis: \"x\"</code> o <code>axis: \"y\"</code> dentro de las opciones de stagger para ver olas rectas."
+    ],
+    "goldenRule": "Con grid y from: \"center\", cualquier cuadrícula responde como un estanque vivo.",
+    "libs": [
+      "anime"
+    ],
+    "html": "<div class=\"tablero\" id=\"tablero\"></div>",
+    "css": ".tablero {\n  display: grid;\n  grid-template-columns: repeat(7, 34px);\n  gap: 10px;\n}\n.ficha {\n  width: 34px;\n  height: 34px;\n  border-radius: 9px;\n  background: linear-gradient(135deg, #60a5fa, #818cf8);\n  box-shadow: 0 0 12px rgba(96, 165, 250, 0.35);\n}",
+    "js": "const tablero = document.getElementById('tablero');\nfor (let i = 0; i < 35; i++) {\n  const div = document.createElement('div');\n  div.className = 'ficha';\n  tablero.appendChild(div);\n}\n\nanime.animate('.ficha', {\n  scale: [1, 0.25, 1],\n  rotate: [0, 90, 0],\n  duration: 900,\n  delay: anime.stagger(40), // TU TURNO: configura la cuadrícula 7x5 desde el centro\n  ease: 'inOutQuad',\n  loop: true\n});",
+    "solution": {
+      "js": "const tablero = document.getElementById('tablero');\nfor (let i = 0; i < 35; i++) {\n  const div = document.createElement('div');\n  div.className = 'ficha';\n  tablero.appendChild(div);\n}\n\nanime.animate('.ficha', {\n  scale: [1, 0.25, 1],\n  rotate: [0, 90, 0],\n  duration: 900,\n  delay: anime.stagger(75, { grid: [7, 5], from: 'center' }),\n  ease: 'inOutQuad',\n  loop: true\n});"
+    }
   }
 ]);
