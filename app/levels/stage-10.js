@@ -670,5 +670,109 @@ LAB.addLevels([
   }
 }`
     }
+  },
+
+  {
+    id: 98,
+    stage: 10,
+    title: 'Diseñar Mobile-First con min-width',
+    vocab: { term: 'Mobile-First CSS', category: 'Diseño Responsive' },
+    hook: 'Los equipos profesionales escriben primero el diseño simple de teléfono y luego lo expanden para pantallas grandes.',
+    concept: [
+      'En el enfoque <b>Mobile-First</b>, tu CSS base ya funciona perfecto en móvil (una sola columna).',
+      'Después usas <code>@media (min-width: 480px)</code> para sumar columnas solo cuando haya espacio suficiente.'
+    ],
+    analogy: 'Es como construir una casa pensando primero en una planta funcional y añadir el segundo piso solo si el terreno es grande.',
+    observe: [
+      'La clase .layout-mf ya arranca limpia con grid-template-columns: 1fr.',
+      'Aunque la ventana tenga espacio de sobra, el menú y el contenido siguen apilados.'
+    ],
+    mission: 'Agrega @media (min-width: 480px) al final para cambiar .layout-mf a grid-template-columns: 1fr 2fr; en pantallas medianas y grandes.',
+    steps: [
+      'Mantén grid-template-columns: 1fr; en la regla base .layout-mf.',
+      'Agrega @media (min-width: 480px) debajo.',
+      'Dentro, cambia .layout-mf a grid-template-columns: 1fr 2fr;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.layout-mf\\s*\\{[^}]*grid-template-columns\\s*:\\s*1fr\\s*;',
+        hint: 'Conserva grid-template-columns: 1fr; en la regla base .layout-mf'
+      },
+      {
+        in: 'css',
+        re: '@media\\s*\\(\\s*min-width\\s*:\\s*480px\\s*\\)\\s*\\{[\\s\\S]*\\.layout-mf\\s*\\{[^}]*grid-template-columns\\s*:\\s*1fr\\s+2fr\\s*;',
+        hint: 'Agrega @media (min-width: 480px) con grid-template-columns: 1fr 2fr; en .layout-mf'
+      }
+    ],
+    challenges: [
+      'Agrega una segunda media query @media (min-width: 760px) con gap: 24px;.',
+      'Prueba cambiar 1fr 2fr a 1fr 3fr para darle más protagonismo al contenido.'
+    ],
+    goldenRule: 'Mobile-First significa empezar simple (1 columna) y agregar complejidad solo cuando crece la pantalla.',
+    libs: [],
+    html: `<div class="layout-mf">
+  <aside class="panel-lateral">Menú</aside>
+  <main class="panel-contenido">Contenido principal</main>
+</div>`,
+    css: `.layout-mf {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  width: 92%;
+  max-width: 540px;
+}
+
+.panel-lateral,
+.panel-contenido {
+  padding: 20px;
+  border-radius: 14px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  font-weight: 700;
+}
+
+.panel-lateral {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+.panel-contenido {
+  color: #f8fafc;
+}`,
+    js: ``,
+    solution: {
+      css: `.layout-mf {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  width: 92%;
+  max-width: 540px;
+}
+
+.panel-lateral,
+.panel-contenido {
+  padding: 20px;
+  border-radius: 14px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  font-weight: 700;
+}
+
+.panel-lateral {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+.panel-contenido {
+  color: #f8fafc;
+}
+
+@media (min-width: 480px) {
+  .layout-mf {
+    grid-template-columns: 1fr 2fr;
+  }
+}`
+    }
   }
 ]);
