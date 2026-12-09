@@ -176,5 +176,50 @@ LAB.addLevels([
     "solution": {
       "js": "const canvas = document.getElementById('lienzo');\nconst ctx = canvas.getContext('2d');\nconst colores = ['#f87171', '#fb923c', '#facc15', '#38bdf8'];\nlet particulas = [];\n\nfunction crearChispa() {\n  particulas.push({\n    x: canvas.width / 2,\n    y: canvas.height - 40,\n    vx: (Math.random() - 0.5) * 5,\n    vy: -4 - Math.random() * 5,\n    r: 3 + Math.random() * 4,\n    color: colores[Math.floor(Math.random() * colores.length)],\n    vida: 1\n  });\n}\n\nfunction animar() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n  for (let i = 0; i < 3; i++) crearChispa();\n\n  for (const p of particulas) {\n    p.x += p.vx;\n    p.y += p.vy;\n    p.vy += 0.14;\n    p.vida -= 0.015;\n\n    ctx.globalAlpha = Math.max(0, p.vida);\n    ctx.fillStyle = p.color;\n    ctx.beginPath();\n    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);\n    ctx.fill();\n  }\n\n  ctx.globalAlpha = 1;\n  particulas = particulas.filter(p => p.vida > 0);\n\n  ctx.fillStyle = '#94a3b8';\n  ctx.font = '13px system-ui';\n  ctx.fillText('Partículas activas: ' + particulas.length, 16, 26);\n\n  requestAnimationFrame(animar);\n}\n\nanimar();"
     }
+  },
+  {
+    "id": 65,
+    "stage": 7,
+    "title": "Bomba de confeti al hacer click",
+    "hook": "El lienzo ya sabe explotar... ahora pon el detonador en tu dedo.",
+    "concept": [
+      "Para saber dónde hiciste click <b>dentro</b> del canvas, restas su esquina usando <code>canvas.getBoundingClientRect()</code>.",
+      "Con esas coordenadas exactas <code>(x, y)</code> disparas 40 partículas en todas direcciones."
+    ],
+    "analogy": "Es como apuntar con un láser sobre un mapa: necesitas saber dónde empieza el mapa para traducir tu dedo a coordenadas exactas.",
+    "observe": [
+      "Cada 2 segundos hay una explosión automática en el centro.",
+      "Prueba hacer click en las esquinas: todavía no pasa nada."
+    ],
+    "mission": "Escucha el evento <code>click</code> en el canvas, calcula <code>(x, y)</code> con <code>getBoundingClientRect()</code> y llama a <code>explotar(x, y)</code>.",
+    "steps": [
+      "Agrega <code>canvas.addEventListener(\"click\", (e) =&gt; { ... })</code>.",
+      "Calcula <code>const rect = canvas.getBoundingClientRect();</code>.",
+      "Obtén <code>x = (e.clientX - rect.left) * (canvas.width / rect.width)</code> y lo mismo para <code>y</code>, luego llama <code>explotar(x, y)</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "addEventListener\\s*\\(\\s*['\"](click|pointerdown|mousedown)['\"]",
+        "hint": "Escucha el evento click (o pointerdown) en el canvas"
+      },
+      {
+        "in": "js",
+        "re": "getBoundingClientRect\\s*\\(",
+        "hint": "Usa canvas.getBoundingClientRect() para calcular la posición exacta del click"
+      }
+    ],
+    "challenges": [
+      "Cambia <code>click</code> por <code>mousemove</code> y dibuja un pincel explosivo al arrastrar.",
+      "Multiplica la cantidad de partículas a 100 por click para una fiesta total."
+    ],
+    "goldenRule": "Siempre resta getBoundingClientRect() para traducir el mouse de la ventana al canvas.",
+    "libs": [],
+    "html": "<canvas id=\"lienzo\" width=\"520\" height=\"350\"></canvas>",
+    "css": "canvas {\n  background: #0d101b;\n  border: 1px solid #2b324a;\n  border-radius: 16px;\n  cursor: crosshair;\n  max-width: 100%;\n}",
+    "js": "const canvas = document.getElementById('lienzo');\nconst ctx = canvas.getContext('2d');\nconst paleta = ['#f43f5e', '#fb923c', '#facc15', '#34d399', '#38bdf8', '#c084fc'];\nlet chispas = [];\n\nfunction explotar(x, y) {\n  for (let i = 0; i < 45; i++) {\n    const ang = Math.random() * Math.PI * 2;\n    const vel = 1.5 + Math.random() * 5.5;\n    chispas.push({\n      x, y,\n      vx: Math.cos(ang) * vel,\n      vy: Math.sin(ang) * vel,\n      r: 2.5 + Math.random() * 3.5,\n      color: paleta[Math.floor(Math.random() * paleta.length)],\n      vida: 1\n    });\n  }\n}\n\n// Demo automática en el centro\nexplotar(260, 175);\nsetInterval(() => explotar(260, 175), 2200);\n\n// TU TURNO: dispara explotar(x, y) donde el usuario haga click\n\nfunction animar() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n  for (const c of chispas) {\n    c.x += c.vx;\n    c.y += c.vy;\n    c.vx *= 0.98;\n    c.vy = c.vy * 0.98 + 0.12;\n    c.vida -= 0.018;\n\n    ctx.globalAlpha = Math.max(0, c.vida);\n    ctx.fillStyle = c.color;\n    ctx.beginPath();\n    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);\n    ctx.fill();\n  }\n  ctx.globalAlpha = 1;\n  chispas = chispas.filter(c => c.vida > 0);\n\n  ctx.fillStyle = '#64748b';\n  ctx.font = '13px system-ui';\n  ctx.fillText('Haz click en cualquier punto del lienzo', 16, 26);\n\n  requestAnimationFrame(animar);\n}\n\nanimar();",
+    "solution": {
+      "js": "const canvas = document.getElementById('lienzo');\nconst ctx = canvas.getContext('2d');\nconst paleta = ['#f43f5e', '#fb923c', '#facc15', '#34d399', '#38bdf8', '#c084fc'];\nlet chispas = [];\n\nfunction explotar(x, y) {\n  for (let i = 0; i < 45; i++) {\n    const ang = Math.random() * Math.PI * 2;\n    const vel = 1.5 + Math.random() * 5.5;\n    chispas.push({\n      x, y,\n      vx: Math.cos(ang) * vel,\n      vy: Math.sin(ang) * vel,\n      r: 2.5 + Math.random() * 3.5,\n      color: paleta[Math.floor(Math.random() * paleta.length)],\n      vida: 1\n    });\n  }\n}\n\nexplotar(260, 175);\n\ncanvas.addEventListener('click', (e) => {\n  const rect = canvas.getBoundingClientRect();\n  const x = (e.clientX - rect.left) * (canvas.width / rect.width);\n  const y = (e.clientY - rect.top) * (canvas.height / rect.height);\n  explotar(x, y);\n});\n\nfunction animar() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n  for (const c of chispas) {\n    c.x += c.vx;\n    c.y += c.vy;\n    c.vx *= 0.98;\n    c.vy = c.vy * 0.98 + 0.12;\n    c.vida -= 0.018;\n\n    ctx.globalAlpha = Math.max(0, c.vida);\n    ctx.fillStyle = c.color;\n    ctx.beginPath();\n    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);\n    ctx.fill();\n  }\n  ctx.globalAlpha = 1;\n  chispas = chispas.filter(c => c.vida > 0);\n\n  ctx.fillStyle = '#64748b';\n  ctx.font = '13px system-ui';\n  ctx.fillText('Haz click en cualquier punto del lienzo', 16, 26);\n\n  requestAnimationFrame(animar);\n}\n\nanimar();"
+    }
   }
 ]);
