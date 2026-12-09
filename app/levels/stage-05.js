@@ -345,5 +345,231 @@ p {
   </main>
 </div>`
     }
+  },
+
+  {
+    id: 44,
+    stage: 5,
+    title: 'Bloques temáticos con <section>',
+    vocab: { term: 'Section Block', category: 'HTML Semántico' },
+    hook: 'Dentro de <main> hay contenido mezclado sin capítulos. ¿Lo organizamos con un bloque temático real?',
+    concept: [
+      '<code>&lt;section&gt;</code> agrupa una parte temática de la página, como "Características" o "Preguntas frecuentes".',
+      'Regla de oro de accesibilidad: casi toda <code>&lt;section&gt;</code> lleva su propio encabezado (como <code>&lt;h2&gt;</code>) que explica su tema.'
+    ],
+    analogy: 'Si <main> es un libro completo, cada <section> es un capítulo con su título en la primera línea.',
+    observe: [
+      'En la vista previa ves un bloque con un párrafo en negrita simulando un subtítulo.',
+      'Vamos a convertir ese bloque en una <section> real con su <h2>.'
+    ],
+    mission: 'Cambia <div class="bloque"> por <section> y convierte <p class="sub"> en <h2>.',
+    steps: [
+      'Reemplaza <div class="bloque"> y su </div> por <section> y </section>.',
+      'Cambia <p class="sub">Características clave</p> por <h2>Características clave</h2>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<section\\b[^>]*>[\\s\\S]*<h2\\b[^>]*>[^<]+</h2>[\\s\\S]*</section>',
+        hint: 'Crea una <section> que contenga un <h2> dentro'
+      }
+    ],
+    challenges: [
+      'Duplica la estructura para agregar una segunda <section> con otro <h2>.',
+      'Añade un tercer <li> a la lista de características.'
+    ],
+    goldenRule: 'Una <section> agrupa un tema y se presenta siempre con su encabezado (<h2> o <h3>).',
+    libs: [],
+    html: `<main>
+  <h1>Sistema Solar CSS</h1>
+  <div class="bloque">
+    <p class="sub">Características clave</p>
+    <ul>
+      <li>Diseño limpio sin librerías externas</li>
+      <li>Estructura pensada para lectores de pantalla</li>
+    </ul>
+  </div>
+</main>`,
+    css: `body {
+  display: block;
+  padding: 20px;
+}
+
+main {
+  max-width: 520px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+  color: #f8fafc;
+}
+
+.bloque {
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px dashed #475569;
+  background: #171b26;
+}
+
+section {
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  background: #151c2c;
+}
+
+.sub {
+  margin: 0 0 10px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  color: #22d3ee;
+}
+
+ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.6;
+}`,
+    js: ``,
+    solution: {
+      html: `<main>
+  <h1>Sistema Solar CSS</h1>
+  <section>
+    <h2>Características clave</h2>
+    <ul>
+      <li>Diseño limpio sin librerías externas</li>
+      <li>Estructura pensada para lectores de pantalla</li>
+    </ul>
+  </section>
+</main>`
+    }
+  },
+
+  {
+    id: 45,
+    stage: 5,
+    title: 'Tarjetas autónomas con <article>',
+    vocab: { term: 'Article Card', category: 'HTML Semántico' },
+    hook: '¿Qué diferencia una sección de una noticia o tarjeta que podrías compartir suelta en otro sitio?',
+    concept: [
+      '<code>&lt;article&gt;</code> identifica contenido independiente que tiene sentido por sí solo: un post, una noticia, una reseña o una tarjeta de producto.',
+      'Si pudieras recortar esa pieza y publicarla aparte sin perder contexto, entonces merece ser un <code>&lt;article&gt;</code>.'
+    ],
+    analogy: 'En un periódico, la sección "Tecnología" es <section>; cada reportaje completo que puedes recortar y guardar es un <article>.',
+    observe: [
+      'Ves una tarjeta de novedad dentro de la sección "Últimas notas".',
+      'Todavía usa <div class="tarjeta"> en lugar de <article>.'
+    ],
+    mission: 'Cambia <div class="tarjeta"> y su cierre </div> por <article> y </article>.',
+    steps: [
+      'Busca <div class="tarjeta"> dentro de <section>.',
+      'Reemplázalo por <article> y cierra con </article>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<article\\b[^>]*>[\\s\\S]*</article>',
+        hint: 'Envuelve la tarjeta independiente con <article>...</article>'
+      },
+      {
+        in: 'html',
+        re: '<div\\s+class=["\']tarjeta["\']',
+        not: true,
+        hint: 'Reemplaza <div class="tarjeta"> por <article>'
+      }
+    ],
+    challenges: [
+      'Agrega una segunda tarjeta <article> debajo de la primera.',
+      'Cambia el título <h3> por una noticia inventada.'
+    ],
+    goldenRule: 'Si la pieza vive y se entiende por sí sola fuera de la página, usa <article>.',
+    libs: [],
+    html: `<main>
+  <section>
+    <h2>Últimas notas</h2>
+    <div class="tarjeta">
+      <span class="tag">Lanzamiento</span>
+      <h3>Motores CSS sin JavaScript</h3>
+      <p>Descubre cómo las transiciones nativas ahorran batería y simplifican tu código.</p>
+    </div>
+  </section>
+</main>`,
+    css: `body {
+  display: block;
+  padding: 20px;
+}
+
+main {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.tarjeta {
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px dashed #475569;
+  background: #171a24;
+}
+
+article {
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(244, 114, 182, 0.45);
+  background: linear-gradient(145deg, #24172b, #171b28);
+  box-shadow: 0 12px 28px rgba(244, 114, 182, 0.14);
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #f472b6;
+  margin-bottom: 8px;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: #f8fafc;
+}
+
+p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}`,
+    js: ``,
+    solution: {
+      html: `<main>
+  <section>
+    <h2>Últimas notas</h2>
+    <article>
+      <span class="tag">Lanzamiento</span>
+      <h3>Motores CSS sin JavaScript</h3>
+      <p>Descubre cómo las transiciones nativas ahorran batería y simplifican tu código.</p>
+    </article>
+  </section>
+</main>`
+    }
   }
 ]);
