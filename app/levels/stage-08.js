@@ -228,5 +228,93 @@ LAB.addLevels([
     "solution": {
       "js": "const tablero = document.getElementById('tablero');\nfor (let i = 0; i < 35; i++) {\n  const div = document.createElement('div');\n  div.className = 'ficha';\n  tablero.appendChild(div);\n}\n\nanime.animate('.ficha', {\n  scale: [1, 0.25, 1],\n  rotate: [0, 90, 0],\n  duration: 900,\n  delay: anime.stagger(75, { grid: [7, 5], from: 'center' }),\n  ease: 'inOutQuad',\n  loop: true\n});"
     }
+  },
+  {
+    "id": 76,
+    "stage": 8,
+    "title": "Coreografía paso a paso con keyframes",
+    "hook": "¿Quieres que un mismo elemento haga 4 acrobacias seguidas sin crear 4 animaciones?",
+    "concept": [
+      "Con la propiedad <code>keyframes: [ ... ]</code> le das a <code>anime.animate</code> una lista de paradas en orden.",
+      "Cada parada es un objeto con sus propios cambios y duración: <code>{ x: 140, duration: 500 }</code>."
+    ],
+    "analogy": "Es como marcar paradas en un GPS: primero ve a la derecha, luego sube, después gira y al final vuelve a casa.",
+    "observe": [
+      "La nave solo va y viene en línea recta hacia la derecha.",
+      "Vamos a darle un recorrido rectangular acrobático alrededor del radar."
+    ],
+    "mission": "Reemplaza el movimiento simple por un array <code>keyframes: [ ... ]</code> con al menos 4 paradas para que la nave recorra un circuito completo.",
+    "steps": [
+      "Dentro de <code>anime.animate(\".nave\", { ... })</code>, reemplaza <code>x: 160</code> por <code>keyframes: [ ... ]</code>.",
+      "Escribe 4 paradas: <code>{ x: 140, rotate: 90 }</code>, <code>{ y: 110, rotate: 180 }</code>, <code>{ x: 0, rotate: 270 }</code> y <code>{ y: 0, rotate: 360 }</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "keyframes\\s*:\\s*\\[",
+        "hint": "Define una lista keyframes: [ { ... }, { ... } ] dentro de anime.animate"
+      }
+    ],
+    "challenges": [
+      "Ponle <code>scale: 1.4</code> en una de las paradas para que haga un salto hacia la cámara.",
+      "Dale una <code>duration</code> distinta a cada parada (una lenta y otra turbo)."
+    ],
+    "goldenRule": "keyframes encadena varias paradas del mismo elemento en un solo bloque limpio.",
+    "libs": [
+      "anime"
+    ],
+    "html": "<div class=\"radar\">\n  <div class=\"nave\">▲</div>\n</div>",
+    "css": ".radar {\n  position: relative;\n  width: 240px;\n  height: 210px;\n  border: 1px dashed #3b82f655;\n  border-radius: 20px;\n  background: radial-gradient(circle, #172038, #0f1320);\n  padding: 24px;\n}\n.nave {\n  width: 44px;\n  height: 44px;\n  border-radius: 12px;\n  background: linear-gradient(135deg, #38bdf8, #3b82f6);\n  box-shadow: 0 0 22px rgba(56, 189, 248, 0.6);\n  display: grid;\n  place-items: center;\n  font-size: 20px;\n  color: #fff;\n}",
+    "js": "anime.animate('.nave', {\n  // TU TURNO: reemplaza este destino simple por una lista de paradas acrobáticas\n  x: 140,\n  duration: 1800,\n  ease: 'inOutQuad',\n  loop: true\n});",
+    "solution": {
+      "js": "anime.animate('.nave', {\n  keyframes: [\n    { x: 145, rotate: 90,  duration: 500 },\n    { y: 115, rotate: 180, duration: 500 },\n    { x: 0,   rotate: 270, duration: 500 },\n    { y: 0,   rotate: 360, duration: 500 }\n  ],\n  ease: 'inOutQuad',\n  loop: true\n});"
+    }
+  },
+  {
+    "id": 77,
+    "stage": 8,
+    "title": "Escenas en fila con Timeline",
+    "hook": "Cuando animas 3 cosas distintas a la vez se atropellan. Necesitas un director de escena.",
+    "concept": [
+      "<code>anime.createTimeline()</code> crea una línea de tiempo donde cada <code>.add(selector, opciones)</code> espera a que termine la anterior.",
+      "Puedes pasar un tercer parámetro como <code>\"-=250\"</code> para que una escena empiece 250 ms antes de que acabe la previa y todo fluya sin pausas muertas."
+    ],
+    "analogy": "Es como una carrera de relevos: el segundo corredor sale justo cuando llega el primero, no todos al mismo tiempo.",
+    "observe": [
+      "Mira la tarjeta de logro: la medalla, el texto y la barra de progreso aparecen todos atropellados al mismo instante.",
+      "Al pasarlos a una timeline, cada pieza tendrá su momento de gloria."
+    ],
+    "mission": "Crea una línea de tiempo con <code>anime.createTimeline(...)</code> y encadena las tres animaciones (<code>.medalla</code>, <code>.texto</code> y <code>.progreso</code>) usando <code>.add(...)</code>.",
+    "steps": [
+      "Crea <code>const tl = anime.createTimeline({ defaults: { ease: \"outBack\", duration: 600 } });</code>.",
+      "Encadena <code>tl.add(\".medalla\", { scale: [0, 1], rotate: [-180, 0] })</code>.",
+      "Encadena <code>.add(\".texto\", { opacity: [0, 1], y: [20, 0] }, \"-=250\")</code> y <code>.add(\".progreso\", { scaleX: [0, 1] }, \"-=200\")</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "anime\\.createTimeline\\s*\\(",
+        "hint": "Crea una línea de tiempo con anime.createTimeline(...)"
+      },
+      {
+        "in": "js",
+        "re": "\\.add\\s*\\(",
+        "hint": "Encadena cada escena usando .add(selector, opciones)"
+      }
+    ],
+    "challenges": [
+      "Agrega <code>loop: true, loopDelay: 900</code> dentro de <code>createTimeline({ ... })</code> para que la tarjeta se repita sola.",
+      "Cambia <code>\"-=250\"</code> por <code>\"+=300\"</code> para sentir la diferencia entre solapar y pausar."
+    ],
+    "goldenRule": "Una timeline ordena distintos elementos en secuencia y los solapa con \"-=ms\" para ritmo natural.",
+    "libs": [
+      "anime"
+    ],
+    "html": "<div class=\"escena\">\n  <div class=\"logro\">\n    <div class=\"medalla\">🏆</div>\n    <div class=\"texto\">\n      <strong>¡NIVEL DESBLOQUEADO!</strong>\n      <small>Maestro de Timelines</small>\n    </div>\n    <div class=\"barra-bg\"><div class=\"progreso\"></div></div>\n  </div>\n  <button id=\"btn\">Repetir intro</button>\n</div>",
+    "css": ".escena { display: grid; gap: 20px; place-items: center; }\n.logro {\n  width: 310px;\n  padding: 22px;\n  border-radius: 20px;\n  background: #171c2c;\n  border: 1px solid #2e3b5c;\n  display: grid;\n  gap: 14px;\n  justify-items: center;\n  text-align: center;\n}\n.medalla {\n  width: 66px;\n  height: 66px;\n  border-radius: 50%;\n  background: linear-gradient(135deg, #facc15, #f97316);\n  display: grid;\n  place-items: center;\n  font-size: 32px;\n  box-shadow: 0 0 26px rgba(250, 204, 21, 0.45);\n}\n.texto strong { display: block; font-size: 16px; color: #f8fafc; }\n.texto small { color: #93c5fd; font-size: 13px; }\n.barra-bg {\n  width: 100%;\n  height: 10px;\n  background: #0e121f;\n  border-radius: 99px;\n  overflow: hidden;\n}\n.progreso {\n  width: 100%;\n  height: 100%;\n  background: linear-gradient(90deg, #60a5fa, #34d399);\n  transform-origin: left center;\n}\nbutton {\n  background: #2563eb;\n  color: #fff;\n  border: none;\n  padding: 8px 18px;\n  border-radius: 10px;\n  font-weight: 600;\n  cursor: pointer;\n}",
+    "js": "function reproducir() {\n  // TU TURNO: reemplaza estos 3 bloques sueltos por una línea de tiempo encadenada\n  anime.animate('.medalla', { scale: [0, 1], rotate: [-180, 0], duration: 600, ease: 'outBack' });\n  anime.animate('.texto', { opacity: [0, 1], y: [20, 0], duration: 500, ease: 'outQuad' });\n  anime.animate('.progreso', { scaleX: [0, 1], duration: 700, ease: 'outExpo' });\n}\n\nreproducir();\ndocument.getElementById('btn').addEventListener('click', reproducir);",
+    "solution": {
+      "js": "function reproducir() {\n  anime.createTimeline({\n    defaults: { ease: 'outBack', duration: 600 }\n  })\n    .add('.medalla', { scale: [0, 1], rotate: [-180, 0] })\n    .add('.texto', { opacity: [0, 1], y: [20, 0], ease: 'outQuad' }, '-=250')\n    .add('.progreso', { scaleX: [0, 1], ease: 'outExpo' }, '-=200');\n}\n\nreproducir();\ndocument.getElementById('btn').addEventListener('click', reproducir);"
+    }
   }
 ]);
