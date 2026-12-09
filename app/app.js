@@ -1135,6 +1135,16 @@ ${safeJs}
 
     // Ventana educativa: que hace cada cosa y para que sirve
     const expl = LAB.explainer.explainLevel(currentLevel, workingCode);
+    const vocabCard = byId('winVocabCard');
+    if (vocabCard) {
+      if (expl.vocab && expl.vocab.term) {
+        vocabCard.classList.remove('hidden');
+        byId('winVocabTerm').textContent = expl.vocab.term;
+        byId('winVocabCat').textContent = expl.vocab.category || '';
+      } else {
+        vocabCard.classList.add('hidden');
+      }
+    }
     const grid = byId('explainGrid');
     grid.innerHTML = expl.items.map(it => `
       <article class="explain-card">
@@ -1232,6 +1242,13 @@ ${safeJs}
 
     byId('lvStage').textContent = `Etapa ${lv.stage} · Nv.${lv.id}/${TOTAL_LEVELS}`;
     byId('lvMode').textContent = currentPlan.modeLabel;
+    const vocabEl = byId('lvVocab');
+    if (vocabEl) {
+      const v = LAB.vocab ? LAB.vocab.getForLevel(lv) : null;
+      vocabEl.textContent = v ? `🏷️ ${v.term}` : '';
+      vocabEl.title = v ? `Vocabulario de industria (${v.category}): ${v.term}` : '';
+      vocabEl.classList.toggle('hidden', !v);
+    }
     byId('lvTitle').textContent = lv.title;
     byId('xrayToggle').checked = state.opts.xray !== false;
 
