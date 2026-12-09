@@ -473,5 +473,78 @@ h2 {
   <p>Rango: Novato</p>
 </div>`
     }
+  },
+
+  {
+    id: 9,
+    stage: 1,
+    vocab: { term: 'Anidación Limpia', category: 'Código Limpio' },
+    title: 'Código ordenado y comentado',
+    hook: 'El navegador entiende HTML desordenado, pero tu yo del futuro odiará leer un bloque aplastado sin sangría ni notas.',
+    concept: [
+      'La <b>anidación limpia</b> significa empujar con <b>2 espacios</b> cada etiqueta hija que vive dentro de un padre.',
+      'Los comentarios <code>&lt;!-- nota --&gt;</code> sirven para dejar recordatorios invisibles en la pantalla: solo los ves en el código.'
+    ],
+    analogy: 'Es como ordenar carpetas con pestañas y etiquetas adhesivas: cualquiera encuentra todo en dos segundos.',
+    observe: [
+      'Mira la pestaña HTML: el <h2> y el <p> están pegados al borde izquierdo igual que el <div>.',
+      'Cuando agregues el comentario <!-- ... --> no aparecerá en la vista previa, pero ordenará tu archivo.'
+    ],
+    mission: 'Agrega un comentario <!-- ... --> dentro del <div> e indenta con 2 espacios el <h2> y el <p>.',
+    steps: [
+      'Agrega 2 espacios al inicio de la línea de <h2> y de <p>.',
+      'Escribe un comentario como <!-- Título de estado --> arriba del <h2>, también con 2 espacios.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<!--[\\s\\S]*?-->',
+        hint: 'Agrega un comentario HTML usando <!-- tu nota -->'
+      },
+      {
+        in: 'html',
+        re: '^  <h2[^>]*>',
+        flags: 'im',
+        hint: 'Indenta el <h2> con 2 espacios al inicio de su línea'
+      },
+      {
+        in: 'html',
+        re: '^  <p[^>]*>',
+        flags: 'im',
+        hint: 'Indenta el <p> con 2 espacios al inicio de su línea'
+      }
+    ],
+    challenges: [
+      'Comprueba que el comentario desaparece en la vista previa aunque esté en el código.',
+      'Intenta comentar temporalmente el <p> envolviéndolo con <!-- y --> para ocultarlo sin borrarlo.'
+    ],
+    goldenRule: 'Indenta siempre 2 espacios por cada nivel dentro de un padre y documenta con <!-- ... -->.',
+    libs: [],
+    html: `<div class="panel">
+<h2>Estado del Sistema</h2>
+<p>Todos los sensores activos.</p>
+</div>`,
+    css: `.panel {
+  padding: 20px 24px;
+  background: #182232;
+  border-left: 4px solid #34d399;
+  border-radius: 10px;
+}
+.panel h2 {
+  color: #34d399;
+  margin: 0 0 6px;
+}
+.panel p {
+  color: #cbd5e1;
+  margin: 0;
+}`,
+    js: ``,
+    solution: {
+      html: `<div class="panel">
+  <!-- Título de estado -->
+  <h2>Estado del Sistema</h2>
+  <p>Todos los sensores activos.</p>
+</div>`
+    }
   }
 ]);
