@@ -770,5 +770,134 @@ h1 {
   color: #fde68a;
 }`
     }
+  },
+
+  {
+    id: 58,
+    stage: 6,
+    title: 'Mayúsculas y enlaces limpios',
+    vocab: { term: 'Text Transform', category: 'Tipografía CSS' },
+    hook: 'En el HTML escribiste la etiqueta en minúsculas y el enlace-botón todavía muestra esa raya azul debajo. ¿Lo pulimos solo con CSS?',
+    concept: [
+      '<code>text-transform: uppercase;</code> convierte visualmente el texto a MAYÚSCULAS sin tener que reescribir el HTML.',
+      '<code>text-decoration: none;</code> elimina el subrayado por defecto de los enlaces <code>&lt;a&gt;</code> cuando los diseñas como botones o píldoras.'
+    ],
+    analogy: 'text-transform es un filtro de presentación instantáneo; text-decoration: none quita el subrayado escolar cuando el botón ya brilla por sí solo.',
+    observe: [
+      'Mira la tarjeta: la etiqueta dice "nuevo lanzamiento" en minúsculas y el botón "Explorar colección" trae subrayado.',
+      'Transforma la etiqueta y limpia el botón desde el CSS.'
+    ],
+    mission: 'Agrega text-transform: uppercase; a .etiqueta y text-decoration: none; a .boton-link.',
+    steps: [
+      'Dentro de .etiqueta, añade text-transform: uppercase;.',
+      'Dentro de .boton-link, añade text-decoration: none;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.etiqueta\\s*\\{[^}]*text-transform\\s*:\\s*uppercase',
+        hint: 'Agrega text-transform: uppercase; en .etiqueta'
+      },
+      {
+        in: 'css',
+        re: '\\.boton-link\\s*\\{[^}]*text-decoration\\s*:\\s*none',
+        hint: 'Quita el subrayado en .boton-link con text-decoration: none;'
+      }
+    ],
+    challenges: [
+      'Prueba text-transform: capitalize; en .etiqueta para ver la diferencia.',
+      'Agrega text-transform: uppercase; también al botón para un look más técnico.'
+    ],
+    goldenRule: 'Deja el HTML con mayúsculas naturales y usa text-transform: uppercase en CSS; limpia enlaces-botón con text-decoration: none.',
+    libs: [],
+    html: `<article class="lanzamiento">
+  <span class="etiqueta">nuevo lanzamiento</span>
+  <h2>Colección Prism 2026</h2>
+  <p>Paletas oscuras calibradas para lectura nocturna sin fatiga visual.</p>
+  <a class="boton-link" href="#explorar">Explorar colección</a>
+</article>`,
+    css: `.lanzamiento {
+  width: 440px;
+  padding: 26px;
+  border-radius: 18px;
+  background: #171c28;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.etiqueta {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #34d399;
+  margin-bottom: 10px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  color: #f8fafc;
+}
+
+p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.boton-link {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #34d399;
+  color: #06281e;
+  font-size: 14px;
+  font-weight: 700;
+}`,
+    js: ``,
+    solution: {
+      css: `.lanzamiento {
+  width: 440px;
+  padding: 26px;
+  border-radius: 18px;
+  background: #171c28;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.etiqueta {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #34d399;
+  margin-bottom: 10px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  color: #f8fafc;
+}
+
+p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.boton-link {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #34d399;
+  color: #06281e;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}`
+    }
   }
 ]);
