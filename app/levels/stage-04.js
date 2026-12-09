@@ -91,5 +91,103 @@ LAB.addLevels([
     "solution": {
       "css": ".mira {\n  cursor: pointer;\n  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.5));\n}\n\n.anillo {\n  fill: none;\n  stroke: #34d399;\n  stroke-width: 7;\n  stroke-dasharray: 24 14;\n  transition: stroke-dasharray 0.5s ease, stroke 0.4s ease;\n}\n\n.mira:hover .anillo {\n  stroke: #22d3ee;\n  stroke-dasharray: 64 12;\n}\n\n.centro {\n  fill: #34d399;\n  transform-box: fill-box;\n  transform-origin: center;\n  animation: radar 1.4s ease-in-out infinite alternate;\n}\n\n@keyframes radar {\n  from { transform: scale(0.75); opacity: 0.6; }\n  to   { transform: scale(1.25); opacity: 1; }\n}"
     }
+  },
+  {
+    "id": 33,
+    "stage": 4,
+    "title": "El lápiz fantasma",
+    "hook": "Este es el truco más famoso del SVG: hacer que una línea se dibuje sola en pantalla.",
+    "concept": [
+      "Pon <code>pathLength=\"100\"</code> en el <code>&lt;path&gt;</code> para decirle al navegador que el trazo mide exactamente 100.",
+      "Luego usa <code>stroke-dasharray: 100</code> (un guion del tamaño total) y anima <code>stroke-dashoffset</code> de <code>100</code> (oculto) a <code>0</code> (visible)."
+    ],
+    "analogy": "Es como esconder una cuerda de 100 cm dentro de una manga y jalarla hacia afuera poco a poco.",
+    "observe": [
+      "Mira el rayo de neón: ya tiene <code>pathLength=\"100\"</code> en el HTML y <code>stroke-dasharray: 100</code> en el CSS.",
+      "Como todavía no animamos <code>stroke-dashoffset</code>, el rayo está quieto y completo."
+    ],
+    "mission": "Crea un <code>@keyframes</code> que anime <code>stroke-dashoffset</code> de <code>100</code> a <code>0</code> y aplícalo a <code>.rayo</code> con <code>animation</code>.",
+    "steps": [
+      "En <code>.rayo</code>, agrega <code>stroke-dashoffset: 100;</code> y <code>animation: dibujar 2s ease-in-out infinite alternate;</code>.",
+      "Al final del CSS, define <code>@keyframes dibujar { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }</code>."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "stroke-dashoffset\\s*:",
+        "hint": "Usa stroke-dashoffset para ocultar y revelar el trazo"
+      },
+      {
+        "in": "css",
+        "re": "@keyframes\\s+[\\w-]+",
+        "hint": "Crea un @keyframes que lleve stroke-dashoffset de 100 a 0"
+      },
+      {
+        "in": "css",
+        "re": "animation\\s*:",
+        "hint": "Aplica la animación a .rayo usando la propiedad animation"
+      }
+    ],
+    "challenges": [
+      "Cambia el <code>to</code> a <code>stroke-dashoffset: -100;</code>: el rayo entra por un lado y sale por el otro.",
+      "Cambia <code>stroke-dasharray: 100;</code> por <code>stroke-dasharray: 30 70;</code> para un pulso eléctrico que recorre el cable."
+    ],
+    "goldenRule": "pathLength=\"100\" + stroke-dasharray: 100 + stroke-dashoffset de 100 a 0 = cualquier trazo se dibuja solo.",
+    "libs": [],
+    "html": "<svg class=\"lienzo\" viewBox=\"0 0 160 180\" width=\"180\" height=\"200\">\n  <path class=\"sombra\" d=\"M95 14 L38 98 L82 98 L64 166 L124 78 L80 78 Z\" />\n  <path class=\"rayo\" pathLength=\"100\" d=\"M95 14 L38 98 L82 98 L64 166 L124 78 L80 78 Z\" />\n</svg>",
+    "css": ".lienzo {\n  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.55));\n}\n\n.sombra {\n  fill: none;\n  stroke: rgba(52, 211, 153, 0.16);\n  stroke-width: 6;\n  stroke-linejoin: round;\n}\n\n.rayo {\n  fill: none;\n  stroke: #34d399;\n  stroke-width: 6;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  stroke-dasharray: 100;\n}",
+    "js": "",
+    "solution": {
+      "css": ".lienzo {\n  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.55));\n}\n\n.sombra {\n  fill: none;\n  stroke: rgba(52, 211, 153, 0.16);\n  stroke-width: 6;\n  stroke-linejoin: round;\n}\n\n.rayo {\n  fill: none;\n  stroke: #34d399;\n  stroke-width: 6;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  stroke-dasharray: 100;\n  stroke-dashoffset: 100;\n  animation: dibujar 2s ease-in-out infinite alternate;\n}\n\n@keyframes dibujar {\n  from { stroke-dashoffset: 100; }\n  to   { stroke-dashoffset: 0; }\n}"
+    }
+  },
+  {
+    "id": 34,
+    "stage": 4,
+    "title": "El check de pago aprobado",
+    "hook": "Esa palomita verde que te da paz mental cuando pagas en una app: hoy la construyes tú.",
+    "concept": [
+      "Para dibujar dos piezas en orden, ambas usan el mismo truco (<code>pathLength=\"100\"</code> + <code>stroke-dashoffset</code>), pero la segunda lleva un <b>delay</b>.",
+      "Con <code>forwards</code> ambas se quedan dibujadas al terminar, como una firma real."
+    ],
+    "analogy": "Es como firmar un documento: primero trazas el círculo y medio segundo después pones la palomita adentro.",
+    "observe": [
+      "Pulsa \"Repetir\": el círculo verde ya se dibuja solo, pero la palomita (<code>.check</code>) aparece desde el principio sin animarse.",
+      "Fíjate en <code>@keyframes trazo</code>: ya está listo para reutilizarlo."
+    ],
+    "mission": "Oculta <code>.check</code> con <code>stroke-dasharray: 100</code> y <code>stroke-dashoffset: 100</code>, y anímalo con <code>trazo</code> usando un retraso (ej. <code>0.5s</code>) y <code>forwards</code>.",
+    "steps": [
+      "En <code>.check</code>, agrega <code>stroke-dasharray: 100;</code> y <code>stroke-dashoffset: 100;</code>.",
+      "Agrega <code>animation: trazo 0.45s ease-out 0.55s forwards;</code> y pulsa \"Repetir\"."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "\\.check[\\s\\S]*?stroke-dasharray\\s*:",
+        "hint": "Agrega stroke-dasharray: 100 dentro de .check"
+      },
+      {
+        "in": "css",
+        "re": "\\.check[\\s\\S]*?stroke-dashoffset\\s*:",
+        "hint": "Agrega stroke-dashoffset: 100 dentro de .check"
+      },
+      {
+        "in": "css",
+        "re": "\\.check[\\s\\S]*?animation\\s*:[^;]*forwards",
+        "hint": "Anima .check con trazo y forwards para que se quede dibujado"
+      }
+    ],
+    "challenges": [
+      "Haz que el círculo y el check se dibujen en <code>0.3s</code> total: ¡sensación instantánea!",
+      "Cambia el color del trazo a dorado (<code>#fbbf24</code>) para un sello VIP."
+    ],
+    "goldenRule": "Reutiliza el mismo @keyframes de trazo y coordina piezas con animation-delay + forwards.",
+    "libs": [],
+    "html": "<div class=\"caja\">\n  <svg id=\"badge\" viewBox=\"0 0 120 120\" width=\"150\" height=\"150\">\n    <circle class=\"aro\" pathLength=\"100\" cx=\"60\" cy=\"60\" r=\"46\" />\n    <path class=\"check\" pathLength=\"100\" d=\"M36 62 L53 78 L86 44\" />\n  </svg>\n  <button id=\"btn\">↻ Repetir</button>\n</div>",
+    "css": ".caja {\n  display: grid;\n  place-items: center;\n  gap: 22px;\n}\n\nsvg {\n  filter: drop-shadow(0 0 22px rgba(52, 211, 153, 0.5));\n}\n\n.aro {\n  fill: rgba(52, 211, 153, 0.08);\n  stroke: #34d399;\n  stroke-width: 6;\n  stroke-linecap: round;\n  stroke-dasharray: 100;\n  stroke-dashoffset: 100;\n  animation: trazo 0.6s ease-out forwards;\n}\n\n.check {\n  fill: none;\n  stroke: #6ee7b7;\n  stroke-width: 8;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n\nbutton {\n  padding: 10px 20px;\n  border: 1px solid #334155;\n  border-radius: 999px;\n  background: #1a2030;\n  color: #e8e8f0;\n  font-weight: 600;\n  cursor: pointer;\n}\n\nbutton:hover { background: #242d42; }\n\n@keyframes trazo {\n  to { stroke-dashoffset: 0; }\n}",
+    "js": "const svg = document.getElementById('badge');\ndocument.getElementById('btn').onclick = () => {\n  svg.querySelectorAll('.aro, .check').forEach(el => {\n    el.style.animation = 'none';\n    el.getBoundingClientRect();\n    el.style.animation = '';\n  });\n};",
+    "solution": {
+      "css": ".caja {\n  display: grid;\n  place-items: center;\n  gap: 22px;\n}\n\nsvg {\n  filter: drop-shadow(0 0 22px rgba(52, 211, 153, 0.5));\n}\n\n.aro {\n  fill: rgba(52, 211, 153, 0.08);\n  stroke: #34d399;\n  stroke-width: 6;\n  stroke-linecap: round;\n  stroke-dasharray: 100;\n  stroke-dashoffset: 100;\n  animation: trazo 0.6s ease-out forwards;\n}\n\n.check {\n  fill: none;\n  stroke: #6ee7b7;\n  stroke-width: 8;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  stroke-dasharray: 100;\n  stroke-dashoffset: 100;\n  animation: trazo 0.45s ease-out 0.55s forwards;\n}\n\nbutton {\n  padding: 10px 20px;\n  border: 1px solid #334155;\n  border-radius: 999px;\n  background: #1a2030;\n  color: #e8e8f0;\n  font-weight: 600;\n  cursor: pointer;\n}\n\nbutton:hover { background: #242d42; }\n\n@keyframes trazo {\n  to { stroke-dashoffset: 0; }\n}"
+    }
   }
 ]);
