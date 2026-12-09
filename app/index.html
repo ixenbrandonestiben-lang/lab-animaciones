@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Lab Animaciones</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="vendor/codemirror/codemirror.css">
+  <link rel="stylesheet" href="vendor/codemirror/material-darker.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ============ BARRA LATERAL ============ -->
+  <aside id="sidebar">
+    <button class="brand" id="goHome" title="Inicio">
+      <span class="brand-logo"><i></i><i></i><i></i></span>
+      <span class="brand-text">LAB<b>ANIM</b></span>
+    </button>
+
+    <div class="stats">
+      <div class="stat"><span id="statXP">0</span><small>XP</small></div>
+      <div class="stat"><span id="statStreak">0</span><small>racha 🔥</small></div>
+      <div class="stat"><span id="statDone">0</span><small>/100</small></div>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+
+    <nav id="stageList"></nav>
+
+    <div class="sidebar-foot">
+      <button class="ghost small" id="openSettings">⚙ Ajustes</button>
+    </div>
+  </aside>
+
+  <!-- ============ INICIO ============ -->
+  <main id="home" class="view">
+    <section class="hero">
+      <p class="eyebrow" id="greeting">Hola 👋</p>
+      <h1>Aprende animación <span class="grad">mirando y rompiendo</span>.</h1>
+      <p class="lead">100 niveles. Sprints de 20 minutos. Sin internet, sin distracciones. Cuando tu cerebro empiece a aburrirse, ya habrás terminado.</p>
+      <div class="hero-actions">
+        <button class="primary big" id="continueBtn">▶ Empezar misión de hoy</button>
+        <span class="hint" id="continueHint"></span>
+      </div>
+    </section>
+
+    <section class="method">
+      <div class="method-card">
+        <div class="num">5<small>min</small></div>
+        <h3>👀 MIRAR</h3>
+        <p>Toca la vista previa. Fíjate en lo que te indica el nivel. Nada de leer manuales.</p>
+      </div>
+      <div class="method-card">
+        <div class="num">15<small>min</small></div>
+        <h3>🔨 ROMPER</h3>
+        <p>Cambia números, borra líneas, exagera. Si algo se rompe, estás aprendiendo.</p>
+      </div>
+      <div class="method-card">
+        <div class="num">✓</div>
+        <h3>🏆 GANAR EL DÍA</h3>
+        <p>Cumple la misión y cierra la compu. Un nivel al día gana a diez niveles un domingo.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Tu mapa</h2>
+      <div id="stageGrid" class="stage-grid"></div>
+    </section>
+  </main>
+
+</body>
+</html>
