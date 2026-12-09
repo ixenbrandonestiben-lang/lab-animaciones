@@ -913,5 +913,131 @@ figcaption {
   </figure>
 </main>`
     }
+  },
+
+  {
+    id: 49,
+    stage: 5,
+    title: 'Acordeón nativo y fecha con <time>',
+    vocab: { term: 'Disclosure Widget', category: 'HTML Semántico' },
+    hook: '¿Sabías que HTML puede abrir y cerrar un acordeón interactivo con cero JavaScript y entender fechas reales?',
+    concept: [
+      '<code>&lt;details&gt;</code> crea una caja desplegable nativa; su primer hijo <code>&lt;summary&gt;</code> es el botón clicable que la abre y cierra.',
+      '<code>&lt;time datetime="2026-12-09"&gt;</code> muestra una fecha amigable para humanos y exacta para calendarios y buscadores.'
+    ],
+    analogy: '<details> es un sobre cerrado con pestaña (<summary>): haces clic y se abre sin magia extra. <time> es la estampilla oficial con fecha.',
+    observe: [
+      'Ves una tarjeta de actualización con una fecha simple en <span> y una pregunta fija que no se puede desplegar.',
+      'Cuando uses <details>, <summary> y <time>, podrás hacer clic en la pregunta para abrirla y cerrarla.'
+    ],
+    mission: 'Convierte la caja de pregunta en <details> con <summary>, y la fecha en <time datetime="2026-12-09">.',
+    steps: [
+      'Cambia <div class="caja-faq"> por <details> y <p class="pregunta"> por <summary>.',
+      'Cambia <span class="fecha">9 dic 2026</span> por <time datetime="2026-12-09">9 dic 2026</time>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<details\\b[^>]*>[\\s\\S]*<summary\\b[^>]*>[^<]+</summary>[\\s\\S]*</details>',
+        hint: 'Usa <details> con un <summary>...</summary> adentro'
+      },
+      {
+        in: 'html',
+        re: '<time\\b[^>]*datetime\\s*=\\s*["\']\\d{4}-\\d{2}-\\d{2}["\'][^>]*>[^<]+</time>',
+        hint: 'Envuelve la fecha con <time datetime="2026-12-09">9 dic 2026</time>'
+      }
+    ],
+    challenges: [
+      'Agrega el atributo open a <details open> para que aparezca abierto desde el inicio.',
+      'Haz clic en el <summary> dentro de la vista previa para probar el acordeón nativo.'
+    ],
+    goldenRule: 'Acordeones simples van con <details> + <summary>, y las fechas reales con <time datetime="...">.',
+    libs: [],
+    html: `<article class="nota-version">
+  <span class="fecha">9 dic 2026</span>
+  <h2>Versión 2.4 disponible</h2>
+  <div class="caja-faq">
+    <p class="pregunta">¿Qué incluye esta mejora?</p>
+    <p class="respuesta">Soporte nativo para acordeones accesibles sin scripts adicionales.</p>
+  </div>
+</article>`,
+    css: `body {
+  display: block;
+  padding: 20px;
+}
+
+.nota-version {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 16px;
+  background: #181c28;
+  border: 1px solid #2c344b;
+}
+
+.fecha {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+time {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+h2 {
+  margin: 10px 0 14px;
+  font-size: 20px;
+  color: #f8fafc;
+}
+
+.caja-faq {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px dashed #475569;
+  background: #121520;
+}
+
+details {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  background: #141827;
+}
+
+.pregunta {
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #c4b5fd;
+}
+
+.respuesta {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}`,
+    js: ``,
+    solution: {
+      html: `<article class="nota-version">
+  <time datetime="2026-12-09">9 dic 2026</time>
+  <h2>Versión 2.4 disponible</h2>
+  <details>
+    <summary>¿Qué incluye esta mejora?</summary>
+    <p class="respuesta">Soporte nativo para acordeones accesibles sin scripts adicionales.</p>
+  </details>
+</article>`
+    }
   }
 ]);
