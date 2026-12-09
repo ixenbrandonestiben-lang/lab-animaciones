@@ -278,5 +278,50 @@ LAB.addLevels([
     "solution": {
       "css": ".escena {\n  cursor: pointer;\n  perspective: 700px;\n}\n\n.panel {\n  width: 270px;\n  height: 170px;\n  padding: 24px;\n  border-radius: 24px;\n  background: linear-gradient(135deg, #6d28d9, #a855f7 55%, #ec4899);\n  box-shadow: 0 22px 48px rgba(139, 92, 246, 0.45);\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.escena:hover .panel {\n  transform: rotateX(38deg) rotateY(-24deg);\n}\n\n.chip {\n  align-self: flex-start;\n  font-size: 11px;\n  font-weight: 800;\n  letter-spacing: 1.5px;\n  padding: 5px 10px;\n  border-radius: 99px;\n  background: rgba(255, 255, 255, 0.2);\n}\n\nh2 { margin: 0; font-size: 26px; }\np  { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.8); }"
     }
+  },
+  {
+    "id": 18,
+    "stage": 2,
+    "title": "La moneda de dos caras",
+    "hook": "Una tarjeta con secreto oculto en la espalda. Voltéala 180° en el aire sin que se transparente al revés.",
+    "concept": [
+      "Para voltear una tarjeta necesitas dos caras pegadas espalda con espalda: el <code>.reverso</code> empieza ya girado con <code>rotateY(180deg)</code>.",
+      "<code>backface-visibility: hidden</code> esconde cualquier cara cuando te da la espalda, evitando ver texto invertido como en espejo."
+    ],
+    "analogy": "Son dos cartas pegadas por detrás: cuando giras la mano, la de adelante desaparece de tu vista y aparece la de atrás.",
+    "observe": [
+      "Ahora mismo ves el reverso atravesando el frente (¡y al revés!) porque falta backface-visibility: hidden.",
+      "Además, al pasar el mouse todavía no gira 180deg en Y."
+    ],
+    "mission": "Agrega backface-visibility: hidden; en .cara y gira .flip-card con transform: rotateY(180deg); en .escena:hover .flip-card.",
+    "steps": [
+      "En .cara agrega backface-visibility: hidden;.",
+      "En .escena:hover .flip-card agrega transform: rotateY(180deg);.",
+      "Pasa el mouse sobre la carta para revelar el mensaje secreto."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "backface-visibility\\s*:\\s*hidden",
+        "hint": "Agrega backface-visibility: hidden; dentro de .cara"
+      },
+      {
+        "in": "css",
+        "re": ":hover[^{]*\\{[^}]*rotateY\\s*\\(\\s*-?180deg\\s*\\)",
+        "hint": "En .escena:hover .flip-card gira con transform: rotateY(180deg);"
+      }
+    ],
+    "challenges": [
+      "Cambia rotateY(180deg) por rotateX(180deg) tanto en .reverso como en :hover: ahora voltea hacia arriba como un calendario.",
+      "Usa cubic-bezier(0.68, -0.4, 0.32, 1.4) en .flip-card para que el giro tenga rebote."
+    ],
+    "goldenRule": "Toda tarjeta volteable usa el trío mágico: perspective en la escena, preserve-3d en la tarjeta y backface-visibility: hidden en cada cara.",
+    "libs": [],
+    "html": "<div class=\"escena\">\n  <div class=\"flip-card\">\n    <div class=\"cara frente\">\n      <span class=\"emoji\">🃏</span>\n      <strong>CARTA MISTERIOSA</strong>\n      <small>Pasa el mouse</small>\n    </div>\n    <div class=\"cara reverso\">\n      <span class=\"emoji\">🏆</span>\n      <strong>¡NIVEL PRO!</strong>\n      <small>Dominas el flip 3D</small>\n    </div>\n  </div>\n</div>",
+    "css": ".escena {\n  perspective: 900px;\n  cursor: pointer;\n}\n\n.flip-card {\n  position: relative;\n  width: 220px;\n  height: 280px;\n  transform-style: preserve-3d;\n  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.escena:hover .flip-card {\n  /* 👇 Gira la tarjeta media vuelta en el eje Y */\n}\n\n.cara {\n  position: absolute;\n  inset: 0;\n  border-radius: 24px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 10px;\n  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);\n  /* 👇 Esconde la cara trasera cuando dé la espalda */\n}\n\n.frente {\n  background: linear-gradient(155deg, #2e1065, #6d28d9);\n  border: 2px solid #a78bfa;\n}\n\n.reverso {\n  background: linear-gradient(155deg, #0f766e, #22d3ee);\n  color: #08121a;\n  transform: rotateY(180deg);\n}\n\n.emoji { font-size: 48px; }\nstrong { font-size: 17px; letter-spacing: 1px; }\nsmall  { opacity: 0.8; }",
+    "js": "",
+    "solution": {
+      "css": ".escena {\n  perspective: 900px;\n  cursor: pointer;\n}\n\n.flip-card {\n  position: relative;\n  width: 220px;\n  height: 280px;\n  transform-style: preserve-3d;\n  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.escena:hover .flip-card {\n  transform: rotateY(180deg);\n}\n\n.cara {\n  position: absolute;\n  inset: 0;\n  border-radius: 24px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 10px;\n  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);\n  backface-visibility: hidden;\n}\n\n.frente {\n  background: linear-gradient(155deg, #2e1065, #6d28d9);\n  border: 2px solid #a78bfa;\n}\n\n.reverso {\n  background: linear-gradient(155deg, #0f766e, #22d3ee);\n  color: #08121a;\n  transform: rotateY(180deg);\n}\n\n.emoji { font-size: 48px; }\nstrong { font-size: 17px; letter-spacing: 1px; }\nsmall  { opacity: 0.8; }"
+    }
   }
 ]);
