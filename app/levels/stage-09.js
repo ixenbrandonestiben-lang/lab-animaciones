@@ -953,5 +953,140 @@ h2 {
   background: #7dd3fc;
 }`
     }
+  },
+
+  {
+    id: 90,
+    stage: 9,
+    title: 'JEFE: Barra de Botones Ordenada sin Repetición',
+    vocab: { term: 'Segmented Button Bar', category: 'Componentes UI' },
+    hook: 'Combina display, combinadores, estados de interacción y orden limpio para armar una barra segmentada profesional.',
+    concept: [
+      'Una barra segmentada agrupa opciones relacionadas dentro de un contenedor compacto con un único botón resaltado.',
+      'Aquí aplicas todo lo aprendido en la etapa: hijo directo (<code>&gt;</code>), <code>inline-block</code>, clases reutilizables y estados accesibles.'
+    ],
+    analogy: 'Es como el selector de vista de una app profesional: una pastilla ordenada donde cada botón sabe cómo verse en reposo, al pasar el cursor y al seleccionarse.',
+    observe: [
+      'Los tres botones están apilados en vertical dentro de la cápsula.',
+      'Ningún botón cambia al pasar el mouse y "Vista" todavía no destaca aunque tiene la clase activo.'
+    ],
+    mission: 'Convierte .nav-list > li a display: inline-block; y completa los estados .btn:hover, .btn:focus-visible y .btn.activo en orden limpio.',
+    steps: [
+      'Crea .nav-list > li con display: inline-block; para poner los botones en fila.',
+      'Completa .btn:hover con un color de fondo sutil para el hover.',
+      'Agrega .btn:focus-visible con outline visible.',
+      'Agrega .btn.activo con fondo #38bdf8 y texto #0f172a.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.nav-list\\s*>\\s*li\\s*\\{[^}]*display\\s*:\\s*inline-block\\s*;',
+        hint: 'Agrega .nav-list > li con display: inline-block;'
+      },
+      {
+        in: 'css',
+        re: '\\.btn:hover\\s*\\{',
+        hint: 'Agrega la regla .btn:hover'
+      },
+      {
+        in: 'css',
+        re: '\\.btn:focus-visible\\s*\\{[^}]*outline\\s*:',
+        hint: 'Agrega .btn:focus-visible con outline'
+      },
+      {
+        in: 'css',
+        re: '\\.btn\\.activo\\s*\\{',
+        hint: 'Agrega .btn.activo para destacar el botón seleccionado'
+      }
+    ],
+    challenges: [
+      'Mueve la clase activo en el HTML de "Vista" a "Código" para probar el cambio de pestaña.',
+      'Agrega .btn:active con transform: scale(0.96); para darle respuesta táctil.'
+    ],
+    goldenRule: 'Un componente sólido nace de HTML semántico, selectores específicos sin excesos y estados completos.',
+    libs: [],
+    html: `<nav class="barra-seg">
+  <ul class="nav-list">
+    <li>
+      <button class="btn activo">Vista</button>
+    </li>
+    <li>
+      <button class="btn">Código</button>
+    </li>
+    <li>
+      <button class="btn">Ajustes</button>
+    </li>
+  </ul>
+</nav>`,
+    css: `.barra-seg {
+  padding: 6px;
+  border-radius: 14px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}`,
+    js: ``,
+    solution: {
+      css: `.barra-seg {
+  padding: 6px;
+  border-radius: 14px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list > li {
+  display: inline-block;
+}
+
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #facc15;
+  outline-offset: 2px;
+}
+
+.btn.activo {
+  background: #38bdf8;
+  color: #0f172a;
+}`
+    }
   }
 ]);
