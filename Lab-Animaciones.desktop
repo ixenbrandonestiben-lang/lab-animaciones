@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Lab Animaciones
+Comment=100 niveles offline para aprender animación web
+Exec=/home/gmg/.gemini/antigravity/scratch/lab-animaciones/start.sh
+Icon=/home/gmg/.gemini/antigravity/scratch/lab-animaciones/app/icon.png
+Terminal=false
+Categories=Development;Education;
+StartupWMClass=lab-animaciones
