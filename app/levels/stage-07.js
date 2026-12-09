@@ -927,5 +927,157 @@ h2 {
   line-height: 1.5;
 }`
     }
+  },
+
+  {
+    id: 70,
+    stage: 7,
+    title: 'JEFE: Tarjeta de Marca con Paleta Completa',
+    vocab: { term: 'Brand Card Palette', category: 'Sistemas de Diseño' },
+    hook: '¡Jefe de la Etapa 7! Convierte este boceto gris en una tarjeta de marca de alto nivel combinando todas las técnicas de color.',
+    concept: [
+      'Un sistema de color profesional combina cuatro piezas: fondo con degradado en <code>hsl()</code>, insignia translúcida en <code>rgba()</code>, título recortado con degradado y botón de alto contraste.',
+      'Ya tienes la estructura y medidas listas; tu misión es darle toda la identidad cromática.'
+    ],
+    analogy: 'Es vestir el chasis de un auto deportivo con pintura metálica bicapa, insignias translúcidas y faros de alto contraste.',
+    observe: [
+      'La tarjeta .brand-card se ve apagada y su botón .brand-cta tiene bajo contraste.',
+      'Aplica cada técnica en su selector correspondiente y observa cómo cobra vida la marca.'
+    ],
+    mission: 'Completa la paleta: fondo linear-gradient con hsl() en .brand-card, rgba() en .brand-badge, texto degradado en .brand-title y alto contraste (#22d3ee / #0f172a) en .brand-cta.',
+    steps: [
+      'En .brand-card cambia background-color por background: linear-gradient(145deg, hsl(225, 35%, 16%), hsl(255, 38%, 11%));.',
+      'En .brand-badge usa background-color: rgba(56, 189, 248, 0.18); y color: #38bdf8;.',
+      'En .brand-title agrega background: linear-gradient(90deg, #38bdf8, #c084fc);, -webkit-background-clip: text;, background-clip: text; y color: transparent;.',
+      'En .brand-cta usa background-color: #22d3ee; y color: #0f172a;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.brand-card\\s*\\{[^}]*linear-gradient\\s*\\([^)]*hsl\\s*\\(',
+        hint: 'Usa linear-gradient con colores hsl(...) en el background de .brand-card'
+      },
+      {
+        in: 'css',
+        re: '\\.brand-badge\\s*\\{[^}]*background(?:-color)?\\s*:\\s*rgba\\s*\\([^)]+,\\s*0?\\.\\d+\\s*\\)',
+        hint: 'Dale un fondo translúcido con rgba(...) a .brand-badge'
+      },
+      {
+        in: 'css',
+        re: '\\.brand-title\\s*\\{[^}]*background-clip\\s*:\\s*text[^}]*color\\s*:\\s*transparent',
+        hint: 'Recorta el degradado en .brand-title con background-clip: text; y color: transparent;'
+      },
+      {
+        in: 'css',
+        re: '\\.brand-cta\\s*\\{[^}]*background(?:-color)?\\s*:\\s*#22d3ee[^}]*color\\s*:\\s*#0f172a',
+        hint: 'En .brand-cta pon background-color: #22d3ee; y texto oscuro color: #0f172a;'
+      }
+    ],
+    challenges: [
+      'Cambia los tonos hsl() del fondo de la tarjeta a 320 y 280 para crear una edición magenta nocturna.',
+      'Agrega un radial-gradient sutil o un box-shadow: 0 20px 50px rgba(56, 189, 248, 0.2); a .brand-card.'
+    ],
+    goldenRule: 'Paleta pro = superficie HSL en gradiente + acentos RGBA + texto degradado + botones de contraste alto.',
+    libs: [],
+    html: `<article class="brand-card">
+  <span class="brand-badge">PRO EDITION</span>
+  <h2 class="brand-title">AURORA STUDIO</h2>
+  <p class="brand-desc">Diseño visual con armonía cromática, capas translúcidas y contraste accesible.</p>
+  <button class="brand-cta">Explorar paleta</button>
+</article>`,
+    css: `.brand-card {
+  width: 320px;
+  padding: 26px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #1e293b;
+}
+
+.brand-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: #334155;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.brand-title {
+  margin: 14px 0 8px 0;
+  font-size: 26px;
+  font-weight: 900;
+  color: #cbd5e1;
+}
+
+.brand-desc {
+  margin: 0 0 20px 0;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.brand-cta {
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background-color: #334155;
+  color: #475569;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}`,
+    js: ``,
+    solution: {
+      css: `.brand-card {
+  width: 320px;
+  padding: 26px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(145deg, hsl(225, 35%, 16%), hsl(255, 38%, 11%));
+}
+
+.brand-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.brand-title {
+  margin: 14px 0 8px 0;
+  font-size: 26px;
+  font-weight: 900;
+  background: linear-gradient(90deg, #38bdf8, #c084fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-desc {
+  margin: 0 0 20px 0;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.brand-cta {
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background-color: #22d3ee;
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}`
+    }
   }
 ]);
