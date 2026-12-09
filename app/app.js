@@ -365,6 +365,8 @@
   let workingCode = { html: '', css: '', js: '' };
   let suppressChange = false;
   let runDebounce = null;
+  let evalDebounce = null;
+  let winDelayTimer = null;
   let lastProbe = { domCount: 0, hasVisible: false, hasMotion: false, errCount: 0 };
   let showGhostPreview = false;
 
@@ -451,8 +453,11 @@
         clearTimeout(runDebounce);
         runDebounce = setTimeout(() => runPreview(false), 260);
       }
-      if (currentRound === 2) evaluateRound2();
-      if (currentRound === 3) evaluateRound3();
+      clearTimeout(evalDebounce);
+      evalDebounce = setTimeout(() => {
+        if (currentRound === 2) evaluateRound2();
+        if (currentRound === 3) evaluateRound3();
+      }, 320);
     });
   }
 
@@ -521,6 +526,7 @@ ${code.html || ''}
   if (isGhost) return;
   let errCount = 0;
   const send = (kind, msg) => parent.postMessage({ type: 'lab-console', kind, msg: String(msg) }, '*');
+  window.__labReportErr = msg => { errCount++; send('err', msg); };
   window.addEventListener('error', e => { errCount++; send('err', e.message + (e.lineno ? ' (línea ' + e.lineno + ')' : '')); });
   window.addEventListener('unhandledrejection', e => { errCount++; send('err', e.reason); });
   const origLog = console.log;
@@ -597,7 +603,7 @@ ${libTags}
 try {
 ${safeJs}
 } catch (err) {
-  parent.postMessage({ type: 'lab-console', kind: 'err', msg: err && err.message ? err.message : String(err) }, '*');
+  if (window.__labReportErr) window.__labReportErr(err && err.message ? err.message : String(err));
 }
 </script>
 </body>
@@ -629,6 +635,7 @@ ${safeJs}
       con.scrollTop = con.scrollHeight;
     } else if (e.data.type === 'lab-probe') {
       lastProbe = e.data;
+      if (currentRound === 2) evaluateRound2();
       if (currentRound === 3) evaluateRound3();
     }
   });
@@ -733,21 +740,62 @@ ${safeJs}
     }
   }
 
+  function updateEditorStatusBar(evalRes) {
+    const bar = byId('editorStatusBar');
+    const msg = byId('edStatusMsg');
+    const nextBtn = byId('edNextTabBtn');
+    if (!bar || !currentLevel || currentRound !== 2) {
+      if (bar) bar.classList.add('hidden');
+      $$('#codeTabs button[data-code]').forEach(b => b.classList.remove('tab-done', 'tab-next'));
+      return;
+    }
+
+    bar.classList.remove('hidden', 'err', 'ok');
+    if (evalRes.statusType === 'err') bar.classList.add('err');
+    else if (evalRes.statusType === 'ok') bar.classList.add('ok');
+    msg.textContent = evalRes.statusBanner;
+
+    // Resaltar pestañas listas o pendientes sin mover el cursor del usuario
+    const nextPendingTab = ['html', 'css', 'js'].find(k => evalRes.tabs[k].required && !evalRes.tabs[k].complete);
+    $$('#codeTabs button[data-code]').forEach(b => {
+      const k = b.dataset.code;
+      const t = evalRes.tabs[k];
+      b.classList.toggle('tab-done', t.required && t.complete);
+      b.classList.toggle('tab-next', k === nextPendingTab && k !== activeLang && evalRes.tabs[activeLang].complete);
+    });
+
+    if (evalRes.tabs[activeLang]?.complete && nextPendingTab && nextPendingTab !== activeLang) {
+      nextBtn.textContent = `➡ Ir a ${nextPendingTab.toUpperCase()}`;
+      nextBtn.classList.remove('hidden');
+      nextBtn.onclick = () => setCodeTab(nextPendingTab);
+    } else {
+      nextBtn.classList.add('hidden');
+    }
+  }
+
   function evaluateRound2() {
     if (!currentPlan || r2Finished) return;
     const steps = currentPlan.round2;
+    const tier = LAB.ghost.getDifficulty(currentLevel.id);
+    const fullEval = LAB.validator.evaluateRound2Complete(currentLevel, workingCode, tier.mode, lastProbe.errCount);
+    updateEditorStatusBar(fullEval);
+
     if (r2StepIdx >= steps.length) return;
-
-    const step = steps[r2StepIdx];
-    if (!step.test(workingCode)) return;
-
-    r2StepIdx++;
-    if (!r2UsedHint) {
-      bumpCombo(true);
-      state.xp += 15 * combo;
-    } else {
-      state.xp += 10;
+    let advanced = false;
+    while (r2StepIdx < steps.length && steps[r2StepIdx].test(workingCode)) {
+      // No permitir completar el ultimo paso si fullEval.allDone es false
+      if (r2StepIdx === steps.length - 1 && !fullEval.allDone) break;
+      r2StepIdx++;
+      advanced = true;
+      if (!r2UsedHint) {
+        bumpCombo(true);
+        state.xp += 15 * combo;
+      } else {
+        state.xp += 10;
+      }
     }
+
+    if (!advanced) return;
     sfxCheck();
 
     if (currentPlan.isBoss) {
@@ -756,16 +804,17 @@ ${safeJs}
       sfxHit();
     }
 
-    if (r2StepIdx >= steps.length) {
+    if (r2StepIdx >= steps.length && fullEval.allDone) {
       r2Finished = true;
       byId('r2BarFill').style.width = '100%';
       renderRound2Step();
-      completeRound2();
+      runPreview(false);
+      clearTimeout(winDelayTimer);
+      winDelayTimer = setTimeout(() => completeRound2(), 500);
       return;
     }
 
     const nextStep = steps[r2StepIdx];
-    if (nextStep.tab !== activeLang) setCodeTab(nextStep.tab);
     renderRound2Step();
     renderStats();
     save();
@@ -854,10 +903,12 @@ ${safeJs}
   function evaluateRound3() {
     if (!currentPlan) return;
     const req = currentPlan.round3.probeRequirements;
+    const sol = LAB.steps.levelSolution(currentLevel);
+    const syn = LAB.validator.checkSyntax(workingCode, sol);
     const domOk = !req.requireDom || lastProbe.domCount > 0;
     const visOk = !req.requireDom || lastProbe.hasVisible;
-    const checksOk = currentPlan.round3.checks.every(ch => LAB.steps.testRegex(workingCode, ch));
-    const errOk = lastProbe.errCount === 0;
+    const checksOk = syn.ok && currentPlan.round3.checks.every(ch => LAB.steps.testRegex(workingCode, ch));
+    const errOk = lastProbe.errCount === 0 && syn.ok;
 
     setProbeState('probeDom', domOk);
     setProbeState('probeVis', visOk);
@@ -878,7 +929,9 @@ ${safeJs}
       touchStreak();
       save();
       renderSidebar();
-      showWinModal({ stars: earnedStars, xpGain, spell: null, fromRound: 3 });
+      runPreview(false);
+      clearTimeout(winDelayTimer);
+      winDelayTimer = setTimeout(() => showWinModal({ stars: earnedStars, xpGain, spell: null, fromRound: 3 }), 500);
     }
   }
 
@@ -938,28 +991,62 @@ ${safeJs}
     }
 
     syncGhostOverlay();
+    if (roundNum === 2) {
+      const tier = LAB.ghost.getDifficulty(currentLevel.id);
+      updateEditorStatusBar(LAB.validator.evaluateRound2Complete(currentLevel, workingCode, tier.mode, lastProbe.errCount));
+    } else {
+      updateEditorStatusBar(null);
+    }
     updateBossBar(currentPlan.isBoss ? 100 : 0, false);
     runPreview(true);
   }
 
-  // ---------- Modal de Victoria ----------
+  function escHtml(s) {
+    return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  // ---------- Modal de Victoria + Ventana Explicativa ----------
   function showWinModal({ stars, xpGain, spell, fromRound }) {
     sfxWin();
     const isBoss = currentPlan.isBoss;
     byId('winStars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
     byId('winTitle').textContent = fromRound === 3
       ? (isBoss ? `¡JEFE ${currentLevel.id} DERROTADO!` : `¡Nivel ${currentLevel.id} dominado sin red!`)
-      : `¡Ronda 2 completada!`;
+      : `¡Nivel ${currentLevel.id} completado!`;
     byId('winText').textContent = WIN_QUOTES[currentLevel.id % WIN_QUOTES.length];
     byId('winXP').textContent = `+${xpGain} XP`;
 
     const spellEl = byId('winSpell');
     if (spell) {
       spellEl.classList.remove('hidden');
-      spellEl.innerHTML = `${spell.icon} Nuevo hechizo en tu Grimorio: <b>${spell.name}</b>`;
+      spellEl.innerHTML = `${spell.icon} Nuevo hechizo: <b>${escHtml(spell.name)}</b>`;
     } else {
       spellEl.classList.add('hidden');
     }
+
+    // Ventana educativa: que hace cada cosa y para que sirve
+    const expl = LAB.explainer.explainLevel(currentLevel, workingCode);
+    const grid = byId('explainGrid');
+    grid.innerHTML = expl.items.map(it => `
+      <article class="explain-card">
+        <div class="explain-top">
+          <span class="explain-lang l-${escHtml(it.lang)}">${escHtml(it.lang)}</span>
+          <code>${escHtml(it.code)}</code>
+        </div>
+        <p><b>Qué hace:</b> ${escHtml(it.what)}</p>
+        <p><b>Para qué sirve:</b> ${escHtml(it.why)}</p>
+      </article>
+    `).join('');
+
+    const ruleWrap = byId('winGoldenWrap');
+    if (expl.goldenRule) {
+      ruleWrap.classList.remove('hidden');
+      byId('winGoldenRule').innerHTML = expl.goldenRule;
+    } else {
+      ruleWrap.classList.add('hidden');
+    }
+
+    byId('explainSpeakBtn').onclick = () => LAB.voice.speak(expl.speechSummary, { force: true });
 
     const actions = byId('winActions');
     actions.innerHTML = '';
@@ -1236,6 +1323,7 @@ ${safeJs}
         r2Finished = false;
         setCodeTab('html');
         renderRound2Step();
+        evaluateRound2();
       } else {
         setCodeTab('html');
         evaluateRound3();

@@ -220,6 +220,10 @@
           <button class="run" id="runBtn" title="Ejecutar (Ctrl+Enter)">▶ Ejecutar</button>
         </div>
         <div class="editor-host" id="editorHost"></div>
+        <div class="editor-status hidden" id="editorStatusBar">
+          <span class="ed-st-msg" id="edStatusMsg">Escribe tu código guiándote del calco.</span>
+          <button class="primary tiny hidden" id="edNextTabBtn">➡ Ir a CSS</button>
+        </div>
       </section>
 
       <!-- Vista previa -->
@@ -307,13 +311,30 @@
 
   <!-- ============ MODALES ============ -->
   <div class="modal hidden" id="winModal">
-    <div class="modal-card win">
+    <div class="modal-card win explain-modal">
       <div class="burst" id="burst"></div>
-      <div class="win-stars" id="winStars">☆☆☆</div>
-      <h2 id="winTitle">¡Nivel superado!</h2>
-      <p id="winText"></p>
-      <div class="win-xp" id="winXP">+100 XP</div>
-      <div class="win-spell hidden" id="winSpell"></div>
+      <div class="win-top">
+        <div class="win-stars" id="winStars">☆☆☆</div>
+        <h2 id="winTitle">¡Nivel superado!</h2>
+        <p id="winText"></p>
+        <div class="win-badges">
+          <span class="win-xp" id="winXP">+100 XP</span>
+          <span class="win-spell hidden" id="winSpell"></span>
+        </div>
+      </div>
+
+      <div class="explain-section" id="explainSection">
+        <div class="explain-head">
+          <h3>🧠 ¿Qué hace cada cosa que escribiste y para qué sirve?</h3>
+          <button class="ghost small" id="explainSpeakBtn">🔊 Escuchar explicación</button>
+        </div>
+        <div class="explain-grid" id="explainGrid"></div>
+        <div class="golden explain-rule hidden" id="winGoldenWrap">
+          <span>⭐ Regla de oro</span>
+          <p id="winGoldenRule"></p>
+        </div>
+      </div>
+
       <div class="modal-actions" id="winActions">
         <button class="ghost" id="winStay">Seguir jugando aquí</button>
         <button class="primary" id="winNext">Siguiente nivel →</button>
@@ -438,6 +459,8 @@
   <script src="game/grimorio-data.js"></script>
   <script src="game/grimorio.js"></script>
   <script src="game/ghost-code.js"></script>
+  <script src="game/validator.js"></script>
+  <script src="game/explainer.js"></script>
   <script src="game/steps-generator.js"></script>
   <script src="game/arena.js"></script>
 
