@@ -215,5 +215,100 @@ LAB.addLevels([
     "solution": {
       "css": ".portal {\n  width: 170px;\n  height: 110px;\n  border-radius: 20px;\n  display: grid;\n  place-items: center;\n  font-weight: 800;\n  letter-spacing: 2px;\n  color: #e2e8f0;\n  background: #1e293b;\n  border: 2px solid #22d3ee;\n  box-shadow: 0 0 25px rgba(34, 211, 238, 0.25);\n  cursor: pointer;\n  transition: background 0.15s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.8s ease;\n}\n\n.portal:hover {\n  background: #06b6d4;\n  color: #08121a;\n  border-radius: 60px;\n  transform: scale(1.28) rotate(-4deg);\n  box-shadow: 0 0 45px rgba(34, 211, 238, 0.65);\n}"
     }
+  },
+  {
+    "id": 6,
+    "stage": 1,
+    "title": "Efecto dominó",
+    "hook": "Cinco barras moviéndose juntas aburren. Cinco barras con 0.08s de diferencia hipnotizan.",
+    "concept": [
+      "<code>transition-delay</code> le dice a un elemento cuántos segundos esperar antes de arrancar.",
+      "Si das un retraso un poquito mayor a cada elemento (<code>0.08s</code>, <code>0.16s</code>, <code>0.24s</code>...), creas una <b>ola en cascada</b>."
+    ],
+    "analogy": "Es la ola en un estadio: nadie hace nada complicado, solo se levanta una fracción de segundo después del vecino.",
+    "observe": [
+      "Pasa el mouse sobre el ecualizador: las 5 barras suben como un bloque rígido.",
+      "Imagina lo genial que se vería si subieran una detrás de otra."
+    ],
+    "mission": "Agrega transition-delay escalonado a .barra:nth-child(2), (3), (4) y (5) para crear una ola.",
+    "steps": [
+      "Al final del CSS, agrega reglas para .barra:nth-child(2), .barra:nth-child(3), .barra:nth-child(4) y .barra:nth-child(5).",
+      "Pon transition-delay: 0.08s; en la 2, 0.16s en la 3, 0.24s en la 4 y 0.32s en la 5.",
+      "Pasa el mouse sobre el bloque y disfruta la ola."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "transition-delay\\s*:",
+        "hint": "Usa la propiedad transition-delay en las barras"
+      },
+      {
+        "in": "css",
+        "re": ":nth-child\\s*\\(\\s*2\\s*\\)[^{]*\\{[^}]*transition-delay",
+        "hint": "Agrega transition-delay dentro de .barra:nth-child(2)"
+      },
+      {
+        "in": "css",
+        "re": ":nth-child\\s*\\(\\s*3\\s*\\)[^{]*\\{[^}]*transition-delay",
+        "hint": "Agrega transition-delay dentro de .barra:nth-child(3) (y sigue con la 4 y 5)"
+      }
+    ],
+    "challenges": [
+      "Invierte los delays (la 1 con 0.32s y la 5 con 0s): la ola ahora corre de derecha a izquierda.",
+      "Pon el delay más pequeño en la barra 3 (el centro) y más grande en los extremos: ¡ola desde el centro!"
+    ],
+    "goldenRule": "Pequeños retrasos de 0.05s a 0.1s entre elementos transforman una animación simple en coreografía.",
+    "libs": [],
+    "html": "<div class=\"ecualizador\">\n  <div class=\"barra\"></div>\n  <div class=\"barra\"></div>\n  <div class=\"barra\"></div>\n  <div class=\"barra\"></div>\n  <div class=\"barra\"></div>\n</div>",
+    "css": ".ecualizador {\n  display: flex;\n  align-items: flex-end;\n  gap: 14px;\n  height: 180px;\n  padding: 28px 34px;\n  border-radius: 24px;\n  background: #171b27;\n  border: 1px solid #2a3147;\n  cursor: pointer;\n}\n\n.barra {\n  width: 28px;\n  height: 44px;\n  border-radius: 10px;\n  background: linear-gradient(180deg, #22d3ee, #6366f1);\n  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;\n}\n\n.ecualizador:hover .barra {\n  transform: scaleY(2.6);\n  transform-origin: bottom;\n  background: linear-gradient(180deg, #f472b6, #22d3ee);\n}\n\n/* 👇 Agrega aquí .barra:nth-child(2), (3), (4), (5) con transition-delay */",
+    "js": "",
+    "solution": {
+      "css": ".ecualizador {\n  display: flex;\n  align-items: flex-end;\n  gap: 14px;\n  height: 180px;\n  padding: 28px 34px;\n  border-radius: 24px;\n  background: #171b27;\n  border: 1px solid #2a3147;\n  cursor: pointer;\n}\n\n.barra {\n  width: 28px;\n  height: 44px;\n  border-radius: 10px;\n  background: linear-gradient(180deg, #22d3ee, #6366f1);\n  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;\n}\n\n.ecualizador:hover .barra {\n  transform: scaleY(2.6);\n  transform-origin: bottom;\n  background: linear-gradient(180deg, #f472b6, #22d3ee);\n}\n\n.barra:nth-child(2) { transition-delay: 0.08s; }\n.barra:nth-child(3) { transition-delay: 0.16s; }\n.barra:nth-child(4) { transition-delay: 0.24s; }\n.barra:nth-child(5) { transition-delay: 0.32s; }"
+    }
+  },
+  {
+    "id": 7,
+    "stage": 1,
+    "title": "El botón que se hunde",
+    "hook": "Un buen botón no solo brilla al tocarlo: se siente físico cuando haces click y respeta a quien navega con teclado.",
+    "concept": [
+      "<code>:active</code> se activa justo en el instante en que mantienes presionado el click.",
+      "<code>:focus-visible</code> aparece solo cuando alguien llega al botón usando la tecla <b>Tab</b>, sin ensuciar el click con mouse."
+    ],
+    "analogy": "Es una tecla mecánica: al acercar el dedo la ves (:hover), al aplastarla baja físicamente (:active) y si vas a oscuras se ilumina su borde (:focus-visible).",
+    "observe": [
+      "Pasa el mouse sobre el botón PLAY: se ilumina ligeramente.",
+      "Haz click y mantén presionado: ¡todavía no se hunde! Y si pulsas Tab, no ves ningún contorno claro."
+    ],
+    "mission": "Agrega .btn:active para hundir el botón con transform y .btn:focus-visible con un outline brillante.",
+    "steps": [
+      "Crea la regla .btn:active con transform: translateY(6px); y una sombra más baja (box-shadow: 0 2px 0 #0e7490;).",
+      "Crea la regla .btn:focus-visible con outline: 3px solid #facc15; y outline-offset: 5px;.",
+      "Prueba hacer click sostenido y luego presiona la tecla Tab dentro de la vista previa."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": ":active\\s*\\{[^}]*transform\\s*:",
+        "hint": "Agrega una regla .btn:active con transform (ej. translateY(6px)) para hundirlo al hacer click"
+      },
+      {
+        "in": "css",
+        "re": ":focus-visible\\s*\\{[^}]*(?:outline|box-shadow)",
+        "hint": "Agrega una regla .btn:focus-visible con outline o box-shadow para teclado"
+      }
+    ],
+    "challenges": [
+      "En .btn:active agrega también scale(0.97) para que se sienta aún más gomoso.",
+      "Cambia la duración de .btn a 0.08s: ¿se siente más rápido el click?"
+    ],
+    "goldenRule": "Hover invita, active confirma el golpe, y focus-visible hace tu botón usable con teclado.",
+    "libs": [],
+    "html": "<button class=\"btn\">▶ PLAY</button>",
+    "css": ".btn {\n  border: 0;\n  padding: 18px 46px;\n  border-radius: 18px;\n  font-size: 20px;\n  font-weight: 800;\n  letter-spacing: 1.5px;\n  color: #08121a;\n  background: linear-gradient(180deg, #67e8f9, #22d3ee);\n  box-shadow: 0 8px 0 #0e7490, 0 14px 28px rgba(34, 211, 238, 0.35);\n  cursor: pointer;\n  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;\n}\n\n.btn:hover {\n  filter: brightness(1.08);\n  transform: translateY(-2px);\n  box-shadow: 0 10px 0 #0e7490, 0 18px 34px rgba(34, 211, 238, 0.5);\n}\n\n/* 👇 Agrega aquí .btn:active y .btn:focus-visible */",
+    "js": "",
+    "solution": {
+      "css": ".btn {\n  border: 0;\n  padding: 18px 46px;\n  border-radius: 18px;\n  font-size: 20px;\n  font-weight: 800;\n  letter-spacing: 1.5px;\n  color: #08121a;\n  background: linear-gradient(180deg, #67e8f9, #22d3ee);\n  box-shadow: 0 8px 0 #0e7490, 0 14px 28px rgba(34, 211, 238, 0.35);\n  cursor: pointer;\n  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;\n}\n\n.btn:hover {\n  filter: brightness(1.08);\n  transform: translateY(-2px);\n  box-shadow: 0 10px 0 #0e7490, 0 18px 34px rgba(34, 211, 238, 0.5);\n}\n\n.btn:active {\n  transform: translateY(6px);\n  box-shadow: 0 2px 0 #0e7490, 0 4px 12px rgba(34, 211, 238, 0.3);\n}\n\n.btn:focus-visible {\n  outline: 3px solid #facc15;\n  outline-offset: 5px;\n}"
+    }
   }
 ]);
