@@ -329,5 +329,210 @@ h2 {
   line-height: 1.5;
 }`
     }
+  },
+
+  {
+    id: 64,
+    stage: 7,
+    title: 'Escalas limpias con hsl()',
+    vocab: { term: 'HSL Color Model', category: 'Color CSS' },
+    hook: 'Adivinar tonos claros y oscuros con códigos HEX es un dolor de cabeza. ¿Y si controlas el color con tres perillas humanas?',
+    concept: [
+      '<code>hsl(tono, saturación%, luminosidad%)</code> es el formato más amigable para diseñar paletas.',
+      'El <b>tono</b> va de <code>0</code> a <code>360</code> grados en la rueda de color; dejando el mismo tono y cambiando la <b>luminosidad</b> creas versiones clara, base y oscura al instante.'
+    ],
+    analogy: 'Es como tener un foco inteligente con tres diales: color (0-360), intensidad (0%-100%) y brillo de luz (0%-100%).',
+    observe: [
+      'Tienes tres franjas grises llamadas Claro, Base y Oscuro.',
+      'Usando el mismo tono 200 (azul cielo), solo ajustaremos el tercer valor (%) para construir una familia coherente.'
+    ],
+    mission: 'Pinta .tono-claro, .tono-base y .tono-oscuro usando hsl() con el mismo tono 200 y distinta luminosidad.',
+    steps: [
+      'En .tono-claro cambia background-color por hsl(200, 90%, 75%);.',
+      'En .tono-base cambia background-color por hsl(200, 90%, 50%);.',
+      'En .tono-oscuro cambia background-color por hsl(200, 85%, 24%);.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.tono-claro\\s*\\{[^}]*background(?:-color)?\\s*:\\s*hsl\\s*\\(',
+        hint: 'Usa hsl(...) en el fondo de .tono-claro'
+      },
+      {
+        in: 'css',
+        re: '\\.tono-base\\s*\\{[^}]*background(?:-color)?\\s*:\\s*hsl\\s*\\(',
+        hint: 'Usa hsl(...) en el fondo de .tono-base'
+      },
+      {
+        in: 'css',
+        re: '\\.tono-oscuro\\s*\\{[^}]*background(?:-color)?\\s*:\\s*hsl\\s*\\(',
+        hint: 'Usa hsl(...) en el fondo de .tono-oscuro'
+      }
+    ],
+    challenges: [
+      'Cambia el primer número (200) por 280 en las tres clases para transformar toda la paleta a violeta.',
+      'Prueba bajar la saturación al 20% para ver cómo los colores se vuelven tonos apagados tipo pizarra.'
+    ],
+    goldenRule: 'hsl(tono, saturación%, luminosidad%) te permite sacar variantes claras y oscuras sin adivinar.',
+    libs: [],
+    html: `<div class="paleta">
+  <div class="muestra tono-claro">Claro 75%</div>
+  <div class="muestra tono-base">Base 50%</div>
+  <div class="muestra tono-oscuro">Oscuro 24%</div>
+</div>`,
+    css: `.paleta {
+  width: 280px;
+  display: grid;
+  gap: 12px;
+}
+
+.muestra {
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.tono-claro {
+  background-color: #475569;
+  color: #0f172a;
+}
+
+.tono-base {
+  background-color: #334155;
+  color: #0f172a;
+}
+
+.tono-oscuro {
+  background-color: #1e293b;
+  color: #f8fafc;
+}`,
+    js: ``,
+    solution: {
+      css: `.paleta {
+  width: 280px;
+  display: grid;
+  gap: 12px;
+}
+
+.muestra {
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.tono-claro {
+  background-color: hsl(200, 90%, 75%);
+  color: #0f172a;
+}
+
+.tono-base {
+  background-color: hsl(200, 90%, 50%);
+  color: #0f172a;
+}
+
+.tono-oscuro {
+  background-color: hsl(200, 85%, 24%);
+  color: #f8fafc;
+}`
+    }
+  },
+
+  {
+    id: 65,
+    stage: 7,
+    title: 'Contraste legible entre fondo y texto',
+    vocab: { term: 'Color Contrast', category: 'Accesibilidad A11y' },
+    hook: 'Estos dos avisos tienen un mensaje importante, pero nadie puede leerlos sin forzar la vista. ¡Rescata su legibilidad!',
+    concept: [
+      'Un diseño bonito no sirve si cuesta leerlo. La regla básica de <b>contraste</b> es simple: fondo claro lleva texto oscuro, y fondo oscuro lleva texto claro.',
+      'Evita poner texto blanco o pastel sobre fondos neón brillantes, y nunca pongas letras gris oscuro sobre fondos negros.'
+    ],
+    analogy: 'Es la diferencia entre escribir con tiza amarilla sobre papel blanco o usar marcador negro bien cargado.',
+    observe: [
+      'En la primera caja (.alerta-neon), las letras claras casi desaparecen sobre el amarillo eléctrico.',
+      'En la segunda caja (.alerta-noche), el texto gris oscuro se pierde dentro del fondo nocturno.'
+    ],
+    mission: 'Corrige el contraste: pon texto oscuro (#0f172a) en .alerta-neon y texto claro (#f8fafc) en .alerta-noche.',
+    steps: [
+      'En .alerta-neon, cambia color: #fef9c3; por color: #0f172a;.',
+      'En .alerta-noche, cambia color: #1e293b; por color: #f8fafc;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.alerta-neon\\s*\\{[^}]*#fef9c3',
+        not: true,
+        hint: 'Quita el texto claro #fef9c3 de .alerta-neon'
+      },
+      {
+        in: 'css',
+        re: '\\.alerta-neon\\s*\\{[^}]*color\\s*:\\s*(?:#0f172a|#000000|#000|#111827|#020617|black)\\b',
+        hint: 'Usa un color oscuro como #0f172a en .alerta-neon'
+      },
+      {
+        in: 'css',
+        re: '\\.alerta-noche\\s*\\{[^}]*color\\s*:\\s*(?:#f8fafc|#ffffff|#fff|#f1f5f9|white)\\b',
+        hint: 'Usa un color claro como #f8fafc en .alerta-noche'
+      }
+    ],
+    challenges: [
+      'Prueba cambiar el fondo de .alerta-neon a #22d3ee (cian brillante) y comprueba cómo #0f172a sigue leyéndose perfecto.',
+      'En .alerta-noche, cambia #f8fafc por #38bdf8 para lograr alto contraste con identidad de marca.'
+    ],
+    goldenRule: 'Fondo neón o claro = texto muy oscuro. Fondo oscuro = texto bien claro.',
+    libs: [],
+    html: `<div class="avisos">
+  <div class="alerta-neon">⚡ Energía al máximo: listo para despegar.</div>
+  <div class="alerta-noche">🌙 Modo nocturno activado correctamente.</div>
+</div>`,
+    css: `.avisos {
+  width: 320px;
+  display: grid;
+  gap: 14px;
+}
+
+.alerta-neon {
+  padding: 16px 20px;
+  border-radius: 12px;
+  background-color: #fde047;
+  color: #fef9c3;
+  font-weight: 700;
+}
+
+.alerta-noche {
+  padding: 16px 20px;
+  border-radius: 12px;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  color: #1e293b;
+  font-weight: 700;
+}`,
+    js: ``,
+    solution: {
+      css: `.avisos {
+  width: 320px;
+  display: grid;
+  gap: 14px;
+}
+
+.alerta-neon {
+  padding: 16px 20px;
+  border-radius: 12px;
+  background-color: #fde047;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.alerta-noche {
+  padding: 16px 20px;
+  border-radius: 12px;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  color: #f8fafc;
+  font-weight: 700;
+}`
+    }
   }
 ]);
