@@ -336,5 +336,49 @@ LAB.addLevels([
     "solution": {
       "css": ".toca {\n  display: grid;\n  place-items: center;\n  gap: 18px;\n}\n\n.vinilo {\n  width: 170px;\n  height: 170px;\n  border-radius: 50%;\n  background:\n    radial-gradient(circle, #111 0 28%, transparent 29%),\n    repeating-radial-gradient(circle, #1d2233 0 4px, #121521 4px 8px);\n  border: 3px solid #f472b6;\n  box-shadow: 0 0 30px rgba(244, 114, 182, 0.4);\n  display: grid;\n  place-items: center;\n  cursor: pointer;\n  animation: girar 3.5s linear infinite;\n}\n\n.vinilo::before {\n  content: '';\n  position: absolute;\n  width: 150px;\n  height: 150px;\n  border-radius: 50%;\n  border-top: 3px solid rgba(34, 211, 238, 0.8);\n  border-right: 3px solid transparent;\n}\n\n.vinilo:hover {\n  box-shadow: 0 0 44px rgba(34, 211, 238, 0.75);\n  animation-play-state: paused;\n}\n\n.etiqueta {\n  width: 58px;\n  height: 58px;\n  border-radius: 50%;\n  background: linear-gradient(135deg, #f472b6, #a855f7);\n  display: grid;\n  place-items: center;\n  font-weight: 800;\n  color: #11131a;\n  letter-spacing: 1px;\n}\n\np {\n  margin: 0;\n  font-size: 13px;\n  color: #94a3b8;\n}\n\n@keyframes girar {\n  to { transform: rotate(360deg); }\n}"
     }
+  },
+  {
+    "id": 29,
+    "stage": 3,
+    "title": "Ecualizador con --i y calc()",
+    "hook": "¿Escribir 8 reglas de delay a mano? Jamás. Una sola fórmula lo hace por ti.",
+    "concept": [
+      "En el HTML cada barra tiene su número de turno en una variable CSS: <code>style=\"--i:0\"</code>, <code>--i:1</code>, <code>--i:2</code>...",
+      "Con <code>calc(var(--i) * 0.1s)</code> CSS multiplica el turno de cada barra automáticamente. ¡Sirve igual para 8 o para 80 elementos!"
+    ],
+    "analogy": "Es como dar boletos numerados en la fila: con una sola instrucción (\"espera tu número × 1 segundo\") todos saben cuándo salir.",
+    "observe": [
+      "Mira las 8 barras del ecualizador: suben y bajan todas juntas como un muro plano.",
+      "Revisa el HTML: cada <code>&lt;span&gt;</code> ya trae su propio <code>--i</code> del 0 al 7."
+    ],
+    "mission": "Agrega <code>animation-delay: calc(var(--i) * -0.12s);</code> (o positivo, ej. <code>0.1s</code>) dentro de <code>.barra</code> para convertir el muro en una ola musical.",
+    "steps": [
+      "Ubica la regla <code>.barra</code> en el CSS.",
+      "Agrega <code>animation-delay: calc(var(--i) * -0.12s);</code> y observa cómo las 8 barras cobran ritmo."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "animation-delay\\s*:\\s*calc\\s*\\(",
+        "hint": "Usa animation-delay: calc(...) dentro de .barra"
+      },
+      {
+        "in": "css",
+        "re": "var\\s*\\(\\s*--i\\s*\\)",
+        "hint": "Usa var(--i) dentro de calc() para escalonar cada barra"
+      }
+    ],
+    "challenges": [
+      "Cambia <code>-0.12s</code> por <code>-0.25s</code> para una onda más abierta.",
+      "Usa <code>filter: hue-rotate(calc(var(--i) * 24deg));</code> en <code>.barra</code> para crear un arcoíris automático."
+    ],
+    "goldenRule": "Una variable --i + calc() reemplaza decenas de reglas repetitivas.",
+    "libs": [],
+    "html": "<div class=\"eq\">\n  <span class=\"barra\" style=\"--i:0\"></span>\n  <span class=\"barra\" style=\"--i:1\"></span>\n  <span class=\"barra\" style=\"--i:2\"></span>\n  <span class=\"barra\" style=\"--i:3\"></span>\n  <span class=\"barra\" style=\"--i:4\"></span>\n  <span class=\"barra\" style=\"--i:5\"></span>\n  <span class=\"barra\" style=\"--i:6\"></span>\n  <span class=\"barra\" style=\"--i:7\"></span>\n</div>",
+    "css": ".eq {\n  display: flex;\n  align-items: flex-end;\n  gap: 10px;\n  height: 150px;\n  padding: 24px 28px;\n  border-radius: 20px;\n  background: #171b28;\n  border: 1px solid #2b324a;\n}\n\n.barra {\n  width: 18px;\n  height: 100%;\n  border-radius: 999px;\n  background: linear-gradient(to top, #f472b6, #a78bfa, #22d3ee);\n  box-shadow: 0 0 14px rgba(244, 114, 182, 0.45);\n  transform-origin: bottom;\n  animation: pulso 0.9s ease-in-out infinite alternate;\n}\n\n@keyframes pulso {\n  from { transform: scaleY(0.18); opacity: 0.6; }\n  to   { transform: scaleY(1); opacity: 1; }\n}",
+    "js": "",
+    "solution": {
+      "css": ".eq {\n  display: flex;\n  align-items: flex-end;\n  gap: 10px;\n  height: 150px;\n  padding: 24px 28px;\n  border-radius: 20px;\n  background: #171b28;\n  border: 1px solid #2b324a;\n}\n\n.barra {\n  width: 18px;\n  height: 100%;\n  border-radius: 999px;\n  background: linear-gradient(to top, #f472b6, #a78bfa, #22d3ee);\n  box-shadow: 0 0 14px rgba(244, 114, 182, 0.45);\n  transform-origin: bottom;\n  animation: pulso 0.9s ease-in-out infinite alternate;\n  animation-delay: calc(var(--i) * -0.12s);\n}\n\n@keyframes pulso {\n  from { transform: scaleY(0.18); opacity: 0.6; }\n  to   { transform: scaleY(1); opacity: 1; }\n}"
+    }
   }
 ]);
