@@ -546,5 +546,88 @@ h2 {
   <p>Todos los sensores activos.</p>
 </div>`
     }
+  },
+
+  {
+    id: 10,
+    stage: 1,
+    vocab: { term: 'Profile Card HTML', category: 'Componentes UI' },
+    title: 'JEFE: Ficha de Presentación Limpia',
+    hook: 'Hora de tu primer jefe: construye desde cero una tarjeta de perfil completa usando todo lo aprendido en la Etapa 1.',
+    concept: [
+      'En proyectos reales, una tarjeta combina un contenedor <code>&lt;div&gt;</code> con <code>class</code> e <code>id</code>, títulos jerárquicos, un separador y texto.',
+      'Mantener una sangría de 2 espacios en cada etiqueta hija convierte tu HTML en código profesional.'
+    ],
+    analogy: 'Es como armar tu credencial oficial de desarrollador: estructura firme por dentro y diseño brillante por fuera.',
+    observe: [
+      'La tarjeta <div class="tarjeta" id="perfil"> ya está lista y espera su contenido.',
+      'En CSS ya configuramos los colores de #perfil h1 y #perfil h2 para recompensarte apenas escribas.'
+    ],
+    mission: 'Dentro de #perfil, agrega un <h1>, un <h2>, un <hr> y un <p>, todos indentados con 2 espacios.',
+    steps: [
+      'Debajo del comentario, agrega <h1> con tu nombre (con 2 espacios de sangría).',
+      'Agrega debajo un <h2> con tu especialidad.',
+      'Inserta un <hr> para dividir la cabecera de la bio.',
+      'Termina con un <p> describiendo lo que construyes.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '^  <h1[^>]*>\\s*[^<\\s][^<]*</h1>',
+        flags: 'im',
+        hint: 'Agrega un <h1> con tu nombre e indéntalo con 2 espacios'
+      },
+      {
+        in: 'html',
+        re: '^  <h2[^>]*>\\s*[^<\\s][^<]*</h2>',
+        flags: 'im',
+        hint: 'Agrega un <h2> con tu rol e indéntalo con 2 espacios'
+      },
+      {
+        in: 'html',
+        re: '^  <hr\\s*/?>',
+        flags: 'im',
+        hint: 'Agrega un <hr> separador con 2 espacios de sangría'
+      },
+      {
+        in: 'html',
+        re: '^  <p[^>]*>\\s*[^<\\s][^<]*</p>',
+        flags: 'im',
+        hint: 'Agrega un <p> con tu bio e indéntalo con 2 espacios'
+      }
+    ],
+    challenges: [
+      'Agrega un <br> dentro de tu <p> para dividir tu biografía en dos líneas limpias.',
+      'Cambia el color del border en .tarjeta por #38bdf8 o #f472b6.'
+    ],
+    goldenRule: 'Un buen componente HTML une semántica clara, atributos útiles y sangría impecable.',
+    libs: [],
+    html: `<div class="tarjeta" id="perfil">
+  <!-- Construye tu ficha aquí -->
+</div>`,
+    css: `.tarjeta {
+  width: 300px;
+  padding: 22px;
+  background: #1a1f2e;
+  border: 2px solid #818cf8;
+  border-radius: 16px;
+  text-align: center;
+}
+#perfil h1 {
+  color: #f8fafc;
+}
+#perfil h2 {
+  color: #38bdf8;
+}`,
+    js: ``,
+    solution: {
+      html: `<div class="tarjeta" id="perfil">
+  <!-- Ficha del creador -->
+  <h1>Nova Vega</h1>
+  <h2>Exploradora Web</h2>
+  <hr>
+  <p>Construyendo mundos con HTML limpio.</p>
+</div>`
+    }
   }
 ]);
