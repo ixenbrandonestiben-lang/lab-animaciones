@@ -342,5 +342,55 @@ LAB.addLevels([
     "solution": {
       "js": "gsap.registerPlugin(MotionPathPlugin);\n\ngsap.to('.nave', {\n  duration: 3.2,\n  repeat: -1,\n  ease: 'power1.inOut',\n  motionPath: {\n    path: '#ruta',\n    align: '#ruta',\n    alignOrigin: [0.5, 0.5],\n    autoRotate: true\n  }\n});"
     }
+  },
+  {
+    "id": 98,
+    "stage": 10,
+    "title": "Dibujar y mutar vectores",
+    "hook": "Antes calculabas stroke-dasharray a mano y rezabas para que coincidieran los puntos. GSAP borra ese dolor.",
+    "concept": [
+      "<b>DrawSVGPlugin</b> dibuja cualquier línea SVG con una sola propiedad: <code>drawSVG: 0</code> (o <code>\"0% 100%\"</code>), sin medir longitudes.",
+      "<b>MorphSVGPlugin</b> transforma un <code>&lt;path&gt;</code> en otro completamente distinto (<code>morphSVG: \"#estrella\"</code>), aunque tengan distinta cantidad de puntos."
+    ],
+    "analogy": "DrawSVG es un lápiz fantasma que traza el contorno; MorphSVG es plastilina digital que cambia de figura sin cortes.",
+    "observe": [
+      "El anillo exterior ya se dibuja solo gracias a <code>DrawSVGPlugin</code>.",
+      "El rayo del centro sigue quieto: pulsa \"Mutar figura\" cuando conectes <code>MorphSVGPlugin</code>."
+    ],
+    "mission": "Registra <code>MorphSVGPlugin</code> y usa <code>morphSVG: '#estrella'</code> para transformar <code>#forma</code> en una estrella.",
+    "steps": [
+      "Registra ambos plugins: <code>gsap.registerPlugin(DrawSVGPlugin, MorphSVGPlugin);</code>.",
+      "Dentro de <code>mutar()</code>, anima <code>#forma</code> con <code>gsap.to('#forma', { morphSVG: '#estrella', duration: 0.9, ease: 'elastic.out(1, 0.5)' })</code>.",
+      "Pulsa el botón para alternar entre rayo y estrella."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "MorphSVGPlugin",
+        "hint": "Registra MorphSVGPlugin con gsap.registerPlugin(DrawSVGPlugin, MorphSVGPlugin)"
+      },
+      {
+        "in": "js",
+        "re": "morphSVG\\s*:",
+        "hint": "Usa la propiedad morphSVG: \"#estrella\" en gsap.to()"
+      }
+    ],
+    "challenges": [
+      "Cambia drawSVG: 0 por drawSVG: \"50% 50%\" para que el anillo se dibuje abriéndose desde arriba.",
+      "Anima también fill: \"#fbbf24\" durante el morph para que la estrella brille en dorado.",
+      "Prueba morphSVG: { shape: \"#estrella\", type: \"rotational\" } para una mutación más orgánica."
+    ],
+    "goldenRule": "DrawSVG traza cualquier línea en una línea de código; MorphSVG derrite cualquier forma en otra.",
+    "libs": [
+      "gsap",
+      "DrawSVGPlugin",
+      "MorphSVGPlugin"
+    ],
+    "html": "<div class=\"escena\">\n  <svg viewBox=\"0 0 200 200\" width=\"210\" height=\"210\">\n    <circle id=\"marco\" cx=\"100\" cy=\"100\" r=\"84\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"5\" stroke-linecap=\"round\" />\n    <path id=\"forma\" fill=\"#e879f9\" d=\"M112 36 L62 108 L98 108 L86 164 L138 92 L102 92 Z\" />\n    <path id=\"estrella\" visibility=\"hidden\" d=\"M100 34 L119 76 L165 81 L130 112 L140 158 L100 134 L60 158 L70 112 L35 81 L81 76 Z\" />\n  </svg>\n  <button id=\"toggle\">✨ Mutar figura</button>\n</div>",
+    "css": ".escena { display: grid; gap: 18px; place-items: center; }\nsvg { filter: drop-shadow(0 0 22px rgba(232,121,249,.35)); }\nbutton {\n  padding: 10px 22px; border: 0; border-radius: 999px; cursor: pointer;\n  font-weight: 700; background: #e879f9; color: #16091f;\n}",
+    "js": "gsap.registerPlugin(DrawSVGPlugin);\n\n// El anillo se dibuja solo con DrawSVG\ngsap.from('#marco', { drawSVG: 0, duration: 1.2, ease: 'power2.inOut' });\n\nlet esEstrella = false;\nconst rayoOriginal = document.querySelector('#forma').getAttribute('d');\n\nfunction mutar() {\n  esEstrella = !esEstrella;\n  // Registra el plugin de morfosis arriba y transforma #forma en #estrella aquí\n  gsap.to('#forma', {\n    fill: esEstrella ? '#fbbf24' : '#e879f9',\n    duration: 0.8\n  });\n}\n\ndocument.getElementById('toggle').addEventListener('click', mutar);",
+    "solution": {
+      "js": "gsap.registerPlugin(DrawSVGPlugin, MorphSVGPlugin);\n\ngsap.from('#marco', { drawSVG: 0, duration: 1.2, ease: 'power2.inOut' });\n\nlet esEstrella = false;\nconst rayoOriginal = document.querySelector('#forma').getAttribute('d');\n\nfunction mutar() {\n  esEstrella = !esEstrella;\n  gsap.to('#forma', {\n    morphSVG: esEstrella ? '#estrella' : rayoOriginal,\n    fill: esEstrella ? '#fbbf24' : '#e879f9',\n    duration: 0.9,\n    ease: 'elastic.out(1, 0.55)'\n  });\n}\n\ndocument.getElementById('toggle').addEventListener('click', mutar);"
+    }
   }
 ]);
