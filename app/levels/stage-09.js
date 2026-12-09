@@ -547,5 +547,199 @@ h2 {
   color: #94a3b8;
 }`
     }
+  },
+
+  {
+    id: 86,
+    stage: 9,
+    title: 'Agrupar para no repetir (DRY)',
+    vocab: { term: 'Selector Grouping', category: 'Código Limpio' },
+    hook: 'El título y el subtítulo repiten exactamente las mismas líneas de fuente y espaciado. ¿Las unimos con una coma?',
+    concept: [
+      'En programación existe el principio DRY: <i>Don’t Repeat Yourself</i> (no te repitas).',
+      'En CSS puedes separar selectores con una coma (<code>.titulo, .subtitulo</code>) para compartir propiedades comunes en una sola regla.'
+    ],
+    analogy: 'En vez de enviar dos cartas idénticas por separado, pones ambos destinatarios en el mismo sobre.',
+    observe: [
+      'Mira .titulo y .subtitulo en CSS: ambos repiten font-family y letter-spacing.',
+      'Solo cambian en su tamaño, margen y color.'
+    ],
+    mission: 'Crea una regla agrupada .titulo, .subtitulo con font-family y letter-spacing compartidos, y quítalos de las reglas individuales.',
+    steps: [
+      'Escribe .titulo, .subtitulo { ... } arriba de .titulo.',
+      'Mueve font-family: Georgia, serif; y letter-spacing: 0.04em; a esa regla agrupada.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.titulo\\s*,\\s*\\.subtitulo\\s*\\{[^}]*letter-spacing\\s*:',
+        hint: 'Agrupa .titulo, .subtitulo con sus propiedades compartidas'
+      }
+    ],
+    challenges: [
+      'Cambia letter-spacing a 0.08em en la regla agrupada y mira cómo cambian los dos a la vez.',
+      'Agrega text-transform: uppercase; dentro de .titulo, .subtitulo.'
+    ],
+    goldenRule: 'Cuando dos selectores compartan estilos base, agrúpalos con coma y deja aparte solo sus diferencias.',
+    libs: [],
+    html: `<header class="cabecera">
+  <h1 class="titulo">Laboratorio CSS</h1>
+  <p class="subtitulo">Código limpio y reutilizable</p>
+</header>`,
+    css: `.cabecera {
+  padding: 28px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  text-align: center;
+}
+
+.titulo {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-family: Georgia, serif;
+  letter-spacing: 0.04em;
+  color: #f8fafc;
+}
+
+.subtitulo {
+  margin: 0;
+  font-size: 14px;
+  font-family: Georgia, serif;
+  letter-spacing: 0.04em;
+  color: #38bdf8;
+}`,
+    js: ``,
+    solution: {
+      css: `.cabecera {
+  padding: 28px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  text-align: center;
+}
+
+.titulo,
+.subtitulo {
+  font-family: Georgia, serif;
+  letter-spacing: 0.04em;
+}
+
+.titulo {
+  margin: 0 0 8px;
+  font-size: 28px;
+  color: #f8fafc;
+}
+
+.subtitulo {
+  margin: 0;
+  font-size: 14px;
+  color: #38bdf8;
+}`
+    }
+  },
+
+  {
+    id: 87,
+    stage: 9,
+    title: 'Estados que responden al usuario',
+    vocab: { term: 'Interactive States', category: 'Interacción UI' },
+    hook: 'Un botón profesional reacciona al mouse, al teclado y al clic. Ahora mismo el tuyo solo escucha al mouse.',
+    concept: [
+      '<code>:hover</code> responde cuando pasas el cursor, pero quien navega con la tecla Tab necesita <code>:focus-visible</code> para saber dónde está.',
+      '<code>:active</code> se dispara en el instante exacto en que presionas el botón, dando sensación física de clic.'
+    ],
+    analogy: 'Hover es acercar el dedo a la tecla; focus-visible es encenderle un foco al navegar con teclado; active es hundir la tecla.',
+    observe: [
+      'Pasa el mouse sobre "Activar turbo": cambia de color suavemente.',
+      'Haz clic sobre el botón y presiona Tab: todavía no muestra ni hundimiento ni anillo de enfoque.'
+    ],
+    mission: 'Agrega .btn-accion:focus-visible con un outline llamativo y .btn-accion:active con transform: scale(0.96);.',
+    steps: [
+      'Debajo de .btn-accion:hover, agrega .btn-accion:focus-visible con outline: 3px solid #facc15; y outline-offset: 3px;.',
+      'Agrega .btn-accion:active con transform: scale(0.96);.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.btn-accion:hover\\s*\\{',
+        hint: 'Mantén la regla .btn-accion:hover'
+      },
+      {
+        in: 'css',
+        re: '\\.btn-accion:focus-visible\\s*\\{[^}]*outline\\s*:',
+        hint: 'Agrega .btn-accion:focus-visible con la propiedad outline'
+      },
+      {
+        in: 'css',
+        re: '\\.btn-accion:active\\s*\\{[^}]*transform\\s*:',
+        hint: 'Agrega .btn-accion:active con transform: scale(0.96);'
+      }
+    ],
+    challenges: [
+      'Haz clic dentro de la vista previa y presiona Tab para ver tu nuevo anillo :focus-visible.',
+      'Cambia scale(0.96) a translateY(2px) en :active y compara cómo se siente.'
+    ],
+    goldenRule: 'Todo elemento interactivo merece tres respuestas claras: :hover, :focus-visible y :active.',
+    libs: [],
+    html: `<div class="acciones">
+  <button class="btn-accion">Activar turbo</button>
+</div>`,
+    css: `.acciones {
+  padding: 28px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
+
+.btn-accion {
+  padding: 14px 26px;
+  border: none;
+  border-radius: 12px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-accion:hover {
+  background: #7dd3fc;
+}`,
+    js: ``,
+    solution: {
+      css: `.acciones {
+  padding: 28px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
+
+.btn-accion {
+  padding: 14px 26px;
+  border: none;
+  border-radius: 12px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-accion:hover {
+  background: #7dd3fc;
+}
+
+.btn-accion:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 3px;
+}
+
+.btn-accion:active {
+  transform: scale(0.96);
+}`
+    }
   }
 ]);
