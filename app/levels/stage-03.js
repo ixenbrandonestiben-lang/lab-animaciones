@@ -219,5 +219,83 @@ LAB.addLevels([
     "solution": {
       "css": ".loader {\n  display: flex;\n  gap: 16px;\n  padding: 22px 34px;\n  border-radius: 999px;\n  background: #1a1e2e;\n  border: 1px solid #2d344e;\n}\n\n.punto {\n  width: 22px;\n  height: 22px;\n  border-radius: 50%;\n  animation: saltar 0.8s ease-in-out infinite alternate;\n}\n\n.p1 {\n  background: #f472b6;\n  box-shadow: 0 0 18px #f472b6;\n  animation-delay: -0.3s;\n}\n\n.p2 {\n  background: #a78bfa;\n  box-shadow: 0 0 18px #a78bfa;\n  animation-delay: -0.15s;\n}\n\n.p3 {\n  background: #22d3ee;\n  box-shadow: 0 0 18px #22d3ee;\n  animation-delay: 0s;\n}\n\n@keyframes saltar {\n  from { transform: translateY(0) scale(0.9); opacity: 0.55; }\n  to   { transform: translateY(-20px) scale(1.15); opacity: 1; }\n}"
     }
+  },
+  {
+    "id": 26,
+    "stage": 3,
+    "title": "Máquina de escribir con steps()",
+    "hook": "¿Y si en vez de suavizar el movimiento, lo cortamos en saltos exactos?",
+    "concept": [
+      "Normalmente CSS suaviza todo entre 0% y 100%. Pero <code>steps(N)</code> divide la animación en <b>N saltos secos</b>, sin puntos intermedios.",
+      "Es el secreto detrás de textos tipo máquina de escribir, cursores que parpadean y sprites de videojuegos retro."
+    ],
+    "analogy": "Es la diferencia entre una rampa suave y una escalera: con steps() bajas escalón por escalón.",
+    "observe": [
+      "Mira la terminal: las letras aparecen cortadas por la mitad como si corrieran una cortina.",
+      "La frase <code>> HOLA, CIBERMUNDO</code> tiene exactamente 18 caracteres (contando espacios)."
+    ],
+    "mission": "Cambia <code>linear</code> por <code>steps(18)</code> en la animación de <code>.texto</code> para que aparezca letra por letra.",
+    "steps": [
+      "En <code>.texto</code>, busca <code>escribir 2.6s linear infinite alternate</code>.",
+      "Reemplaza <code>linear</code> por <code>steps(18)</code> y mira cómo cada letra entra entera."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "steps\\s*\\(\\s*\\d+",
+        "hint": "Usa steps(18) (u otro número de pasos) en la animación de .texto"
+      }
+    ],
+    "challenges": [
+      "Cambia también el cursor (<code>parpadear</code>) para que use <code>steps(2)</code> en vez de <code>ease</code>.",
+      "Prueba <code>steps(4)</code> en <code>.texto</code> y mira cómo escribe por bloques de palabras."
+    ],
+    "goldenRule": "Usa steps(N) cuando quieras saltos discretos en lugar de deslizamiento suave.",
+    "libs": [],
+    "html": "<div class=\"terminal\">\n  <div class=\"barra\"><i></i><i></i><i></i></div>\n  <div class=\"linea\">\n    <span class=\"texto\">&gt; HOLA, CIBERMUNDO</span>\n  </div>\n</div>",
+    "css": ".terminal {\n  width: 340px;\n  border-radius: 14px;\n  background: #0d1017;\n  border: 1px solid #2b324a;\n  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);\n  overflow: hidden;\n}\n\n.barra {\n  display: flex;\n  gap: 8px;\n  padding: 12px 14px;\n  background: #171b26;\n}\n\n.barra i {\n  width: 10px;\n  height: 10px;\n  border-radius: 50%;\n  background: #3b425e;\n}\n.barra i:first-child { background: #f43f5e; }\n.barra i:nth-child(2) { background: #fbbf24; }\n.barra i:nth-child(3) { background: #34d399; }\n\n.linea {\n  padding: 26px 20px;\n}\n\n.texto {\n  display: inline-block;\n  font-family: ui-monospace, monospace;\n  font-size: 20px;\n  font-weight: 700;\n  color: #f472b6;\n  white-space: nowrap;\n  overflow: hidden;\n  border-right: 3px solid #22d3ee;\n  width: 0;\n  animation: escribir 2.6s linear infinite alternate;\n}\n\n@keyframes escribir {\n  from { width: 0; }\n  to   { width: 18ch; }\n}",
+    "js": "",
+    "solution": {
+      "css": ".terminal {\n  width: 340px;\n  border-radius: 14px;\n  background: #0d1017;\n  border: 1px solid #2b324a;\n  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);\n  overflow: hidden;\n}\n\n.barra {\n  display: flex;\n  gap: 8px;\n  padding: 12px 14px;\n  background: #171b26;\n}\n\n.barra i {\n  width: 10px;\n  height: 10px;\n  border-radius: 50%;\n  background: #3b425e;\n}\n.barra i:first-child { background: #f43f5e; }\n.barra i:nth-child(2) { background: #fbbf24; }\n.barra i:nth-child(3) { background: #34d399; }\n\n.linea {\n  padding: 26px 20px;\n}\n\n.texto {\n  display: inline-block;\n  font-family: ui-monospace, monospace;\n  font-size: 20px;\n  font-weight: 700;\n  color: #f472b6;\n  white-space: nowrap;\n  overflow: hidden;\n  border-right: 3px solid #22d3ee;\n  width: 0;\n  animation: escribir 2.6s steps(18) infinite alternate;\n}\n\n@keyframes escribir {\n  from { width: 0; }\n  to   { width: 18ch; }\n}"
+    }
+  },
+  {
+    "id": 27,
+    "stage": 3,
+    "title": "Dos motores en una pieza",
+    "hook": "¿Y si una gema flota lento... mientras su aura cambia de color rápido?",
+    "concept": [
+      "Un mismo elemento puede correr <b>varias animaciones a la vez</b>: solo sepáralas con una coma dentro de <code>animation</code>.",
+      "Regla clave: que cada animación toque propiedades distintas (por ejemplo, una <code>transform</code> y otra <code>filter</code>) para no pelearse."
+    ],
+    "analogy": "Es como caminar y mascar chicle al mismo tiempo: cada acción lleva su propio ritmo sin estorbarse.",
+    "observe": [
+      "La gema ya flota suavemente gracias a <code>@keyframes flotar</code>.",
+      "Abajo en el CSS ya existe <code>@keyframes aura</code>, pero todavía nadie la está usando."
+    ],
+    "mission": "Combina <code>flotar</code> y <code>aura</code> en la propiedad <code>animation</code> de <code>.gema</code> separándolas con una coma.",
+    "steps": [
+      "En <code>.gema</code>, busca la línea <code>animation: flotar 2.4s ease-in-out infinite alternate;</code>.",
+      "Antes del punto y coma, agrega <code>, aura 3s linear infinite</code>."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "animation\\s*:[^;]*(flotar[^;]*,[^;]*aura|aura[^;]*,[^;]*flotar)",
+        "hint": "Combina flotar y aura en animation separadas por coma (,)"
+      }
+    ],
+    "challenges": [
+      "Crea una tercera animación <code>@keyframes borde</code> que cambie <code>border-radius</code> y súmala con otra coma.",
+      "Pon duraciones que no sean múltiplos (ej. <code>2.3s</code> y <code>3.7s</code>) para que el movimiento nunca se sienta repetitivo."
+    ],
+    "goldenRule": "Separa animaciones con coma y dales propiedades distintas para sumar movimientos con ritmos independientes.",
+    "libs": [],
+    "html": "<div class=\"gema\"></div>",
+    "css": ".gema {\n  width: 116px;\n  height: 116px;\n  border-radius: 26px;\n  background: linear-gradient(135deg, #f472b6, #a855f7 55%, #22d3ee);\n  box-shadow: 0 0 38px rgba(244, 114, 182, 0.75);\n  animation: flotar 2.4s ease-in-out infinite alternate;\n}\n\n@keyframes flotar {\n  from { transform: translateY(14px) rotate(45deg) scale(0.95); }\n  to   { transform: translateY(-18px) rotate(45deg) scale(1.06); }\n}\n\n@keyframes aura {\n  from { filter: hue-rotate(0deg) brightness(1); }\n  to   { filter: hue-rotate(360deg) brightness(1.2); }\n}",
+    "js": "",
+    "solution": {
+      "css": ".gema {\n  width: 116px;\n  height: 116px;\n  border-radius: 26px;\n  background: linear-gradient(135deg, #f472b6, #a855f7 55%, #22d3ee);\n  box-shadow: 0 0 38px rgba(244, 114, 182, 0.75);\n  animation:\n    flotar 2.4s ease-in-out infinite alternate,\n    aura 3s linear infinite;\n}\n\n@keyframes flotar {\n  from { transform: translateY(14px) rotate(45deg) scale(0.95); }\n  to   { transform: translateY(-18px) rotate(45deg) scale(1.06); }\n}\n\n@keyframes aura {\n  from { filter: hue-rotate(0deg) brightness(1); }\n  to   { filter: hue-rotate(360deg) brightness(1.2); }\n}"
+    }
   }
 ]);
