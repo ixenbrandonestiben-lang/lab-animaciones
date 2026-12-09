@@ -217,9 +217,24 @@
           <span class="ghost-pct hidden" id="ghostPct">0%</span>
           <button class="ghost tiny active hidden" id="codeGhostBtn" title="Mostrar u ocultar código fantasma de fondo">👻 Calco</button>
           <label class="toggle" title="Actualizar vista previa al escribir"><input type="checkbox" id="autoRun" checked><span>auto</span></label>
+          <button class="ghost tiny" id="scanBtn" title="Revisar código línea por línea">🔍 Revisar</button>
           <button class="run" id="runBtn" title="Ejecutar (Ctrl+Enter)">▶ Ejecutar</button>
         </div>
         <div class="editor-host" id="editorHost"></div>
+        <div class="scan-error-card hidden" id="scanErrorCard">
+          <div class="scan-err-head">
+            <strong id="scanErrTitle">❌ Error detectado</strong>
+            <span class="pill" id="scanErrLoc">CSS · Línea 1</span>
+            <button class="ghost tiny" id="scanErrClose" title="Cerrar">✕</button>
+          </div>
+          <pre class="scan-err-code"><code id="scanErrCode"></code></pre>
+          <p class="scan-err-what" id="scanErrWhat"></p>
+          <p class="scan-err-fix" id="scanErrFix"></p>
+          <div class="scan-err-actions">
+            <button class="ghost tiny" id="scanErrSpeakBtn">🔊 Escuchar</button>
+            <button class="primary tiny" id="scanErrGotoBtn">🔧 Corregir esta línea</button>
+          </div>
+        </div>
         <div class="editor-status hidden" id="editorStatusBar">
           <span class="ed-st-msg" id="edStatusMsg">Escribe tu código guiándote del calco.</span>
           <button class="primary tiny hidden" id="edNextTabBtn">➡ Ir a CSS</button>
@@ -460,6 +475,7 @@
   <script src="game/grimorio.js"></script>
   <script src="game/ghost-code.js"></script>
   <script src="game/validator.js"></script>
+  <script src="game/scanner.js"></script>
   <script src="game/explainer.js"></script>
   <script src="game/steps-generator.js"></script>
   <script src="game/arena.js"></script>

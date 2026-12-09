@@ -458,6 +458,51 @@ code { background: var(--bg3); border: 1px solid var(--line); padding: 1px 6px; 
 
 /* Ventana educativa post-ejercicio */
 .explain-modal { width: min(760px, 94vw); max-height: 90vh; display: flex; flex-direction: column; text-align: center; padding: 24px 26px; }
+
+/* Escáner línea por línea + pantallita de error */
+.panel.editor { position: relative; }
+.cm-scan-line {
+  background: rgba(244, 63, 94, 0.26) !important;
+  box-shadow: inset 3px 0 0 #f43f5e;
+  animation: scanSweep .22s ease;
+}
+.cm-scan-error {
+  background: rgba(244, 63, 94, 0.36) !important;
+  box-shadow: inset 4px 0 0 #fb7185;
+  animation: scanPulse 1s ease-in-out infinite;
+}
+.cm-scan-ok {
+  background: rgba(52, 211, 153, 0.16) !important;
+  transition: background .25s ease;
+}
+@keyframes scanSweep { from { background: rgba(244, 63, 94, 0.45); } }
+@keyframes scanPulse { 50% { background: rgba(244, 63, 94, 0.5); } }
+
+#scanBtn.scan-ready {
+  border-color: var(--ok); color: var(--ok);
+  animation: pulseRing 1.2s ease-in-out infinite;
+}
+
+.scan-error-card {
+  position: absolute; right: 14px; bottom: 44px; z-index: 30;
+  width: min(360px, calc(100% - 28px));
+  background: #18141d; border: 1.5px solid #f43f5e; border-radius: 14px;
+  padding: 13px 14px;
+  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.85);
+  animation: pop .3s cubic-bezier(.34,1.56,.64,1) both;
+}
+.scan-err-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.scan-err-head strong { font-size: .88rem; color: #fda4af; flex: 1; }
+.scan-err-head .pill { background: rgba(244, 63, 94, 0.2); color: #fda4af; font-size: .7rem; }
+.scan-err-code {
+  margin: 0 0 8px; padding: 7px 9px; border-radius: 8px;
+  background: #0d0f14; border: 1px solid var(--line);
+  font-size: .78rem; color: #fecdd3; overflow-x: auto;
+}
+.scan-err-code code { background: none; border: 0; padding: 0; color: inherit; }
+.scan-err-what { margin: 0 0 5px; font-size: .82rem; line-height: 1.4; color: var(--text); }
+.scan-err-fix { margin: 0 0 10px; font-size: .8rem; line-height: 1.4; color: #86efac; }
+.scan-err-actions { display: flex; gap: 8px; justify-content: flex-end; }
 .explain-section { text-align: left; margin-top: 14px; overflow-y: auto; max-height: 48vh; padding-right: 4px; }
 .explain-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
 .explain-head h3 { font-size: .98rem; color: var(--text); }
