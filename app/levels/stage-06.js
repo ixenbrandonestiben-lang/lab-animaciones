@@ -899,5 +899,121 @@ p {
   text-decoration: none;
 }`
     }
+  },
+
+  {
+    id: 59,
+    stage: 6,
+    title: 'Jerarquía y luz con text-shadow',
+    vocab: { term: 'Visual Hierarchy', category: 'Diseño UI' },
+    hook: 'Tienes un eyebrow, un h1 y un párrafo inicial (.lead). ¿Los unimos en una escalera visual perfecta con un toque de luz?',
+    concept: [
+      '<code>text-shadow: X Y difuminado color;</code> proyecta una sombra o resplandor detrás de las letras (con <code>0 0 28px</code> creas un brillo neón limpio).',
+      'La jerarquía visual nace al combinar tres niveles: <code>.eyebrow</code> pequeño y espaciado, <code>h1</code> pesado con luz, y <code>.lead</code> con buen <code>line-height</code>.'
+    ],
+    analogy: 'Es como iluminar un escenario: foco sutil arriba para el cartelito, reflector principal en el protagonista y luz cálida en el narrador.',
+    observe: [
+      'Ahora mismo el título parece plano, .eyebrow está comprimido y .lead tiene poco interlineado.',
+      'Con tres ajustes coordinados, toda la portada cobrará profundidad.'
+    ],
+    mission: 'Agrega letter-spacing a .eyebrow, text-shadow y peso 800 a h1, y line-height: 1.6; a .lead.',
+    steps: [
+      'En .eyebrow, agrega letter-spacing: 0.16em;.',
+      'En h1, cambia font-weight a 800 y añade text-shadow: 0 0 28px rgba(56, 189, 248, 0.5);.',
+      'En .lead, cambia line-height: 1.15; por line-height: 1.6;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: 'h1\\s*\\{[^}]*text-shadow\\s*:\\s*[^;}\\n]+',
+        hint: 'Agrega text-shadow: 0 0 28px rgba(56, 189, 248, 0.5); a h1'
+      },
+      {
+        in: 'css',
+        re: '\\.eyebrow\\s*\\{[^}]*letter-spacing\\s*:\\s*0?\\.\\d+em',
+        hint: 'Agrega letter-spacing: 0.16em; a .eyebrow'
+      },
+      {
+        in: 'css',
+        re: '\\.lead\\s*\\{[^}]*line-height\\s*:\\s*1\\.[5678]',
+        hint: 'Sube el interlineado de .lead a line-height: 1.6;'
+      }
+    ],
+    challenges: [
+      'Cambia el color del text-shadow por rgba(167, 139, 250, 0.55) para un aura violeta.',
+      'Prueba añadir una segunda sombra separada por coma en text-shadow.'
+    ],
+    goldenRule: 'Jerarquía = escala + peso + tracking + aire; text-shadow es el brillo final sobre el protagonista.',
+    libs: [],
+    html: `<section class="hero">
+  <span class="eyebrow">LABORATORIO VISUAL</span>
+  <h1>Domina la luz de cada palabra</h1>
+  <p class="lead">Cuando cada nivel de texto cumple su rol, la pantalla se entiende en menos de un segundo.</p>
+</section>`,
+    css: `.hero {
+  width: 480px;
+  padding: 28px;
+  border-radius: 18px;
+  background: radial-gradient(circle at top right, #1e293b, #111521);
+  border: 1px solid #2c3650;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: #f8fafc;
+}
+
+.lead {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.15;
+  color: #cbd5e1;
+}`,
+    js: ``,
+    solution: {
+      css: `.hero {
+  width: 480px;
+  padding: 28px;
+  border-radius: 18px;
+  background: radial-gradient(circle at top right, #1e293b, #111521);
+  border: 1px solid #2c3650;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #f8fafc;
+  text-shadow: 0 0 28px rgba(56, 189, 248, 0.5);
+}
+
+.lead {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #cbd5e1;
+}`
+    }
   }
 ]);
