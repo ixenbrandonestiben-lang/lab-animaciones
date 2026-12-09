@@ -275,5 +275,120 @@ small {
   Modo <span class="neon">Neón</span> Activado
 </h1>`
     }
+  },
+
+  {
+    id: 16,
+    stage: 2,
+    vocab: { term: 'Inline Code', category: 'HTML Técnico' },
+    title: 'Código dentro de una frase: code',
+    hook: 'Cuando escribes un tutorial y mencionas un comando en medio de una oración, ¿cómo lo diferencias del texto normal?',
+    concept: [
+      'La etiqueta <code>&lt;code&gt;</code> indica que un fragmento es código de programación.',
+      'Cambia la tipografía a monoespaciada (todas las letras miden el mismo ancho) y con CSS parece una píldora de terminal.'
+    ],
+    analogy: 'Es como poner una mini ventanita de consola incrustada justo en medio de una explicación.',
+    observe: [
+      'El comando console.log("Hola") se mezcla con el texto normal.',
+      'En CSS ya preparamos un fondo oscuro y letras verde esmeralda para cualquier <code>.'
+    ],
+    mission: 'Envuelve console.log("Hola") con <code>...</code> dentro del párrafo.',
+    steps: [
+      'Localiza console.log("Hola") en la pestaña HTML.',
+      'Enciérralo con <code>console.log("Hola")</code>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<code[^>]*>\\s*[^<\\s][^<]*</code>',
+        hint: 'Envuelve el comando con <code>...</code>'
+      }
+    ],
+    challenges: [
+      'Cambia el color de code en CSS a #38bdf8.',
+      'Agrega otra instrucción corta en un segundo <code> dentro del texto.'
+    ],
+    goldenRule: 'Envuelve siempre comandos, variables y etiquetas mencionadas en texto con <code>.',
+    libs: [],
+    html: `<div class="guia">
+  <p>Para saludar en consola escribe console.log("Hola") en tu editor.</p>
+</div>`,
+    css: `.guia {
+  padding: 18px 24px;
+  background: #1a202c;
+  border-radius: 12px;
+  font-size: 17px;
+}
+code {
+  background: #0f172a;
+  color: #34d399;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: monospace;
+}`,
+    js: ``,
+    solution: {
+      html: `<div class="guia">
+  <p>Para saludar en consola escribe <code>console.log("Hola")</code> en tu editor.</p>
+</div>`
+    }
+  },
+
+  {
+    id: 17,
+    stage: 2,
+    vocab: { term: 'Bloque Preformateado', category: 'HTML Técnico' },
+    title: 'Bloques de código: pre + code',
+    hook: '¿Por qué un bloque de código de varias líneas aparece aplastado en un solo renglón? Porque falta su guardián de espacios.',
+    concept: [
+      'HTML colapsa los saltos de línea y espacios extra, salvo dentro de <code>&lt;pre&gt;</code> (texto preformateado).',
+      'Al envolver <code>&lt;code&gt;</code> dentro de <code>&lt;pre&gt;</code>, el navegador respeta cada salto de línea y sangría tal como la escribiste.'
+    ],
+    analogy: 'Si <code> es la letra de máquina de escribir, <pre> es el papel cuadriculado que respeta cada espacio.',
+    observe: [
+      'En la vista previa, las dos líneas de JavaScript aparecen pegadas en una sola.',
+      'Apenas metas el <code> dentro de <pre>, el código se ordenará en dos líneas limpias.'
+    ],
+    mission: 'Envuelve la etiqueta <code>...</code> dentro de <pre>...</pre>.',
+    steps: [
+      'Escribe <pre> justo antes de <code>.',
+      'Escribe </pre> justo después de </code>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<pre[^>]*>\\s*<code[^>]*>[\\s\\S]*</code>\\s*</pre>',
+        hint: 'Envuelve el bloque <code>...</code> dentro de <pre>...</pre>'
+      }
+    ],
+    challenges: [
+      'Agrega una tercera línea dentro del <code> y observa cómo respeta el salto.',
+      'Prueba añadir 2 espacios al inicio de una línea dentro de <pre> para ver que se conservan.'
+    ],
+    goldenRule: 'Para mostrar bloques de código de varias líneas, usa siempre la pareja <pre><code>...</code></pre>.',
+    libs: [],
+    html: `<div class="consola">
+  <code>let vida = 100;
+vida = vida + 25;</code>
+</div>`,
+    css: `.consola {
+  padding: 16px 20px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+}
+pre {
+  margin: 0;
+  color: #38bdf8;
+  font-family: monospace;
+  font-size: 15px;
+}`,
+    js: ``,
+    solution: {
+      html: `<div class="consola">
+  <pre><code>let vida = 100;
+vida = vida + 25;</code></pre>
+</div>`
+    }
   }
 ]);
