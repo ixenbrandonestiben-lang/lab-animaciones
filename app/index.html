@@ -154,5 +154,84 @@
     </div>
   </main>
 
+  <!-- ============ MODALES ============ -->
+  <div class="modal hidden" id="winModal">
+    <div class="modal-card win">
+      <div class="burst" id="burst"></div>
+      <div class="win-emoji" id="winEmoji">🏆</div>
+      <h2 id="winTitle">¡Nivel superado!</h2>
+      <p id="winText"></p>
+      <div class="win-xp" id="winXP">+100 XP</div>
+      <div class="modal-actions">
+        <button class="ghost" id="winStay">Seguir rompiendo este</button>
+        <button class="primary" id="winNext">Siguiente nivel →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="sprintModal">
+    <div class="modal-card">
+      <div class="win-emoji" id="sprintEmoji">⏱</div>
+      <h2 id="sprintTitle"></h2>
+      <p id="sprintText"></p>
+      <div class="modal-actions" id="sprintActions"></div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="settingsModal">
+    <div class="modal-card left">
+      <h2>⚙ Ajustes</h2>
+      <label class="row"><input type="checkbox" id="optUnlock"> Desbloquear todos los niveles <small>(modo libre)</small></label>
+      <label class="row"><input type="checkbox" id="optSound" checked> Sonidos de recompensa</label>
+      <label class="row">Duración del sprint
+        <select id="optSprint">
+          <option value="15">15 min (4 + 11)</option>
+          <option value="20" selected>20 min (5 + 15)</option>
+          <option value="25">25 min (5 + 20)</option>
+        </select>
+      </label>
+      <hr>
+      <div class="row gap">
+        <button class="ghost small" id="exportBtn">⤓ Exportar progreso</button>
+        <button class="ghost small" id="importBtn">⤒ Importar progreso</button>
+        <input type="file" id="importFile" accept=".json" hidden>
+      </div>
+      <button class="danger small" id="resetAll">Borrar todo el progreso</button>
+      <div class="modal-actions"><button class="primary" data-close>Listo</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Librerías locales -->
+  <script src="vendor/codemirror/codemirror.js"></script>
+  <script src="vendor/codemirror/mode/xml/xml.js"></script>
+  <script src="vendor/codemirror/mode/javascript/javascript.js"></script>
+  <script src="vendor/codemirror/mode/css/css.js"></script>
+  <script src="vendor/codemirror/mode/htmlmixed/htmlmixed.js"></script>
+  <script src="vendor/codemirror/addon/edit/closebrackets.js"></script>
+  <script src="vendor/codemirror/addon/edit/closetag.js"></script>
+  <script src="vendor/codemirror/addon/edit/matchbrackets.js"></script>
+  <script src="vendor/codemirror/addon/selection/active-line.js"></script>
+
+  <!-- Registro de contenido -->
+  <script>
+    window.LAB = { stages: [], levels: [],
+      addStages(s) { this.stages.push(...s); },
+      addLevels(l) { this.levels.push(...l); } };
+  </script>
+  <script src="levels/stages.js"></script>
+  <script src="levels/stage-01.js"></script>
+  <script src="levels/stage-02.js"></script>
+  <script src="levels/stage-03.js"></script>
+  <script src="levels/stage-04.js"></script>
+  <script src="levels/stage-05.js"></script>
+  <script src="levels/stage-06.js"></script>
+  <script src="levels/stage-07.js"></script>
+  <script src="levels/stage-08.js"></script>
+  <script src="levels/stage-09.js"></script>
+  <script src="levels/stage-10.js"></script>
+
+  <script src="app.js"></script>
 </body>
 </html>
