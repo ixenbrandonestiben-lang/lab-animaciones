@@ -243,5 +243,101 @@ LAB.addLevels([
     "solution": {
       "js": "gsap.to('.nucleo', {\n  scale: 1.24,\n  boxShadow: '0 0 58px rgba(134,239,172,.95)',\n  duration: 0.75,\n  ease: 'power1.inOut',\n  repeat: -1,\n  yoyo: true\n});"
     }
+  },
+  {
+    "id": 86,
+    "stage": 9,
+    "title": "La escena en cadena",
+    "hook": "¿Por qué calcular delays a mano cuando puedes dirigir una película entera en orden?",
+    "concept": [
+      "<code>gsap.timeline()</code> es un carril de tiempo donde encadenas animaciones una detrás de otra.",
+      "Cuando termina la primera, arranca la segunda automáticamente. Si cambias la duración de una, todo lo demás se ajusta solo."
+    ],
+    "analogy": "Es una ficha de dominó tras otra: solo empujas la primera y GSAP se encarga de la secuencia exacta.",
+    "observe": [
+      "Ahora mismo el badge, el título y el botón salen todos atropellados al mismo tiempo.",
+      "Pulsa \"Repetir\" y nota el desorden visual."
+    ],
+    "mission": "Crea una <code>gsap.timeline()</code> y encadena las entradas de <code>.paso1</code>, <code>.paso2</code> y <code>.paso3</code> una tras otra.",
+    "steps": [
+      "Crea <code>const tl = gsap.timeline();</code> dentro de <code>reproducir()</code>.",
+      "Encadena <code>tl.from('.paso1', ...).from('.paso2', ...).from('.paso3', ...)</code>.",
+      "Asegúrate de quitar los <code>gsap.from</code> sueltos para que no choquen."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "gsap\\.timeline\\s*\\(",
+        "hint": "Crea una línea de tiempo con gsap.timeline()"
+      },
+      {
+        "in": "js",
+        "re": "\\.(to|from|fromTo)\\s*\\([\\s\\S]*\\.(to|from|fromTo)\\s*\\(",
+        "hint": "Encadena al menos dos animaciones en tu timeline"
+      }
+    ],
+    "challenges": [
+      "Pasa { defaults: { duration: 0.5, ease: \"power3.out\" } } a gsap.timeline() para no repetir duration ni ease.",
+      "Agrega un cuarto paso que haga vibrar el botón al final con scale: 1.08.",
+      "Prueba tl.timeScale(1.8) para acelerar toda la escena sin tocar ninguna duración."
+    ],
+    "goldenRule": "Si más de dos cosas ocurren en secuencia, usa gsap.timeline(): nunca más hagas cuentas con delay.",
+    "libs": [
+      "gsap"
+    ],
+    "html": "<div class=\"escena\">\n  <div class=\"paso1\">NIVEL DESBLOQUEADO</div>\n  <h1 class=\"paso2\">Director de Orquesta</h1>\n  <button class=\"paso3\" id=\"replay\">↻ Repetir escena</button>\n</div>",
+    "css": ".escena { display: grid; gap: 16px; place-items: center; text-align: center; }\n.paso1 {\n  padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800;\n  letter-spacing: .16em; background: #86efac22; color: #86efac; border: 1px solid #86efac55;\n}\n.paso2 { margin: 0; font-size: 36px; line-height: 1.1; }\n.paso3 {\n  padding: 11px 24px; border: 0; border-radius: 12px; cursor: pointer;\n  font-weight: 700; font-size: 15px;\n  background: linear-gradient(135deg, #86efac, #22d3ee); color: #09131c;\n}",
+    "js": "function reproducir() {\n  gsap.set(['.paso1', '.paso2', '.paso3'], { clearProps: 'all' });\n  // Ahora salen todos a la vez. Encadénalos con una línea de tiempo\n  gsap.from('.paso1', { y: -20, opacity: 0, duration: 0.5 });\n  gsap.from('.paso2', { scale: 0.7, opacity: 0, duration: 0.6, ease: 'back.out(1.6)' });\n  gsap.from('.paso3', { y: 24, opacity: 0, duration: 0.5 });\n}\n\nreproducir();\ndocument.getElementById('replay').addEventListener('click', reproducir);",
+    "solution": {
+      "js": "function reproducir() {\n  gsap.set(['.paso1', '.paso2', '.paso3'], { clearProps: 'all' });\n  const tl = gsap.timeline();\n  tl.from('.paso1', { y: -20, opacity: 0, duration: 0.45 })\n    .from('.paso2', { scale: 0.7, opacity: 0, duration: 0.55, ease: 'back.out(1.6)' })\n    .from('.paso3', { y: 24, opacity: 0, duration: 0.45 });\n}\n\nreproducir();\ndocument.getElementById('replay').addEventListener('click', reproducir);"
+    }
+  },
+  {
+    "id": 87,
+    "stage": 9,
+    "title": "El truco del solape",
+    "hook": "Esperar a que cada pieza se detenga por completo hace que tu UI se sienta lenta. ¿Cómo se arregla?",
+    "concept": [
+      "El tercer argumento de <code>tl.to()</code> o <code>tl.from()</code> es la <b>posición en el tiempo</b>.",
+      "<code>\"-=0.35\"</code> arranca 0.35s ANTES de que acabe el paso anterior. <code>\"<\"</code> arranca a la vez que el paso anterior. Y <code>tl.addLabel(\"nombre\")</code> crea un marcador para saltar o sincronizar."
+    ],
+    "analogy": "Es como un buen diálogo de cine: un personaje empieza a hablar justo antes de que el otro termine la última sílaba.",
+    "observe": [
+      "Mira la entrada del anillo, el ícono y el texto: cada uno espera demasiado al anterior.",
+      "Con solapes pequeños, la misma escena se vuelve eléctrica."
+    ],
+    "mission": "Agrega un marcador con <code>tl.addLabel()</code> y usa un solape como <code>'-=0.35'</code> o <code>'<'</code> para que los pasos se encabalguen.",
+    "steps": [
+      "Agrega <code>.addLabel('climax')</code> antes del paso del ícono o del texto.",
+      "Pasa <code>'-=0.35'</code> (o <code>'<'</code>) como tercer argumento en al menos un <code>.from()</code>.",
+      "Pulsa \"Ver ritmo\" y compara lo ágil que se siente ahora."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "addLabel\\s*\\(",
+        "hint": "Agrega una etiqueta con .addLabel(\"climax\") en tu timeline"
+      },
+      {
+        "in": "js",
+        "re": "['\"]\\s*(<|-=\\d*\\.?\\d+)\\s*['\"]",
+        "hint": "Usa \"<\" o \"-=0.35\" como parámetro de posición en un paso de la timeline"
+      }
+    ],
+    "challenges": [
+      "Pon \"<\" en el texto para que entre exactamente al mismo tiempo que el ícono.",
+      "Usa \"climax+=0.15\" en el subtítulo para referenciar tu etiqueta por nombre.",
+      "Compara \"-=0.1\" vs \"-=0.5\" y encuentra el punto exacto donde se siente más profesional."
+    ],
+    "goldenRule": "El secreto de las animaciones fluidas es el solape: empieza el siguiente paso antes de que muera el anterior.",
+    "libs": [
+      "gsap"
+    ],
+    "html": "<div class=\"stage\">\n  <div class=\"emblema\">\n    <div class=\"aro\"></div>\n    <div class=\"icono\">⚡</div>\n  </div>\n  <h2 class=\"titulo\">MODO TURBO</h2>\n  <p class=\"sub\">Sincronizado al milisegundo</p>\n  <button id=\"replay\">↻ Ver ritmo</button>\n</div>",
+    "css": ".stage { display: grid; gap: 12px; place-items: center; text-align: center; }\n.emblema { position: relative; width: 110px; height: 110px; display: grid; place-items: center; }\n.aro {\n  position: absolute; inset: 0; border-radius: 50%;\n  border: 4px solid #86efac; box-shadow: 0 0 24px #86efac55;\n}\n.icono { font-size: 44px; }\n.titulo { margin: 4px 0 0; font-size: 28px; letter-spacing: .12em; }\n.sub { margin: 0 0 8px; color: #94a3b8; font-size: 14px; }\nbutton {\n  padding: 9px 20px; border: 0; border-radius: 999px; cursor: pointer;\n  font-weight: 700; background: #86efac; color: #09131c;\n}",
+    "js": "function animar() {\n  gsap.set(['.aro', '.icono', '.titulo', '.sub'], { clearProps: 'all' });\n  const tl = gsap.timeline({ defaults: { duration: 0.6, ease: 'power3.out' } });\n  tl.from('.aro', { scale: 0, rotation: -90, opacity: 0 })\n    .from('.icono', { scale: 0, ease: 'back.out(2)' })\n    .from('.titulo', { y: 24, opacity: 0 })\n    .from('.sub', { y: 16, opacity: 0 });\n}\n\nanimar();\ndocument.getElementById('replay').addEventListener('click', animar);",
+    "solution": {
+      "js": "function animar() {\n  gsap.set(['.aro', '.icono', '.titulo', '.sub'], { clearProps: 'all' });\n  const tl = gsap.timeline({ defaults: { duration: 0.6, ease: 'power3.out' } });\n  tl.from('.aro', { scale: 0, rotation: -90, opacity: 0 })\n    .addLabel('climax')\n    .from('.icono', { scale: 0, ease: 'back.out(2)' }, '-=0.35')\n    .from('.titulo', { y: 24, opacity: 0 }, '-=0.35')\n    .from('.sub', { y: 16, opacity: 0 }, '<');\n}\n\nanimar();\ndocument.getElementById('replay').addEventListener('click', animar);"
+    }
   }
 ]);
