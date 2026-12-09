@@ -1,1286 +1,1356 @@
-// Etapa 6 · Física Real (JS puro) — niveles 51-60
+// Etapa 6 · Doblar el Espacio (Transform y 3D) — niveles 51-60
 LAB.addLevels([
   {
     id: 51,
     stage: 6,
-    title: 'Linterna mágica: mousemove + --x/--y',
-    hook: '¿Puedes iluminar un cuarto oscuro solo moviendo el mouse?',
+    title: 'Teletransportación suave',
+    hook: '¿Cómo mover una tarjeta sin empujar ni despeinar nada de lo que tiene alrededor?',
     concept: [
-      'Cada vez que mueves el cursor, el evento <code>mousemove</code> te entrega sus coordenadas exactas: <code>e.clientX</code> y <code>e.clientY</code>.',
-      'Si pasas esos dos números a las variables CSS <code>--x</code> y <code>--y</code>, un <code>radial-gradient</code> en CSS perseguirá tu cursor como una linterna real.'
+      '<code>transform: translate(X, Y)</code> desliza un elemento en horizontal (X) y vertical (Y) sin alterar el espacio que ocupa en la página.',
+      'Valores negativos suben (<code>translateY(-14px)</code>) o van a la izquierda; positivos bajan o van a la derecha.'
     ],
-    analogy: 'Es una linterna apuntando a la pared: tu mano es el mouse y el círculo de luz son las variables --x y --y.',
+    analogy: 'Es como levantar una ficha de ajedrez del tablero: su casilla sigue ahí, pero la ficha flota donde tú quieras.',
     observe: [
-      'Mira la escena oscura: hay un foco naranja quieto en el centro.',
-      'Mueve el mouse alrededor: la luz todavía no te sigue porque falta escuchar <code>mousemove</code>.'
+      'Pasa el mouse sobre la notificación: el borde violeta brilla, pero la tarjeta sigue pegada al suelo.',
+      'La sombra ya está lista para acompañar el efecto de levitación.'
     ],
-    mission: 'Escucha <code>mousemove</code> en <code>window</code> y actualiza <code>--x</code> y <code>--y</code> en <code>luz</code> usando <code>style.setProperty</code>.',
+    mission: 'En .toast:hover agrega transform: translateY(-14px); (o translate con X e Y) para que la tarjeta levite.',
     steps: [
-      'Agrega <code>window.addEventListener(\'mousemove\', (e) => { ... })</code>.',
-      'Dentro, escribe <code>luz.style.setProperty(\'--x\', e.clientX + \'px\')</code>.',
-      'Haz lo mismo con <code>--y</code> usando <code>e.clientY + \'px\'</code>.'
+      'Busca la regla .toast:hover en el CSS.',
+      'Agrega transform: translateY(-14px); dentro de .toast:hover.',
+      'Pasa el mouse y mira cómo flota suavemente sobre su sombra.'
     ],
     checks: [
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]mousemove[\'"`]', hint: 'Escucha el movimiento del mouse con addEventListener("mousemove", ...)' },
-      { in: 'js', re: 'setProperty\\s*\\(\\s*[\'"`]--x[\'"`]', hint: 'Actualiza la variable --x con style.setProperty("--x", ...)' },
-      { in: 'js', re: 'setProperty\\s*\\(\\s*[\'"`]--y[\'"`]', hint: 'Actualiza la variable --y con style.setProperty("--y", ...)' }
+      {
+        in: 'css',
+        re: ':hover\\s*\\{[^}]*transform\\s*:[^;]*translate(?:X|Y)?\\s*\\(',
+        hint: 'En .toast:hover agrega transform con translate(), translateX() o translateY()'
+      }
     ],
     challenges: [
-      'Cambia el radio del foco en CSS de <code>170px</code> a <code>260px</code> para una linterna gigante.',
-      'Cambia el color del foco a cian (<code>rgba(34, 211, 238, 0.35)</code>).',
-      'Al hacer clic, aumenta el brillo durante 200ms como un flash de cámara.'
+      'Prueba translate(18px, -14px): ahora despega en diagonal.',
+      'Usa porcentajes como translateY(-50%): se mueve exactamente la mitad de su propia altura.'
     ],
-    goldenRule: 'mousemove + variables CSS (--x, --y) es la forma más rápida de reaccionar al cursor.',
+    goldenRule: 'Para mover elementos con fluidez usa siempre translate(), nunca margin o top/left: es mucho más rápido para el navegador.',
     libs: [],
-    html: `<div class="cuarto">
-  <div class="texto">
-    <span>ETAPA 6 · FÍSICA REAL</span>
-    <h2>MUEVE LA LUZ</h2>
-    <p>Descubre lo que brilla en la oscuridad</p>
+    html: `<div class="toast">
+  <div class="icono">⚡</div>
+  <div>
+    <strong>Nuevo logro desbloqueado</strong>
+    <p>Maestro del movimiento en el eje Y</p>
   </div>
-  <div class="luz"></div>
 </div>`,
-    css: `body {
-  overflow: hidden;
+    css: `.toast {
+  width: 340px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #1d1b33, #151726);
+  border: 1px solid #3b3663;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.3s ease;
 }
-.cuarto {
-  position: fixed;
-  inset: 0;
+
+.toast:hover {
+  border-color: #a78bfa;
+  box-shadow: 0 26px 45px rgba(167, 139, 250, 0.28);
+  /* 👇 Hazla flotar hacia arriba aquí */
+}
+
+.icono {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #a78bfa, #ec4899);
   display: grid;
   place-items: center;
-  background:
-    radial-gradient(#262d42 1px, transparent 1px) 0 0 / 24px 24px,
-    #0b0e17;
+  font-size: 22px;
 }
-.texto {
-  text-align: center;
-  user-select: none;
-}
-.texto span {
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  color: #fb923c;
-  font-weight: 800;
-}
-.texto h2 {
-  margin: 8px 0;
-  font-size: 44px;
-  letter-spacing: 0.04em;
-  color: #f8fafc;
-}
-.texto p {
-  margin: 0;
-  color: #64748b;
-}
-.luz {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    circle 170px at var(--x, 50%) var(--y, 50%),
-    rgba(251, 146, 60, 0.32),
-    rgba(11, 14, 23, 0.88) 72%
-  );
-}`,
-    js: `const luz = document.querySelector('.luz');
 
-// Escucha 'mousemove' en window y actualiza --x y --y en luz
-`,
+strong { display: block; font-size: 15px; margin-bottom: 3px; }
+p { margin: 0; font-size: 13px; color: #94a3b8; }`,
+    js: ``,
     solution: {
-      js: `const luz = document.querySelector('.luz');
+      css: `.toast {
+  width: 340px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #1d1b33, #151726);
+  border: 1px solid #3b3663;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+}
 
-window.addEventListener('mousemove', (e) => {
-  luz.style.setProperty('--x', e.clientX + 'px');
-  luz.style.setProperty('--y', e.clientY + 'px');
-});`
+.toast:hover {
+  border-color: #a78bfa;
+  box-shadow: 0 26px 45px rgba(167, 139, 250, 0.28);
+  transform: translateY(-14px);
+}
+
+.icono {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #a78bfa, #ec4899);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+strong { display: block; font-size: 15px; margin-bottom: 3px; }
+p { margin: 0; font-size: 13px; color: #94a3b8; }`
     }
   },
 
   {
     id: 52,
     stage: 6,
-    title: 'El motor de 60 fps: requestAnimationFrame',
-    hook: '¿Cómo logran los videojuegos mover todo 60 veces por segundo sin trabarse?',
+    title: 'Zoom sin romper nada',
+    hook: 'Agranda una insignia frente a tus ojos sin empujar ni un milímetro a sus vecinas.',
     concept: [
-      '<code>requestAnimationFrame(loop)</code> le pide al navegador: "antes de dibujar el próximo cuadro en pantalla, vuelve a ejecutar mi función <code>loop</code>".',
-      'Así creas un <b>bucle infinito sincronizado con tu monitor</b> (normalmente 60 cuadros por segundo), perfecto para física real.'
+      '<code>transform: scale(1.25)</code> multiplica el tamaño visual del elemento: <code>1</code> es normal, mayor que <code>1</code> agranda y menor que <code>1</code> encoge.',
+      'A diferencia de cambiar <code>width</code> o <code>height</code>, <code>scale</code> no mueve a los elementos de al lado.'
     ],
-    analogy: 'Es un cuaderno de dibujos animados (flipbook): cada frame pasa una hoja y el dibujo se mueve un poquito.',
+    analogy: 'Es acercar una lupa sobre una estampilla: la ves gigante, pero las demás estampillas de la mesa ni se enteran.',
     observe: [
-      'Mira la esquina superior: dice <code>Frame: 1</code> porque <code>loop()</code> solo corrió una vez.',
-      'El orbe está congelado esperando que enciendas el motor.'
+      'Pasa el mouse sobre cada una de las 3 medallas: hoy solo cambia el color del borde.',
+      'Fíjate en la distancia entre ellas: cuando apliques scale, las vecinas se quedarán quietas.'
     ],
-    mission: 'Agrega <code>requestAnimationFrame(loop)</code> al final de la función <code>loop</code> para que el orbe se mueva en onda a 60 fps.',
+    mission: 'En .badge:hover agrega transform: scale(1.25); (cualquier número mayor a 1) para hacer zoom limpio.',
     steps: [
-      'Ubica el final de <code>function loop() { ... }</code> en el JS.',
-      'Escribe <code>requestAnimationFrame(loop);</code> justo antes de la llave de cierre.',
-      'Mira cómo despega el contador de frames y el orbe cobra vida.'
+      'Ubica .badge:hover en el editor CSS.',
+      'Agrega transform: scale(1.25); dentro de .badge:hover.',
+      'Pasa el mouse de una medalla a otra y disfruta el efecto lupa.'
     ],
     checks: [
-      { in: 'js', re: 'requestAnimationFrame\\s*\\(\\s*loop\\s*\\)', hint: 'Llama a requestAnimationFrame(loop) dentro de la función loop' }
+      {
+        in: 'css',
+        re: '\\.badge:hover\\s*\\{[^}]*transform\\s*:[^;]*scale(?:X|Y)?\\s*\\(\\s*(?:1\\.[0-9]*[1-9]|[2-9])',
+        hint: 'En .badge:hover usa transform: scale(...) con un número mayor que 1 (por ejemplo 1.25)'
+      }
     ],
     challenges: [
-      'Cambia <code>t += 0.05</code> por <code>t += 0.14</code> para acelerar el tiempo.',
-      'Cambia el radio <code>130</code> en <code>Math.cos(t) * 130</code> para dibujar una órbita más ancha.',
-      'Agrega un botón "Pausa" que detenga o reanude el bucle con una variable <code>corriendo</code>.'
+      'Prueba scale(1.3, 0.85): se aplasta a lo ancho como un personaje de dibujos animados.',
+      'Prueba scale(-1, 1): ¡voltea el ícono como un espejo!'
     ],
-    goldenRule: 'Toda animación de física en JS vive dentro de un bucle con requestAnimationFrame.',
+    goldenRule: 'Usa scale() para zoom y énfasis: nunca empuja el layout y corre a 60 cuadros por segundo.',
     libs: [],
-    html: `<div class="escena">
-  <div class="hud">Frame: <b class="fps">0</b></div>
-  <div class="orbe">🔥</div>
+    html: `<div class="fila">
+  <div class="badge">🔥</div>
+  <div class="badge">💎</div>
+  <div class="badge">👾</div>
 </div>`,
-    css: `.escena {
-  width: 460px;
-  height: 300px;
-  border-radius: 22px;
-  background: radial-gradient(circle, #1e2436, #0b0e17 75%);
-  border: 1px solid #2a3148;
-  position: relative;
+    css: `.fila {
+  display: flex;
+  gap: 24px;
+}
+
+.badge {
+  width: 92px;
+  height: 92px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #221f3b, #151726);
+  border: 2px solid #3b3663;
   display: grid;
   place-items: center;
-  overflow: hidden;
+  font-size: 38px;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.3s ease;
 }
-.hud {
-  position: absolute;
-  top: 14px;
-  left: 16px;
-  font-size: 13px;
-  color: #94a3b8;
-  font-family: monospace;
-}
-.hud b {
-  color: #fb923c;
-}
-.orbe {
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #fb923c, #ef4444);
-  box-shadow: 0 0 36px rgba(251, 146, 60, 0.7);
-  display: grid;
-  place-items: center;
-  font-size: 30px;
+
+.badge:hover {
+  border-color: #c084fc;
+  box-shadow: 0 18px 40px rgba(192, 132, 252, 0.4);
+  /* 👇 Haz zoom a la insignia aquí */
 }`,
-    js: `const orbe = document.querySelector('.orbe');
-const fps = document.querySelector('.fps');
-
-let t = 0;
-let frames = 0;
-
-function loop() {
-  frames++;
-  t += 0.05;
-  const x = Math.cos(t) * 140;
-  const y = Math.sin(t * 2) * 70;
-  orbe.style.transform = \`translate(\${x}px, \${y}px) rotate(\${t * 90}deg)\`;
-  fps.textContent = frames;
-
-  // Enciende aquí el bucle de 60 cuadros por segundo
-}
-
-loop();`,
+    js: ``,
     solution: {
-      js: `const orbe = document.querySelector('.orbe');
-const fps = document.querySelector('.fps');
-
-let t = 0;
-let frames = 0;
-
-function loop() {
-  frames++;
-  t += 0.05;
-  const x = Math.cos(t) * 140;
-  const y = Math.sin(t * 2) * 70;
-  orbe.style.transform = \`translate(\${x}px, \${y}px) rotate(\${t * 90}deg)\`;
-  fps.textContent = frames;
-
-  requestAnimationFrame(loop);
+      css: `.fila {
+  display: flex;
+  gap: 24px;
 }
 
-loop();`
+.badge {
+  width: 92px;
+  height: 92px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #221f3b, #151726);
+  border: 2px solid #3b3663;
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.badge:hover {
+  border-color: #c084fc;
+  box-shadow: 0 18px 40px rgba(192, 132, 252, 0.4);
+  transform: scale(1.25);
+}`
     }
   },
 
   {
     id: 53,
     stage: 6,
-    title: 'Velocidad y rebote en paredes',
-    hook: '¡Se escapó la pelota! ¿Cómo la encierras para que rebote como el logo de DVD?',
+    title: 'El poder del giro',
+    hook: 'Este vinilo neón está listo para sonar, pero necesita que lo pongas a girar.',
     concept: [
-      'Mover algo con velocidad es sumar <code>x += vx</code> y <code>y += vy</code> en cada frame.',
-      'Rebotar es aún más simple: cuando toca una pared, inviertes el signo de la velocidad con <code>vx *= -1</code> (horizontal) o <code>vy *= -1</code> (vertical).'
+      '<code>transform: rotate(360deg)</code> gira un elemento como las agujas del reloj (números negativos giran al revés).',
+      'También puedes escribir vueltas completas con <code>turn</code>: <code>1turn</code> es igual a <code>360deg</code> y <code>0.5turn</code> es media vuelta.'
     ],
-    analogy: 'Multiplicar por -1 es dar media vuelta perfecta: si ibas a +4 hacia la derecha, ahora vas a -4 hacia la izquierda.',
+    analogy: 'Es un tocadiscos: 90deg es un cuarto de vuelta, 180deg lo pone cabeza abajo y 1turn da la vuelta completa.',
     observe: [
-      'Mira la pelota naranja en la cancha: avanza en línea recta y atraviesa la pared.',
-      'Pulsa "↺ Reiniciar" si se fue lejos para volver a verla salir.'
+      'Pasa el mouse sobre el disco: el aro exterior brilla, pero los surcos y el sello siguen quietos.',
+      'Fíjate en la marca blanca del sello: te ayudará a notar claramente cuántas vueltas da.'
     ],
-    mission: 'Agrega las condiciones de rebote en <code>loop()</code> para invertir <code>vx *= -1</code> al tocar los bordes laterales y <code>vy *= -1</code> al tocar arriba o abajo.',
+    mission: 'En .disco:hover agrega transform: rotate(360deg); (o 1turn) para hacer girar el vinilo.',
     steps: [
-      'En <code>loop()</code>, revisa si <code>x <= 0 || x >= ancho - size</code> y haz <code>vx *= -1</code>.',
-      'Revisa si <code>y <= 0 || y >= alto - size</code> y haz <code>vy *= -1</code>.',
-      'Observa cómo queda atrapada rebotando sin parar.'
+      'Encuentra .disco:hover en el CSS.',
+      'Agrega transform: rotate(360deg); dentro de las llaves.',
+      'Pasa el mouse y mira cómo da una vuelta completa; quítalo para verlo rebobinar.'
     ],
     checks: [
-      { in: 'js', re: 'vx\\s*(\\*=\\s*-1|=\\s*-\\s*vx)', hint: 'Invierte la velocidad horizontal con vx *= -1 (o vx = -vx) al chocar con los lados' },
-      { in: 'js', re: 'vy\\s*(\\*=\\s*-1|=\\s*-\\s*vy)', hint: 'Invierte la velocidad vertical con vy *= -1 (o vy = -vy) al chocar arriba o abajo' }
+      {
+        in: 'css',
+        re: ':hover\\s*\\{[^}]*transform\\s*:[^;]*rotate\\s*\\(\\s*-?(?:[1-9]\\d*|0\\.\\d*[1-9])\\s*(?:deg|turn|rad)',
+        hint: 'En .disco:hover agrega transform: rotate(...) con un ángulo distinto de 0 (ej. 360deg o 1turn)'
+      }
     ],
     challenges: [
-      'Haz que cada vez que rebote cambie el color de la pelota con <code>hsl(...)</code>.',
-      'Sube la velocidad inicial a <code>vx = 7, vy = 6</code> para modo turbo.',
-      'Aumenta un contador de choques en pantalla cada vez que toca una pared.'
+      'Cambia 360deg por 3turn: ¡arranca como turbina!',
+      'Prueba -180deg para verlo girar al revés.'
     ],
-    goldenRule: 'Posición += velocidad para mover; velocidad *= -1 para rebotar.',
+    goldenRule: 'Usa deg para ángulos precisos (15deg, 90deg) y turn cuando pienses en vueltas completas (1turn, 2turn).',
     libs: [],
-    html: `<div class="escena">
-  <div class="cancha">
-    <div class="pelota"></div>
+    html: `<div class="disco">
+  <div class="sello">
+    <span class="marca"></span>
+    <span class="agujero"></span>
   </div>
-  <button class="btn">↺ Reiniciar</button>
 </div>`,
-    css: `.escena {
+    css: `.disco {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    #181825 0px,
+    #181825 5px,
+    #25253a 6px,
+    #181825 8px
+  );
+  border: 3px solid #3b3663;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
   display: grid;
   place-items: center;
-  gap: 14px;
-}
-.cancha {
-  width: 440px;
-  height: 290px;
-  border-radius: 18px;
-  background: #0b0e17;
-  border: 2px solid #fb923c;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 0 30px rgba(251, 146, 60, 0.15);
-}
-.pelota {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 32%, #fde047, #fb923c 55%, #ea580c);
-  box-shadow: 0 0 24px rgba(251, 146, 60, 0.85);
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-.btn {
-  padding: 9px 18px;
-  border: 0;
-  border-radius: 999px;
-  background: #232a3e;
-  color: #e8e8f0;
-  font-weight: 700;
   cursor: pointer;
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.disco:hover {
+  border-color: #a78bfa;
+  box-shadow: 0 0 42px rgba(167, 139, 250, 0.45);
+  /* 👇 Pon a girar el disco aquí */
+}
+
+.sello {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a78bfa, #f472b6);
+  display: grid;
+  place-items: center;
+}
+
+.marca {
+  position: absolute;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.agujero {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #11131a;
 }`,
-    js: `const pelota = document.querySelector('.pelota');
-const btn = document.querySelector('.btn');
-
-const ancho = 440, alto = 290, size = 38;
-let x = 60, y = 60;
-let vx = 3.8, vy = 2.9;
-
-btn.addEventListener('click', () => { x = 60; y = 60; });
-
-function loop() {
-  x += vx;
-  y += vy;
-
-  // Invierte la velocidad horizontal si toca los lados
-  // Invierte la velocidad vertical si toca techo o suelo
-
-  pelota.style.transform = \`translate(\${x}px, \${y}px)\`;
-  requestAnimationFrame(loop);
-}
-loop();`,
+    js: ``,
     solution: {
-      js: `const pelota = document.querySelector('.pelota');
-const btn = document.querySelector('.btn');
-
-const ancho = 440, alto = 290, size = 38;
-let x = 60, y = 60;
-let vx = 3.8, vy = 2.9;
-
-btn.addEventListener('click', () => { x = 60; y = 60; });
-
-function loop() {
-  x += vx;
-  y += vy;
-
-  if (x <= 0 || x >= ancho - size) {
-    vx *= -1;
-    x = Math.max(0, Math.min(ancho - size, x));
-  }
-  if (y <= 0 || y >= alto - size) {
-    vy *= -1;
-    y = Math.max(0, Math.min(alto - size, y));
-  }
-
-  pelota.style.transform = \`translate(\${x}px, \${y}px)\`;
-  requestAnimationFrame(loop);
+      css: `.disco {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    #181825 0px,
+    #181825 5px,
+    #25253a 6px,
+    #181825 8px
+  );
+  border: 3px solid #3b3663;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
 }
-loop();`
+
+.disco:hover {
+  border-color: #a78bfa;
+  box-shadow: 0 0 42px rgba(167, 139, 250, 0.45);
+  transform: rotate(360deg);
+}
+
+.sello {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a78bfa, #f472b6);
+  display: grid;
+  place-items: center;
+}
+
+.marca {
+  position: absolute;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.agujero {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #11131a;
+}`
     }
   },
 
   {
     id: 54,
     stage: 6,
-    title: 'Gravedad y pérdida de energía',
-    hook: '¿Por qué una pelota real bota cada vez más bajito hasta quedarse quieta?',
+    title: 'Velocidad inclinada',
+    hook: '¿Por qué los logos deportivos y de carreras siempre están inclinados? Porque skew grita velocidad.',
     concept: [
-      'La <b>gravedad</b> es solo una constante que se suma a la velocidad vertical en cada frame: <code>vy += gravedad</code>. Por eso cae cada vez más rápido.',
-      'Cuando choca con el suelo, rebota pero pierde energía multiplicando por <code>-rebote</code> (por ejemplo <code>-0.78</code>), así cada bote es más bajo.'
+      '<code>transform: skewX(-16deg)</code> inclina un rectángulo empujando su parte superior hacia un lado y la inferior hacia el otro, convirtiéndolo en un paralelogramo.',
+      'También existe <code>skewY()</code> para inclinar en vertical y <code>skew(X, Y)</code> para ambos ejes.'
     ],
-    analogy: 'La gravedad empuja hacia abajo sin descansar; el suelo se queda con un 22% de la energía en cada golpe.',
+    analogy: 'Es como empujar de costado una pila de cartas: las cartas siguen rectas, pero la pila entera se inclina hacia adelante.',
     observe: [
-      'Haz clic en cualquier parte de la cancha para soltar la pelota.',
-      'Por ahora cae a velocidad constante sin acelerar y se queda pegada al suelo sin rebotar.'
+      'Pasa el mouse sobre el cartel TURBO MODE: se ilumina, pero sigue demasiado cuadrado y quieto.',
+      'Cuando lo inclines, parecerá que acaba de arrancar a toda velocidad.'
     ],
-    mission: 'En <code>loop()</code>, suma la gravedad con <code>vy += gravedad</code> y, al tocar el suelo, rebota perdiendo energía con <code>vy *= -rebote</code>.',
+    mission: 'En .etiqueta:hover inclina el cartel usando transform: skewX(-16deg); (o skew / skewY).',
     steps: [
-      'Antes de <code>y += vy</code>, escribe <code>vy += gravedad;</code>.',
-      'Dentro del <code>if (y >= suelo)</code>, reemplaza <code>vy = 0;</code> por <code>vy *= -rebote;</code>.',
-      'Haz clic en lo alto de la cancha y mira cómo bota con peso real.'
+      'Encuentra .etiqueta:hover en el editor CSS.',
+      'Agrega transform: skewX(-16deg); dentro de la regla.',
+      'Pasa el mouse sobre la placa y siente el efecto cómic/deportivo.'
     ],
     checks: [
-      { in: 'js', re: 'vy\\s*\\+=\\s*gravedad|vy\\s*=\\s*vy\\s*\\+\\s*gravedad', hint: 'Acelera la caída sumando la gravedad en cada frame: vy += gravedad' },
-      { in: 'js', re: 'vy\\s*\\*=\\s*-\\s*rebote|vy\\s*=\\s*-\\s*vy\\s*\\*\\s*rebote', hint: 'Al tocar el suelo, invierte vy perdiendo energía: vy *= -rebote' }
+      {
+        in: 'css',
+        re: ':hover\\s*\\{[^}]*transform\\s*:[^;]*skew(?:X|Y)?\\s*\\(',
+        hint: 'En .etiqueta:hover agrega transform con skewX(), skewY() o skew()'
+      }
     ],
     challenges: [
-      'Prueba <code>gravedad = 0.12</code> (gravedad de la Luna 🌙) y luego <code>1.4</code> (Júpiter).',
-      'Pon <code>rebote = 0.95</code> para una súper pelota de goma.',
-      'Aplasta la pelota ligeramente (<code>scale(1.25, 0.78)</code>) justo en el instante del choque.'
+      'Combina skewX(-16deg) con scale(1.08) en la misma línea de transform.',
+      'Prueba skewY(8deg) para crear un letrero estilo cómic inclinado hacia arriba.'
     ],
-    goldenRule: 'Gravedad es sumar a la velocidad; perder energía es multiplicar el rebote por menos de 1.',
+    goldenRule: 'Un skewX sutil (-10deg a -18deg) transmite velocidad y energía; si te pasas de 30deg el texto cuesta leerlo.',
     libs: [],
-    html: `<div class="cancha">
-  <div class="hint">Haz clic en cualquier punto para soltarla 🏀</div>
-  <div class="pelota"></div>
-  <div class="suelo"></div>
-</div>`,
-    css: `.cancha {
-  width: 440px;
-  height: 330px;
-  border-radius: 20px;
-  background: linear-gradient(180deg, #0f172a, #0b0e17);
-  border: 1px solid #2a3148;
-  position: relative;
-  overflow: hidden;
+    html: `<div class="etiqueta">⚡ TURBO MODE</div>`,
+    css: `.etiqueta {
+  padding: 20px 44px;
+  border-radius: 14px;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #fff;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  box-shadow: 0 14px 34px rgba(139, 92, 246, 0.4);
   cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
 }
-.hint {
-  position: absolute;
-  top: 12px;
-  width: 100%;
-  text-align: center;
-  font-size: 12px;
-  color: #94a3b8;
-  pointer-events: none;
-}
-.pelota {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #fed7aa, #fb923c 55%, #c2410c);
-  box-shadow: 0 0 26px rgba(251, 146, 60, 0.6);
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-.suelo {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 8px;
-  background: linear-gradient(90deg, transparent, #fb923c, transparent);
+
+.etiqueta:hover {
+  box-shadow: 0 18px 44px rgba(236, 72, 153, 0.55);
+  /* 👇 Inclina el cartel aquí */
 }`,
-    js: `const cancha = document.querySelector('.cancha');
-const pelota = document.querySelector('.pelota');
-
-const suelo = 330 - 44 - 8;
-const gravedad = 0.55;
-const rebote = 0.78;
-
-let x = 198, y = 40;
-let vy = 2;
-
-cancha.addEventListener('click', (e) => {
-  const r = cancha.getBoundingClientRect();
-  x = Math.max(0, Math.min(396, e.clientX - r.left - 22));
-  y = Math.max(0, Math.min(suelo, e.clientY - r.top - 22));
-  vy = 0;
-});
-
-function loop() {
-  // Suma aquí la gravedad a la velocidad vertical
-  y += vy;
-
-  if (y >= suelo) {
-    y = suelo;
-    // Cambia esto para rebotar perdiendo energía con rebote
-    vy = 0;
-  }
-
-  pelota.style.transform = \`translate(\${x}px, \${y}px)\`;
-  requestAnimationFrame(loop);
-}
-loop();`,
+    js: ``,
     solution: {
-      js: `const cancha = document.querySelector('.cancha');
-const pelota = document.querySelector('.pelota');
-
-const suelo = 330 - 44 - 8;
-const gravedad = 0.55;
-const rebote = 0.78;
-
-let x = 198, y = 40;
-let vy = 0;
-
-cancha.addEventListener('click', (e) => {
-  const r = cancha.getBoundingClientRect();
-  x = Math.max(0, Math.min(396, e.clientX - r.left - 22));
-  y = Math.max(0, Math.min(suelo, e.clientY - r.top - 22));
-  vy = 0;
-});
-
-function loop() {
-  vy += gravedad;
-  y += vy;
-
-  if (y >= suelo) {
-    y = suelo;
-    vy *= -rebote;
-    if (Math.abs(vy) < 0.8) vy = 0;
-  }
-
-  pelota.style.transform = \`translate(\${x}px, \${y}px)\`;
-  requestAnimationFrame(loop);
+      css: `.etiqueta {
+  padding: 20px 44px;
+  border-radius: 14px;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #fff;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  box-shadow: 0 14px 34px rgba(139, 92, 246, 0.4);
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
 }
-loop();`
+
+.etiqueta:hover {
+  box-shadow: 0 18px 44px rgba(236, 72, 153, 0.55);
+  transform: skewX(-16deg);
+}`
     }
   },
 
   {
     id: 55,
     stage: 6,
-    title: 'La fórmula mágica: lerp (suavizado)',
-    hook: '¿Cuál es la fórmula de UNA línea que usan todas las webs premiadas para que el cursor se sienta de lujo?',
+    title: 'La bisagra secreta',
+    hook: 'Esta puerta gira desde el centro como un molino loco. Mueve su bisagra al borde izquierdo.',
     concept: [
-      '<b>Lerp</b> (interpolación lineal) significa: "en cada frame, acércate un 10% a tu objetivo".',
-      'La fórmula es: <code>x += (mouseX - x) * 0.1</code>. Como cada paso es una fracción de lo que falta, arranca rápido y frena como mantequilla.'
+      'Por defecto, todo gira y escala desde su <b>centro exacto</b> (<code>50% 50%</code>).',
+      '<code>transform-origin</code> mueve ese punto de apoyo donde tú quieras: <code>left center</code>, <code>top right</code>, <code>bottom</code> o coordenadas como <code>0 50%</code>.'
     ],
-    analogy: 'Si siempre caminas la mitad de la distancia que te falta hacia una puerta, al principio avanzas rápido y al llegar frenas súper suave.',
+    analogy: 'Es poner la chincheta en una esquina de una hoja en vez de clavarla en el medio: al girarla se abre como una puerta.',
     observe: [
-      'Mueve el mouse por la pantalla: el punto naranja y el aro grande se mueven pegados, rígidos y sin gracia.',
-      'Mira en JS las líneas <code>x = mouseX</code> y <code>y = mouseY</code>: eso es teletransportación directa.'
+      'Pasa el mouse sobre el marco oscuro: la puerta gira, pero rota sobre su propio centro y se sale del marco.',
+      'Mira la pequeña bisagra brillante a la izquierda: ahí debería estar el eje de giro.'
     ],
-    mission: 'Cambia <code>x = mouseX</code> y <code>y = mouseY</code> por la fórmula <b>lerp</b>: <code>x += (mouseX - x) * 0.1</code> y <code>y += (mouseY - y) * 0.1</code>.',
+    mission: 'Agrega transform-origin: left center; (o left / 0 50%) dentro de .puerta para que abra desde su borde izquierdo.',
     steps: [
-      'En <code>loop()</code>, reemplaza <code>x = mouseX;</code> por <code>x += (mouseX - x) * 0.1;</code>.',
-      'Reemplaza <code>y = mouseY;</code> por <code>y += (mouseY - y) * 0.1;</code>.',
-      'Mueve el mouse en círculos rápidos y siente cómo te persigue el aro.'
+      'Busca la regla .puerta en el CSS.',
+      'Agrega transform-origin: left center; dentro de .puerta.',
+      'Vuelve a pasar el mouse sobre el marco y mira cómo ahora gira sobre la bisagra.'
     ],
     checks: [
-      { in: 'js', re: '\\(\\s*mouseX\\s*-\\s*x\\s*\\)\\s*\\*', hint: 'Usa la fórmula lerp para X: x += (mouseX - x) * 0.1' },
-      { in: 'js', re: '\\(\\s*mouseY\\s*-\\s*y\\s*\\)\\s*\\*', hint: 'Usa la fórmula lerp para Y: y += (mouseY - y) * 0.1' }
+      {
+        in: 'css',
+        re: 'transform-origin\\s*:\\s*(?:left|0(?:px|%)?)',
+        hint: 'Agrega transform-origin: left center; (o left) dentro de .puerta'
+      }
     ],
     challenges: [
-      'Cambia <code>0.1</code> por <code>0.03</code> (súper perezoso) y luego por <code>0.3</code> (muy nervioso).',
-      'Agrega un segundo aro con factor <code>0.05</code> para crear una cola de cometa.',
-      'Haz que el aro crezca al hacer clic (<code>mousedown</code> / <code>mouseup</code>).'
+      'Cambia left center por right center: ahora abre hacia el otro lado.',
+      'Prueba bottom left y gira -25deg: parece una tarjeta cayendo por su esquina.'
     ],
-    goldenRule: 'actual += (objetivo - actual) * 0.1 convierte cualquier movimiento brusco en seda.',
+    goldenRule: 'Antes de rotar o escalar algo que "nace" de un borde (puertas, agujas de reloj, menús), fija su transform-origin.',
     libs: [],
-    html: `<div class="escena">
-  <p>Mueve el mouse por toda la pantalla ✨</p>
-  <div class="punto"></div>
-  <div class="aro"></div>
+    html: `<div class="marco">
+  <div class="puerta">
+    <span class="bisagra"></span>
+    <span class="manija"></span>
+  </div>
 </div>`,
-    css: `body {
-  overflow: hidden;
-  cursor: none;
+    css: `.marco {
+  width: 150px;
+  height: 210px;
+  padding: 10px;
+  border-radius: 18px;
+  background: #0d1018;
+  border: 2px dashed #475569;
+  cursor: pointer;
 }
-.escena {
-  position: fixed;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle, #181e2e, #0b0e17 75%);
+
+.puerta {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: linear-gradient(155deg, #a78bfa, #6366f1);
+  box-shadow: 0 14px 30px rgba(99, 102, 241, 0.4);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* 👇 Coloca el punto de bisagra en el borde izquierdo */
 }
-.escena p {
-  color: #64748b;
-  font-weight: 600;
-  user-select: none;
+
+.marco:hover .puerta {
+  transform: rotate(-42deg);
 }
-.punto, .aro {
-  position: fixed;
-  top: 0;
-  left: 0;
+
+.bisagra {
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 36px;
+  border-radius: 99px;
+  background: #facc15;
+}
+
+.manija {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  pointer-events: none;
-}
-.punto {
-  width: 10px;
-  height: 10px;
-  margin: -5px 0 0 -5px;
-  background: #fb923c;
-  box-shadow: 0 0 12px #fb923c;
-}
-.aro {
-  width: 48px;
-  height: 48px;
-  margin: -24px 0 0 -24px;
-  border: 2.5px solid #fb923c;
-  box-shadow: 0 0 24px rgba(251, 146, 60, 0.45);
+  background: #fef08a;
+  box-shadow: 0 0 12px rgba(254, 240, 138, 0.8);
 }`,
-    js: `const punto = document.querySelector('.punto');
-const aro = document.querySelector('.aro');
-
-let mouseX = window.innerWidth / 2;
-let mouseY = window.innerHeight / 2;
-let x = mouseX, y = mouseY;
-
-window.addEventListener('mousemove', (e) => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-  punto.style.transform = \`translate(\${mouseX}px, \${mouseY}px)\`;
-});
-
-function loop() {
-  // Reemplaza estas dos líneas por la fórmula lerp
-  x = mouseX;
-  y = mouseY;
-
-  aro.style.transform = \`translate(\${x}px, \${y}px)\`;
-  requestAnimationFrame(loop);
-}
-loop();`,
+    js: ``,
     solution: {
-      js: `const punto = document.querySelector('.punto');
-const aro = document.querySelector('.aro');
-
-let mouseX = window.innerWidth / 2;
-let mouseY = window.innerHeight / 2;
-let x = mouseX, y = mouseY;
-
-window.addEventListener('mousemove', (e) => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-  punto.style.transform = \`translate(\${mouseX}px, \${mouseY}px)\`;
-});
-
-function loop() {
-  x += (mouseX - x) * 0.1;
-  y += (mouseY - y) * 0.1;
-
-  aro.style.transform = \`translate(\${x}px, \${y}px)\`;
-  requestAnimationFrame(loop);
+      css: `.marco {
+  width: 150px;
+  height: 210px;
+  padding: 10px;
+  border-radius: 18px;
+  background: #0d1018;
+  border: 2px dashed #475569;
+  cursor: pointer;
 }
-loop();`
+
+.puerta {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: linear-gradient(155deg, #a78bfa, #6366f1);
+  box-shadow: 0 14px 30px rgba(99, 102, 241, 0.4);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: left center;
+}
+
+.marco:hover .puerta {
+  transform: rotate(-42deg);
+}
+
+.bisagra {
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 36px;
+  border-radius: 99px;
+  background: #facc15;
+}
+
+.manija {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fef08a;
+  box-shadow: 0 0 12px rgba(254, 240, 138, 0.8);
+}`
     }
   },
 
   {
     id: 56,
     stage: 6,
-    title: 'Air-hockey: arrastrar, lanzar y fricción',
-    hook: '¿Puedes agarrar este disco, lanzarlo contra las paredes y hacer que frene como en una mesa real?',
+    title: 'El orden sí altera el producto',
+    hook: 'Mismo giro, misma distancia... ¿cómo pueden dos naves terminar en lugares completamente distintos?',
     concept: [
-      'Los <b>Pointer Events</b> (<code>pointerdown</code>, <code>pointermove</code>, <code>pointerup</code>) funcionan igual con mouse y con pantalla táctil.',
-      'Mientras arrastras, guardas cuánto se movió el cursor en <code>vx</code> y <code>vy</code>. Al soltar (<code>pointerup</code>), multiplicas la velocidad por <code>0.96</code> en cada frame: eso es <b>fricción</b>.'
+      'En <code>transform</code> puedes encadenar funciones separadas por espacio, pero <b>el orden importa muchísimo</b>.',
+      '<code>translateX(120px) rotate(45deg)</code> avanza recto y luego gira en su sitio. <code>rotate(45deg) translateX(120px)</code> gira primero y avanza en diagonal.'
     ],
-    analogy: 'Multiplicar por 0.96 cada frame es el roce del aire sobre el disco: lo frena poco a poco hasta detenerse.',
+    analogy: 'No es lo mismo caminar 5 pasos al frente y voltear a la derecha, que voltear a la derecha primero y caminar 5 pasos.',
     observe: [
-      'Haz clic sobre el disco naranja y muévelo: se agarra bien, pero al soltar el mouse sigue pegado porque falta <code>pointerup</code>.',
-      'Además, sin fricción nunca se detendría al lanzarlo.'
+      'Pasa el mouse sobre el radar: ambas naves (A y B) hacen exactamente el mismo recorrido horizontal.',
+      'Observa qué pasará cuando la nave B gire ANTES de avanzar.'
     ],
-    mission: 'Escucha <code>pointerup</code> en <code>window</code> para soltar el disco (<code>arrastrando = false</code>) y aplica fricción en <code>loop()</code> multiplicando <code>vx *= 0.96</code> y <code>vy *= 0.96</code>.',
+    mission: 'En .radar:hover .nave-b invierte el orden para escribir primero rotate(45deg) y después translateX(120px).',
     steps: [
-      'Agrega <code>window.addEventListener(\'pointerup\', () => { arrastrando = false; })</code>.',
-      'En <code>loop()</code>, dentro del bloque <code>if (!arrastrando)</code>, agrega <code>vx *= 0.96;</code> y <code>vy *= 0.96;</code>.',
-      'Agarra el disco, dale un tirón rápido y suéltalo contra las paredes.'
+      'Localiza .radar:hover .nave-b al final del CSS.',
+      'Cambia transform: translateX(120px) rotate(45deg); por transform: rotate(45deg) translateX(120px);.',
+      'Pasa el mouse por el radar y mira cómo la nave B sale disparada en diagonal.'
     ],
     checks: [
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]pointerup[\'"`]', hint: 'Escucha pointerup para soltar el disco' },
-      { in: 'js', re: 'vx\\s*\\*=\\s*0\\.\\d+', hint: 'Aplica fricción en X multiplicando vx por un decimal menor a 1 (ej. vx *= 0.96)' },
-      { in: 'js', re: 'vy\\s*\\*=\\s*0\\.\\d+', hint: 'Aplica fricción en Y multiplicando vy por un decimal menor a 1 (ej. vy *= 0.96)' }
+      {
+        in: 'css',
+        re: '\\.nave-b[^{]*\\{[^}]*transform\\s*:\\s*rotate\\s*\\([^)]+\\)\\s+translate(?:X|Y)?\\s*\\(',
+        hint: 'En .radar:hover .nave-b escribe primero rotate(...) y después translateX(...)'
+      }
     ],
     challenges: [
-      'Cambia <code>0.96</code> por <code>0.992</code> para convertir la mesa en hielo resbaloso 🧊.',
-      'Cambia <code>0.96</code> por <code>0.85</code> para que parezca arena pesada.',
-      'Cambia el color del borde del disco mientras <code>arrastrando</code> sea verdadero.'
+      'Cambia 45deg por -45deg en .nave-b: ahora sale volando hacia arriba.',
+      'Agrega scale(1.3) al final de .nave-b para que además crezca al despegar.'
     ],
-    goldenRule: 'Fricción en programación es simplemente multiplicar la velocidad por 0.95–0.98 en cada frame.',
+    goldenRule: 'CSS aplica las funciones de transform en cadena: si quieres moverte en línea recta, pon translate antes de rotate.',
     libs: [],
-    html: `<div class="mesa">
-  <div class="hint">Agarra el disco y lánzalo contra las paredes 🏒</div>
-  <div class="disco">⚡</div>
+    html: `<div class="radar">
+  <div class="pista">
+    <span class="etiq">A · translate → rotate</span>
+    <div class="nave nave-a">➤</div>
+  </div>
+  <div class="pista">
+    <span class="etiq">B · rotate → translate</span>
+    <div class="nave nave-b">➤</div>
+  </div>
 </div>`,
-    css: `.mesa {
-  width: 460px;
-  height: 320px;
+    css: `.radar {
+  width: 440px;
+  height: 260px;
+  padding: 24px 28px;
   border-radius: 22px;
-  background: radial-gradient(circle, #171e30, #0b0e17 80%);
-  border: 3px solid #2a3350;
+  background: #161926;
+  border: 1px solid #2e3450;
+  display: grid;
+  align-content: space-between;
+  cursor: pointer;
+}
+
+.pista {
   position: relative;
-  overflow: hidden;
-  touch-action: none;
+  height: 80px;
 }
-.hint {
-  position: absolute;
-  top: 12px;
-  width: 100%;
-  text-align: center;
+
+.etiq {
+  display: block;
   font-size: 12px;
-  color: #64748b;
-  pointer-events: none;
-  user-select: none;
+  font-family: monospace;
+  color: #94a3b8;
+  margin-bottom: 10px;
 }
-.disco {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #fde047, #fb923c 55%, #ea580c);
-  box-shadow: 0 0 28px rgba(251, 146, 60, 0.7);
+
+.nave {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
   display: grid;
   place-items: center;
-  font-size: 24px;
-  position: absolute;
-  top: 0;
-  left: 0;
-  cursor: grab;
-  user-select: none;
+  font-size: 20px;
+  color: #fff;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.disco:active {
-  cursor: grabbing;
+
+.nave-a {
+  background: linear-gradient(135deg, #22d3ee, #3b82f6);
+}
+
+.nave-b {
+  background: linear-gradient(135deg, #a78bfa, #ec4899);
+}
+
+.radar:hover .nave-a {
+  transform: translateX(120px) rotate(45deg);
+}
+
+.radar:hover .nave-b {
+  transform: translateX(120px) rotate(45deg); /* 👈 Invierte el orden aquí */
 }`,
-    js: `const mesa = document.querySelector('.mesa');
-const disco = document.querySelector('.disco');
-
-const W = 460, H = 320, S = 64;
-let x = 198, y = 128, vx = 0, vy = 0;
-let arrastrando = false, lastX = 0, lastY = 0;
-
-disco.addEventListener('pointerdown', (e) => {
-  arrastrando = true;
-  lastX = e.clientX;
-  lastY = e.clientY;
-  vx = 0; vy = 0;
-});
-
-window.addEventListener('pointermove', (e) => {
-  if (!arrastrando) return;
-  vx = e.clientX - lastX;
-  vy = e.clientY - lastY;
-  x += vx;
-  y += vy;
-  lastX = e.clientX;
-  lastY = e.clientY;
-});
-
-// Escucha aquí cuando sueltas el botón del mouse para poner arrastrando = false
-
-function loop() {
-  if (!arrastrando) {
-    x += vx;
-    y += vy;
-    // Aplica aquí fricción a vx y vy (ej. *= 0.96)
-
-    if (x < 0) { x = 0; vx *= -0.85; }
-    if (x > W - S) { x = W - S; vx *= -0.85; }
-    if (y < 0) { y = 0; vy *= -0.85; }
-    if (y > H - S) { y = H - S; vy *= -0.85; }
-  }
-  disco.style.transform = \`translate(\${x}px, \${y}px)\`;
-  requestAnimationFrame(loop);
-}
-loop();`,
+    js: ``,
     solution: {
-      js: `const mesa = document.querySelector('.mesa');
-const disco = document.querySelector('.disco');
-
-const W = 460, H = 320, S = 64;
-let x = 198, y = 128, vx = 0, vy = 0;
-let arrastrando = false, lastX = 0, lastY = 0;
-
-disco.addEventListener('pointerdown', (e) => {
-  arrastrando = true;
-  lastX = e.clientX;
-  lastY = e.clientY;
-  vx = 0; vy = 0;
-});
-
-window.addEventListener('pointermove', (e) => {
-  if (!arrastrando) return;
-  vx = e.clientX - lastX;
-  vy = e.clientY - lastY;
-  x += vx;
-  y += vy;
-  lastX = e.clientX;
-  lastY = e.clientY;
-});
-
-window.addEventListener('pointerup', () => {
-  arrastrando = false;
-});
-
-function loop() {
-  if (!arrastrando) {
-    x += vx;
-    y += vy;
-    vx *= 0.96;
-    vy *= 0.96;
-
-    if (x < 0) { x = 0; vx *= -0.85; }
-    if (x > W - S) { x = W - S; vx *= -0.85; }
-    if (y < 0) { y = 0; vy *= -0.85; }
-    if (y > H - S) { y = H - S; vy *= -0.85; }
-  }
-  disco.style.transform = \`translate(\${x}px, \${y}px)\`;
-  requestAnimationFrame(loop);
+      css: `.radar {
+  width: 440px;
+  height: 260px;
+  padding: 24px 28px;
+  border-radius: 22px;
+  background: #161926;
+  border: 1px solid #2e3450;
+  display: grid;
+  align-content: space-between;
+  cursor: pointer;
 }
-loop();`
+
+.pista {
+  position: relative;
+  height: 80px;
+}
+
+.etiq {
+  display: block;
+  font-size: 12px;
+  font-family: monospace;
+  color: #94a3b8;
+  margin-bottom: 10px;
+}
+
+.nave {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: #fff;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nave-a {
+  background: linear-gradient(135deg, #22d3ee, #3b82f6);
+}
+
+.nave-b {
+  background: linear-gradient(135deg, #a78bfa, #ec4899);
+}
+
+.radar:hover .nave-a {
+  transform: translateX(120px) rotate(45deg);
+}
+
+.radar:hover .nave-b {
+  transform: rotate(45deg) translateX(120px);
+}`
     }
   },
 
   {
     id: 57,
     stage: 6,
-    title: 'Resorte (spring) hecho a mano',
-    hook: '¿Por qué los botones de iOS se sienten tan vivos? Porque usan física de resortes.',
+    title: 'La cámara 3D',
+    hook: 'Este panel ya está girando en 3D... pero se ve aplastado como papel. Enciende la cámara con UNA línea.',
     concept: [
-      'A diferencia de lerp (que frena sin pasarse), un <b>resorte</b> tiene inercia: se pasa de largo y rebota alrededor del objetivo.',
-      'Solo son 3 pasos en cada frame: 1) fuerza = distancia × <code>rigidez</code>, 2) suma la fuerza a la velocidad y multiplícala por <code>amortiguacion</code>, 3) suma la velocidad a la posición.'
+      '<code>rotateX()</code> y <code>rotateY()</code> inclinan un elemento en el espacio 3D, pero sin <b>perspectiva</b> el navegador lo dibuja plano.',
+      '<code>perspective: 700px;</code> en el contenedor padre define a qué distancia está tu ojo: números más chicos (<code>300px</code>) exageran el 3D; más grandes (<code>1200px</code>) lo hacen sutil.'
     ],
-    analogy: 'Imagina una banda elástica atada a un imán: cuanto más la estiras, más fuerte te jala, y al volver oscila un poco antes de calmarse.',
+    analogy: 'Es acercar o alejar una cámara fotográfica: muy cerca (250px) todo se deforma dramáticamente como un lente gran angular.',
     observe: [
-      'Haz clic en cualquier parte de la caja: el punto objetivo cambia y la bola se acerca.',
-      'Por ahora se mueve con lerp normal y se frena seca, sin ningún rebote elástico.'
+      'Pasa el mouse sobre el panel holográfico: se aplasta raro, sin sensación real de profundidad.',
+      'Fíjate que .panel ya tiene rotateX(38deg) rotateY(-24deg) en hover; solo falta la cámara en .escena.'
     ],
-    mission: 'Reemplaza el lerp en <code>loop()</code> por física de resorte: calcula la fuerza <code>(targetX - x) * rigidez</code>, aplícala a <code>vx</code> con <code>amortiguacion</code>, y actualiza <code>x += vx</code> (y lo mismo para Y).',
+    mission: 'Agrega perspective: 700px; dentro de .escena para activar la profundidad 3D real.',
     steps: [
-      'Calcula <code>vx = (vx + (targetX - x) * rigidez) * amortiguacion;</code>.',
-      'Haz lo mismo con <code>vy</code> usando <code>targetY</code> e <code>y</code>.',
-      'Actualiza <code>x += vx;</code> y <code>y += vy;</code>, luego haz clic en varios lugares.'
+      'Encuentra la regla .escena al principio del CSS.',
+      'Agrega perspective: 700px; dentro de .escena.',
+      'Pasa el mouse sobre el panel y mira cómo ahora sí se inclina hacia el fondo.'
     ],
     checks: [
-      { in: 'js', re: '\\(\\s*targetX\\s*-\\s*x\\s*\\)\\s*\\*\\s*rigidez', hint: 'Calcula la fuerza del resorte en X: (targetX - x) * rigidez' },
-      { in: 'js', re: 'vx\\s*\\*=\\s*(amortiguacion|0\\.\\d+)|vx\\s*=\\s*\\(\\s*vx\\s*\\+', hint: 'Aplica amortiguación a la velocidad vx para que el resorte se estabilice' }
+      {
+        in: 'css',
+        re: '\\.escena\\s*\\{[^}]*perspective\\s*:\\s*\\d+px',
+        hint: 'Agrega perspective (por ejemplo perspective: 700px;) dentro de .escena'
+      }
     ],
     challenges: [
-      'Sube <code>amortiguacion</code> a <code>0.94</code> para un resorte súper saltarín.',
-      'Sube <code>rigidez</code> a <code>0.25</code> para un elástico tenso y veloz.',
-      'Haz que el objetivo siga al mouse en lugar de esperar clics.'
+      'Baja perspective a 250px: ¡efecto cine IMAX extremo!',
+      'Súbelo a 1600px: el 3D se vuelve mucho más elegante y discreto.'
     ],
-    goldenRule: 'Un resorte real = fuerza proporcional a la distancia + velocidad con amortiguación.',
+    goldenRule: 'Sin perspective en el padre no hay 3D real; entre 600px y 1000px es el punto dulce para interfaces.',
     libs: [],
-    html: `<div class="caja">
-  <div class="hint">Haz clic en cualquier punto para mover el imán 🧲</div>
-  <svg class="cuerda" width="460" height="320">
-    <line class="linea" x1="230" y1="160" x2="230" y2="160" />
-  </svg>
-  <div class="iman"></div>
-  <div class="bola">🟠</div>
+    html: `<div class="escena">
+  <div class="panel">
+    <span class="chip">HOLO · 3D</span>
+    <h2>Profundidad</h2>
+    <p>Pasa el mouse para inclinar</p>
+  </div>
 </div>`,
-    css: `.caja {
-  width: 460px;
-  height: 320px;
-  border-radius: 22px;
-  background: #0b0e17;
-  border: 1px solid #2a3148;
-  position: relative;
-  overflow: hidden;
-  cursor: crosshair;
+    css: `.escena {
+  cursor: pointer;
+  /* 👇 Enciende la cámara 3D aquí */
 }
-.hint {
-  position: absolute;
-  top: 12px;
-  width: 100%;
-  text-align: center;
-  font-size: 12px;
-  color: #64748b;
-  pointer-events: none;
-  user-select: none;
-}
-.cuerda {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.linea {
-  stroke: #fb923c;
-  stroke-width: 2.5;
-  stroke-dasharray: 5 5;
-  opacity: 0.7;
-}
-.iman {
-  width: 14px;
-  height: 14px;
-  margin: -7px 0 0 -7px;
-  border-radius: 50%;
-  border: 2px solid #22d3ee;
-  position: absolute;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-}
-.bola {
-  width: 46px;
-  height: 46px;
-  margin: -23px 0 0 -23px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #fde047, #fb923c 60%, #c2410c);
-  box-shadow: 0 0 28px rgba(251, 146, 60, 0.75);
-  display: grid;
-  place-items: center;
-  font-size: 18px;
-  position: absolute;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-}`,
-    js: `const caja = document.querySelector('.caja');
-const bola = document.querySelector('.bola');
-const iman = document.querySelector('.iman');
-const linea = document.querySelector('.linea');
 
-let x = 230, y = 160;
-let vx = 0, vy = 0;
-let targetX = 230, targetY = 160;
-
-const rigidez = 0.08;
-const amortiguacion = 0.82;
-
-caja.addEventListener('click', (e) => {
-  const r = caja.getBoundingClientRect();
-  targetX = e.clientX - r.left;
-  targetY = e.clientY - r.top;
-});
-
-function loop() {
-  // Cambia este lerp por las ecuaciones del resorte (vx, vy, rigidez, amortiguacion)
-  x += (targetX - x) * 0.1;
-  y += (targetY - y) * 0.1;
-
-  bola.style.transform = \`translate(\${x}px, \${y}px)\`;
-  iman.style.transform = \`translate(\${targetX}px, \${targetY}px)\`;
-  linea.setAttribute('x1', targetX);
-  linea.setAttribute('y1', targetY);
-  linea.setAttribute('x2', x);
-  linea.setAttribute('y2', y);
-  requestAnimationFrame(loop);
+.panel {
+  width: 270px;
+  height: 170px;
+  padding: 24px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #6d28d9, #a855f7 55%, #ec4899);
+  box-shadow: 0 22px 48px rgba(139, 92, 246, 0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
-loop();`,
+
+.escena:hover .panel {
+  transform: rotateX(38deg) rotateY(-24deg);
+}
+
+.chip {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+h2 { margin: 0; font-size: 26px; }
+p  { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.8); }`,
+    js: ``,
     solution: {
-      js: `const caja = document.querySelector('.caja');
-const bola = document.querySelector('.bola');
-const iman = document.querySelector('.iman');
-const linea = document.querySelector('.linea');
-
-let x = 230, y = 160;
-let vx = 0, vy = 0;
-let targetX = 230, targetY = 160;
-
-const rigidez = 0.08;
-const amortiguacion = 0.82;
-
-caja.addEventListener('click', (e) => {
-  const r = caja.getBoundingClientRect();
-  targetX = e.clientX - r.left;
-  targetY = e.clientY - r.top;
-});
-
-function loop() {
-  vx = (vx + (targetX - x) * rigidez) * amortiguacion;
-  vy = (vy + (targetY - y) * rigidez) * amortiguacion;
-  x += vx;
-  y += vy;
-
-  bola.style.transform = \`translate(\${x}px, \${y}px)\`;
-  iman.style.transform = \`translate(\${targetX}px, \${targetY}px)\`;
-  linea.setAttribute('x1', targetX);
-  linea.setAttribute('y1', targetY);
-  linea.setAttribute('x2', x);
-  linea.setAttribute('y2', y);
-  requestAnimationFrame(loop);
+      css: `.escena {
+  cursor: pointer;
+  perspective: 700px;
 }
-loop();`
+
+.panel {
+  width: 270px;
+  height: 170px;
+  padding: 24px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #6d28d9, #a855f7 55%, #ec4899);
+  box-shadow: 0 22px 48px rgba(139, 92, 246, 0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.escena:hover .panel {
+  transform: rotateX(38deg) rotateY(-24deg);
+}
+
+.chip {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+h2 { margin: 0; font-size: 26px; }
+p  { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.8); }`
     }
   },
 
   {
     id: 58,
     stage: 6,
-    title: 'Barra de progreso de scroll',
-    hook: '¿Cómo sabe un artículo exactamente qué porcentaje llevas leído?',
+    title: 'La moneda de dos caras',
+    hook: 'Una tarjeta con secreto oculto en la espalda. Voltéala 180° en el aire sin que se transparente al revés.',
     concept: [
-      '<code>window.scrollY</code> te dice cuántos píxeles has bajado. El máximo que puedes bajar es <code>document.documentElement.scrollHeight - window.innerHeight</code>.',
-      'Divides uno entre el otro y obtienes un número de <b>0 a 1</b>. Luego se lo pasas a <code>barra.style.transform = \`scaleX(\${progreso})\`</code>.'
+      'Para voltear una tarjeta necesitas dos caras pegadas espalda con espalda: el <code>.reverso</code> empieza ya girado con <code>rotateY(180deg)</code>.',
+      '<code>backface-visibility: hidden</code> esconde cualquier cara cuando te da la espalda, evitando ver texto invertido como en espejo.'
     ],
-    analogy: 'Es la barra de avance de un video, pero controlada por la rueda de tu mouse.',
+    analogy: 'Son dos cartas pegadas por detrás: cuando giras la mano, la de adelante desaparece de tu vista y aparece la de atrás.',
     observe: [
-      'Haz scroll hacia abajo en la vista previa para recorrer los 5 capítulos.',
-      'Mira la línea naranja arriba: está congelada en un pedacito fijo porque no escucha el scroll.'
+      'Ahora mismo ves el reverso atravesando el frente (¡y al revés!) porque falta backface-visibility: hidden.',
+      'Además, al pasar el mouse todavía no gira 180deg en Y.'
     ],
-    mission: 'Escucha el evento <code>scroll</code> en <code>window</code>, calcula el progreso con <code>window.scrollY</code> y actualiza <code>barra.style.transform</code> usando <code>scaleX(...)</code>.',
+    mission: 'Agrega backface-visibility: hidden; en .cara y gira .flip-card con transform: rotateY(180deg); en .escena:hover .flip-card.',
     steps: [
-      'Agrega <code>window.addEventListener(\'scroll\', () => { ... })</code>.',
-      'Calcula <code>const max = document.documentElement.scrollHeight - window.innerHeight;</code> y <code>const p = window.scrollY / max;</code>.',
-      'Aplica <code>barra.style.transform = \`scaleX(\${p})\`</code> y actualiza el porcentaje en <code>.pct</code>.'
+      'En .cara agrega backface-visibility: hidden;.',
+      'En .escena:hover .flip-card agrega transform: rotateY(180deg);.',
+      'Pasa el mouse sobre la carta para revelar el mensaje secreto.'
     ],
     checks: [
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]scroll[\'"`]', hint: 'Escucha el evento scroll en window' },
-      { in: 'js', re: 'scrollY', hint: 'Lee window.scrollY para saber cuánto bajaste' },
-      { in: 'js', re: 'scaleX|\\.style\\.width', hint: 'Actualiza la barra usando scaleX(...) o style.width' }
+      {
+        in: 'css',
+        re: 'backface-visibility\\s*:\\s*hidden',
+        hint: 'Agrega backface-visibility: hidden; dentro de .cara'
+      },
+      {
+        in: 'css',
+        re: ':hover[^{]*\\{[^}]*rotateY\\s*\\(\\s*-?180deg\\s*\\)',
+        hint: 'En .escena:hover .flip-card gira con transform: rotateY(180deg);'
+      }
     ],
     challenges: [
-      'Cambia el color de la barra a verde neón cuando el progreso llegue a 100%.',
-      'Usa <code>p</code> para rotar un pequeño ícono cohete en la esquina mientras bajas.',
-      'Suaviza la barra con <code>lerp</code> dentro de un <code>requestAnimationFrame</code>.'
+      'Cambia rotateY(180deg) por rotateX(180deg) tanto en .reverso como en :hover: ahora voltea hacia arriba como un calendario.',
+      'Usa cubic-bezier(0.68, -0.4, 0.32, 1.4) en .flip-card para que el giro tenga rebote.'
     ],
-    goldenRule: 'scrollY / (scrollHeight - innerHeight) siempre te da un número limpio entre 0 y 1.',
+    goldenRule: 'Toda tarjeta volteable usa el trío mágico: perspective en la escena, preserve-3d en la tarjeta y backface-visibility: hidden en cada cara.',
     libs: [],
-    html: `<div class="barra"></div>
-<div class="pct">0%</div>
-<main class="articulo">
-  <section class="bloque"><span>CAPÍTULO 1</span><h2>Desliza hacia abajo ↓</h2><p>Observa cómo la barra superior mide tu viaje.</p></section>
-  <section class="bloque"><span>CAPÍTULO 2</span><h2>El scroll es un número</h2><p>Cada giro de la rueda cambia window.scrollY.</p></section>
-  <section class="bloque"><span>CAPÍTULO 3</span><h2>De píxeles a porcentaje</h2><p>Dividir entre el recorrido máximo da un valor de 0 a 1.</p></section>
-  <section class="bloque"><span>CAPÍTULO 4</span><h2>scaleX es ultra fluido</h2><p>Escalar en X no obliga a recalcular el diseño de la página.</p></section>
-  <section class="bloque"><span>CAPÍTULO 5</span><h2>¡Meta alcanzada! 🏁</h2><p>La barra debería estar al 100% justo aquí.</p></section>
-</main>`,
-    css: `body {
-  display: block;
-  padding: 28px 20px 60px;
+    html: `<div class="escena">
+  <div class="flip-card">
+    <div class="cara frente">
+      <span class="emoji">🃏</span>
+      <strong>CARTA MISTERIOSA</strong>
+      <small>Pasa el mouse</small>
+    </div>
+    <div class="cara reverso">
+      <span class="emoji">🏆</span>
+      <strong>¡NIVEL PRO!</strong>
+      <small>Dominas el flip 3D</small>
+    </div>
+  </div>
+</div>`,
+    css: `.escena {
+  perspective: 900px;
+  cursor: pointer;
 }
-.barra {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 6px;
-  background: linear-gradient(90deg, #fb923c, #f43f5e, #a855f7);
-  transform-origin: left;
-  transform: scaleX(0.15);
-  z-index: 10;
-  box-shadow: 0 0 14px rgba(251, 146, 60, 0.7);
-}
-.pct {
-  position: fixed;
-  top: 14px;
-  right: 16px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid #334155;
-  color: #fb923c;
-  font-size: 12px;
-  font-weight: 800;
-  font-family: monospace;
-  z-index: 10;
-}
-.articulo {
-  max-width: 440px;
-  margin: 0 auto;
-  display: grid;
-  gap: 24px;
-}
-.bloque {
-  min-height: 220px;
-  padding: 24px;
-  border-radius: 20px;
-  background: #161b29;
-  border: 1px solid #262e45;
-  display: grid;
-  align-content: center;
-  gap: 8px;
-}
-.bloque span {
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  color: #fb923c;
-  font-weight: 800;
-}
-.bloque h2 {
-  margin: 0;
-  font-size: 22px;
-}
-.bloque p {
-  margin: 0;
-  color: #94a3b8;
-  font-size: 14px;
-}`,
-    js: `const barra = document.querySelector('.barra');
-const pct = document.querySelector('.pct');
 
-// Escucha el desplazamiento en window y escala la barra superior según el avance
-`,
+.flip-card {
+  position: relative;
+  width: 220px;
+  height: 280px;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.escena:hover .flip-card {
+  /* 👇 Gira la tarjeta media vuelta en el eje Y */
+}
+
+.cara {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+  /* 👇 Esconde la cara trasera cuando dé la espalda */
+}
+
+.frente {
+  background: linear-gradient(155deg, #2e1065, #6d28d9);
+  border: 2px solid #a78bfa;
+}
+
+.reverso {
+  background: linear-gradient(155deg, #0f766e, #22d3ee);
+  color: #08121a;
+  transform: rotateY(180deg);
+}
+
+.emoji { font-size: 48px; }
+strong { font-size: 17px; letter-spacing: 1px; }
+small  { opacity: 0.8; }`,
+    js: ``,
     solution: {
-      js: `const barra = document.querySelector('.barra');
-const pct = document.querySelector('.pct');
-
-function actualizar() {
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  const progreso = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-  barra.style.transform = \`scaleX(\${progreso})\`;
-  pct.textContent = Math.round(progreso * 100) + '%';
+      css: `.escena {
+  perspective: 900px;
+  cursor: pointer;
 }
 
-window.addEventListener('scroll', actualizar);
-actualizar();`
+.flip-card {
+  position: relative;
+  width: 220px;
+  height: 280px;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.escena:hover .flip-card {
+  transform: rotateY(180deg);
+}
+
+.cara {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+  backface-visibility: hidden;
+}
+
+.frente {
+  background: linear-gradient(155deg, #2e1065, #6d28d9);
+  border: 2px solid #a78bfa;
+}
+
+.reverso {
+  background: linear-gradient(155deg, #0f766e, #22d3ee);
+  color: #08121a;
+  transform: rotateY(180deg);
+}
+
+.emoji { font-size: 48px; }
+strong { font-size: 17px; letter-spacing: 1px; }
+small  { opacity: 0.8; }`
     }
   },
 
   {
     id: 59,
     stage: 6,
-    title: 'Aparecer al hacer scroll: IntersectionObserver',
-    hook: '¿Cómo hacen las páginas modernas para que cada tarjeta aparezca justo cuando entra en tu vista?',
+    title: 'El cubo imposible',
+    hook: 'Seis cuadrados planos que al activar el espacio 3D se arman solos en un cubo holográfico real.',
     concept: [
-      '<code>IntersectionObserver</code> es un vigilante súper eficiente del navegador: te avisa automáticamente cuando un elemento entra en pantalla.',
-      'Solo revisas <code>if (entry.isIntersecting)</code> y le pones la clase <code>.visible</code>. Cero cálculos manuales en el evento scroll.'
+      '<code>translateZ(65px)</code> empuja un elemento hacia ti (fuera de la pantalla). Así colocas cada cara de un cubo a la mitad de su tamaño desde el centro.',
+      'Sin <code>transform-style: preserve-3d</code> en el contenedor <code>.cubo</code>, el navegador aplasta todas las caras como una calcomanía.'
     ],
-    analogy: 'Es un sensor de movimiento en un pasillo: enciende cada luz justo cuando pasas por delante.',
+    analogy: 'Es doblar una caja de cartón: translateZ separa las paredes del centro y preserve-3d evita que alguien la pise y la vuelva plana.',
     observe: [
-      'Ves la primera tarjeta arriba y un aviso de bajar.',
-      'Haz scroll hacia abajo: las tarjetas 2, 3, 4 y 5 existen, pero siguen invisibles esperando al observador.'
+      'Ahora el cubo se ve aplastado y raro porque .cubo aún no preserva el 3D de sus caras.',
+      'Además, la cara .frente todavía está hundida en el centro: le falta avanzar 65px hacia ti.'
     ],
-    mission: 'Crea un <code>new IntersectionObserver(...)</code> que agregue la clase <code>visible</code> cuando <code>entry.isIntersecting</code> sea verdadero, y observa cada tarjeta con <code>observer.observe(card)</code>.',
+    mission: 'Agrega transform-style: preserve-3d; en .cubo y empuja .frente hacia ti con transform: translateZ(65px);.',
     steps: [
-      'Crea <code>const observer = new IntersectionObserver((entries) => { ... }, { threshold: 0.25 });</code>.',
-      'Dentro, recorre <code>entries</code>: si <code>entry.isIntersecting</code>, haz <code>entry.target.classList.add(\'visible\')</code>.',
-      'Recorre <code>cards</code> y llama a <code>observer.observe(card)</code>.'
+      'En .cubo agrega transform-style: preserve-3d;.',
+      'En .frente agrega transform: translateZ(65px);.',
+      'Pasa el mouse sobre la escena para girar tu cubo 3D en el aire.'
     ],
     checks: [
-      { in: 'js', re: 'new\\s+IntersectionObserver\\s*\\(', hint: 'Crea el vigilante con new IntersectionObserver(...)' },
-      { in: 'js', re: 'isIntersecting', hint: 'Verifica entry.isIntersecting dentro del callback' },
-      { in: 'js', re: '\\.observe\\s*\\(', hint: 'Activa la vigilancia llamando a observer.observe(card) en cada tarjeta' }
+      {
+        in: 'css',
+        re: 'transform-style\\s*:\\s*preserve-3d',
+        hint: 'Agrega transform-style: preserve-3d; dentro de .cubo'
+      },
+      {
+        in: 'css',
+        re: '\\.frente\\s*\\{[^}]*translateZ\\s*\\(\\s*[1-9]\\d*px\\s*\\)',
+        hint: 'En .frente agrega transform: translateZ(65px);'
+      }
     ],
     challenges: [
-      'Agrega un <code>else { entry.target.classList.remove("visible"); }</code> para que se oculten al salir y vuelvan a animarse al regresar.',
-      'Cambia <code>threshold: 0.25</code> por <code>0.8</code> para que esperen a estar casi completas en pantalla.',
-      'Haz que las tarjetas pares entren desde la derecha (<code>translateX(40px)</code>) y las impares desde la izquierda.'
+      'Sube translateZ(65px) a 95px en todas las caras: ¡el cubo explota y las 6 caras flotan separadas!',
+      'En .escena:hover .cubo cambia el ángulo a rotateX(340deg) rotateY(380deg) para una voltereta completa.'
     ],
-    goldenRule: 'Para revelar elementos al hacer scroll, usa IntersectionObserver en vez de calcular posiciones a mano.',
+    goldenRule: 'Siempre que un objeto 3D tenga hijos posicionados en profundidad (translateZ), su padre directo necesita transform-style: preserve-3d.',
     libs: [],
-    html: `<main class="lista">
-  <div class="intro">
-    <span>SCROLL REVEAL</span>
-    <h2>Baja para despertar las tarjetas ↓</h2>
+    html: `<div class="escena">
+  <div class="cubo">
+    <div class="cara frente">1</div>
+    <div class="cara atras">2</div>
+    <div class="cara derecha">3</div>
+    <div class="cara izquierda">4</div>
+    <div class="cara arriba">5</div>
+    <div class="cara abajo">6</div>
   </div>
-  <article class="card visible"><b>01</b><h3>⚡ Velocidad</h3><p>Esta primera tarjeta ya está despierta.</p></article>
-  <article class="card"><b>02</b><h3>🔥 Gravedad</h3><p>Despertaré cuando el observador me vea.</p></article>
-  <article class="card"><b>03</b><h3>🧲 Resortes</h3><p>Física elástica que se siente viva.</p></article>
-  <article class="card"><b>04</b><h3>🌊 Fluidez</h3><p>Transiciones limpias a 60 cuadros por segundo.</p></article>
-  <article class="card"><b>05</b><h3>🏆 Maestro</h3><p>¡Llegaste al final de la lista!</p></article>
-</main>`,
-    css: `body {
-  display: block;
-  padding: 28px 20px 80px;
+</div>`,
+    css: `.escena {
+  perspective: 800px;
+  padding: 50px;
+  cursor: pointer;
 }
-.lista {
-  max-width: 420px;
-  margin: 0 auto;
+
+.cubo {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  transform: rotateX(-22deg) rotateY(-30deg);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  /* 👇 1. Activa el espacio 3D para las caras hijas */
+}
+
+.escena:hover .cubo {
+  transform: rotateX(200deg) rotateY(220deg);
+}
+
+.cara {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
   display: grid;
-  gap: 28px;
-}
-.intro {
-  text-align: center;
-  padding: 20px 0 10px;
-}
-.intro span {
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  color: #fb923c;
+  place-items: center;
+  font-size: 36px;
   font-weight: 800;
+  color: #fff;
+  background: rgba(139, 92, 246, 0.32);
+  border: 2px solid #c4b5fd;
+  box-shadow: inset 0 0 24px rgba(167, 139, 250, 0.35);
 }
-.intro h2 {
-  margin: 8px 0 0;
-  font-size: 22px;
-}
-.card {
-  padding: 26px;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #1a2133, #121724);
-  border: 1px solid #2a3350;
-  opacity: 0;
-  transform: translateY(42px) scale(0.95);
-  transition: opacity 0.6s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.card.visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-.card b {
-  color: #fb923c;
-  font-size: 13px;
-}
-.card h3 {
-  margin: 6px 0;
-  font-size: 20px;
-}
-.card p {
-  margin: 0;
-  color: #94a3b8;
-  font-size: 14px;
-}`,
-    js: `const cards = document.querySelectorAll('.card');
 
-// Crea aquí el observador de intersección y vigila cada tarjeta
-`,
+.frente    { /* 👇 2. Empuja esta cara 65px hacia ti */ }
+.atras     { transform: rotateY(180deg) translateZ(65px); }
+.derecha   { transform: rotateY(90deg)  translateZ(65px); }
+.izquierda { transform: rotateY(-90deg) translateZ(65px); }
+.arriba    { transform: rotateX(90deg)  translateZ(65px); }
+.abajo     { transform: rotateX(-90deg) translateZ(65px); }`,
+    js: ``,
     solution: {
-      js: `const cards = document.querySelectorAll('.card');
+      css: `.escena {
+  perspective: 800px;
+  padding: 50px;
+  cursor: pointer;
+}
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
-  });
-}, { threshold: 0.25 });
+.cubo {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  transform: rotateX(-22deg) rotateY(-30deg);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
 
-cards.forEach((card) => observer.observe(card));`
+.escena:hover .cubo {
+  transform: rotateX(200deg) rotateY(220deg);
+}
+
+.cara {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 36px;
+  font-weight: 800;
+  color: #fff;
+  background: rgba(139, 92, 246, 0.32);
+  border: 2px solid #c4b5fd;
+  box-shadow: inset 0 0 24px rgba(167, 139, 250, 0.35);
+}
+
+.frente    { transform: translateZ(65px); }
+.atras     { transform: rotateY(180deg) translateZ(65px); }
+.derecha   { transform: rotateY(90deg)  translateZ(65px); }
+.izquierda { transform: rotateY(-90deg) translateZ(65px); }
+.arriba    { transform: rotateX(90deg)  translateZ(65px); }
+.abajo     { transform: rotateX(-90deg) translateZ(65px); }`
     }
   },
 
   {
     id: 60,
     stage: 6,
-    title: 'JEFE: Tarjeta 3D holográfica con lerp y brillo',
-    hook: 'Jefe de la Etapa 6: haz que esta tarjeta coleccionable se incline en 3D y brille siguiendo tu mouse como mantequilla.',
+    title: 'JEFE: Tarjeta 3D con capas flotantes',
+    hook: 'Jefe final de la Etapa 2: una tarjeta de perfil que se voltea en 3D con su avatar flotando fuera del vidrio.',
     concept: [
-      'Aquí combinas tus mejores armas de física real: <code>mousemove</code> para medir dónde está el cursor dentro de la tarjeta, variables CSS para el brillo, y <code>requestAnimationFrame</code> + <b>lerp</b> para inclinarla en 3D sin saltos.',
-      'Cuando el mouse sale (<code>mouseleave</code>), los ángulos objetivo vuelven a <code>0</code> y la tarjeta regresa sola al reposo.'
+      'Cuando pones <code>transform-style: preserve-3d</code> tanto en la tarjeta como en cada cara, sus elementos internos (avatar, título, insignia) pueden despegarse con <code>translateZ()</code>.',
+      'Al girar <code>180deg</code> en Y verás la magia: las capas flotan en distintos planos de profundidad.'
     ],
-    analogy: 'Es una carta coleccionable holográfica en tu mano: al girarla hacia la luz, el reflejo se desliza suavemente.',
+    analogy: 'Es una tarjeta holográfica coleccionable dentro de un cubo de cristal: el personaje flota por delante del fondo.',
     observe: [
-      'Mira la tarjeta dorada-naranja de Nivel 60: ya tiene diseño holográfico y perspectiva 3D.',
-      'Pasa el mouse por encima: todavía está quieta esperando que conectes el tilt 3D + brillo + lerp.'
+      'La escena ya tiene perspective: 1000px y las caras ya ocultan su espalda con backface-visibility: hidden.',
+      'Pero la tarjeta todavía está plana y congelada: le falta activar preserve-3d, elevar las capas con translateZ y voltear 180deg en hover.'
     ],
-    mission: 'Escucha <code>mousemove</code> (y <code>mouseleave</code>) en <code>card</code> para actualizar <code>targetRx</code>, <code>targetRy</code> y el brillo <code>--gx/--gy</code>, y anima <code>rotateX</code> y <code>rotateY</code> con lerp dentro de <code>requestAnimationFrame</code>.',
+    mission: 'Activa el 3D completo: 1) agrega transform-style: preserve-3d en .perfil-card y .cara, 2) eleva .avatar con transform: translateZ(50px), y 3) voltea la tarjeta con rotateY(180deg) en .escena:hover .perfil-card.',
     steps: [
-      'En <code>card.addEventListener(\'mousemove\', (e) => ...)</code>, calcula la posición relativa (de -0.5 a 0.5) para definir <code>targetRy = px * 26</code> y <code>targetRx = -py * 26</code>, y actualiza <code>--gx</code> / <code>--gy</code>.',
-      'En <code>mouseleave</code>, devuelve <code>targetRx = 0</code> y <code>targetRy = 0</code>.',
-      'En <code>loop()</code>, suaviza <code>rx</code> y <code>ry</code> con lerp, aplica <code>rotateX(\${rx}deg) rotateY(\${ry}deg)</code> y llama a <code>requestAnimationFrame(loop)</code>.'
+      'Agrega transform-style: preserve-3d; en .perfil-card y también en .cara.',
+      'En .avatar agrega transform: translateZ(50px); (y si quieres, translateZ(30px) en .nombre).',
+      'En .escena:hover .perfil-card agrega transform: rotateY(180deg); y observa cómo flotan las capas al girar.'
     ],
     checks: [
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]mousemove[\'"`]', hint: 'Escucha mousemove sobre la tarjeta' },
-      { in: 'js', re: 'requestAnimationFrame\\s*\\(', hint: 'Usa requestAnimationFrame para suavizar la inclinación a 60 fps' },
-      { in: 'js', re: 'rotateX\\s*\\(.*rotateY\\s*\\(|rotateY\\s*\\(.*rotateX\\s*\\(', hint: 'Aplica rotateX(...) y rotateY(...) en el transform de la tarjeta' }
+      {
+        in: 'css',
+        re: 'transform-style\\s*:\\s*preserve-3d',
+        hint: 'Agrega transform-style: preserve-3d; en .perfil-card y en .cara'
+      },
+      {
+        in: 'css',
+        re: 'translateZ\\s*\\(\\s*[1-9]\\d*px\\s*\\)',
+        hint: 'Eleva una capa interna (como .avatar) usando transform: translateZ(50px);'
+      },
+      {
+        in: 'css',
+        re: ':hover[^{]*\\{[^}]*rotateY\\s*\\(\\s*-?180deg\\s*\\)',
+        hint: 'En .escena:hover .perfil-card gira con transform: rotateY(180deg);'
+      }
     ],
     challenges: [
-      'Sube el ángulo máximo de <code>26</code> a <code>40</code> grados para un efecto 3D extremo.',
-      'Cambia el factor lerp de <code>0.12</code> a <code>0.05</code> para sentir que la tarjeta es de metal pesado.',
-      'Agrega <code>scale(1.05)</code> mientras el mouse está encima para que parezca flotar hacia ti.'
+      'Agrega transform: translateZ(45px) también a .stats en el reverso para que las estadísticas floten por detrás.',
+      'Cambia rotateY(180deg) por rotateY(180deg) rotateX(8deg) para un ángulo cinematográfico.'
     ],
-    goldenRule: 'Mouse + lerp + rotateX/rotateY + brillo radial = el efecto 3D más deseado de la web.',
+    goldenRule: 'Combinar preserve-3d + capas con distintos translateZ convierte una tarjeta normal en un objeto 3D inolvidable.',
     libs: [],
     html: `<div class="escena">
-  <div class="card">
-    <div class="brillo"></div>
-    <span class="tag">EDICIÓN LEGENDARIA</span>
-    <div class="icono">🔥</div>
-    <h2>FÍSICA PRO</h2>
-    <p>Etapa 6 · Nivel 60</p>
+  <div class="perfil-card">
+    <div class="cara frente">
+      <div class="avatar">🦊</div>
+      <h2 class="nombre">Alex Nova</h2>
+      <span class="rol">Motion Designer</span>
+    </div>
+    <div class="cara reverso">
+      <h3>Stats 3D</h3>
+      <div class="stats">
+        <span>⚡ Velocidad · 99</span>
+        <span>🎨 Estilo · 100</span>
+        <span>🧊 3D · Pro</span>
+      </div>
+      <span class="badge">ETAPA 2 SUPERADA</span>
+    </div>
   </div>
 </div>`,
     css: `.escena {
-  perspective: 900px;
-}
-.card {
-  width: 240px;
-  height: 320px;
-  border-radius: 24px;
-  padding: 24px;
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 10px;
-  background: linear-gradient(145deg, #1f2937, #0f172a 60%, #27150c);
-  border: 2px solid rgba(251, 146, 60, 0.55);
-  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.6), 0 0 35px rgba(251, 146, 60, 0.2);
-  transform-style: preserve-3d;
-  user-select: none;
+  perspective: 1000px;
   cursor: pointer;
 }
-.brillo {
+
+.perfil-card {
+  position: relative;
+  width: 250px;
+  height: 310px;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  /* 👇 1. Activa el espacio 3D para las caras */
+}
+
+.escena:hover .perfil-card {
+  /* 👇 3. Gira la tarjeta media vuelta en Y */
+}
+
+.cara {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    circle 150px at var(--gx, 50%) var(--gy, 30%),
-    rgba(255, 255, 255, 0.28),
-    rgba(251, 146, 60, 0.14) 40%,
-    transparent 75%
-  );
+  padding: 26px;
+  border-radius: 26px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+  /* 👇 1b. Preserva el 3D también para las capas internas */
 }
-.tag {
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 0.16em;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(251, 146, 60, 0.2);
-  color: #fdba74;
+
+.frente {
+  background: linear-gradient(155deg, #1e1b4b, #4c1d95 60%, #7c3aed);
+  border: 2px solid #a78bfa;
 }
-.icono {
-  font-size: 64px;
-  filter: drop-shadow(0 12px 18px rgba(251, 146, 60, 0.55));
+
+.reverso {
+  background: linear-gradient(155deg, #111827, #312e81);
+  border: 2px solid #22d3ee;
+  transform: rotateY(180deg);
 }
-.card h2 {
-  margin: 0;
-  font-size: 24px;
-  letter-spacing: 0.05em;
+
+.avatar {
+  width: 86px;
+  height: 86px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #f472b6, #a78bfa);
+  display: grid;
+  place-items: center;
+  font-size: 44px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  /* 👇 2. Eleva el avatar en el eje Z para que flote */
 }
-.card p {
-  margin: 0;
+
+.nombre {
+  margin: 4px 0 0;
+  font-size: 22px;
+}
+
+.rol {
   font-size: 13px;
-  color: #94a3b8;
-}`,
-    js: `const card = document.querySelector('.card');
-const brillo = document.querySelector('.brillo');
-
-let rx = 0, ry = 0;
-let targetRx = 0, targetRy = 0;
-
-// 1. Escucha mousemove y mouseleave en card para actualizar targetRx, targetRy y --gx / --gy
-// 2. Crea loop() con lerp + rotateX/rotateY + requestAnimationFrame
-`,
-    solution: {
-      js: `const card = document.querySelector('.card');
-const brillo = document.querySelector('.brillo');
-
-let rx = 0, ry = 0;
-let targetRx = 0, targetRy = 0;
-
-card.addEventListener('mousemove', (e) => {
-  const r = card.getBoundingClientRect();
-  const px = (e.clientX - r.left) / r.width - 0.5;
-  const py = (e.clientY - r.top) / r.height - 0.5;
-  targetRy = px * 26;
-  targetRx = -py * 26;
-  brillo.style.setProperty('--gx', ((px + 0.5) * 100) + '%');
-  brillo.style.setProperty('--gy', ((py + 0.5) * 100) + '%');
-});
-
-card.addEventListener('mouseleave', () => {
-  targetRx = 0;
-  targetRy = 0;
-  brillo.style.setProperty('--gx', '50%');
-  brillo.style.setProperty('--gy', '30%');
-});
-
-function loop() {
-  rx += (targetRx - rx) * 0.12;
-  ry += (targetRy - ry) * 0.12;
-  card.style.transform = \`rotateX(\${rx}deg) rotateY(\${ry}deg)\`;
-  requestAnimationFrame(loop);
+  color: #ddd6fe;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
 }
-loop();`
+
+h3 { margin: 0; color: #67e8f9; font-size: 20px; }
+
+.stats {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.stats span {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+  text-align: center;
+}
+
+.badge {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: #22d3ee;
+  color: #08121a;
+}`,
+    js: ``,
+    solution: {
+      css: `.escena {
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.perfil-card {
+  position: relative;
+  width: 250px;
+  height: 310px;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.escena:hover .perfil-card {
+  transform: rotateY(180deg);
+}
+
+.cara {
+  position: absolute;
+  inset: 0;
+  padding: 26px;
+  border-radius: 26px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+  transform-style: preserve-3d;
+}
+
+.frente {
+  background: linear-gradient(155deg, #1e1b4b, #4c1d95 60%, #7c3aed);
+  border: 2px solid #a78bfa;
+}
+
+.reverso {
+  background: linear-gradient(155deg, #111827, #312e81);
+  border: 2px solid #22d3ee;
+  transform: rotateY(180deg);
+}
+
+.avatar {
+  width: 86px;
+  height: 86px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #f472b6, #a78bfa);
+  display: grid;
+  place-items: center;
+  font-size: 44px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  transform: translateZ(50px);
+}
+
+.nombre {
+  margin: 4px 0 0;
+  font-size: 22px;
+  transform: translateZ(30px);
+}
+
+.rol {
+  font-size: 13px;
+  color: #ddd6fe;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateZ(20px);
+}
+
+h3 { margin: 0; color: #67e8f9; font-size: 20px; transform: translateZ(35px); }
+
+.stats {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  margin: 8px 0;
+  transform: translateZ(45px);
+}
+
+.stats span {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+  text-align: center;
+}
+
+.badge {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: #22d3ee;
+  color: #08121a;
+  transform: translateZ(30px);
+}`
     }
   }
 ]);
