@@ -843,5 +843,115 @@ h2 {
   border-bottom: none;
 }`
     }
+  },
+
+  {
+    id: 89,
+    stage: 9,
+    title: 'Orden de cascada y jerarquía',
+    vocab: { term: 'CSS Cascade & Order', category: 'Código Limpio' },
+    hook: 'El CSS de esta tarjeta funciona a medias porque las reglas están revueltas como ropa en una maleta.',
+    concept: [
+      'Leer CSS se vuelve fácil cuando sigue la misma jerarquía visual del HTML: primero el contenedor, luego sus hijos en orden de aparición y al final sus estados (<code>:hover</code>).',
+      'Además, cuando dos reglas empatan en peso, gana la que aparece más abajo en el archivo (la <b>cascada</b>).'
+    ],
+    analogy: 'Primero construyes las paredes de la casa (.tarjeta), luego pones los muebles (.tarjeta-titulo, .tarjeta-texto, .tarjeta-btn) y al final las luces que reaccionan (:hover).',
+    observe: [
+      'En el código CSS, .tarjeta-btn:hover está arriba del todo y .tarjeta aparece casi al final.',
+      'El orden no coincide con el árbol HTML.'
+    ],
+    mission: 'Reordena las reglas del CSS en orden jerárquico: .tarjeta -> .tarjeta-titulo -> .tarjeta-texto -> .tarjeta-btn -> .tarjeta-btn:hover.',
+    steps: [
+      'Mueve la regla .tarjeta al inicio del CSS.',
+      'Ordena después .tarjeta-titulo, luego .tarjeta-texto y luego .tarjeta-btn.',
+      'Deja .tarjeta-btn:hover al final del archivo.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.tarjeta\\s*\\{[\\s\\S]*\\.tarjeta-titulo\\s*\\{[\\s\\S]*\\.tarjeta-texto\\s*\\{[\\s\\S]*\\.tarjeta-btn\\s*\\{[\\s\\S]*\\.tarjeta-btn:hover\\s*\\{',
+        hint: 'Ordena las reglas así: .tarjeta, luego .tarjeta-titulo, luego .tarjeta-texto, luego .tarjeta-btn y al final .tarjeta-btn:hover'
+      }
+    ],
+    challenges: [
+      'Agrega .tarjeta-btn:focus-visible justo debajo de .tarjeta-btn:hover manteniendo la sección de estados al final.',
+      'Verifica que cada bloque tiene una línea en blanco de separación.'
+    ],
+    goldenRule: 'Ordena tu CSS de afuera hacia adentro y de reposo hacia interacción.',
+    libs: [],
+    html: `<article class="tarjeta">
+  <h2 class="tarjeta-titulo">Módulo ordenado</h2>
+  <p class="tarjeta-texto">El orden del CSS sigue la jerarquía del HTML.</p>
+  <button class="tarjeta-btn">Probar estado</button>
+</article>`,
+    css: `.tarjeta-btn:hover {
+  background: #7dd3fc;
+}
+
+.tarjeta-texto {
+  margin: 0 0 18px;
+  line-height: 1.5;
+  color: #94a3b8;
+}
+
+.tarjeta-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tarjeta {
+  width: 320px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
+
+.tarjeta-titulo {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: #f8fafc;
+}`,
+    js: ``,
+    solution: {
+      css: `.tarjeta {
+  width: 320px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
+
+.tarjeta-titulo {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: #f8fafc;
+}
+
+.tarjeta-texto {
+  margin: 0 0 18px;
+  line-height: 1.5;
+  color: #94a3b8;
+}
+
+.tarjeta-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tarjeta-btn:hover {
+  background: #7dd3fc;
+}`
+    }
   }
 ]);
