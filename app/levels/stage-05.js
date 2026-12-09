@@ -571,5 +571,244 @@ p {
   </section>
 </main>`
     }
+  },
+
+  {
+    id: 46,
+    stage: 5,
+    title: 'Nota lateral con <aside>',
+    vocab: { term: 'Aside Sidebar', category: 'HTML Semántico' },
+    hook: 'Tienes el artículo principal y al costado un recuadro con datos extra. ¿Cómo separas lo central de lo complementario?',
+    concept: [
+      '<code>&lt;aside&gt;</code> marca contenido relacionado pero secundario: una barra lateral, un glosario, un tip rápido o enlaces sugeridos.',
+      'Ayuda a que el lector (y los buscadores) no confundan una nota al margen con el tema principal.'
+    ],
+    analogy: 'Es el recuadro de "Dato curioso" al costado de una revista: suma contexto, pero la historia principal sigue sin él.',
+    observe: [
+      'Ves dos columnas: a la izquierda <main> y a la derecha una nota lateral hecha con <div class="lateral">.',
+      'El CSS ya tiene una tarjeta ámbar preparada para cuando la cambies a <aside>.'
+    ],
+    mission: 'Reemplaza <div class="lateral"> y su cierre </div> por <aside> y </aside>.',
+    steps: [
+      'Localiza <div class="lateral"> después de </main>.',
+      'Cambia la etiqueta de apertura a <aside>.',
+      'Cambia su cierre a </aside>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<aside\\b[^>]*>[\\s\\S]*</aside>',
+        hint: 'Envuelve el contenido complementario con <aside>...</aside>'
+      },
+      {
+        in: 'html',
+        re: '<div\\s+class=["\']lateral["\']',
+        not: true,
+        hint: 'Sustituye <div class="lateral"> por <aside>'
+      }
+    ],
+    challenges: [
+      'Agrega un segundo consejo breve dentro del <aside>.',
+      'Cambia el título <h3> del <aside> por "Atajo Pro".'
+    ],
+    goldenRule: 'Contenido extra, barras laterales y notas al margen van dentro de <aside>.',
+    libs: [],
+    html: `<div class="rejilla">
+  <main>
+    <h1>Diseño Modular</h1>
+    <p>Divide tu interfaz en piezas pequeñas, claras y fáciles de mantener con etiquetas con significado real.</p>
+  </main>
+  <div class="lateral">
+    <h3>Tip rápido</h3>
+    <p>Usa un solo &lt;main&gt; por página y deja las notas extra aparte.</p>
+  </div>
+</div>`,
+    css: `body {
+  display: block;
+  padding: 20px;
+}
+
+.rejilla {
+  max-width: 560px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 14px;
+}
+
+main {
+  padding: 20px;
+  border-radius: 14px;
+  background: #181c28;
+  border: 1px solid #2d354c;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: #f8fafc;
+}
+
+.lateral {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px dashed #475569;
+  background: #161822;
+}
+
+aside {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  background: linear-gradient(155deg, #292212, #181a24);
+}
+
+h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #facc15;
+}
+
+p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}`,
+    js: ``,
+    solution: {
+      html: `<div class="rejilla">
+  <main>
+    <h1>Diseño Modular</h1>
+    <p>Divide tu interfaz en piezas pequeñas, claras y fáciles de mantener con etiquetas con significado real.</p>
+  </main>
+  <aside>
+    <h3>Tip rápido</h3>
+    <p>Usa un solo &lt;main&gt; por página y deja las notas extra aparte.</p>
+  </aside>
+</div>`
+    }
+  },
+
+  {
+    id: 47,
+    stage: 5,
+    title: 'Cierre elegante con <footer>',
+    vocab: { term: 'Footer Landmark', category: 'HTML Semántico' },
+    hook: 'Toda buena página necesita un cierre con autoría, derechos o enlaces finales. ¿Sellamos la base?',
+    concept: [
+      '<code>&lt;footer&gt;</code> representa el pie de una página (o incluso de un <code>&lt;article&gt;</code>): créditos, año, enlaces legales o contacto.',
+      'Al igual que <code>&lt;header&gt;</code>, crea un punto de referencia claro para navegar directo al final.'
+    ],
+    analogy: 'Son los créditos al terminar una película: te dicen quién la creó, el año y a dónde ir después.',
+    observe: [
+      'Al final de la página hay una barra discreta con el año y dos enlaces en <div class="pie">.',
+      'Cámbiala por <footer> para darle su lugar semántico.'
+    ],
+    mission: 'Cambia <div class="pie"> y su cierre </div> por <footer> y </footer>.',
+    steps: [
+      'Ubica <div class="pie"> debajo de </main>.',
+      'Reemplázalo por <footer> y su cierre por </footer>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<footer\\b[^>]*>[\\s\\S]*</footer>',
+        hint: 'Envuelve el pie de página con <footer>...</footer>'
+      },
+      {
+        in: 'html',
+        re: '<div\\s+class=["\']pie["\']',
+        not: true,
+        hint: 'Reemplaza <div class="pie"> por <footer>'
+      }
+    ],
+    challenges: [
+      'Agrega tu nombre como autor dentro del <footer>.',
+      'Suma un enlace a #privacidad dentro del <footer>.'
+    ],
+    goldenRule: 'Los créditos, derechos y enlaces de cierre viven dentro de <footer>.',
+    libs: [],
+    html: `<div class="pagina">
+  <main>
+    <h1>Proyecto Aurora</h1>
+    <p>Interfaz construida con arquitectura HTML limpia y sin adornos innecesarios.</p>
+  </main>
+  <div class="pie">
+    <span>© 2026 Aurora Lab</span>
+    <a href="#terminos">Términos</a>
+  </div>
+</div>`,
+    css: `body {
+  display: block;
+  padding: 20px;
+}
+
+.pagina {
+  max-width: 520px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+
+main {
+  padding: 22px;
+  border-radius: 14px;
+  background: #181c28;
+  border: 1px solid #2c334a;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  color: #f8fafc;
+}
+
+p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.pie {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px dashed #475569;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  background: #11221e;
+  font-size: 13px;
+  color: #a7f3d0;
+}
+
+a {
+  color: #34d399;
+  text-decoration: none;
+}`,
+    js: ``,
+    solution: {
+      html: `<div class="pagina">
+  <main>
+    <h1>Proyecto Aurora</h1>
+    <p>Interfaz construida con arquitectura HTML limpia y sin adornos innecesarios.</p>
+  </main>
+  <footer>
+    <span>© 2026 Aurora Lab</span>
+    <a href="#terminos">Términos</a>
+  </footer>
+</div>`
+    }
   }
 ]);
