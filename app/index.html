@@ -95,6 +95,7 @@
       <div class="crumbs">
         <span id="lvStage" class="pill"></span>
         <span id="lvMode" class="mode-badge"></span>
+        <span id="lvVocab" class="vocab-pill" title="Nombre profesional de este patrón en la industria Frontend"></span>
         <h2 id="lvTitle"></h2>
       </div>
 
@@ -348,6 +349,11 @@
           <span class="win-xp" id="winXP">+100 XP</span>
           <span class="win-spell hidden" id="winSpell"></span>
         </div>
+        <div class="win-vocab hidden" id="winVocabCard">
+          <span>🏷️ Vocabulario de Industria</span>
+          <strong id="winVocabTerm"></strong>
+          <small id="winVocabCat"></small>
+        </div>
       </div>
 
       <div class="explain-section" id="explainSection">
@@ -497,8 +503,9 @@
   <script src="levels/stage-19.js"></script>
   <script src="levels/stage-20.js"></script>
 
-  <!-- Módulos de juego v3 -->
+  <!-- Módulos de juego v4 -->
   <script src="game/voice.js"></script>
+  <script src="game/vocab-data.js"></script>
   <script src="game/grimorio-data.js"></script>
   <script src="game/grimorio.js"></script>
   <script src="game/ghost-code.js"></script>

@@ -5,13 +5,16 @@
   const GLOSSARY = [
     // HTML
     { lang: 'HTML', re: /<h1\b/i, code: '<h1> ... </h1>', what: 'Marca un texto como el título más importante de la pantalla.', why: 'Para que el usuario y el navegador sepan de inmediato qué es lo principal.' },
-    { lang: 'HTML', re: /<h[23]\b/i, code: '<h2> / <h3>', what: 'Crea subtítulos más pequeños que el título principal.', why: 'Para dividir y ordenar secciones sin perder la jerarquía.' },
+    { lang: 'HTML', re: /<h[2-6]\b/i, code: '<h2> .. <h6>', what: 'Crea subtítulos de segundo a sexto nivel jerárquico.', why: 'Para organizar secciones y subsecciones como un índice claro.' },
     { lang: 'HTML', re: /<p\b/i, code: '<p> ... </p>', what: 'Envuelve un bloque de texto normal o párrafo.', why: 'Para mostrar descripciones e historias separadas del título.' },
+    { lang: 'HTML', re: /<br\b|<hr\b/i, code: '<br> / <hr>', what: 'Crea un salto de línea o una línea divisoria entre temas.', why: 'Para cortar versos/direcciones o separar bloques visualmente.' },
     { lang: 'HTML', re: /<div\b/i, code: '<div> ... </div>', what: 'Crea una caja contenedora genérica.', why: 'Para agrupar elementos, darles forma con CSS y moverlos juntos.' },
+    { lang: 'HTML', re: /<(?:header|nav|main|section|article|aside|footer)\b/i, code: 'Etiquetas Semánticas', what: 'Identifican el rol real de cada zona (cabecera, menú, principal, pie).', why: 'Para mejorar accesibilidad, SEO y orden profesional en equipos.' },
+    { lang: 'HTML', re: /<form\b|<label\b|<input\b|<select\b|<textarea\b/i, code: '<form> / <input>', what: 'Crea campos y etiquetas vinculadas para capturar datos.', why: 'Para construir registros, buscadores y ajustes accesibles.' },
     { lang: 'HTML', re: /<button\b/i, code: '<button>', what: 'Crea un botón real al que el usuario puede hacer clic.', why: 'Para disparar acciones, envíos o animaciones interactivas.' },
     { lang: 'HTML', re: /<span\b/i, code: '<span>', what: 'Envuelve un pedacito de texto sin romper la línea.', why: 'Para resaltar una palabra, número o ícono dentro de una frase.' },
-    { lang: 'HTML', re: /<strong\b/i, code: '<strong>', what: 'Resalta texto importante en negrita.', why: 'Para dar énfasis visual y significado a palabras clave.' },
-    { lang: 'HTML', re: /<ul\b|<li\b/i, code: '<ul> y <li>', what: 'Crea una lista desordenada y cada uno de sus elementos.', why: 'Para mostrar menús, pasos, poderes o inventarios ordenados.' },
+    { lang: 'HTML', re: /<strong\b|<em\b|<mark\b/i, code: '<strong> / <em> / <mark>', what: 'Dan énfasis importante, cursiva vocal o resaltado fluorescente.', why: 'Para guiar la vista hacia los datos clave sin abusar.' },
+    { lang: 'HTML', re: /<(?:ul|ol|dl)\b|<li\b/i, code: '<ul> / <ol> y <li>', what: 'Crea listas con viñetas, numeradas o de definiciones.', why: 'Para mostrar menús, pasos o especificaciones de forma ordenada.' },
     { lang: 'HTML', re: /<a\b/i, code: '<a href="...">', what: 'Crea un enlace clickable.', why: 'Para navegar o activar interacciones estilo enlace.' },
     { lang: 'HTML', re: /<svg\b/i, code: '<svg>', what: 'Dibuja gráficos con fórmulas matemáticas en lugar de píxeles.', why: 'Para que tus íconos y trazos se vean nítidos y se puedan dibujar en vivo.' },
     { lang: 'HTML', re: /<canvas\b/i, code: '<canvas>', what: 'Crea un lienzo de dibujo rápido pixel por pixel.', why: 'Para pintar cientos de partículas, fuegos artificiales o juegos 2D.' },
@@ -20,13 +23,17 @@
     // CSS
     { lang: 'CSS', re: /\bcolor\s*:/i, code: 'color', what: 'Cambia el color de las letras.', why: 'Para dar contraste, legibilidad y personalidad al texto.' },
     { lang: 'CSS', re: /\bbackground(?:-color)?\s*:/i, code: 'background', what: 'Pinta el fondo de una caja o botón (color sólido o degradado).', why: 'Para que un contenedor invisible cobre vida visual.' },
-    { lang: 'CSS', re: /\blinear-gradient\s*\(/i, code: 'linear-gradient()', what: 'Mezcla dos o más colores de forma suave en una dirección.', why: 'Para lograr fondos modernos y brillantes sin usar imágenes.' },
-    { lang: 'CSS', re: /\bfont-size\s*:/i, code: 'font-size', what: 'Define qué tan grande o pequeña se ve la letra.', why: 'Para crear jerarquía visual entre títulos y textos secundarios.' },
-    { lang: 'CSS', re: /\bfont-weight\s*:/i, code: 'font-weight', what: 'Controla el grosor de las letras (normal a negrita).', why: 'Para dar fuerza visual a títulos, botones y cifras.' },
+    { lang: 'CSS', re: /\blinear-gradient\s*\(|\bradial-gradient\s*\(/i, code: 'linear / radial-gradient()', what: 'Mezcla dos o más colores de forma suave o en foco radial.', why: 'Para lograr fondos modernos y luminosos sin usar imágenes.' },
+    { lang: 'CSS', re: /\bfont-family\s*:|\bline-height\s*:|\bletter-spacing\s*:/i, code: 'font-family / line-height', what: 'Elige la familia tipográfica, aire entre líneas y espacio entre letras.', why: 'Es la base del diseño editorial para que leer sea un placer.' },
+    { lang: 'CSS', re: /\bfont-size\s*:/i, code: 'font-size', what: 'Define qué tan grande o pequeña se ve la letra (con px, rem o clamp).', why: 'Para crear jerarquía visual entre títulos y textos secundarios.' },
+    { lang: 'CSS', re: /\bfont-weight\s*:|\btext-transform\s*:/i, code: 'font-weight / text-transform', what: 'Controla el grosor de las letras o las convierte a mayúsculas.', why: 'Para dar fuerza visual a títulos, eyebrows y botones.' },
+    { lang: 'CSS', re: /\bbox-sizing\s*:/i, code: 'box-sizing: border-box', what: 'Hace que el ancho incluya padding y borde sin sumarlos aparte.', why: 'Evita que las tarjetas crezcan de más y rompan el layout.' },
+    { lang: 'CSS', re: /\bmax-width\s*:|@media\b/i, code: 'max-width / @media', what: 'Limita el ancho fluido y adapta estilos según tamaño de pantalla.', why: 'Para que la web funcione impecable tanto en móvil como en escritorio.' },
     { lang: 'CSS', re: /\bwidth\s*:|\bheight\s*:/i, code: 'width / height', what: 'Fija el ancho horizontal y el alto vertical de una caja.', why: 'Para controlar exactamente el tamaño sin depender solo del texto.' },
     { lang: 'CSS', re: /\bpadding\s*:/i, code: 'padding', what: 'Agrega espacio de aire por dentro, entre el borde y el contenido.', why: 'Para que el texto o botón no se vea apretado contra sus bordes.' },
-    { lang: 'CSS', re: /\bmargin\s*:/i, code: 'margin', what: 'Agrega separación por fuera de la caja.', why: 'Para despegar elementos entre sí y dar orden.' },
+    { lang: 'CSS', re: /\bmargin(?:-top|-bottom)?\s*:/i, code: 'margin', what: 'Agrega separación por fuera o centra con margin: 0 auto.', why: 'Para despegar elementos entre sí y dar orden.' },
     { lang: 'CSS', re: /\bborder(?:-radius)?\s*:/i, code: 'border / border-radius', what: 'Dibuja un marco alrededor y redondea las esquinas.', why: 'Para suavizar cajas, crear píldoras o formar círculos perfectos (50%).' },
+    { lang: 'CSS', re: /\bdisplay\s*:\s*(?:block|inline-block|inline|none)/i, code: 'display: block / inline-block', what: 'Define si el elemento ocupa toda la fila o convive lado a lado.', why: 'Para acomodar botones, etiquetas o cajas en flujo normal.' },
     { lang: 'CSS', re: /\bdisplay\s*:\s*flex/i, code: 'display: flex', what: 'Activa Flexbox para acomodar hijos en fila o columna.', why: 'Para alinear botones, tarjetas y barras sin cálculos difíciles.' },
     { lang: 'CSS', re: /\bdisplay\s*:\s*grid/i, code: 'display: grid', what: 'Activa una cuadrícula de filas y columnas.', why: 'Para centrar en 2 líneas (place-items: center) o armar tableros.' },
     { lang: 'CSS', re: /\bgap\s*:/i, code: 'gap', what: 'Deja un espacio uniforme entre todos los hijos de Flex o Grid.', why: 'Para separar tarjetas o botones sin usar márgenes repetidos.' },
@@ -89,8 +96,11 @@
     const firstTwo = items.slice(0, 2).map(it => `${it.code}: ${it.what}`).join(' ');
     const speechSummary = `¡Excelente trabajo! En este nivel usaste ${items.length} piezas clave. ${firstTwo}`;
 
+    const vocab = window.LAB?.vocab ? window.LAB.vocab.getForLevel(level) : null;
+
     return {
       items,
+      vocab,
       goldenRule: level.goldenRule || '',
       analogy: level.analogy || '',
       speechSummary,
