@@ -286,5 +286,209 @@ LAB.addLevels([
   line-height: 1.5;
 }`
     }
+  },
+
+  {
+    id: 94,
+    stage: 10,
+    title: 'Tokens de diseño en :root',
+    vocab: { term: 'Design Tokens (:root)', category: 'Sistemas de Diseño' },
+    hook: 'Cambiar el color de marca en veinte lugares a mano es una pesadilla. Guarda tus valores en un solo centro de mando.',
+    concept: [
+      'El selector <code>:root</code> representa la raíz del documento y es el lugar estándar para declarar variables CSS (que empiezan con <code>--</code>).',
+      'Luego las lees en cualquier parte con <code>var(--nombre)</code>: cambias una línea arriba y se actualiza toda la web.'
+    ],
+    analogy: 'Es como guardar la receta del color principal en un frasco etiquetado: si cambias el frasco, cambia todo lo que pintas con él.',
+    observe: [
+      'El color #38bdf8 y el espacio 24px aparecen repetidos directamente en varias reglas.',
+      'Todavía no existe un bloque :root arriba del archivo.'
+    ],
+    mission: 'Declara --primario y --espacio dentro de :root y úsalos con var(--primario) y var(--espacio) en .ficha-token y .btn-token.',
+    steps: [
+      'Agrega :root al inicio del CSS con --primario: #38bdf8; y --espacio: 24px;.',
+      'Usa var(--espacio) en el padding de .ficha-token.',
+      'Usa var(--primario) en el borde o fondo de .ficha-token y .btn-token.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: ':root\\s*\\{[^}]*--primario\\s*:',
+        hint: 'Define --primario dentro de :root'
+      },
+      {
+        in: 'css',
+        re: ':root\\s*\\{[^}]*--espacio\\s*:',
+        hint: 'Define --espacio dentro de :root'
+      },
+      {
+        in: 'css',
+        re: 'var\\(\\s*--primario\\s*\\)',
+        hint: 'Usa var(--primario) en tu CSS'
+      },
+      {
+        in: 'css',
+        re: 'var\\(\\s*--espacio\\s*\\)',
+        hint: 'Usa var(--espacio) en tu CSS'
+      }
+    ],
+    challenges: [
+      'Cambia --primario a #f472b6 o #34d399 en :root y mira cómo cambia toda la tarjeta al instante.',
+      'Crea una tercera variable --radio: 16px; para los bordes.'
+    ],
+    goldenRule: 'Centraliza colores y espaciados repetidos en :root para construir sistemas de diseño escalables.',
+    libs: [],
+    html: `<div class="ficha-token">
+  <h2>Sistema de tema</h2>
+  <p>Cambia un token en :root y actualiza toda la tarjeta.</p>
+  <button class="btn-token">Aplicar tema</button>
+</div>`,
+    css: `.ficha-token {
+  width: 320px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 2px solid #38bdf8;
+}
+
+.ficha-token h2 {
+  margin: 0 0 8px;
+  color: #38bdf8;
+}
+
+.ficha-token p {
+  margin: 0 0 18px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.btn-token {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 700;
+  cursor: pointer;
+}`,
+    js: ``,
+    solution: {
+      css: `:root {
+  --primario: #38bdf8;
+  --espacio: 24px;
+}
+
+.ficha-token {
+  width: 320px;
+  padding: var(--espacio);
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 2px solid var(--primario);
+}
+
+.ficha-token h2 {
+  margin: 0 0 8px;
+  color: var(--primario);
+}
+
+.ficha-token p {
+  margin: 0 0 18px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.btn-token {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primario);
+  color: #0f172a;
+  font-weight: 700;
+  cursor: pointer;
+}`
+    }
+  },
+
+  {
+    id: 95,
+    stage: 10,
+    title: 'Tipografía fluida con clamp()',
+    vocab: { term: 'Fluid Typography (clamp)', category: 'Diseño Responsive' },
+    hook: '¿Hacer que un título crezca y se encoja suavemente con el ancho de la ventana en una sola línea de CSS?',
+    concept: [
+      '<code>clamp(mínimo, ideal, máximo)</code> encierra un valor entre un piso y un techo automáticos.',
+      'Por ejemplo, <code>clamp(1.5rem, 4vw, 2.75rem)</code> crece según el ancho de pantalla (<code>4vw</code>), pero nunca baja de <code>1.5rem</code> ni supera <code>2.75rem</code>.'
+    ],
+    analogy: 'Es como un termostato automático: sube y baja con el clima, pero tiene límites para no congelarse ni hervir.',
+    observe: [
+      'El título de .portada está fijo en 24px sin importar el ancho de la ventana.',
+      'Con clamp() lograrás fluidez sin escribir ni una media query.'
+    ],
+    mission: 'Cambia el font-size de .titulo-fluido a clamp(1.5rem, 4vw, 2.75rem);.',
+    steps: [
+      'En .titulo-fluido, localiza font-size: 24px;.',
+      'Reemplázalo por font-size: clamp(1.5rem, 4vw, 2.75rem);.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.titulo-fluido\\s*\\{[^}]*font-size\\s*:\\s*clamp\\([^)]+,[^)]+,[^)]+\\)\\s*;',
+        hint: 'Usa font-size: clamp(mínimo, ideal, máximo); en .titulo-fluido'
+      }
+    ],
+    challenges: [
+      'Prueba cambiar el ideal a 6vw para ver un escalado más agresivo.',
+      'Aplica otro clamp() más sutil al padding de .portada.'
+    ],
+    goldenRule: 'clamp(mín, ideal, máx) te da tipografía adaptable en una sola propiedad.',
+    libs: [],
+    html: `<section class="portada">
+  <h1 class="titulo-fluido">Texto que respira con la ventana</h1>
+  <p>Ni diminuto en celular ni gigante en monitor.</p>
+</section>`,
+    css: `.portada {
+  width: 90%;
+  max-width: 520px;
+  padding: 28px;
+  border-radius: 18px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  text-align: center;
+}
+
+.titulo-fluido {
+  margin: 0 0 12px;
+  font-size: 24px;
+  line-height: 1.15;
+  color: #f8fafc;
+}
+
+.portada p {
+  margin: 0;
+  color: #94a3b8;
+}`,
+    js: ``,
+    solution: {
+      css: `.portada {
+  width: 90%;
+  max-width: 520px;
+  padding: 28px;
+  border-radius: 18px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  text-align: center;
+}
+
+.titulo-fluido {
+  margin: 0 0 12px;
+  font-size: clamp(1.5rem, 4vw, 2.75rem);
+  line-height: 1.15;
+  color: #f8fafc;
+}
+
+.portada p {
+  margin: 0;
+  color: #94a3b8;
+}`
+    }
   }
 ]);
