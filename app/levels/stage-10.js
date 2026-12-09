@@ -194,5 +194,55 @@ LAB.addLevels([
     "solution": {
       "js": "gsap.registerPlugin(SplitText);\n\nconst split = SplitText.create('.titulo', { type: 'chars' });\n\nfunction animar() {\n  gsap.fromTo(split.chars,\n    { y: 42, opacity: 0, scale: 0.7 },\n    { y: 0, opacity: 1, scale: 1, duration: 0.6, stagger: 0.04, ease: 'back.out(1.8)' }\n  );\n}\n\nanimar();\ndocument.getElementById('replay').addEventListener('click', animar);"
     }
+  },
+  {
+    "id": 95,
+    "stage": 10,
+    "title": "Agarrar y lanzar con peso",
+    "hook": "Arrastrar algo que se frena en seco se siente de plástico. ¿Puedes darle física de mesa de air hockey?",
+    "concept": [
+      "<b>Draggable</b> permite agarrar y mover cualquier elemento con mouse o dedo dentro de unos límites (<code>bounds</code>).",
+      "Si sumas <b>InertiaPlugin</b> y activas <code>inertia: true</code>, al soltar el objeto sigue deslizándose con su propia velocidad y rebota suave en las paredes."
+    ],
+    "analogy": "Sin inercia es empujar un ladrillo sobre lija; con inercia es lanzar un disco sobre hielo.",
+    "observe": [
+      "Agarra el disco brillante y lánzalo fuerte: en cuanto sueltas el clic, se clava en seco.",
+      "Con <code>InertiaPlugin</code>, el lanzamiento cobrará peso real."
+    ],
+    "mission": "Registra <code>InertiaPlugin</code> junto a <code>Draggable</code> y añade <code>inertia: true</code> dentro de <code>Draggable.create()</code>.",
+    "steps": [
+      "Actualiza el registro a <code>gsap.registerPlugin(Draggable, InertiaPlugin);</code>.",
+      "Agrega <code>inertia: true</code> en el objeto de opciones de <code>Draggable.create()</code>.",
+      "Lanza el disco contra los bordes de la mesa para sentir la física."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "InertiaPlugin",
+        "hint": "Registra InertiaPlugin con gsap.registerPlugin(Draggable, InertiaPlugin)"
+      },
+      {
+        "in": "js",
+        "re": "inertia\\s*:\\s*true",
+        "hint": "Activa inertia: true dentro de Draggable.create()"
+      }
+    ],
+    "challenges": [
+      "Agrega edgeResistance: 0.85 para que las paredes se sientan más elásticas al chocar.",
+      "Agrega type: \"rotation\" en un segundo experimento para crear una ruleta giratoria con inercia.",
+      "Añade onDragStart() que agrande el disco a scale: 1.12 y onDragEnd() que lo devuelva a 1."
+    ],
+    "goldenRule": "Draggable te da el agarre; InertiaPlugin te da el tacto de objeto real.",
+    "libs": [
+      "gsap",
+      "Draggable",
+      "InertiaPlugin"
+    ],
+    "html": "<div class=\"mesa\">\n  <span class=\"ayuda\">Agarra y lanza el disco</span>\n  <div class=\"disco\">🛸</div>\n</div>",
+    "css": ".mesa {\n  position: relative; width: 480px; height: 320px; border-radius: 26px;\n  display: grid; place-items: center; overflow: hidden;\n  background: radial-gradient(circle at center, #1c2440, #0f1322);\n  border: 2px solid #35416b; box-shadow: inset 0 0 40px rgba(34,211,238,.12);\n}\n.ayuda {\n  position: absolute; bottom: 14px; font-size: 12px; color: #64748b;\n  pointer-events: none; user-select: none;\n}\n.disco {\n  width: 78px; height: 78px; border-radius: 50%; cursor: grab;\n  display: grid; place-items: center; font-size: 34px; user-select: none;\n  background: linear-gradient(135deg, #e879f9, #22d3ee);\n  box-shadow: 0 0 30px rgba(34,211,238,.55);\n}\n.disco:active { cursor: grabbing; }",
+    "js": "gsap.registerPlugin(Draggable);\n\nDraggable.create('.disco', {\n  bounds: '.mesa'\n  // Activa el deslizamiento con peso aquí (y registra el plugin de inercia arriba)\n});",
+    "solution": {
+      "js": "gsap.registerPlugin(Draggable, InertiaPlugin);\n\nDraggable.create('.disco', {\n  bounds: '.mesa',\n  inertia: true\n});"
+    }
   }
 ]);
