@@ -396,5 +396,164 @@ input[type="range"] {
   <input id="energia" type="range" min="0" max="100">
 </form>`
     }
+  },
+
+  {
+    id: 36,
+    stage: 4,
+    title: 'Casilla de verificación clickable',
+    vocab: { term: 'Checkbox Control', category: 'Interacción UI' },
+    hook: 'Un cuadrito minúsculo es difícil de atinar con el dedo. Si lo metes dentro de su <label>, toda la fila se vuelve clickable.',
+    concept: [
+      '<code>&lt;input type="checkbox"&gt;</code> crea una casilla de marcar o desmarcar (sí/no).',
+      'Al envolver el checkbox y su texto dentro de un mismo <code>&lt;label&gt;</code>, ya no necesitas <code>for</code> ni <code>id</code> para conectarlos.'
+    ],
+    analogy: 'Es como hacer que toda la tarjeta de una opción funcione como botón gigante para marcar la casilla.',
+    observe: [
+      'La fila muestra el texto "Acepto recibir novedades", pero sin casilla.',
+      'El CSS ya alinea la casilla al lado del texto y la pinta de verde al marcarla.'
+    ],
+    mission: 'Agrega <input type="checkbox"> dentro de <label class="fila-check"> antes del texto.',
+    steps: [
+      'Abre una línea dentro de <label class="fila-check">.',
+      'Escribe <input type="checkbox"> antes de "Acepto recibir novedades".'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<label[^>]*>[\\s\\S]*<input[^>]*type=["\']checkbox["\'][^>]*>[\\s\\S]*</label>',
+        hint: 'Coloca <input type="checkbox"> dentro de la etiqueta <label>'
+      }
+    ],
+    challenges: [
+      'Haz clic en el borde derecho del texto para comprobar que también marca la casilla.',
+      'Agrega el atributo checked al input para que aparezca marcado desde el inicio.'
+    ],
+    goldenRule: 'Envuelve <code>&lt;input type="checkbox"&gt;</code> dentro de <code>&lt;label&gt;</code> para ampliar el área clickable.',
+    libs: [],
+    html: `<form class="caja-form">
+  <h2>Preferencias</h2>
+  <label class="fila-check">
+    Acepto recibir novedades
+  </label>
+</form>`,
+    css: `.caja-form {
+  width: 280px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #1a1f2e;
+  border: 1px solid #334155;
+  display: grid;
+  gap: 12px;
+}
+h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.fila-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #0f172a;
+  cursor: pointer;
+}
+input[type="checkbox"] {
+  accent-color: #22c55e;
+  width: 18px;
+  height: 18px;
+}`,
+    js: ``,
+    solution: {
+      html: `<form class="caja-form">
+  <h2>Preferencias</h2>
+  <label class="fila-check">
+    <input type="checkbox">
+    Acepto recibir novedades
+  </label>
+</form>`
+    }
+  },
+
+  {
+    id: 37,
+    stage: 4,
+    title: 'Opciones excluyentes con radio',
+    vocab: { term: 'Radio Group', category: 'Interacción UI' },
+    hook: 'Prueba hacer clic en "Gratis" y luego en "Pro": ¡se marcan los dos a la vez! ¿Cómo hacemos que solo pueda elegirse uno?',
+    concept: [
+      '<code>&lt;input type="radio"&gt;</code> sirve para elegir UNA sola opción entre varias.',
+      'El secreto es darles a todos el mismo atributo <code>name="plan"</code>: así el navegador sabe que pertenecen al mismo grupo.'
+    ],
+    analogy: 'Son como los botones viejos de la radio del auto: al hundir una estación, salta la anterior.',
+    observe: [
+      'Haz clic en ambos círculos ahora: sin atributo name se quedan los dos encendidos.',
+      'Cuando agregues name="plan" a ambos, cambiar de plan desmarcará el otro.'
+    ],
+    mission: 'Agrega name="plan" a los dos <input type="radio"> para conectarlos como grupo.',
+    steps: [
+      'En el primer <input type="radio">, agrega name="plan".',
+      'En el segundo <input type="radio">, agrega exactamente el mismo name="plan".'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '(<input[^>]*type=["\']radio["\'][^>]*name=["\']plan["\'][^>]*>|<input[^>]*name=["\']plan["\'][^>]*type=["\']radio["\'][^>]*>)[\\s\\S]*(<input[^>]*type=["\']radio["\'][^>]*name=["\']plan["\'][^>]*>|<input[^>]*name=["\']plan["\'][^>]*type=["\']radio["\'][^>]*>)',
+        hint: 'Agrega name="plan" en ambos <input type="radio">'
+      }
+    ],
+    challenges: [
+      'Agrega una tercera opción "Equipo" con name="plan" y comprueba que sigue eligiendo solo una.',
+      'Pon checked en la opción que prefieras por defecto.'
+    ],
+    goldenRule: 'Para que un grupo <code>radio</code> sea excluyente, todos deben compartir exactamente el mismo <code>name</code>.',
+    libs: [],
+    html: `<form class="caja-form">
+  <h2>Elige tu plan</h2>
+  <label class="fila-check">
+    <input type="radio" value="gratis"> Gratis
+  </label>
+  <label class="fila-check">
+    <input type="radio" value="pro"> Pro
+  </label>
+</form>`,
+    css: `.caja-form {
+  width: 260px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #1a1f2e;
+  border: 1px solid #334155;
+  display: grid;
+  gap: 10px;
+}
+h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+.fila-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #0f172a;
+  cursor: pointer;
+}
+input[type="radio"] {
+  accent-color: #a78bfa;
+}`,
+    js: ``,
+    solution: {
+      html: `<form class="caja-form">
+  <h2>Elige tu plan</h2>
+  <label class="fila-check">
+    <input type="radio" name="plan" value="gratis"> Gratis
+  </label>
+  <label class="fila-check">
+    <input type="radio" name="plan" value="pro"> Pro
+  </label>
+</form>`
+    }
   }
 ]);
