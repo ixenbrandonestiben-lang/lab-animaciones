@@ -367,5 +367,50 @@ LAB.addLevels([
     "solution": {
       "js": "const canvas = document.getElementById('lienzo');\nconst ctx = canvas.getContext('2d');\n\nconst estrellas = Array.from({ length: 42 }, () => ({\n  x: Math.random() * canvas.width,\n  y: Math.random() * canvas.height,\n  vx: (Math.random() - 0.5) * 1.4,\n  vy: (Math.random() - 0.5) * 1.4\n}));\n\nfunction animar() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n  for (const e of estrellas) {\n    e.x += e.vx;\n    e.y += e.vy;\n    if (e.x < 0 || e.x > canvas.width) e.vx *= -1;\n    if (e.y < 0 || e.y > canvas.height) e.vy *= -1;\n  }\n\n  for (let i = 0; i < estrellas.length; i++) {\n    for (let j = i + 1; j < estrellas.length; j++) {\n      const a = estrellas[i];\n      const b = estrellas[j];\n      const dist = Math.hypot(a.x - b.x, a.y - b.y);\n      if (dist < 100) {\n        ctx.strokeStyle = `rgba(248, 113, 113, ${(1 - dist / 100) * 0.8})`;\n        ctx.lineWidth = 1.2;\n        ctx.beginPath();\n        ctx.moveTo(a.x, a.y);\n        ctx.lineTo(b.x, b.y);\n        ctx.stroke();\n      }\n    }\n  }\n\n  for (const e of estrellas) {\n    ctx.fillStyle = '#f8fafc';\n    ctx.beginPath();\n    ctx.arc(e.x, e.y, 2.8, 0, Math.PI * 2);\n    ctx.fill();\n  }\n\n  requestAnimationFrame(animar);\n}\n\nanimar();"
     }
+  },
+  {
+    "id": 69,
+    "stage": 7,
+    "title": "Órbitas perfectas con seno y coseno",
+    "hook": "¿Miedo a la trigonometría del colegio? Aquí solo sirve para hacer círculos y olas hipnóticas.",
+    "concept": [
+      "<code>Math.cos(angulo)</code> te da el movimiento horizontal de un círculo y <code>Math.sin(angulo)</code> te da el vertical.",
+      "Solo sumas un poquito al ángulo en cada frame y multiplicas por el radio: <code>x = cx + Math.cos(a) * radio</code>."
+    ],
+    "analogy": "Imagina la manecilla de un reloj: el ángulo es la hora, <code>cos</code> te dice qué tan a la derecha apunta y <code>sin</code> qué tan arriba o abajo.",
+    "observe": [
+      "El sol brilla en el centro y sus tres anillos de órbita están trazados.",
+      "Los tres planetas están congelados en fila a la derecha esperando girar."
+    ],
+    "mission": "Usa <code>Math.cos(p.angulo)</code> para la <code>x</code> y <code>Math.sin(p.angulo)</code> para la <code>y</code> de cada planeta para poner el sistema solar en órbita.",
+    "steps": [
+      "Dentro del bucle de <code>planetas</code>, aumenta el ángulo: <code>p.angulo += p.vel;</code>.",
+      "Reemplaza <code>const x = cx + p.dist;</code> por <code>const x = cx + Math.cos(p.angulo) * p.dist;</code>.",
+      "Reemplaza <code>const y = cy;</code> por <code>const y = cy + Math.sin(p.angulo) * p.dist;</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "Math\\.cos\\s*\\(",
+        "hint": "Usa Math.cos(p.angulo) para calcular la coordenada x del planeta"
+      },
+      {
+        "in": "js",
+        "re": "Math\\.sin\\s*\\(",
+        "hint": "Usa Math.sin(p.angulo) para calcular la coordenada y del planeta"
+      }
+    ],
+    "challenges": [
+      "Multiplica <code>p.dist</code> por <code>0.6</code> solo en la <code>y</code> para convertir las órbitas en elipses 3D.",
+      "Agrega una luna que orbite alrededor del segundo planeta usando su <code>x</code> e <code>y</code> como centro."
+    ],
+    "goldenRule": "coseno mueve en X, seno mueve en Y; juntos dibujan cualquier órbita u onda.",
+    "libs": [],
+    "html": "<canvas id=\"lienzo\" width=\"520\" height=\"350\"></canvas>",
+    "css": "canvas {\n  background: radial-gradient(circle at 50% 50%, #17152b, #080910);\n  border: 1px solid #2b324a;\n  border-radius: 16px;\n  max-width: 100%;\n}",
+    "js": "const canvas = document.getElementById('lienzo');\nconst ctx = canvas.getContext('2d');\nconst cx = canvas.width / 2;\nconst cy = canvas.height / 2;\n\nconst planetas = [\n  { dist: 65,  r: 8,  vel: 0.035, angulo: 0, color: '#38bdf8' },\n  { dist: 110, r: 12, vel: 0.022, angulo: 2, color: '#f87171' },\n  { dist: 155, r: 10, vel: 0.014, angulo: 4, color: '#c084fc' }\n];\n\nfunction animar() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n  // Sol central\n  ctx.shadowBlur = 35;\n  ctx.shadowColor = '#facc15';\n  ctx.fillStyle = '#fde047';\n  ctx.beginPath();\n  ctx.arc(cx, cy, 24, 0, Math.PI * 2);\n  ctx.fill();\n  ctx.shadowBlur = 0;\n\n  for (const p of planetas) {\n    // Anillo guía\n    ctx.strokeStyle = 'rgba(255,255,255,0.09)';\n    ctx.beginPath();\n    ctx.arc(cx, cy, p.dist, 0, Math.PI * 2);\n    ctx.stroke();\n\n    // TU TURNO: avanza p.angulo y usa Math.cos y Math.sin\n    const x = cx + p.dist;\n    const y = cy;\n\n    ctx.fillStyle = p.color;\n    ctx.beginPath();\n    ctx.arc(x, y, p.r, 0, Math.PI * 2);\n    ctx.fill();\n  }\n\n  requestAnimationFrame(animar);\n}\n\nanimar();",
+    "solution": {
+      "js": "const canvas = document.getElementById('lienzo');\nconst ctx = canvas.getContext('2d');\nconst cx = canvas.width / 2;\nconst cy = canvas.height / 2;\n\nconst planetas = [\n  { dist: 65,  r: 8,  vel: 0.035, angulo: 0, color: '#38bdf8' },\n  { dist: 110, r: 12, vel: 0.022, angulo: 2, color: '#f87171' },\n  { dist: 155, r: 10, vel: 0.014, angulo: 4, color: '#c084fc' }\n];\n\nfunction animar() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n  ctx.shadowBlur = 35;\n  ctx.shadowColor = '#facc15';\n  ctx.fillStyle = '#fde047';\n  ctx.beginPath();\n  ctx.arc(cx, cy, 24, 0, Math.PI * 2);\n  ctx.fill();\n  ctx.shadowBlur = 0;\n\n  for (const p of planetas) {\n    ctx.strokeStyle = 'rgba(255,255,255,0.09)';\n    ctx.beginPath();\n    ctx.arc(cx, cy, p.dist, 0, Math.PI * 2);\n    ctx.stroke();\n\n    p.angulo += p.vel;\n    const x = cx + Math.cos(p.angulo) * p.dist;\n    const y = cy + Math.sin(p.angulo) * p.dist;\n\n    ctx.fillStyle = p.color;\n    ctx.beginPath();\n    ctx.arc(x, y, p.r, 0, Math.PI * 2);\n    ctx.fill();\n  }\n\n  requestAnimationFrame(animar);\n}\n\nanimar();"
+    }
   }
 ]);
