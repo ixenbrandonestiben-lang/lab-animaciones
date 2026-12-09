@@ -345,5 +345,51 @@ LAB.addLevels([
     "solution": {
       "js": "const fichas = document.querySelectorAll('.ficha');\nconst btn = document.querySelector('.btn');\n\nbtn.addEventListener('click', () => {\n  fichas.forEach((ficha, i) => {\n    setTimeout(() => {\n      ficha.classList.add('salto');\n      setTimeout(() => ficha.classList.remove('salto'), 360);\n    }, i * 90);\n  });\n});"
     }
+  },
+  {
+    "id": 49,
+    "stage": 5,
+    "title": "Animar directo en JS: element.animate()",
+    "hook": "¿Sabías que los navegadores traen su propio motor de animación en JS sin instalar nada?",
+    "concept": [
+      "La <b>Web Animations API</b> te permite animar cualquier elemento llamando a <code>elemento.animate(keyframes, opciones)</code>.",
+      "Le pasas una lista de pasos (como un <code>@keyframes</code> en JS) y un objeto con <code>duration</code> y <code>easing</code>. Además, ¡se reinicia sola en cada clic sin reflow!"
+    ],
+    "analogy": "Es como tener @keyframes de bolsillo directamente dentro de JavaScript.",
+    "observe": [
+      "Mira la estrella neón flotando en el centro.",
+      "Haz clic en \"✨ Impulso\": el contador aumenta, pero falta llamar a <code>estrella.animate(...)</code>."
+    ],
+    "mission": "Dentro del <code>click</code>, llama a <code>estrella.animate([...], { duration: 750, easing: \"cubic-bezier(0.34, 1.56, 0.64, 1)\" })</code> con al menos 2 keyframes de <code>transform</code>.",
+    "steps": [
+      "Dentro del <code>btn.addEventListener('click', ...)</code> escribe <code>estrella.animate([ ... ], { duration: 750 })</code>.",
+      "En el array de keyframes pon el inicio, un punto medio (por ejemplo subir y girar 180°) y el regreso.",
+      "Haz varios clics seguidos y nota que nunca se traba."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "\\.animate\\s*\\(\\s*\\[",
+        "hint": "Llama a estrella.animate([...], { ... }) pasando un array de keyframes"
+      },
+      {
+        "in": "js",
+        "re": "duration\\s*:\\s*\\d+",
+        "hint": "Define la duración en milisegundos dentro de las opciones (ej. duration: 750)"
+      }
+    ],
+    "challenges": [
+      "Agrega <code>iterations: 2</code> en las opciones para que haga doble pirueta.",
+      "Anima también <code>filter: \"hue-rotate(180deg)\"</code> en el keyframe del medio.",
+      "Guarda <code>const anim = estrella.animate(...)</code> y cambia su velocidad con <code>anim.playbackRate = 2</code>."
+    ],
+    "goldenRule": "element.animate() te da el poder de @keyframes con el control total de JavaScript.",
+    "libs": [],
+    "html": "<div class=\"escena\">\n  <div class=\"estrella\">⭐</div>\n  <small class=\"info\">Impulsos: <b>0</b></small>\n  <button class=\"btn\">✨ Impulso</button>\n</div>",
+    "css": ".escena {\n  display: grid;\n  place-items: center;\n  gap: 20px;\n}\n.estrella {\n  width: 110px;\n  height: 110px;\n  border-radius: 50%;\n  background: radial-gradient(circle, rgba(251, 191, 36, 0.3), rgba(251, 191, 36, 0.04));\n  border: 2px solid rgba(251, 191, 36, 0.5);\n  display: grid;\n  place-items: center;\n  font-size: 52px;\n  box-shadow: 0 0 36px rgba(251, 191, 36, 0.35);\n}\n.info {\n  color: #94a3b8;\n  font-size: 13px;\n}\n.info b {\n  color: #fbbf24;\n}\n.btn {\n  padding: 12px 24px;\n  border: 0;\n  border-radius: 999px;\n  background: #fbbf24;\n  color: #11131a;\n  font-weight: 800;\n  cursor: pointer;\n}",
+    "js": "const estrella = document.querySelector('.estrella');\nconst contador = document.querySelector('.info b');\nconst btn = document.querySelector('.btn');\nlet n = 0;\n\nbtn.addEventListener('click', () => {\n  n++;\n  contador.textContent = n;\n  // Anima aquí la estrella con la Web Animations API\n});",
+    "solution": {
+      "js": "const estrella = document.querySelector('.estrella');\nconst contador = document.querySelector('.info b');\nconst btn = document.querySelector('.btn');\nlet n = 0;\n\nbtn.addEventListener('click', () => {\n  n++;\n  contador.textContent = n;\n  estrella.animate([\n    { transform: 'translateY(0) rotate(0deg) scale(1)' },\n    { transform: 'translateY(-70px) rotate(180deg) scale(1.35)', offset: 0.45 },\n    { transform: 'translateY(0) rotate(360deg) scale(1)' }\n  ], {\n    duration: 750,\n    easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)'\n  });\n});"
+    }
   }
 ]);
