@@ -396,6 +396,7 @@ h1, h2, h3, h4 { margin: 0; }
 .crumbs h2 { font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pill { background: color-mix(in srgb, var(--stage) 18%, transparent); color: var(--stage); padding: 4px 10px; border-radius: 99px; font-size: .75rem; font-weight: 700; white-space: nowrap; }
 .mode-badge { background: var(--bg3); border: 1px solid var(--line); color: var(--muted); padding: 3px 9px; border-radius: 99px; font-size: .72rem; font-weight: 700; white-space: nowrap; }
+.vocab-pill { background: color-mix(in srgb, var(--accent2) 16%, var(--bg3)); border: 1px solid color-mix(in srgb, var(--accent2) 38%, var(--line)); color: var(--accent2); padding: 3px 9px; border-radius: 99px; font-size: .72rem; font-weight: 700; white-space: nowrap; }
 
 .round-stepper { display: flex; gap: 3px; background: var(--bg3); padding: 3px; border-radius: 10px; border: 1px solid var(--line); }
 .round-stepper button {
@@ -656,6 +657,17 @@ code { background: var(--bg3); border: 1px solid var(--line); padding: 1px 6px; 
 .win-badges { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 6px; }
 .win-xp { display: inline-block; padding: 5px 14px; border-radius: 99px; font-weight: 800; background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
 .win-spell { display: inline-block; padding: 5px 12px; border-radius: 99px; background: color-mix(in srgb, var(--accent2) 16%, var(--bg3)); border: 1px solid color-mix(in srgb, var(--accent2) 40%, transparent); font-size: .84rem; }
+.win-vocab {
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+  margin-top: 10px; padding: 6px 13px; border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 11%, var(--bg3));
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+  font-size: .8rem;
+}
+.win-vocab span { color: var(--muted); font-weight: 700; }
+.win-vocab strong { color: var(--accent); }
+.win-vocab small { color: var(--muted); background: var(--bg2); padding: 2px 7px; border-radius: 99px; font-size: .7rem; }
+.spell-vocab { display: inline-block; font-size: .71rem; font-weight: 700; color: var(--accent2); background: var(--bg2); padding: 2px 8px; border-radius: 99px; align-self: flex-start; border: 1px solid color-mix(in srgb, var(--accent2) 28%, var(--line)); }
 
 /* Barra de estado del editor */
 .editor-status {
