@@ -78,5 +78,85 @@ LAB.addLevels([
     "solution": {
       "css": ".fila {\n  display: flex;\n  gap: 24px;\n}\n\n.badge {\n  width: 92px;\n  height: 92px;\n  border-radius: 24px;\n  background: linear-gradient(145deg, #221f3b, #151726);\n  border: 2px solid #3b3663;\n  display: grid;\n  place-items: center;\n  font-size: 38px;\n  cursor: pointer;\n  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);\n  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.3s ease;\n}\n\n.badge:hover {\n  border-color: #c084fc;\n  box-shadow: 0 18px 40px rgba(192, 132, 252, 0.4);\n  transform: scale(1.25);\n}"
     }
+  },
+  {
+    "id": 13,
+    "stage": 2,
+    "title": "El poder del giro",
+    "hook": "Este vinilo neón está listo para sonar, pero necesita que lo pongas a girar.",
+    "concept": [
+      "<code>transform: rotate(360deg)</code> gira un elemento como las agujas del reloj (números negativos giran al revés).",
+      "También puedes escribir vueltas completas con <code>turn</code>: <code>1turn</code> es igual a <code>360deg</code> y <code>0.5turn</code> es media vuelta."
+    ],
+    "analogy": "Es un tocadiscos: 90deg es un cuarto de vuelta, 180deg lo pone cabeza abajo y 1turn da la vuelta completa.",
+    "observe": [
+      "Pasa el mouse sobre el disco: el aro exterior brilla, pero los surcos y el sello siguen quietos.",
+      "Fíjate en la marca blanca del sello: te ayudará a notar claramente cuántas vueltas da."
+    ],
+    "mission": "En .disco:hover agrega transform: rotate(360deg); (o 1turn) para hacer girar el vinilo.",
+    "steps": [
+      "Encuentra .disco:hover en el CSS.",
+      "Agrega transform: rotate(360deg); dentro de las llaves.",
+      "Pasa el mouse y mira cómo da una vuelta completa; quítalo para verlo rebobinar."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": ":hover\\s*\\{[^}]*transform\\s*:[^;]*rotate\\s*\\(\\s*-?(?:[1-9]\\d*|0\\.\\d*[1-9])\\s*(?:deg|turn|rad)",
+        "hint": "En .disco:hover agrega transform: rotate(...) con un ángulo distinto de 0 (ej. 360deg o 1turn)"
+      }
+    ],
+    "challenges": [
+      "Cambia 360deg por 3turn: ¡arranca como turbina!",
+      "Prueba -180deg para verlo girar al revés."
+    ],
+    "goldenRule": "Usa deg para ángulos precisos (15deg, 90deg) y turn cuando pienses en vueltas completas (1turn, 2turn).",
+    "libs": [],
+    "html": "<div class=\"disco\">\n  <div class=\"sello\">\n    <span class=\"marca\"></span>\n    <span class=\"agujero\"></span>\n  </div>\n</div>",
+    "css": ".disco {\n  width: 190px;\n  height: 190px;\n  border-radius: 50%;\n  background: repeating-radial-gradient(\n    circle,\n    #181825 0px,\n    #181825 5px,\n    #25253a 6px,\n    #181825 8px\n  );\n  border: 3px solid #3b3663;\n  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);\n  display: grid;\n  place-items: center;\n  cursor: pointer;\n  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;\n}\n\n.disco:hover {\n  border-color: #a78bfa;\n  box-shadow: 0 0 42px rgba(167, 139, 250, 0.45);\n  /* 👇 Pon a girar el disco aquí */\n}\n\n.sello {\n  position: relative;\n  width: 72px;\n  height: 72px;\n  border-radius: 50%;\n  background: linear-gradient(135deg, #a78bfa, #f472b6);\n  display: grid;\n  place-items: center;\n}\n\n.marca {\n  position: absolute;\n  top: 8px;\n  width: 10px;\n  height: 10px;\n  border-radius: 50%;\n  background: #fff;\n}\n\n.agujero {\n  width: 16px;\n  height: 16px;\n  border-radius: 50%;\n  background: #11131a;\n}",
+    "js": "",
+    "solution": {
+      "css": ".disco {\n  width: 190px;\n  height: 190px;\n  border-radius: 50%;\n  background: repeating-radial-gradient(\n    circle,\n    #181825 0px,\n    #181825 5px,\n    #25253a 6px,\n    #181825 8px\n  );\n  border: 3px solid #3b3663;\n  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);\n  display: grid;\n  place-items: center;\n  cursor: pointer;\n  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;\n}\n\n.disco:hover {\n  border-color: #a78bfa;\n  box-shadow: 0 0 42px rgba(167, 139, 250, 0.45);\n  transform: rotate(360deg);\n}\n\n.sello {\n  position: relative;\n  width: 72px;\n  height: 72px;\n  border-radius: 50%;\n  background: linear-gradient(135deg, #a78bfa, #f472b6);\n  display: grid;\n  place-items: center;\n}\n\n.marca {\n  position: absolute;\n  top: 8px;\n  width: 10px;\n  height: 10px;\n  border-radius: 50%;\n  background: #fff;\n}\n\n.agujero {\n  width: 16px;\n  height: 16px;\n  border-radius: 50%;\n  background: #11131a;\n}"
+    }
+  },
+  {
+    "id": 14,
+    "stage": 2,
+    "title": "Velocidad inclinada",
+    "hook": "¿Por qué los logos deportivos y de carreras siempre están inclinados? Porque skew grita velocidad.",
+    "concept": [
+      "<code>transform: skewX(-16deg)</code> inclina un rectángulo empujando su parte superior hacia un lado y la inferior hacia el otro, convirtiéndolo en un paralelogramo.",
+      "También existe <code>skewY()</code> para inclinar en vertical y <code>skew(X, Y)</code> para ambos ejes."
+    ],
+    "analogy": "Es como empujar de costado una pila de cartas: las cartas siguen rectas, pero la pila entera se inclina hacia adelante.",
+    "observe": [
+      "Pasa el mouse sobre el cartel TURBO MODE: se ilumina, pero sigue demasiado cuadrado y quieto.",
+      "Cuando lo inclines, parecerá que acaba de arrancar a toda velocidad."
+    ],
+    "mission": "En .etiqueta:hover inclina el cartel usando transform: skewX(-16deg); (o skew / skewY).",
+    "steps": [
+      "Encuentra .etiqueta:hover en el editor CSS.",
+      "Agrega transform: skewX(-16deg); dentro de la regla.",
+      "Pasa el mouse sobre la placa y siente el efecto cómic/deportivo."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": ":hover\\s*\\{[^}]*transform\\s*:[^;]*skew(?:X|Y)?\\s*\\(",
+        "hint": "En .etiqueta:hover agrega transform con skewX(), skewY() o skew()"
+      }
+    ],
+    "challenges": [
+      "Combina skewX(-16deg) con scale(1.08) en la misma línea de transform.",
+      "Prueba skewY(8deg) para crear un letrero estilo cómic inclinado hacia arriba."
+    ],
+    "goldenRule": "Un skewX sutil (-10deg a -18deg) transmite velocidad y energía; si te pasas de 30deg el texto cuesta leerlo.",
+    "libs": [],
+    "html": "<div class=\"etiqueta\">⚡ TURBO MODE</div>",
+    "css": ".etiqueta {\n  padding: 20px 44px;\n  border-radius: 14px;\n  font-size: 24px;\n  font-weight: 900;\n  letter-spacing: 2px;\n  color: #fff;\n  background: linear-gradient(135deg, #8b5cf6, #ec4899);\n  box-shadow: 0 14px 34px rgba(139, 92, 246, 0.4);\n  cursor: pointer;\n  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;\n}\n\n.etiqueta:hover {\n  box-shadow: 0 18px 44px rgba(236, 72, 153, 0.55);\n  /* 👇 Inclina el cartel aquí */\n}",
+    "js": "",
+    "solution": {
+      "css": ".etiqueta {\n  padding: 20px 44px;\n  border-radius: 14px;\n  font-size: 24px;\n  font-weight: 900;\n  letter-spacing: 2px;\n  color: #fff;\n  background: linear-gradient(135deg, #8b5cf6, #ec4899);\n  box-shadow: 0 14px 34px rgba(139, 92, 246, 0.4);\n  cursor: pointer;\n  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;\n}\n\n.etiqueta:hover {\n  box-shadow: 0 18px 44px rgba(236, 72, 153, 0.55);\n  transform: skewX(-16deg);\n}"
+    }
   }
 ]);
