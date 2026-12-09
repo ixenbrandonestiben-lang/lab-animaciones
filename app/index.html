@@ -9,25 +9,32 @@
   <link rel="stylesheet" href="vendor/codemirror/material-darker.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-world="1">
+  <!-- ============ ESCENARIO ANIMADO DEL MUNDO ============ -->
+  <div id="worldBackdrop" class="world-backdrop" aria-hidden="true">
+    <div class="wb-layer wb-a"></div>
+    <div class="wb-layer wb-b"></div>
+    <div class="wb-layer wb-c"></div>
+  </div>
+
   <!-- ============ BARRA LATERAL ============ -->
   <aside id="sidebar">
     <button class="brand" id="goHome" title="Inicio">
       <span class="brand-logo"><i></i><i></i><i></i></span>
-      <span class="brand-text">LAB<b>ANIM</b> <small class="ver-badge">v3</small></span>
+      <span class="brand-text">LAB<b>ANIM</b> <small class="ver-badge">v4</small></span>
     </button>
 
     <div class="rank-pill" id="rankBadge">🌱 Novato</div>
 
     <div class="stats">
       <div class="stat"><span id="statXP">0</span><small>XP</small></div>
-      <div class="stat"><span id="statStars">0</span><small id="statStarsMax">/600 ⭐</small></div>
+      <div class="stat"><span id="statStars">0</span><small id="statStarsMax">/900 ⭐</small></div>
       <div class="stat"><span id="statStreak">0</span><small>racha 🔥</small></div>
     </div>
     <div class="progress"><div id="progressBar"></div></div>
 
     <div class="side-tools">
-      <button class="side-tool" id="openGrimorioSide">📖 Grimorio <b id="sideSpellCount">0/200</b></button>
+      <button class="side-tool" id="openGrimorioSide">📖 Grimorio <b id="sideSpellCount">0/300</b></button>
       <button class="side-tool" id="openArenaSide">🧪 Arena Libre</button>
     </div>
 
@@ -35,7 +42,7 @@
 
     <div class="sidebar-foot">
       <button class="ghost small" id="openSettings">⚙ Ajustes</button>
-      <span class="done-mini" id="statDoneMini">0/200</span>
+      <span class="done-mini" id="statDoneMini">0/300</span>
     </div>
   </aside>
 
@@ -44,7 +51,7 @@
     <section class="hero">
       <p class="eyebrow" id="greeting">Hola 👋</p>
       <h1>Aprende desde <span class="grad">cero absoluto</span> hasta maestría total.</h1>
-      <p class="lead">200 niveles prácticos 100% offline. Al principio copias sobre un <b>calco fantasma</b> de fondo para ganar velocidad; poco a poco el calco desaparece hasta que programas solo.</p>
+      <p class="lead">300 niveles prácticos en 5 mundos evolutivos, 100% offline. Dominas HTML, CSS con código limpio obligatorio, animación, JS y librerías Pro.</p>
       <div class="hero-actions">
         <button class="primary big" id="continueBtn">▶ Empezar misión de hoy</button>
         <button class="ghost" id="homeGrimorioBtn">📖 Mi Grimorio</button>
@@ -61,8 +68,8 @@
       </div>
       <div class="method-card">
         <div class="num">2<small>👻</small></div>
-        <h3>Ronda 2 · Calco en Vivo</h3>
-        <p>Escribes HTML, CSS y JS desde cero sobre una guía fantasma que sube de dificultad por etapa.</p>
+        <h3>Ronda 2 · Calco Limpio</h3>
+        <p>Escribes código limpio con sangría de 2 espacios sobre la guía fantasma progresiva.</p>
       </div>
       <div class="method-card">
         <div class="num">3<small>⚔️</small></div>
@@ -72,7 +79,12 @@
     </section>
 
     <section>
-      <h2 class="section-title" id="mapTitle">Tu mapa de 200 niveles</h2>
+      <div class="worlds-head">
+        <h2 class="section-title" id="mapTitle">Tu mapa de 5 Mundos · 300 niveles</h2>
+        <span class="world-theme-chip" id="worldThemeChip">🎨 Escenario: Amanecer Digital</span>
+      </div>
+      <div class="world-tabs" id="worldTabs"></div>
+      <div class="world-banner" id="worldBanner"></div>
       <div id="stageGrid" class="stage-grid"></div>
     </section>
   </main>
@@ -357,12 +369,26 @@
     </div>
   </div>
 
+  <div class="modal hidden" id="worldUnlockModal">
+    <div class="modal-card world-unlock-card">
+      <div class="win-emoji" id="wuIcon">🌍</div>
+      <small class="wu-eyebrow">✨ NUEVO MUNDO DESBLOQUEADO</small>
+      <h2 id="wuTitle">Mundo 2 · Taller Visual CSS</h2>
+      <p class="wu-sub" id="wuSubtitle"></p>
+      <p id="wuDesc"></p>
+      <div class="modal-actions">
+        <button class="ghost" id="wuStayBtn">Seguir aquí</button>
+        <button class="primary" id="wuGoBtn">🚀 Viajar al nuevo mundo →</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal hidden" id="grimorioModal">
     <div class="modal-card grimorio-card left">
       <div class="grimorio-head">
         <div>
           <h2>📖 Grimorio de Hechizos</h2>
-          <p class="muted" id="grimorioCount">0 / 200 hechizos</p>
+          <p class="muted" id="grimorioCount">0 / 300 hechizos</p>
         </div>
         <button class="ghost small" data-close>✕ Cerrar</button>
       </div>
@@ -441,12 +467,14 @@
   <script src="vendor/codemirror/addon/edit/matchbrackets.js"></script>
   <script src="vendor/codemirror/addon/selection/active-line.js"></script>
 
-  <!-- Registro de contenido (20 etapas · 200 niveles) -->
+  <!-- Registro de contenido (5 mundos · 30 etapas · 300 niveles) -->
   <script>
-    window.LAB = { stages: [], levels: [],
+    window.LAB = { worlds: [], stages: [], levels: [],
+      addWorlds(w) { this.worlds.push(...w); },
       addStages(s) { this.stages.push(...s); },
       addLevels(l) { this.levels.push(...l); } };
   </script>
+  <script src="levels/worlds.js"></script>
   <script src="levels/stages.js"></script>
   <script src="levels/stage-01.js"></script>
   <script src="levels/stage-02.js"></script>
