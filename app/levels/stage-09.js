@@ -313,5 +313,239 @@ LAB.addLevels([
   visibility: hidden;
 }`
     }
+  },
+
+  {
+    id: 84,
+    stage: 9,
+    title: '¿Por qué evitar #id en CSS?',
+    vocab: { term: 'CSS Specificity', category: 'Arquitectura CSS' },
+    hook: 'El botón "Guardar" tiene la clase azul .btn-primario, pero un selector #id lo mantiene gris a la fuerza.',
+    concept: [
+      'En CSS hay tres selectores básicos: <code>etiqueta</code> (bajo peso), <code>.clase</code> (peso medio y reutilizable) y <code>#id</code> (peso altísimo).',
+      'En proyectos reales se prefiere siempre <code>.clase</code> porque los <code>#id</code> tienen demasiada especificidad y bloquean futuros cambios.'
+    ],
+    analogy: 'Un selector #id es como firmar con marcador permanente encima de una pizarra: después ninguna clase normal puede borrarlo.',
+    observe: [
+      'Ambos botones tienen class="btn btn-primario" en el HTML.',
+      'El primero se queda gris porque #principal pesa más que .btn-primario.'
+    ],
+    mission: 'Elimina el selector de ID #principal del CSS (o cámbialo a una clase .btn-apagado) para que .btn-primario pinte ambos botones.',
+    steps: [
+      'Busca la regla #principal en la pestaña CSS.',
+      'Reemplaza #principal por .btn-apagado para usar solo clases reutilizables.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        not: true,
+        re: '#principal',
+        hint: 'Quita el selector de ID #principal del CSS'
+      },
+      {
+        in: 'css',
+        re: '\\.btn-primario\\s*\\{[^}]*background\\s*:',
+        hint: 'Mantén la regla .btn-primario con su background'
+      }
+    ],
+    challenges: [
+      'Aplica la clase btn-apagado en el HTML al segundo botón para probar cómo se reutilizan las clases.',
+      'Agrega una regla base button para dar bordes redondeados sin depender de IDs.'
+    ],
+    goldenRule: 'Reserva los #id para anclas o JavaScript; en CSS, diseña siempre con clases.',
+    libs: [],
+    html: `<div class="grupo">
+  <button id="principal" class="btn btn-primario">Guardar</button>
+  <button class="btn btn-primario">Publicar</button>
+</div>`,
+    css: `.grupo {
+  display: flex;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
+
+.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#principal {
+  background: #334155;
+  color: #94a3b8;
+}
+
+.btn-primario {
+  background: #38bdf8;
+  color: #0f172a;
+}`,
+    js: ``,
+    solution: {
+      css: `.grupo {
+  display: flex;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
+
+.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-apagado {
+  background: #334155;
+  color: #94a3b8;
+}
+
+.btn-primario {
+  background: #38bdf8;
+  color: #0f172a;
+}`
+    }
+  },
+
+  {
+    id: 85,
+    stage: 9,
+    title: 'Descendientes vs Hijos directos',
+    vocab: { term: 'Combinadores CSS', category: 'Selectores CSS' },
+    hook: 'El submenú está heredando las cajas del menú principal y todo se ve duplicado. ¡Usa el combinador correcto!',
+    concept: [
+      'El selector descendiente <code>.tarjeta h2</code> alcanza cualquier <code>h2</code> dentro de <code>.tarjeta</code>, sin importar qué tan profundo esté.',
+      'El selector de hijo directo <code>.menu &gt; li</code> solo afecta a los <code>li</code> que cuelgan directamente de <code>.menu</code>, dejando en paz a los submenús.'
+    ],
+    analogy: 'Descendiente apunta a toda la familia (hijos, nietos, bisnietos); hijo directo (>) señala únicamente al primer escalón.',
+    observe: [
+      'El submenú de "Resumen" y "Estadísticas" también recibió borde azul porque .menu li alcanza a todos.',
+      'El título h2 está suelto sin conectarse al contexto de .tarjeta.'
+    ],
+    mission: 'Cambia h2 por .tarjeta h2 y reemplaza .menu li por .menu > li para estilizar solo los ítems del primer nivel.',
+    steps: [
+      'En CSS, cambia el selector h2 a .tarjeta h2.',
+      'Cambia el selector .menu li a .menu > li.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.tarjeta\\s+h2\\s*\\{',
+        hint: 'Usa el selector descendiente .tarjeta h2 { ... }'
+      },
+      {
+        in: 'css',
+        re: '\\.menu\\s*>\\s*li\\s*\\{',
+        hint: 'Cambia .menu li por hijo directo .menu > li'
+      },
+      {
+        in: 'css',
+        not: true,
+        re: '\\.menu\\s+li\\s*\\{',
+        hint: 'Elimina el selector .menu li con espacio y usa .menu > li'
+      }
+    ],
+    challenges: [
+      'Agrega una regla .menu ul li { color: #94a3b8; } para darle un estilo sutil al submenú.',
+      'Prueba qué pasa si cambias .tarjeta h2 por .tarjeta > h2.'
+    ],
+    goldenRule: 'Usa espacio para apuntar dentro de un bloque y > cuando quieras frenar la herencia en el primer nivel.',
+    libs: [],
+    html: `<article class="tarjeta">
+  <h2>Panel de control</h2>
+  <ul class="menu">
+    <li>
+      Inicio
+      <ul>
+        <li>Resumen</li>
+        <li>Estadísticas</li>
+      </ul>
+    </li>
+    <li>Ajustes</li>
+  </ul>
+</article>`,
+    css: `.tarjeta {
+  width: 320px;
+  padding: 22px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  color: #38bdf8;
+}
+
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.menu li {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #0f172a;
+  border: 1px solid #38bdf8;
+  color: #f8fafc;
+}
+
+.menu ul {
+  margin-top: 8px;
+  padding-left: 18px;
+  color: #94a3b8;
+}`,
+    js: ``,
+    solution: {
+      css: `.tarjeta {
+  width: 320px;
+  padding: 22px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
+
+.tarjeta h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  color: #38bdf8;
+}
+
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.menu > li {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #0f172a;
+  border: 1px solid #38bdf8;
+  color: #f8fafc;
+}
+
+.menu ul {
+  margin-top: 8px;
+  padding-left: 18px;
+  color: #94a3b8;
+}`
+    }
   }
 ]);
