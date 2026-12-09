@@ -1,2425 +1,1129 @@
-// Etapa 15 · Fábrica de Juegos (Juegos 2D en JS) — niveles 141-150
+// Etapa 5 · El Engaño Visual (CSS Transiciones) — niveles 41-50
 LAB.addLevels([
   {
     id: 141,
     stage: 15,
-    title: 'Bucle de juego con deltaTime',
-    hook: '¿Por qué un juego sin deltaTime corre al doble de velocidad en un monitor de 120 Hz?',
+    title: 'La caja que respira',
+    hook: '¿Por qué este cuadrado se teletransporta en vez de moverse? Arréglalo con UNA sola línea.',
     concept: [
-      '<code>requestAnimationFrame(loop)</code> llama a tu función en cada refresco de pantalla y le entrega el reloj actual en milisegundos (<code>ahora</code>).',
-      'Si restas el cuadro anterior y divides entre <code>1000</code>, obtienes <b>deltaTime</b> (<code>dt</code>): los segundos reales que pasaron. Multiplicar <code>velocidad * dt</code> hace que tu nave recorra los mismos píxeles por segundo en cualquier monitor.'
+      'Una <b>transición</b> es el viaje entre un estado A y un estado B cuando pasa algo (como pasar el mouse).',
+      'Sin <code>transition</code>, el navegador salta de golpe. Con <code>transition</code>, rellena todos los pasos intermedios por ti.'
     ],
-    analogy: 'Es como medir un viaje en kilómetros por hora en lugar de pasos por segundo: aunque alguien dé pasos más rápidos, ambos llegan igual.',
+    analogy: 'Es como pasar de un interruptor de luz (clac: apagado/encendido) a un regulador que sube el brillo poco a poco.',
     observe: [
-      'Mira las dos naves en la pista: la azul de arriba usa <code>dt</code> y avanza a 200 píxeles por segundo exactos.',
-      'La roja de abajo suma píxeles fijos por cuadro, por eso su velocidad depende de los Hz de tu pantalla.'
+      'Pasa el mouse por encima de la caja cyan: crece y gira, pero de golpe.',
+      'Quita el mouse: regresa con el mismo salto brusco.'
     ],
-    mission: 'Calcula <code>const dt = Math.min((ahora - ultimo) / 1000, 0.05)</code> dentro de <code>loop(ahora)</code> y mueve la nave roja usando <code>naveRoja.vel * dt</code>.',
+    mission: 'Agrega la propiedad transition: 0.4s; dentro de .caja para que el movimiento sea suave.',
     steps: [
-      'Al inicio de <code>loop(ahora)</code>, escribe <code>const dt = Math.min((ahora - ultimo) / 1000, 0.05);</code>.',
-      'Cambia la línea de la nave roja a <code>naveRoja.x += naveRoja.vel * dt;</code> para que iguale a la azul.'
+      'Busca la regla .caja en el editor de CSS.',
+      'Agrega una línea nueva con transition: 0.4s; antes de cerrar la llave }.',
+      'Vuelve a pasar el mouse sobre la caja y siente la diferencia.'
     ],
     checks: [
-      { in: 'js', re: '(const|let)\\s+dt\\s*=', hint: 'Calcula const dt = Math.min((ahora - ultimo) / 1000, 0.05) al inicio de loop(ahora)' },
-      { in: 'js', re: 'naveRoja\\.vel\\s*\\*\\s*dt', hint: 'Multiplica naveRoja.vel * dt para mover la nave roja a velocidad constante' }
+      {
+        in: 'css',
+        re: '\\.caja\\s*\\{[^}]*transition\\s*:\\s*[^;]*(?:\\d|\\.)\\s*m?s',
+        hint: 'Agrega transition con un tiempo (por ejemplo transition: 0.4s;) dentro de .caja'
+      }
     ],
     challenges: [
-      'Sube <code>naveRoja.vel</code> a <code>320</code> para que rebase a la azul como un cohete.',
-      'Muestra los FPS en pantalla calculando <code>Math.round(1 / dt)</code>.'
+      'Cambia 0.4s por 2s: ahora la caja parece moverse debajo del agua.',
+      'Pon 0.08s: se vuelve hiperactiva y nerviosa.',
+      'En .caja:hover sube scale(1.25) a scale(1.5) y gira 45deg.'
     ],
-    goldenRule: 'Multiplica siempre velocidad * deltaTime para que tu juego corra igual en 60 Hz y 144 Hz.',
+    goldenRule: 'Siempre pon transition en el estado normal (.caja), nunca solo en :hover, para que también regrese suave.',
     libs: [],
-    html: `<div class="marco">
-  <div class="hud">
-    <span>⚡ Motor 2D</span>
-    <span class="fps">dt: -- ms</span>
-  </div>
-  <canvas id="juego" width="520" height="280"></canvas>
-</div>`,
-    css: `.marco {
+    html: `<div class="caja"><span>Tócame</span></div>`,
+    css: `.caja {
+  width: 150px;
+  height: 150px;
+  border-radius: 26px;
   display: grid;
-  gap: 8px;
-}
-.hud {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 14px;
-  border-radius: 10px;
-  background: #171b27;
-  border: 1px solid #2b334a;
-  font-size: 13px;
+  place-items: center;
   font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #08121a;
+  background: linear-gradient(135deg, #22d3ee, #38bdf8);
+  box-shadow: 0 12px 35px rgba(34, 211, 238, 0.35);
+  cursor: pointer;
+  /* 👇 Escribe tu transición aquí */
 }
-.fps {
-  color: #38bdf8;
-}
-canvas {
-  background: radial-gradient(circle at 50% 40%, #1a1f33, #0b0e17);
-  border: 1px solid #2c354f;
-  border-radius: 16px;
-  max-width: 100%;
+
+.caja:hover {
+  transform: scale(1.22) rotate(12deg);
+  border-radius: 44px;
+  background: linear-gradient(135deg, #67e8f9, #818cf8);
+  box-shadow: 0 20px 50px rgba(129, 140, 248, 0.5);
 }`,
-    js: `const canvas = document.getElementById('juego');
-const ctx = canvas.getContext('2d');
-const fpsText = document.querySelector('.fps');
-
-const naveAzul = { x: 40, y: 80, vel: 200, color: '#38bdf8' };
-const naveRoja = { x: 40, y: 185, vel: 200, color: '#ef4444' };
-
-let ultimo = performance.now();
-
-function dibujarNave(n, etiqueta) {
-  ctx.save();
-  ctx.shadowBlur = 18;
-  ctx.shadowColor = n.color;
-  ctx.fillStyle = n.color;
-  ctx.beginPath();
-  ctx.moveTo(n.x + 34, n.y + 14);
-  ctx.lineTo(n.x, n.y);
-  ctx.lineTo(n.x + 8, n.y + 14);
-  ctx.lineTo(n.x, n.y + 28);
-  ctx.closePath();
-  ctx.fill();
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = '#cbd5e1';
-  ctx.font = '12px system-ui';
-  ctx.fillText(etiqueta, n.x, n.y - 8);
-  ctx.restore();
-}
-
-function loop(ahora) {
-  // TU TURNO: calcula el tiempo transcurrido en segundos
-  const deltaSeg = Math.min((ahora - ultimo) / 1000, 0.05);
-  ultimo = ahora;
-
-  naveAzul.x += naveAzul.vel * deltaSeg;
-  // TU TURNO: multiplica la velocidad de la nave roja por ese tiempo
-  naveRoja.x += 2.2;
-
-  if (naveAzul.x > canvas.width) naveAzul.x = -40;
-  if (naveRoja.x > canvas.width) naveRoja.x = -40;
-
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  // Líneas de pista
-  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
-  ctx.setLineDash([8, 8]);
-  ctx.beginPath();
-  ctx.moveTo(0, 140);
-  ctx.lineTo(canvas.width, 140);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  dibujarNave(naveAzul, 'Con deltaTime (200 px/s)');
-  dibujarNave(naveRoja, 'Sin deltaTime');
-  fpsText.textContent = 'dt: ' + Math.round(deltaSeg * 1000) + ' ms';
-
-  requestAnimationFrame(loop);
-}
-
-requestAnimationFrame(loop);`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('juego');
-const ctx = canvas.getContext('2d');
-const fpsText = document.querySelector('.fps');
-
-const naveAzul = { x: 40, y: 80, vel: 200, color: '#38bdf8' };
-const naveRoja = { x: 40, y: 185, vel: 200, color: '#ef4444' };
-
-let ultimo = performance.now();
-
-function dibujarNave(n, etiqueta) {
-  ctx.save();
-  ctx.shadowBlur = 18;
-  ctx.shadowColor = n.color;
-  ctx.fillStyle = n.color;
-  ctx.beginPath();
-  ctx.moveTo(n.x + 34, n.y + 14);
-  ctx.lineTo(n.x, n.y);
-  ctx.lineTo(n.x + 8, n.y + 14);
-  ctx.lineTo(n.x, n.y + 28);
-  ctx.closePath();
-  ctx.fill();
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = '#cbd5e1';
-  ctx.font = '12px system-ui';
-  ctx.fillText(etiqueta, n.x, n.y - 8);
-  ctx.restore();
+      css: `.caja {
+  width: 150px;
+  height: 150px;
+  border-radius: 26px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #08121a;
+  background: linear-gradient(135deg, #22d3ee, #38bdf8);
+  box-shadow: 0 12px 35px rgba(34, 211, 238, 0.35);
+  cursor: pointer;
+  transition: 0.4s;
 }
 
-function loop(ahora) {
-  const dt = Math.min((ahora - ultimo) / 1000, 0.05);
-  ultimo = ahora;
-
-  naveAzul.x += naveAzul.vel * dt;
-  naveRoja.x += naveRoja.vel * dt;
-
-  if (naveAzul.x > canvas.width) naveAzul.x = -40;
-  if (naveRoja.x > canvas.width) naveRoja.x = -40;
-
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
-  ctx.setLineDash([8, 8]);
-  ctx.beginPath();
-  ctx.moveTo(0, 140);
-  ctx.lineTo(canvas.width, 140);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  dibujarNave(naveAzul, 'Con deltaTime (200 px/s)');
-  dibujarNave(naveRoja, 'Con deltaTime (200 px/s)');
-  fpsText.textContent = 'dt: ' + Math.round(dt * 1000) + ' ms';
-
-  requestAnimationFrame(loop);
-}
-
-requestAnimationFrame(loop);`
+.caja:hover {
+  transform: scale(1.22) rotate(12deg);
+  border-radius: 44px;
+  background: linear-gradient(135deg, #67e8f9, #818cf8);
+  box-shadow: 0 20px 50px rgba(129, 140, 248, 0.5);
+}`
     }
   },
 
   {
     id: 142,
     stage: 15,
-    title: 'Movimiento fluido con teclas mantenidas',
-    hook: '¿Por qué mover un personaje directo en keydown se siente trabado como escribir aaaaaaaa?',
+    title: 'El tiempo es emoción',
+    hook: 'Dos esferas idénticas, el mismo recorrido... ¿puede el tiempo cambiar cómo se sienten?',
     concept: [
-      'Si mueves la nave dentro de <code>keydown</code>, el teclado espera un instante antes de repetir la tecla y no acepta dos teclas a la vez.',
-      'El secreto de todo juego 2D es guardar qué teclas están apretadas en un objeto <code>const teclas = {}</code> (<code>true</code> en <code>keydown</code>, <code>false</code> en <code>keyup</code>) y leerlas 60 veces por segundo en el bucle.'
+      'En animación, la <b>duración</b> decide la emoción: un cambio de <code>0.12s</code> se siente eléctrico y urgente; uno de <code>2s</code> se siente calmado o pesado.',
+      'Puedes escribir el tiempo en segundos (<code>1.5s</code>) o milisegundos (<code>1500ms</code>).'
     ],
-    analogy: 'Es como un tablero de interruptores: keydown enciende el foco de esa tecla, keyup lo apaga, y el motor mira qué focos están encendidos.',
+    analogy: 'Cerrar una puerta en 0.1s es un portazo furioso; cerrarla en 2s es entrar de puntitas para no despertar a nadie.',
     observe: [
-      'Haz clic en el lienzo y presiona las flechas o WASD: los indicadores del HUD esperan tus teclas.',
-      'El dron neón flota en el centro, pero todavía no responde porque falta conectar <code>teclas</code>.'
+      'Pasa el mouse por la pista oscura para mover las dos esferas al mismo tiempo.',
+      'Ahora mismo ambas cruzan a la misma velocidad nerviosa (0.12s).'
     ],
-    mission: 'Escucha <code>keydown</code> y <code>keyup</code> para guardar <code>teclas[e.key]</code> y mueve el dron leyendo <code>teclas[...]</code> en <code>actualizar(dt)</code>.',
+    mission: 'Cambia la duración de .perezosa a 2s (o cualquier valor de 1s en adelante) para sentir el contraste contra la esfera nerviosa.',
     steps: [
-      'En <code>window.addEventListener(\'keydown\', ...)</code> guarda <code>teclas[e.key] = true;</code>.',
-      'En <code>window.addEventListener(\'keyup\', ...)</code> guarda <code>teclas[e.key] = false;</code>.',
-      'En <code>actualizar(dt)</code>, mueve <code>dron.x</code> y <code>dron.y</code> cuando <code>teclas[\'ArrowRight\']</code>, <code>teclas[\'ArrowLeft\']</code>, <code>teclas[\'ArrowUp\']</code> o <code>teclas[\'ArrowDown\']</code> sean verdaderas.'
+      'Ubica la regla .perezosa en el CSS.',
+      'Cambia transition: 0.12s; por transition: 2s;.',
+      'Pasa el mouse por la pista y compara la energía de cada esfera.'
     ],
     checks: [
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]keydown[\'"`]', hint: 'Escucha keydown para poner teclas[e.key] = true' },
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]keyup[\'"`]', hint: 'Escucha keyup para poner teclas[e.key] = false' },
-      { in: 'js', re: 'teclas\\s*\\[', hint: 'Comprueba teclas[...] dentro de actualizar(dt) para mover el dron' }
+      {
+        in: 'css',
+        re: '\\.perezosa\\s*\\{[^}]*transition\\s*:\\s*[^;]*(?<![0-9.])(?:[1-9]\\d*(?:\\.\\d+)?s|[1-9]\\d{3,}ms)',
+        hint: 'En .perezosa cambia la duración de transition a 1s o más (por ejemplo 2s)'
+      }
     ],
     challenges: [
-      'Añade soporte para <code>W A S D</code> además de las flechas.',
-      'Inclina un poco el dron hacia el lado al que vuela usando <code>ctx.rotate(...)</code>.'
+      'Prueba 5s en .perezosa y quita el mouse a mitad de camino: ¡mira cómo da la vuelta sin saltar!',
+      'Pon 0.05s en .nerviosa: casi parece un parpadeo.'
     ],
-    goldenRule: 'Los eventos solo anotan qué tecla está abajo; el bucle del juego es quien mueve al personaje.',
+    goldenRule: 'Botones y micro-interacciones viven entre 0.15s y 0.35s; movimientos grandes y dramáticos piden más tiempo.',
     libs: [],
-    html: `<div class="marco">
-  <div class="hud">
-    <span>🎮 Haz clic en la arena y usa Flechas / WASD</span>
-    <span class="pos">x: 260, y: 150</span>
+    html: `<div class="pista">
+  <div class="carril">
+    <span class="label">⚡ Nerviosa (0.12s)</span>
+    <div class="bola nerviosa"></div>
   </div>
-  <canvas id="juego" width="520" height="300" tabindex="0"></canvas>
+  <div class="carril">
+    <span class="label">🌙 Perezosa</span>
+    <div class="bola perezosa"></div>
+  </div>
+  <p class="tip">Pasa el mouse por aquí</p>
 </div>`,
-    css: `.marco {
+    css: `.pista {
+  width: 440px;
+  padding: 26px;
+  border-radius: 22px;
+  background: #181c28;
+  border: 1px solid #2b3248;
+  display: grid;
+  gap: 20px;
+  cursor: pointer;
+}
+
+.carril {
   display: grid;
   gap: 8px;
 }
-.hud {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 14px;
-  border-radius: 10px;
-  background: #171b27;
-  border: 1px solid #2b334a;
+
+.label {
+  font-size: 13px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.bola {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+
+.nerviosa {
+  background: linear-gradient(135deg, #facc15, #f97316);
+  box-shadow: 0 0 24px rgba(250, 204, 21, 0.45);
+  transition: 0.12s;
+}
+
+.perezosa {
+  background: linear-gradient(135deg, #38bdf8, #a78bfa);
+  box-shadow: 0 0 24px rgba(167, 139, 250, 0.45);
+  transition: 0.12s; /* 👈 Hazla lenta aquí */
+}
+
+.pista:hover .bola {
+  transform: translateX(330px) scale(1.1);
+}
+
+.tip {
+  margin: 4px 0 0;
+  text-align: center;
   font-size: 12px;
-  font-weight: 700;
-}
-.pos {
-  color: #2dd4bf;
-}
-canvas {
-  background: #0b0e17;
-  border: 1px solid #2c354f;
-  border-radius: 16px;
-  outline: none;
-  max-width: 100%;
-}
-canvas:focus {
-  border-color: #ef4444;
+  color: #64748b;
 }`,
-    js: `const canvas = document.getElementById('juego');
-const ctx = canvas.getContext('2d');
-const posEl = document.querySelector('.pos');
-
-const teclas = {};
-const dron = { x: 260, y: 150, radio: 18, vel: 240 };
-
-// TU TURNO: escucha cuando se presiona y suelta cada tecla para actualizar el objeto
-
-function actualizar(dt) {
-  // TU TURNO: mueve el dron en las 4 direcciones según las teclas activas
-
-  dron.x = Math.max(24, Math.min(canvas.width - 24, dron.x));
-  dron.y = Math.max(24, Math.min(canvas.height - 24, dron.y));
-}
-
-function dibujar(tiempo) {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  // Cuadrícula táctica
-  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
-  for (let x = 0; x < canvas.width; x += 40) {
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
-  }
-  for (let y = 0; y < canvas.height; y += 40) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
-  }
-
-  const pulso = Math.sin(tiempo / 180) * 3;
-  ctx.save();
-  ctx.shadowBlur = 22;
-  ctx.shadowColor = '#ef4444';
-  ctx.fillStyle = '#ef4444';
-  ctx.beginPath();
-  ctx.arc(dron.x, dron.y + pulso, dron.radio, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#fff';
-  ctx.beginPath();
-  ctx.arc(dron.x, dron.y + pulso, 6, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-
-  posEl.textContent = 'x: ' + Math.round(dron.x) + ', y: ' + Math.round(dron.y);
-}
-
-let ultimo = performance.now();
-function loop(ahora) {
-  const dt = Math.min((ahora - ultimo) / 1000, 0.05);
-  ultimo = ahora;
-  actualizar(dt);
-  dibujar(ahora);
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('juego');
-const ctx = canvas.getContext('2d');
-const posEl = document.querySelector('.pos');
-
-const teclas = {};
-const dron = { x: 260, y: 150, radio: 18, vel: 240 };
-
-window.addEventListener('keydown', (e) => {
-  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
-  teclas[e.key] = true;
-});
-
-window.addEventListener('keyup', (e) => {
-  teclas[e.key] = false;
-});
-
-function actualizar(dt) {
-  if (teclas['ArrowLeft'] || teclas['a'] || teclas['A']) dron.x -= dron.vel * dt;
-  if (teclas['ArrowRight'] || teclas['d'] || teclas['D']) dron.x += dron.vel * dt;
-  if (teclas['ArrowUp'] || teclas['w'] || teclas['W']) dron.y -= dron.vel * dt;
-  if (teclas['ArrowDown'] || teclas['s'] || teclas['S']) dron.y += dron.vel * dt;
-
-  dron.x = Math.max(24, Math.min(canvas.width - 24, dron.x));
-  dron.y = Math.max(24, Math.min(canvas.height - 24, dron.y));
+      css: `.pista {
+  width: 440px;
+  padding: 26px;
+  border-radius: 22px;
+  background: #181c28;
+  border: 1px solid #2b3248;
+  display: grid;
+  gap: 20px;
+  cursor: pointer;
 }
 
-function dibujar(tiempo) {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
-  for (let x = 0; x < canvas.width; x += 40) {
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
-  }
-  for (let y = 0; y < canvas.height; y += 40) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
-  }
-
-  const pulso = Math.sin(tiempo / 180) * 3;
-  ctx.save();
-  ctx.shadowBlur = 22;
-  ctx.shadowColor = '#ef4444';
-  ctx.fillStyle = '#ef4444';
-  ctx.beginPath();
-  ctx.arc(dron.x, dron.y + pulso, dron.radio, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#fff';
-  ctx.beginPath();
-  ctx.arc(dron.x, dron.y + pulso, 6, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-
-  posEl.textContent = 'x: ' + Math.round(dron.x) + ', y: ' + Math.round(dron.y);
+.carril {
+  display: grid;
+  gap: 8px;
 }
 
-let ultimo = performance.now();
-function loop(ahora) {
-  const dt = Math.min((ahora - ultimo) / 1000, 0.05);
-  ultimo = ahora;
-  actualizar(dt);
-  dibujar(ahora);
-  requestAnimationFrame(loop);
+.label {
+  font-size: 13px;
+  color: #94a3b8;
+  font-weight: 600;
 }
-requestAnimationFrame(loop);`
+
+.bola {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+
+.nerviosa {
+  background: linear-gradient(135deg, #facc15, #f97316);
+  box-shadow: 0 0 24px rgba(250, 204, 21, 0.45);
+  transition: 0.12s;
+}
+
+.perezosa {
+  background: linear-gradient(135deg, #38bdf8, #a78bfa);
+  box-shadow: 0 0 24px rgba(167, 139, 250, 0.45);
+  transition: 2s;
+}
+
+.pista:hover .bola {
+  transform: translateX(330px) scale(1.1);
+}
+
+.tip {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #64748b;
+}`
     }
   },
 
   {
     id: 143,
     stage: 15,
-    title: 'Detectar choques reales: colisiones AABB',
-    hook: '¿Cómo sabe tu juego si dos cajas acaban de chocarse en el espacio?',
+    title: 'Personalidad del movimiento',
+    hook: 'Las tres naves tardan exactamente 1.2s en cruzar... pero pueden sentirse totalmente distintas.',
     concept: [
-      'El método clásico de videojuegos 2D se llama <b>AABB</b> (cajas alineadas a los ejes).',
-      'Dos rectángulos <code>a</code> y <code>b</code> se tocan solo si se cruzan en los dos ejes: <code>a.x &lt; b.x + b.w && a.x + a.w &gt; b.x</code> y lo mismo para <code>y</code> y <code>h</code>.'
+      'La <b>curva de aceleración</b> (timing function) decide cómo reparte el tiempo una animación.',
+      '<code>linear</code> va a velocidad constante (robótico). <code>ease-in</code> arranca lento y acelera (despegue). <code>ease-out</code> arranca rápido y frena suave (aterrizaje).'
     ],
-    analogy: 'Imagina dos hojas sobre una mesa: se enciman si el borde izquierdo de una está antes del derecho de la otra (en ancho y en alto).',
+    analogy: 'Un ascensor viejo va en linear; un cohete despega en ease-in; un coche frenando en un semáforo hace ease-out.',
     observe: [
-      'Mueve tu bloque cian con las flechas o espera a que la gema dorada pase encima.',
-      'Por ahora se atraviesan como fantasmas y el marcador de gemas sigue en 0.'
+      'Pasa el mouse sobre la pista: las 3 cápsulas salen y llegan exactamente juntas.',
+      'Nota lo artificial y plano que se ve linear cuando todo se mueve igual.'
     ],
-    mission: 'Completa la función <code>hayChoque(a, b)</code> devolviendo la comparación AABB de sus cuatro lados.',
+    mission: 'Cambia la curva de .cohete a ease-in y la de .freno a ease-out para ver cómo se adelantan y alcanzan en el camino.',
     steps: [
-      'Abre <code>function hayChoque(a, b)</code> y reemplaza <code>return false;</code>.',
-      'Escribe: <code>return a.x &lt; b.x + b.w && a.x + a.w &gt; b.x && a.y &lt; b.y + b.h && a.y + a.h &gt; b.y;</code>.'
+      'En .cohete cambia linear por ease-in.',
+      'En .freno cambia linear por ease-out.',
+      'Pasa el mouse sobre la pista y observa quién sale primero y cómo llegan al final.'
     ],
     checks: [
-      { in: 'js', re: 'a\\.x\\s*<\\s*b\\.x\\s*\\+\\s*b\\.w', hint: 'Verifica en X: a.x < b.x + b.w && a.x + a.w > b.x' },
-      { in: 'js', re: 'a\\.y\\s*<\\s*b\\.y\\s*\\+\\s*b\\.h', hint: 'Verifica en Y: a.y < b.y + b.h && a.y + a.h > b.y' }
+      {
+        in: 'css',
+        re: '\\.cohete\\s*\\{[^}]*ease-in(?!-out)',
+        hint: 'En .cohete cambia linear por ease-in'
+      },
+      {
+        in: 'css',
+        re: '\\.freno\\s*\\{[^}]*ease-out',
+        hint: 'En .freno cambia linear por ease-out'
+      }
     ],
     challenges: [
-      'Haz que la gema sea más pequeña (<code>w: 18, h: 18</code>) para aumentar la dificultad.',
-      'Haz que el jugador crezca 2 píxeles cada vez que recoge una gema.'
+      'Cambia .robot a ease-in-out: arranca suave, acelera en medio y frena suave.',
+      'Baja la duración de las tres a 0.5s: ¿cuál se siente más natural para un menú que aparece?'
     ],
-    goldenRule: 'Dos cajas chocan si y solo si se cruzan horizontalmente Y verticalmente al mismo tiempo.',
+    goldenRule: 'En interfaces reales casi nunca uses linear para mover cosas: ease-out hace que todo responda al instante y frene con elegancia.',
     libs: [],
-    html: `<div class="marco">
-  <div class="hud">
-    <span>💎 Atrapa el núcleo dorado (Flechas / WASD)</span>
-    <span class="puntos">Gemas: 0</span>
+    html: `<div class="pista">
+  <div class="fila">
+    <span class="tag">linear</span>
+    <div class="nave robot">🤖</div>
   </div>
-  <canvas id="juego" width="520" height="300" tabindex="0"></canvas>
+  <div class="fila">
+    <span class="tag">ease-in</span>
+    <div class="nave cohete">🚀</div>
+  </div>
+  <div class="fila">
+    <span class="tag">ease-out</span>
+    <div class="nave freno">🛸</div>
+  </div>
 </div>`,
-    css: `.marco {
-  display: grid;
-  gap: 8px;
-}
-.hud {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 14px;
-  border-radius: 10px;
+    css: `.pista {
+  width: 460px;
+  padding: 24px;
+  border-radius: 22px;
   background: #171b27;
-  border: 1px solid #2b334a;
+  border: 1px solid #2a3147;
+  display: grid;
+  gap: 18px;
+  cursor: pointer;
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tag {
+  width: 72px;
   font-size: 12px;
-  font-weight: 700;
+  font-family: monospace;
+  color: #94a3b8;
 }
-.puntos {
-  color: #fbbf24;
+
+.nave {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
 }
-canvas {
-  background: #0b0e17;
-  border: 1px solid #2c354f;
-  border-radius: 16px;
-  outline: none;
-  max-width: 100%;
+
+.robot {
+  background: #334155;
+  transition: transform 1.2s linear;
+}
+
+.cohete {
+  background: linear-gradient(135deg, #f43f5e, #fb923c);
+  transition: transform 1.2s linear; /* 👈 Cambia la curva de despegue */
+}
+
+.freno {
+  background: linear-gradient(135deg, #22d3ee, #34d399);
+  transition: transform 1.2s linear; /* 👈 Cambia la curva de aterrizaje */
+}
+
+.pista:hover .nave {
+  transform: translateX(280px);
 }`,
-    js: `const canvas = document.getElementById('juego');
-const ctx = canvas.getContext('2d');
-const puntosEl = document.querySelector('.puntos');
-
-const teclas = {};
-const jugador = { x: 240, y: 130, w: 38, h: 38 };
-const gema = { x: 80, y: 135, w: 28, h: 28, vx: 150, vy: 110 };
-let puntos = 0;
-
-window.addEventListener('keydown', (e) => {
-  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault();
-  teclas[e.key] = true;
-});
-window.addEventListener('keyup', (e) => { teclas[e.key] = false; });
-
-function hayChoque(a, b) {
-  // TU TURNO: devuelve true si las cajas a y b se superponen (AABB)
-  return false;
-}
-
-function loop(ahora) {
-  const dt = Math.min((ahora - ultimo) / 1000, 0.05);
-  ultimo = ahora;
-
-  const vel = 240;
-  if (teclas['ArrowLeft'] || teclas['a']) jugador.x -= vel * dt;
-  if (teclas['ArrowRight'] || teclas['d']) jugador.x += vel * dt;
-  if (teclas['ArrowUp'] || teclas['w']) jugador.y -= vel * dt;
-  if (teclas['ArrowDown'] || teclas['s']) jugador.y += vel * dt;
-  jugador.x = Math.max(0, Math.min(canvas.width - jugador.w, jugador.x));
-  jugador.y = Math.max(0, Math.min(canvas.height - jugador.h, jugador.y));
-
-  gema.x += gema.vx * dt;
-  gema.y += gema.vy * dt;
-  if (gema.x < 0 || gema.x + gema.w > canvas.width) gema.vx *= -1;
-  if (gema.y < 0 || gema.y + gema.h > canvas.height) gema.vy *= -1;
-
-  if (hayChoque(jugador, gema)) {
-    puntos++;
-    puntosEl.textContent = 'Gemas: ' + puntos;
-    gema.x = Math.random() * (canvas.width - gema.w);
-    gema.y = Math.random() * (canvas.height - gema.h);
-  }
-
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.save();
-  ctx.shadowBlur = 18;
-  ctx.shadowColor = '#fbbf24';
-  ctx.fillStyle = '#fbbf24';
-  ctx.fillRect(gema.x, gema.y, gema.w, gema.h);
-
-  ctx.shadowColor = '#38bdf8';
-  ctx.fillStyle = '#38bdf8';
-  ctx.fillRect(jugador.x, jugador.y, jugador.w, jugador.h);
-  ctx.restore();
-
-  requestAnimationFrame(loop);
-}
-
-let ultimo = performance.now();
-requestAnimationFrame(loop);`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('juego');
-const ctx = canvas.getContext('2d');
-const puntosEl = document.querySelector('.puntos');
-
-const teclas = {};
-const jugador = { x: 240, y: 130, w: 38, h: 38 };
-const gema = { x: 80, y: 135, w: 28, h: 28, vx: 150, vy: 110 };
-let puntos = 0;
-
-window.addEventListener('keydown', (e) => {
-  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault();
-  teclas[e.key] = true;
-});
-window.addEventListener('keyup', (e) => { teclas[e.key] = false; });
-
-function hayChoque(a, b) {
-  return (
-    a.x < b.x + b.w &&
-    a.x + a.w > b.x &&
-    a.y < b.y + b.h &&
-    a.y + a.h > b.y
-  );
+      css: `.pista {
+  width: 460px;
+  padding: 24px;
+  border-radius: 22px;
+  background: #171b27;
+  border: 1px solid #2a3147;
+  display: grid;
+  gap: 18px;
+  cursor: pointer;
 }
 
-function loop(ahora) {
-  const dt = Math.min((ahora - ultimo) / 1000, 0.05);
-  ultimo = ahora;
-
-  const vel = 240;
-  if (teclas['ArrowLeft'] || teclas['a']) jugador.x -= vel * dt;
-  if (teclas['ArrowRight'] || teclas['d']) jugador.x += vel * dt;
-  if (teclas['ArrowUp'] || teclas['w']) jugador.y -= vel * dt;
-  if (teclas['ArrowDown'] || teclas['s']) jugador.y += vel * dt;
-  jugador.x = Math.max(0, Math.min(canvas.width - jugador.w, jugador.x));
-  jugador.y = Math.max(0, Math.min(canvas.height - jugador.h, jugador.y));
-
-  gema.x += gema.vx * dt;
-  gema.y += gema.vy * dt;
-  if (gema.x < 0 || gema.x + gema.w > canvas.width) gema.vx *= -1;
-  if (gema.y < 0 || gema.y + gema.h > canvas.height) gema.vy *= -1;
-
-  if (hayChoque(jugador, gema)) {
-    puntos++;
-    puntosEl.textContent = 'Gemas: ' + puntos;
-    gema.x = Math.random() * (canvas.width - gema.w);
-    gema.y = Math.random() * (canvas.height - gema.h);
-  }
-
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.save();
-  ctx.shadowBlur = 18;
-  ctx.shadowColor = '#fbbf24';
-  ctx.fillStyle = '#fbbf24';
-  ctx.fillRect(gema.x, gema.y, gema.w, gema.h);
-
-  ctx.shadowColor = '#38bdf8';
-  ctx.fillStyle = '#38bdf8';
-  ctx.fillRect(jugador.x, jugador.y, jugador.w, jugador.h);
-  ctx.restore();
-
-  requestAnimationFrame(loop);
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
-let ultimo = performance.now();
-requestAnimationFrame(loop);`
+.tag {
+  width: 72px;
+  font-size: 12px;
+  font-family: monospace;
+  color: #94a3b8;
+}
+
+.nave {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.robot {
+  background: #334155;
+  transition: transform 1.2s linear;
+}
+
+.cohete {
+  background: linear-gradient(135deg, #f43f5e, #fb923c);
+  transition: transform 1.2s ease-in;
+}
+
+.freno {
+  background: linear-gradient(135deg, #22d3ee, #34d399);
+  transition: transform 1.2s ease-out;
+}
+
+.pista:hover .nave {
+  transform: translateX(280px);
+}`
     }
   },
 
   {
     id: 144,
     stage: 15,
-    title: 'Salto con gravedad y detección de suelo',
-    hook: '¿Cómo logras que un héroe salte con peso real y no salga volando por el techo?',
+    title: 'Rompe la física',
+    hook: '¿Y si le dices al navegador que se pase de la meta y luego regrese rebotando como gelatina?',
     concept: [
-      'Para saltar como en Mario o Celeste necesitas una velocidad vertical (<code>vy</code>) y una fuerza constante que jala hacia abajo: la <b>gravedad</b> (<code>vy += gravedad * dt</code>).',
-      'Al tocar el piso (<code>y + h &gt;= sueloY</code>), detienes la caída y enciendes <code>enSuelo = true</code> para permitir otro salto.'
+      '<code>cubic-bezier(x1, y1, x2, y2)</code> te deja inventar tu propia curva de velocidad con 4 números.',
+      'El truco secreto: si <code>y1</code> es negativo (ej. <code>-0.55</code>) coge impulso hacia atrás; si <code>y2</code> pasa de <code>1</code> (ej. <code>1.55</code>) se pasa de largo y rebota.'
     ],
-    analogy: 'Lanzar una pelota hacia arriba es darle un empujón negativo; la gravedad se encarga sola de frenarla y regresarla al piso.',
+    analogy: 'Es como estirar una liga antes de soltarla: primero retrocede un poquito y al llegar rebota antes de quedarse quieta.',
     observe: [
-      'Puedes caminar a izquierda y derecha sobre la plataforma neón.',
-      'Pulsa Espacio o Flecha Arriba: el personaje todavía no salta porque no tiene gravedad ni suelo programados.'
+      'Pasa el mouse sobre el botón BOOM: sube y crece, pero frena muy serio con ease.',
+      'Fíjate que todavía no tiene vida ni elasticidad.'
     ],
-    mission: 'Aplica <code>jugador.vy += gravedad * dt</code>, detecta el piso fijando <code>jugador.enSuelo = true</code> y salta solo cuando esté en el suelo.',
+    mission: 'Reemplaza ease en .gelatina por cubic-bezier(0.68, -0.55, 0.27, 1.55) para darle un rebote elástico.',
     steps: [
-      'En <code>actualizar(dt)</code>, suma gravedad: <code>jugador.vy += gravedad * dt;</code> y mueve <code>jugador.y += jugador.vy * dt;</code>.',
-      'Si <code>jugador.y + jugador.h &gt;= sueloY</code>, ajusta <code>jugador.y = sueloY - jugador.h; jugador.vy = 0; jugador.enSuelo = true;</code>.',
-      'Al presionar salto: <code>if ((teclas[\' \'] || teclas[\'ArrowUp\']) && jugador.enSuelo) { jugador.vy = -520; jugador.enSuelo = false; }</code>.'
+      'Encuentra transition: transform 0.6s ease; dentro de .gelatina.',
+      'Sustituye ease por cubic-bezier(0.68, -0.55, 0.27, 1.55).',
+      'Pasa y quita el mouse varias veces: siente el tirón elástico.'
     ],
     checks: [
-      { in: 'js', re: 'vy\\s*\\+=\\s*gravedad\\s*\\*\\s*dt', hint: 'Aplica gravedad en cada cuadro: jugador.vy += gravedad * dt' },
-      { in: 'js', re: 'enSuelo\\s*=\\s*true', hint: 'Marca jugador.enSuelo = true cuando toque sueloY' },
-      { in: 'js', re: 'enSuelo[\\s\\S]*vy\\s*=', hint: 'Impulsa jugador.vy = -520 solo cuando jugador.enSuelo sea true' }
+      {
+        in: 'css',
+        re: 'cubic-bezier\\s*\\([^)]+\\)',
+        hint: 'Usa la función cubic-bezier(...) dentro de transition en .gelatina'
+      },
+      {
+        in: 'css',
+        re: 'cubic-bezier\\s*\\([^)]*(?:-[0-9.]+|[1-9]\\.[0-9]+|[2-9])',
+        hint: 'Usa al menos un número fuera del rango 0 a 1 (negativo o mayor que 1, como -0.55 o 1.55)'
+      }
     ],
     challenges: [
-      'Sube la gravedad a <code>2000</code> para un salto más seco y rápido.',
-      'Haz un "doble salto" llevando un contador de <code>saltosRestantes = 2</code>.'
+      'Sube 1.55 a 2.1: ¡rebote de caricatura!',
+      'Prueba cubic-bezier(0.34, 1.56, 0.64, 1): sin retroceso al inicio, solo rebote al final (súper limpio para botones reales).'
     ],
-    goldenRule: 'Salto realista = impulso negativo instantáneo + gravedad positiva continua + freno en el suelo.',
+    goldenRule: 'Un valor mayor a 1 en cubic-bezier crea el efecto "overshoot": pasarse un poco y volver hace que el objeto parezca vivo.',
     libs: [],
-    html: `<div class="marco">
-  <div class="hud">
-    <span>🦘 Usa ← → para moverte y Espacio / ↑ para saltar</span>
-    <span class="estado">EN SUELO</span>
-  </div>
-  <canvas id="juego" width="520" height="300" tabindex="0"></canvas>
-</div>`,
-    css: `.marco {
-  display: grid;
-  gap: 8px;
+    html: `<button class="gelatina">💥 BOOM</button>`,
+    css: `.gelatina {
+  border: 0;
+  padding: 22px 44px;
+  border-radius: 999px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #fff;
+  background: linear-gradient(135deg, #ec4899, #f97316);
+  box-shadow: 0 14px 35px rgba(236, 72, 153, 0.45);
+  cursor: pointer;
+  transition: transform 0.6s ease; /* 👈 Reemplaza ease por cubic-bezier */
 }
-.hud {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 14px;
-  border-radius: 10px;
-  background: #171b27;
-  border: 1px solid #2b334a;
-  font-size: 12px;
-  font-weight: 700;
-}
-.estado {
-  color: #2dd4bf;
-}
-canvas {
-  background: linear-gradient(180deg, #0b0e17 0%, #171c2e 100%);
-  border: 1px solid #2c354f;
-  border-radius: 16px;
-  outline: none;
-  max-width: 100%;
+
+.gelatina:hover {
+  transform: translateY(-14px) scale(1.25);
 }`,
-    js: `const canvas = document.getElementById('juego');
-const ctx = canvas.getContext('2d');
-const estadoEl = document.querySelector('.estado');
-
-const teclas = {};
-const sueloY = 245;
-const gravedad = 1400;
-const jugador = { x: 80, y: sueloY - 40, w: 34, h: 40, vy: 0, enSuelo: true };
-
-window.addEventListener('keydown', (e) => {
-  if (['ArrowUp', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
-  teclas[e.key] = true;
-});
-window.addEventListener('keyup', (e) => { teclas[e.key] = false; });
-
-function actualizar(dt) {
-  if (teclas['ArrowLeft'] || teclas['a']) jugador.x -= 230 * dt;
-  if (teclas['ArrowRight'] || teclas['d']) jugador.x += 230 * dt;
-  jugador.x = Math.max(10, Math.min(canvas.width - jugador.w - 10, jugador.x));
-
-  // TU TURNO: permite saltar si jugador.enSuelo, aplica gravedad * dt y detén en sueloY
-}
-
-function dibujar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  // Plataforma del suelo
-  ctx.fillStyle = '#1e293b';
-  ctx.fillRect(0, sueloY, canvas.width, canvas.height - sueloY);
-  ctx.fillStyle = '#ef4444';
-  ctx.fillRect(0, sueloY, canvas.width, 4);
-
-  // Héroe
-  ctx.save();
-  ctx.shadowBlur = 16;
-  ctx.shadowColor = '#38bdf8';
-  ctx.fillStyle = '#38bdf8';
-  ctx.fillRect(jugador.x, jugador.y, jugador.w, jugador.h);
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(jugador.x + 8, jugador.y + 10, 6, 6);
-  ctx.fillRect(jugador.x + 20, jugador.y + 10, 6, 6);
-  ctx.restore();
-
-  estadoEl.textContent = jugador.enSuelo ? 'EN SUELO' : 'EN EL AIRE';
-}
-
-let ultimo = performance.now();
-function loop(ahora) {
-  const dt = Math.min((ahora - ultimo) / 1000, 0.05);
-  ultimo = ahora;
-  actualizar(dt);
-  dibujar();
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('juego');
-const ctx = canvas.getContext('2d');
-const estadoEl = document.querySelector('.estado');
-
-const teclas = {};
-const sueloY = 245;
-const gravedad = 1400;
-const jugador = { x: 80, y: sueloY - 40, w: 34, h: 40, vy: 0, enSuelo: true };
-
-window.addEventListener('keydown', (e) => {
-  if (['ArrowUp', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
-  teclas[e.key] = true;
-});
-window.addEventListener('keyup', (e) => { teclas[e.key] = false; });
-
-function actualizar(dt) {
-  if (teclas['ArrowLeft'] || teclas['a']) jugador.x -= 230 * dt;
-  if (teclas['ArrowRight'] || teclas['d']) jugador.x += 230 * dt;
-  jugador.x = Math.max(10, Math.min(canvas.width - jugador.w - 10, jugador.x));
-
-  if ((teclas[' '] || teclas['ArrowUp'] || teclas['w']) && jugador.enSuelo) {
-    jugador.vy = -540;
-    jugador.enSuelo = false;
-  }
-
-  jugador.vy += gravedad * dt;
-  jugador.y += jugador.vy * dt;
-
-  if (jugador.y + jugador.h >= sueloY) {
-    jugador.y = sueloY - jugador.h;
-    jugador.vy = 0;
-    jugador.enSuelo = true;
-  }
+      css: `.gelatina {
+  border: 0;
+  padding: 22px 44px;
+  border-radius: 999px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #fff;
+  background: linear-gradient(135deg, #ec4899, #f97316);
+  box-shadow: 0 14px 35px rgba(236, 72, 153, 0.45);
+  cursor: pointer;
+  transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
 }
 
-function dibujar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.fillStyle = '#1e293b';
-  ctx.fillRect(0, sueloY, canvas.width, canvas.height - sueloY);
-  ctx.fillStyle = '#ef4444';
-  ctx.fillRect(0, sueloY, canvas.width, 4);
-
-  ctx.save();
-  ctx.shadowBlur = 16;
-  ctx.shadowColor = '#38bdf8';
-  ctx.fillStyle = '#38bdf8';
-  ctx.fillRect(jugador.x, jugador.y, jugador.w, jugador.h);
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(jugador.x + 8, jugador.y + 10, 6, 6);
-  ctx.fillRect(jugador.x + 20, jugador.y + 10, 6, 6);
-  ctx.restore();
-
-  estadoEl.textContent = jugador.enSuelo ? 'EN SUELO' : 'EN EL AIRE';
-}
-
-let ultimo = performance.now();
-function loop(ahora) {
-  const dt = Math.min((ahora - ultimo) / 1000, 0.05);
-  ultimo = ahora;
-  actualizar(dt);
-  dibujar();
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);`
+.gelatina:hover {
+  transform: translateY(-14px) scale(1.25);
+}`
     }
   },
 
   {
     id: 145,
     stage: 15,
-    title: 'Disparar proyectiles con barra espaciadora',
-    hook: '¿Cómo lanzas decenas de láseres independientes sin que salgan pegados en una sola línea?',
+    title: 'Cada cosa a su ritmo',
+    hook: '¿Por qué el color tiene que tardar lo mismo que el tamaño? Sepáralos y el diseño sube de nivel al instante.',
     concept: [
-      'Cada disparo es un objeto nuevo dentro de un arreglo: <code>balas.push({ x, y, vy: -520 })</code>.',
-      'Para evitar disparar 60 balas por segundo, usamos un temporizador de enfriamiento llamado <b>cooldown</b> que baja con <code>dt</code> antes de permitir el siguiente disparo.'
+      'Escribir <code>transition: all 0.5s;</code> obliga a todas las propiedades a ir al mismo ritmo.',
+      'Puedes separar cada propiedad con una coma: por ejemplo, <code>background</code> súper rápido y <code>transform</code> lento y elástico.'
     ],
-    analogy: 'Es como recargar un lanzador de dardos: guardas cada dardo volando en una lista y esperas 0.18 segundos entre tiro y tiro.',
+    analogy: 'Cuando enciendes un coche, las luces prenden al instante (0.15s), pero el motor tarda un segundo en acelerar.',
     observe: [
-      'Mueve la nave de izquierda a derecha con las flechas o A/D.',
-      'Presiona la barra espaciadora: todavía no salen láseres ni sube el contador de balas activas.'
+      'Pasa el mouse sobre el portal: el color y la forma cambian a la misma velocidad.',
+      'Cuando el color tarda mucho se siente lento, pero si el tamaño es muy rápido pierde elegancia.'
     ],
-    mission: 'Usa un <code>cooldown</code> para disparar con Espacio añadiendo proyectiles con <code>balas.push(...)</code> y muévelos hacia arriba en cada cuadro.',
+    mission: 'Quita "all" en .portal y anima background rápido (0.15s) y transform lento (0.8s) separados por coma.',
     steps: [
-      'Resta tiempo al reloj: <code>cooldown -= dt;</code>.',
-      'Si <code>teclas[\' \'] && cooldown <= 0</code>, haz <code>balas.push({ x: nave.x + nave.w / 2 - 2, y: nave.y - 12, w: 4, h: 14 })</code> y reinicia <code>cooldown = 0.18;</code>.',
-      'Recorre <code>balas</code> restando <code>540 * dt</code> a su <code>y</code> y elimina las que salgan por arriba.'
+      'Localiza transition: all 0.5s ease; en .portal.',
+      'Reemplázala por: transition: background 0.15s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);.',
+      'Pasa el mouse y nota cómo el color reacciona al instante mientras la forma crece con calma.'
     ],
     checks: [
-      { in: 'js', re: 'balas\\.push\\s*\\(', hint: 'Crea proyectiles en la lista usando balas.push({ ... })' },
-      { in: 'js', re: 'cooldown', hint: 'Controla el ritmo de disparo con una variable cooldown' }
+      {
+        in: 'css',
+        re: 'transition\\s*:[^;]*background[^;]*,[^;]*transform|transition\\s*:[^;]*transform[^;]*,[^;]*background',
+        hint: 'Escribe background y transform separados por una coma dentro de transition'
+      },
+      {
+        in: 'css',
+        re: 'transition\\s*:[^;]*\\ball\\b',
+        not: true,
+        hint: 'Elimina la palabra all de transition para controlar cada propiedad por separado'
+      }
     ],
     challenges: [
-      'Haz disparo doble empujando dos balas a la vez desde las dos alas de la nave.',
-      'Reduce el <code>cooldown</code> a <code>0.07</code> para activar modo ametralladora.'
+      'Agrega una tercera coma para border-radius 0.9s ease y mira cómo se redondea después de cambiar de color.',
+      'Invierte los tiempos: background en 1.2s y transform en 0.15s. ¿Cuál se siente mejor?'
     ],
-    goldenRule: 'Disparar = balas.push() con cooldown + mover todas las balas + borrar las que salen de pantalla.',
+    goldenRule: 'Evita transition: all en proyectos reales; nombrar cada propiedad te da control fino y mejor rendimiento.',
     libs: [],
-    html: `<div class="marco">
-  <div class="hud">
-    <span>🚀 Mueve con ← → y dispara con Espacio</span>
-    <span class="activas">Balas en pantalla: 0</span>
-  </div>
-  <canvas id="juego" width="520" height="300" tabindex="0"></canvas>
-</div>`,
-    css: `.marco {
+    html: `<div class="portal">PORTAL</div>`,
+    css: `.portal {
+  width: 170px;
+  height: 110px;
+  border-radius: 20px;
   display: grid;
-  gap: 8px;
+  place-items: center;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #e2e8f0;
+  background: #1e293b;
+  border: 2px solid #22d3ee;
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.25);
+  cursor: pointer;
+  transition: all 0.5s ease; /* 👈 Separa background y transform */
 }
-.hud {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 14px;
-  border-radius: 10px;
-  background: #171b27;
-  border: 1px solid #2b334a;
-  font-size: 12px;
-  font-weight: 700;
-}
-.activas {
-  color: #38bdf8;
-}
-canvas {
-  background: #0b0e17;
-  border: 1px solid #2c354f;
-  border-radius: 16px;
-  outline: none;
-  max-width: 100%;
+
+.portal:hover {
+  background: #06b6d4;
+  color: #08121a;
+  border-radius: 60px;
+  transform: scale(1.28) rotate(-4deg);
+  box-shadow: 0 0 45px rgba(34, 211, 238, 0.65);
 }`,
-    js: `const canvas = document.getElementById('juego');
-const ctx = canvas.getContext('2d');
-const activasEl = document.querySelector('.activas');
-
-const teclas = {};
-const nave = { x: 240, y: 245, w: 40, h: 30 };
-const balas = [];
-let tiempoRecarga = 0;
-
-window.addEventListener('keydown', (e) => {
-  if (['ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
-  teclas[e.key] = true;
-});
-window.addEventListener('keyup', (e) => { teclas[e.key] = false; });
-
-function actualizar(dt) {
-  if (teclas['ArrowLeft'] || teclas['a']) nave.x -= 280 * dt;
-  if (teclas['ArrowRight'] || teclas['d']) nave.x += 280 * dt;
-  nave.x = Math.max(10, Math.min(canvas.width - nave.w - 10, nave.x));
-
-  // TU TURNO: agrega disparos con barra espaciadora y control de cadencia
-}
-
-function dibujar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  // Balas láser
-  ctx.save();
-  ctx.shadowBlur = 12;
-  ctx.shadowColor = '#2dd4bf';
-  ctx.fillStyle = '#2dd4bf';
-  balas.forEach((b) => ctx.fillRect(b.x, b.y, b.w, b.h));
-  ctx.restore();
-
-  // Nave del jugador
-  ctx.save();
-  ctx.shadowBlur = 16;
-  ctx.shadowColor = '#38bdf8';
-  ctx.fillStyle = '#38bdf8';
-  ctx.beginPath();
-  ctx.moveTo(nave.x + nave.w / 2, nave.y);
-  ctx.lineTo(nave.x + nave.w, nave.y + nave.h);
-  ctx.lineTo(nave.x, nave.y + nave.h);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-
-  activasEl.textContent = 'Balas en pantalla: ' + balas.length;
-}
-
-let ultimo = performance.now();
-function loop(ahora) {
-  const dt = Math.min((ahora - ultimo) / 1000, 0.05);
-  ultimo = ahora;
-  actualizar(dt);
-  dibujar();
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('juego');
-const ctx = canvas.getContext('2d');
-const activasEl = document.querySelector('.activas');
-
-const teclas = {};
-const nave = { x: 240, y: 245, w: 40, h: 30 };
-const balas = [];
-let cooldown = 0;
-
-window.addEventListener('keydown', (e) => {
-  if (['ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
-  teclas[e.key] = true;
-});
-window.addEventListener('keyup', (e) => { teclas[e.key] = false; });
-
-function actualizar(dt) {
-  if (teclas['ArrowLeft'] || teclas['a']) nave.x -= 280 * dt;
-  if (teclas['ArrowRight'] || teclas['d']) nave.x += 280 * dt;
-  nave.x = Math.max(10, Math.min(canvas.width - nave.w - 10, nave.x));
-
-  cooldown -= dt;
-  if (teclas[' '] && cooldown <= 0) {
-    balas.push({ x: nave.x + nave.w / 2 - 2, y: nave.y - 12, w: 4, h: 14 });
-    cooldown = 0.18;
-  }
-
-  for (let i = balas.length - 1; i >= 0; i--) {
-    balas[i].y -= 540 * dt;
-    if (balas[i].y < -20) balas.splice(i, 1);
-  }
+      css: `.portal {
+  width: 170px;
+  height: 110px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #e2e8f0;
+  background: #1e293b;
+  border: 2px solid #22d3ee;
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.25);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.8s ease;
 }
 
-function dibujar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.save();
-  ctx.shadowBlur = 12;
-  ctx.shadowColor = '#2dd4bf';
-  ctx.fillStyle = '#2dd4bf';
-  balas.forEach((b) => ctx.fillRect(b.x, b.y, b.w, b.h));
-  ctx.restore();
-
-  ctx.save();
-  ctx.shadowBlur = 16;
-  ctx.shadowColor = '#38bdf8';
-  ctx.fillStyle = '#38bdf8';
-  ctx.beginPath();
-  ctx.moveTo(nave.x + nave.w / 2, nave.y);
-  ctx.lineTo(nave.x + nave.w, nave.y + nave.h);
-  ctx.lineTo(nave.x, nave.y + nave.h);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-
-  activasEl.textContent = 'Balas en pantalla: ' + balas.length;
-}
-
-let ultimo = performance.now();
-function loop(ahora) {
-  const dt = Math.min((ahora - ultimo) / 1000, 0.05);
-  ultimo = ahora;
-  actualizar(dt);
-  dibujar();
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);`
+.portal:hover {
+  background: #06b6d4;
+  color: #08121a;
+  border-radius: 60px;
+  transform: scale(1.28) rotate(-4deg);
+  box-shadow: 0 0 45px rgba(34, 211, 238, 0.65);
+}`
     }
   },
 
   {
     id: 146,
     stage: 15,
-    title: 'Oleadas de enemigos que persiguen o bajan',
-    hook: '¿Cómo haces que aparezcan naves enemigas sin parar desde lo alto del espacio?',
+    title: 'Efecto dominó',
+    hook: 'Cinco barras moviéndose juntas aburren. Cinco barras con 0.08s de diferencia hipnotizan.',
     concept: [
-      'Un generador de oleadas (<b>Spawner</b>) usa un temporizador <code>spawnTimer</code> que resta <code>dt</code> cada cuadro.',
-      'Cuando llega a <code>0</code>, creas un enemigo nuevo arriba de la pantalla con <code>enemigos.push(...)</code> y reinicias el reloj.'
+      '<code>transition-delay</code> le dice a un elemento cuántos segundos esperar antes de arrancar.',
+      'Si das un retraso un poquito mayor a cada elemento (<code>0.08s</code>, <code>0.16s</code>, <code>0.24s</code>...), creas una <b>ola en cascada</b>.'
     ],
-    analogy: 'Es como una fábrica en la cima de la pantalla: cada segundo suelta un nuevo invasor con posición aleatoria.',
+    analogy: 'Es la ola en un estadio: nadie hace nada complicado, solo se levanta una fracción de segundo después del vecino.',
     observe: [
-      'Tu nave ya se mueve y dispara láseres hacia arriba.',
-      'Hay un único invasor rojo quieto en el centro, pero todavía no caen oleadas nuevas.'
+      'Pasa el mouse sobre el ecualizador: las 5 barras suben como un bloque rígido.',
+      'Imagina lo genial que se vería si subieran una detrás de otra.'
     ],
-    mission: 'Usa <code>spawnTimer</code> para crear invasores con <code>enemigos.push(...)</code>, haz que bajen cada cuadro y destrúyelos al chocar con tus balas.',
+    mission: 'Agrega transition-delay escalonado a .barra:nth-child(2), (3), (4) y (5) para crear una ola.',
     steps: [
-      'Resta <code>spawnTimer -= dt;</code>. Cuando <code>spawnTimer <= 0</code>, haz <code>enemigos.push({ x: Math.random() * 480, y: -30, w: 30, h: 28, vy: 115 })</code> y reinicia <code>spawnTimer = 0.85;</code>.',
-      'Mueve cada enemigo hacia abajo sumando <code>e.vy * dt</code> a <code>e.y</code>.',
-      'Si una bala toca un enemigo usando <code>hayChoque(b, e)</code>, elimina ambos y suma puntos.'
+      'Al final del CSS, agrega reglas para .barra:nth-child(2), .barra:nth-child(3), .barra:nth-child(4) y .barra:nth-child(5).',
+      'Pon transition-delay: 0.08s; en la 2, 0.16s en la 3, 0.24s en la 4 y 0.32s en la 5.',
+      'Pasa el mouse sobre el bloque y disfruta la ola.'
     ],
     checks: [
-      { in: 'js', re: 'enemigos\\.push\\s*\\(', hint: 'Agrega enemigos nuevos con enemigos.push({ ... })' },
-      { in: 'js', re: 'spawnTimer', hint: 'Usa una variable spawnTimer para controlar cada cuánto nace un enemigo' }
+      {
+        in: 'css',
+        re: 'transition-delay\\s*:',
+        hint: 'Usa la propiedad transition-delay en las barras'
+      },
+      {
+        in: 'css',
+        re: ':nth-child\\s*\\(\\s*2\\s*\\)[^{]*\\{[^}]*transition-delay',
+        hint: 'Agrega transition-delay dentro de .barra:nth-child(2)'
+      },
+      {
+        in: 'css',
+        re: ':nth-child\\s*\\(\\s*3\\s*\\)[^{]*\\{[^}]*transition-delay',
+        hint: 'Agrega transition-delay dentro de .barra:nth-child(3) (y sigue con la 4 y 5)'
+      }
     ],
     challenges: [
-      'Haz que los enemigos persigan levemente tu posición X usando <code>e.x += Math.sign(nave.x - e.x) * 45 * dt;</code>.',
-      'Reduce <code>spawnTimer</code> poco a poco conforme suben tus puntos.'
+      'Invierte los delays (la 1 con 0.32s y la 5 con 0s): la ola ahora corre de derecha a izquierda.',
+      'Pon el delay más pequeño en la barra 3 (el centro) y más grande en los extremos: ¡ola desde el centro!'
     ],
-    goldenRule: 'Un spawner solo necesita un arreglo, un temporizador regresivo y eliminar lo que sale de pantalla.',
+    goldenRule: 'Pequeños retrasos de 0.05s a 0.1s entre elementos transforman una animación simple en coreografía.',
     libs: [],
-    html: `<div class="marco">
-  <div class="hud">
-    <span>👾 Destruye la oleada (← → y Espacio)</span>
-    <span class="puntos">Bajas: 0</span>
-  </div>
-  <canvas id="juego" width="520" height="310" tabindex="0"></canvas>
+    html: `<div class="ecualizador">
+  <div class="barra"></div>
+  <div class="barra"></div>
+  <div class="barra"></div>
+  <div class="barra"></div>
+  <div class="barra"></div>
 </div>`,
-    css: `.marco {
-  display: grid;
-  gap: 8px;
-}
-.hud {
+    css: `.ecualizador {
   display: flex;
-  justify-content: space-between;
-  padding: 8px 14px;
-  border-radius: 10px;
+  align-items: flex-end;
+  gap: 14px;
+  height: 180px;
+  padding: 28px 34px;
+  border-radius: 24px;
   background: #171b27;
-  border: 1px solid #2b334a;
-  font-size: 12px;
-  font-weight: 700;
-}
-.puntos {
-  color: #ef4444;
-}
-canvas {
-  background: #0b0e17;
-  border: 1px solid #2c354f;
-  border-radius: 16px;
-  outline: none;
-  max-width: 100%;
-}`,
-    js: `const canvas = document.getElementById('juego');
-const ctx = canvas.getContext('2d');
-const puntosEl = document.querySelector('.puntos');
-
-const teclas = {};
-const nave = { x: 240, y: 260, w: 38, h: 28 };
-const balas = [];
-const enemigos = [{ x: 245, y: 70, w: 30, h: 28, vy: 0 }];
-let cooldown = 0;
-let bajas = 0;
-
-window.addEventListener('keydown', (e) => {
-  if (['ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
-  teclas[e.key] = true;
-});
-window.addEventListener('keyup', (e) => { teclas[e.key] = false; });
-
-function hayChoque(a, b) {
-  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  border: 1px solid #2a3147;
+  cursor: pointer;
 }
 
-function actualizar(dt) {
-  if (teclas['ArrowLeft'] || teclas['a']) nave.x -= 280 * dt;
-  if (teclas['ArrowRight'] || teclas['d']) nave.x += 280 * dt;
-  nave.x = Math.max(10, Math.min(canvas.width - nave.w - 10, nave.x));
-
-  cooldown -= dt;
-  if (teclas[' '] && cooldown <= 0) {
-    balas.push({ x: nave.x + nave.w / 2 - 2, y: nave.y - 10, w: 4, h: 14 });
-    cooldown = 0.18;
-  }
-
-  for (let i = balas.length - 1; i >= 0; i--) {
-    balas[i].y -= 540 * dt;
-    if (balas[i].y < -20) balas.splice(i, 1);
-  }
-
-  // TU TURNO: genera oleadas periódicas de invasores que bajen y choquen con las balas
+.barra {
+  width: 28px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #22d3ee, #6366f1);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
 }
 
-function dibujar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.fillStyle = '#2dd4bf';
-  balas.forEach((b) => ctx.fillRect(b.x, b.y, b.w, b.h));
-
-  ctx.save();
-  ctx.shadowBlur = 14;
-  ctx.shadowColor = '#ef4444';
-  ctx.fillStyle = '#ef4444';
-  enemigos.forEach((e) => ctx.fillRect(e.x, e.y, e.w, e.h));
-  ctx.restore();
-
-  ctx.fillStyle = '#38bdf8';
-  ctx.beginPath();
-  ctx.moveTo(nave.x + nave.w / 2, nave.y);
-  ctx.lineTo(nave.x + nave.w, nave.y + nave.h);
-  ctx.lineTo(nave.x, nave.y + nave.h);
-  ctx.closePath();
-  ctx.fill();
-
-  puntosEl.textContent = 'Bajas: ' + bajas;
+.ecualizador:hover .barra {
+  transform: scaleY(2.6);
+  transform-origin: bottom;
+  background: linear-gradient(180deg, #f472b6, #22d3ee);
 }
 
-let ultimo = performance.now();
-function loop(ahora) {
-  const dt = Math.min((ahora - ultimo) / 1000, 0.05);
-  ultimo = ahora;
-  actualizar(dt);
-  dibujar();
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);`,
+/* 👇 Agrega aquí .barra:nth-child(2), (3), (4), (5) con transition-delay */`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('juego');
-const ctx = canvas.getContext('2d');
-const puntosEl = document.querySelector('.puntos');
-
-const teclas = {};
-const nave = { x: 240, y: 260, w: 38, h: 28 };
-const balas = [];
-const enemigos = [];
-let cooldown = 0;
-let spawnTimer = 0.4;
-let bajas = 0;
-
-window.addEventListener('keydown', (e) => {
-  if (['ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
-  teclas[e.key] = true;
-});
-window.addEventListener('keyup', (e) => { teclas[e.key] = false; });
-
-function hayChoque(a, b) {
-  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+      css: `.ecualizador {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  height: 180px;
+  padding: 28px 34px;
+  border-radius: 24px;
+  background: #171b27;
+  border: 1px solid #2a3147;
+  cursor: pointer;
 }
 
-function actualizar(dt) {
-  if (teclas['ArrowLeft'] || teclas['a']) nave.x -= 280 * dt;
-  if (teclas['ArrowRight'] || teclas['d']) nave.x += 280 * dt;
-  nave.x = Math.max(10, Math.min(canvas.width - nave.w - 10, nave.x));
-
-  cooldown -= dt;
-  if (teclas[' '] && cooldown <= 0) {
-    balas.push({ x: nave.x + nave.w / 2 - 2, y: nave.y - 10, w: 4, h: 14 });
-    cooldown = 0.18;
-  }
-
-  spawnTimer -= dt;
-  if (spawnTimer <= 0) {
-    enemigos.push({
-      x: Math.random() * (canvas.width - 32),
-      y: -30,
-      w: 30,
-      h: 28,
-      vy: 110 + Math.random() * 60
-    });
-    spawnTimer = 0.8;
-  }
-
-  for (let i = balas.length - 1; i >= 0; i--) {
-    balas[i].y -= 540 * dt;
-    if (balas[i].y < -20) balas.splice(i, 1);
-  }
-
-  for (let i = enemigos.length - 1; i >= 0; i--) {
-    const e = enemigos[i];
-    e.y += e.vy * dt;
-    if (e.y > canvas.height + 30) {
-      enemigos.splice(i, 1);
-      continue;
-    }
-    for (let j = balas.length - 1; j >= 0; j--) {
-      if (hayChoque(balas[j], e)) {
-        balas.splice(j, 1);
-        enemigos.splice(i, 1);
-        bajas++;
-        break;
-      }
-    }
-  }
+.barra {
+  width: 28px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #22d3ee, #6366f1);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
 }
 
-function dibujar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.fillStyle = '#2dd4bf';
-  balas.forEach((b) => ctx.fillRect(b.x, b.y, b.w, b.h));
-
-  ctx.save();
-  ctx.shadowBlur = 14;
-  ctx.shadowColor = '#ef4444';
-  ctx.fillStyle = '#ef4444';
-  enemigos.forEach((e) => ctx.fillRect(e.x, e.y, e.w, e.h));
-  ctx.restore();
-
-  ctx.fillStyle = '#38bdf8';
-  ctx.beginPath();
-  ctx.moveTo(nave.x + nave.w / 2, nave.y);
-  ctx.lineTo(nave.x + nave.w, nave.y + nave.h);
-  ctx.lineTo(nave.x, nave.y + nave.h);
-  ctx.closePath();
-  ctx.fill();
-
-  puntosEl.textContent = 'Bajas: ' + bajas;
+.ecualizador:hover .barra {
+  transform: scaleY(2.6);
+  transform-origin: bottom;
+  background: linear-gradient(180deg, #f472b6, #22d3ee);
 }
 
-let ultimo = performance.now();
-function loop(ahora) {
-  const dt = Math.min((ahora - ultimo) / 1000, 0.05);
-  ultimo = ahora;
-  actualizar(dt);
-  dibujar();
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);`
+.barra:nth-child(2) { transition-delay: 0.08s; }
+.barra:nth-child(3) { transition-delay: 0.16s; }
+.barra:nth-child(4) { transition-delay: 0.24s; }
+.barra:nth-child(5) { transition-delay: 0.32s; }`
     }
   },
 
   {
     id: 147,
     stage: 15,
-    title: 'Golpe con sacudida de cámara y corazones',
-    hook: '¿Por qué en los juegos de acción sientes el golpe en el estómago cuando te tocan?',
+    title: 'El botón que se hunde',
+    hook: 'Un buen botón no solo brilla al tocarlo: se siente físico cuando haces click y respeta a quien navega con teclado.',
     concept: [
-      'El truco estrella se llama <b>Screen Shake</b>: guardas el lienzo con <code>ctx.save()</code>, lo mueves unos píxeles al azar con <code>ctx.translate(...)</code> mientras <code>shake &gt; 0</code> y luego restauras con <code>ctx.restore()</code>.',
-      'Al mismo tiempo restas 1 a <code>vidas</code> y das un breve escudo de invulnerabilidad para que un solo choque no borre los 3 corazones de golpe.'
+      '<code>:active</code> se activa justo en el instante en que mantienes presionado el click.',
+      '<code>:focus-visible</code> aparece solo cuando alguien llega al botón usando la tecla <b>Tab</b>, sin ensuciar el click con mouse.'
     ],
-    analogy: 'Es como golpear una cámara de cine por medio segundo: todo el mundo tiembla sin mover a los actores de sus coordenadas reales.',
+    analogy: 'Es una tecla mecánica: al acercar el dedo la ves (:hover), al aplastarla baja físicamente (:active) y si vas a oscuras se ilumina su borde (:focus-visible).',
     observe: [
-      'Mueve la nave o espera a que caigan los meteoros rojos sobre ella.',
-      'Aunque chocan, los 3 corazones ❤️❤️❤️ nunca bajan y la pantalla ni se inmuta.'
+      'Pasa el mouse sobre el botón PLAY: se ilumina ligeramente.',
+      'Haz click y mantén presionado: ¡todavía no se hunde! Y si pulsas Tab, no ves ningún contorno claro.'
     ],
-    mission: 'Al chocar con un meteoro, resta <code>vidas--</code>, activa <code>shake = 16</code> y sacude la cámara usando <code>ctx.translate(...)</code> dentro de <code>dibujar()</code>.',
+    mission: 'Agrega .btn:active para hundir el botón con transform y .btn:focus-visible con un outline brillante.',
     steps: [
-      'Cuando <code>hayChoque(nave, m)</code> y <code>invul &lt;= 0</code>, escribe <code>vidas--; invul = 1; shake = 16;</code>.',
-      'En <code>dibujar()</code>, antes de pintar, haz <code>ctx.save();</code> y si <code>shake &gt; 0.3</code>, aplica <code>ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);</code>.',
-      'Al final de <code>dibujar()</code>, llama a <code>ctx.restore();</code> y reduce <code>shake *= 0.88;</code>.'
+      'Crea la regla .btn:active con transform: translateY(6px); y una sombra más baja (box-shadow: 0 2px 0 #0e7490;).',
+      'Crea la regla .btn:focus-visible con outline: 3px solid #facc15; y outline-offset: 5px;.',
+      'Prueba hacer click sostenido y luego presiona la tecla Tab dentro de la vista previa.'
     ],
     checks: [
-      { in: 'js', re: 'vidas\\s*(--|-=\\s*1)', hint: 'Resta una vida al chocar con un meteoro (vidas--)' },
-      { in: 'js', re: 'shake\\s*=\\s*[1-9]', hint: 'Activa la intensidad del temblor asignando shake = 16 al recibir daño' },
-      { in: 'js', re: 'ctx\\.translate\\s*\\(', hint: 'Sacude la vista llamando a ctx.translate(...) cuando shake > 0' }
+      {
+        in: 'css',
+        re: ':active\\s*\\{[^}]*transform\\s*:',
+        hint: 'Agrega una regla .btn:active con transform (ej. translateY(6px)) para hundirlo al hacer click'
+      },
+      {
+        in: 'css',
+        re: ':focus-visible\\s*\\{[^}]*(?:outline|box-shadow)',
+        hint: 'Agrega una regla .btn:focus-visible con outline o box-shadow para teclado'
+      }
     ],
     challenges: [
-      'Pinta un destello rojo transparente sobre todo el canvas mientras <code>invul &gt; 0.7</code>.',
-      'Haz que la nave parpadee mientras es invulnerable usando <code>Math.floor(invul * 15) % 2</code>.'
+      'En .btn:active agrega también scale(0.97) para que se sienta aún más gomoso.',
+      'Cambia la duración de .btn a 0.08s: ¿se siente más rápido el click?'
     ],
-    goldenRule: 'Screen Shake = ctx.save(), ctx.translate(azar * shake), dibujar mundo, ctx.restore() y apagar shake poco a poco.',
+    goldenRule: 'Hover invita, active confirma el golpe, y focus-visible hace tu botón usable con teclado.',
     libs: [],
-    html: `<div class="marco">
-  <div class="hud">
-    <span class="vidas">❤️❤️❤️</span>
-    <span>☄️ Esquiva (o prueba recibir un golpe)</span>
-  </div>
-  <canvas id="juego" width="520" height="300" tabindex="0"></canvas>
-</div>`,
-    css: `.marco {
-  display: grid;
-  gap: 8px;
-}
-.hud {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 14px;
-  border-radius: 10px;
-  background: #171b27;
-  border: 1px solid #2b334a;
-  font-size: 13px;
-  font-weight: 700;
-}
-canvas {
-  background: #0b0e17;
-  border: 1px solid #2c354f;
-  border-radius: 16px;
-  outline: none;
-  max-width: 100%;
-}`,
-    js: `const canvas = document.getElementById('juego');
-const ctx = canvas.getContext('2d');
-const vidasEl = document.querySelector('.vidas');
-
-const teclas = {};
-const nave = { x: 240, y: 245, w: 36, h: 30 };
-const meteoros = [];
-let vidas = 3;
-let invul = 0;
-let shake = 0;
-let spawn = 0.2;
-
-window.addEventListener('keydown', (e) => {
-  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) e.preventDefault();
-  teclas[e.key] = true;
-});
-window.addEventListener('keyup', (e) => { teclas[e.key] = false; });
-
-function hayChoque(a, b) {
-  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+    html: `<button class="btn">▶ PLAY</button>`,
+    css: `.btn {
+  border: 0;
+  padding: 18px 46px;
+  border-radius: 18px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #08121a;
+  background: linear-gradient(180deg, #67e8f9, #22d3ee);
+  box-shadow: 0 8px 0 #0e7490, 0 14px 28px rgba(34, 211, 238, 0.35);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
 }
 
-function actualizar(dt) {
-  if (teclas['ArrowLeft'] || teclas['a']) nave.x -= 260 * dt;
-  if (teclas['ArrowRight'] || teclas['d']) nave.x += 260 * dt;
-  nave.x = Math.max(10, Math.min(canvas.width - nave.w - 10, nave.x));
-
-  if (invul > 0) invul -= dt;
-  shake *= 0.88;
-
-  spawn -= dt;
-  if (spawn <= 0) {
-    meteoros.push({ x: Math.random() * (canvas.width - 28), y: -30, w: 28, h: 28, vy: 170 });
-    spawn = 0.55;
-  }
-
-  for (let i = meteoros.length - 1; i >= 0; i--) {
-    const m = meteoros[i];
-    m.y += m.vy * dt;
-    if (hayChoque(nave, m) && invul <= 0 && vidas > 0) {
-      meteoros.splice(i, 1);
-      // TU TURNO: resta vidas, da invulnerabilidad y enciende shake
-      continue;
-    }
-    if (m.y > canvas.height + 30) meteoros.splice(i, 1);
-  }
+.btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 0 #0e7490, 0 18px 34px rgba(34, 211, 238, 0.5);
 }
 
-function dibujar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  // TU TURNO: aplica la sacudida de cámara antes de pintar el mundo y restaura al final
-  ctx.fillStyle = '#ef4444';
-  meteoros.forEach((m) => ctx.fillRect(m.x, m.y, m.w, m.h));
-
-  ctx.fillStyle = invul > 0 ? '#fbbf24' : '#38bdf8';
-  ctx.fillRect(nave.x, nave.y, nave.w, nave.h);
-
-  vidasEl.textContent = vidas > 0 ? '❤️'.repeat(vidas) : '💀 Sin vidas';
-}
-
-let ultimo = performance.now();
-function loop(ahora) {
-  const dt = Math.min((ahora - ultimo) / 1000, 0.05);
-  ultimo = ahora;
-  actualizar(dt);
-  dibujar();
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);`,
+/* 👇 Agrega aquí .btn:active y .btn:focus-visible */`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('juego');
-const ctx = canvas.getContext('2d');
-const vidasEl = document.querySelector('.vidas');
-
-const teclas = {};
-const nave = { x: 240, y: 245, w: 36, h: 30 };
-const meteoros = [];
-let vidas = 3;
-let invul = 0;
-let shake = 0;
-let spawn = 0.2;
-
-window.addEventListener('keydown', (e) => {
-  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) e.preventDefault();
-  teclas[e.key] = true;
-});
-window.addEventListener('keyup', (e) => { teclas[e.key] = false; });
-
-function hayChoque(a, b) {
-  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+      css: `.btn {
+  border: 0;
+  padding: 18px 46px;
+  border-radius: 18px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #08121a;
+  background: linear-gradient(180deg, #67e8f9, #22d3ee);
+  box-shadow: 0 8px 0 #0e7490, 0 14px 28px rgba(34, 211, 238, 0.35);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
 }
 
-function actualizar(dt) {
-  if (teclas['ArrowLeft'] || teclas['a']) nave.x -= 260 * dt;
-  if (teclas['ArrowRight'] || teclas['d']) nave.x += 260 * dt;
-  nave.x = Math.max(10, Math.min(canvas.width - nave.w - 10, nave.x));
-
-  if (invul > 0) invul -= dt;
-  shake *= 0.88;
-
-  spawn -= dt;
-  if (spawn <= 0) {
-    meteoros.push({ x: Math.random() * (canvas.width - 28), y: -30, w: 28, h: 28, vy: 170 });
-    spawn = 0.55;
-  }
-
-  for (let i = meteoros.length - 1; i >= 0; i--) {
-    const m = meteoros[i];
-    m.y += m.vy * dt;
-    if (hayChoque(nave, m) && invul <= 0 && vidas > 0) {
-      meteoros.splice(i, 1);
-      vidas--;
-      invul = 1.0;
-      shake = 16;
-      continue;
-    }
-    if (m.y > canvas.height + 30) meteoros.splice(i, 1);
-  }
+.btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 0 #0e7490, 0 18px 34px rgba(34, 211, 238, 0.5);
 }
 
-function dibujar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.save();
-  if (shake > 0.4) {
-    ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
-  }
-
-  ctx.fillStyle = '#ef4444';
-  meteoros.forEach((m) => ctx.fillRect(m.x, m.y, m.w, m.h));
-
-  ctx.fillStyle = invul > 0 ? '#fbbf24' : '#38bdf8';
-  ctx.fillRect(nave.x, nave.y, nave.w, nave.h);
-
-  ctx.restore();
-
-  vidasEl.textContent = vidas > 0 ? '❤️'.repeat(vidas) : '💀 Sin vidas';
+.btn:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 #0e7490, 0 4px 12px rgba(34, 211, 238, 0.3);
 }
 
-let ultimo = performance.now();
-function loop(ahora) {
-  const dt = Math.min((ahora - ultimo) / 1000, 0.05);
-  ultimo = ahora;
-  actualizar(dt);
-  dibujar();
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);`
+.btn:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 5px;
+}`
     }
   },
 
   {
     id: 148,
     stage: 15,
-    title: 'Explosión de chispas cuando un disparo acierta',
-    hook: '¿Por qué un enemigo que desaparece sin chispas parece un error visual en lugar de una victoria?',
+    title: 'El padre manda',
+    hook: '¿Puedes tocar una tarjeta en la esquina y hacer que el cohete de adentro despegue solo?',
     concept: [
-      'Cada vez que una bala acierta, creamos de 15 a 20 <b>partículas</b> en ese punto con velocidad aleatoria hacia todas direcciones.',
-      'Cada chispa nace con <code>vida: 1</code> y se desvanece suavemente bajando <code>ctx.globalAlpha = p.vida</code> hasta morir.'
+      'Con el selector <code>.card:hover .cohete</code>, el hover ocurre en el <b>padre</b> (<code>.card</code>), pero el que se mueve es el <b>hijo</b> (<code>.cohete</code>).',
+      'Así puedes coordinar varios elementos dentro de una tarjeta con un solo gesto del mouse.'
     ],
-    analogy: 'Es como romper una piñata luminosa: al chocar salen pedazos volando en círculo que se apagan poco a poco.',
+    analogy: 'Es como abrir la puerta de una tienda: tú empujas la puerta (el padre), pero la campanita de arriba es la que suena (el hijo).',
     observe: [
-      'Mueve la nave y dispara contra los drones blancos que patrullan arriba.',
-      'Cuando aciertas el dron desaparece seco, sin fuegos artificiales.'
+      'Pasa el mouse sobre la tarjeta: el borde se ilumina y sube ligeramente.',
+      'El cohete y la flecha todavía están congelados esperando órdenes del padre.'
     ],
-    mission: 'Completa <code>crearExplosion(x, y, color)</code> usando <code>particulas.push(...)</code> y dibújalas desvaneciéndose con <code>ctx.globalAlpha</code>.',
+    mission: 'Crea la regla .card:hover .cohete y muévelo con transform (por ejemplo translateY(-14px) rotate(-12deg) scale(1.2)).',
     steps: [
-      'En <code>crearExplosion(x, y, color)</code>, haz un bucle de 18 vueltas que empuje partículas a <code>particulas.push({ x, y, vx, vy, vida: 1, color })</code>.',
-      'En <code>actualizar(dt)</code>, mueve cada chispa y réstale <code>p.vida -= dt * 2.2</code> (elimínala si llega a 0).',
-      'En <code>dibujar()</code>, aplica <code>ctx.globalAlpha = Math.max(0, p.vida)</code> antes de pintar cada chispa y vuelve a <code>1</code> al terminar.'
+      'Al final del CSS escribe .card:hover .cohete { ... }.',
+      'Dentro, agrega transform: translateY(-14px) rotate(-12deg) scale(1.2);.',
+      'Pasa el mouse por cualquier rincón de la tarjeta y mira despegar el cohete.'
     ],
     checks: [
-      { in: 'js', re: 'particulas\\.push\\s*\\(', hint: 'Agrega las chispas al arreglo con particulas.push({ ... })' },
-      { in: 'js', re: 'globalAlpha', hint: 'Usa ctx.globalAlpha = p.vida para desvanecer las chispas poco a poco' }
+      {
+        in: 'css',
+        re: '\\.card:hover\\s+\\.cohete\\s*\\{[^}]*transform\\s*:',
+        hint: 'Escribe .card:hover .cohete con una propiedad transform dentro'
+      }
     ],
     challenges: [
-      'Aumenta a <code>35</code> chispas y agrega gravedad ligera (<code>p.vy += 260 * dt</code>) para que caigan como lluvia.',
-      'Mezcla colores <code>#fbbf24</code> y <code>#ef4444</code> en cada explosión.'
+      'Agrega también .card:hover .flecha { transform: translateX(8px); } para que la flecha te invite a entrar.',
+      'Pon un transition-delay: 0.08s; en .flecha para que reaccione justo después del cohete.'
     ],
-    goldenRule: 'Para explosiones con jugo, lanza chispas en ángulo aleatorio y apágalas con globalAlpha.',
+    goldenRule: 'Escucha el :hover en el contenedor padre y anima a sus hijos: evitarás saltos incómodos cuando el objeto se mueve lejos del cursor.',
     libs: [],
-    html: `<div class="marco">
-  <div class="hud">
-    <span>💥 Dispara a los drones con Espacio</span>
-    <span class="pts">Puntos: 0</span>
+    html: `<div class="card">
+  <div class="cohete">🚀</div>
+  <div>
+    <h3>Misión Órbita</h3>
+    <p>Pasa el mouse por la tarjeta</p>
   </div>
-  <canvas id="juego" width="520" height="300" tabindex="0"></canvas>
+  <span class="flecha">→</span>
 </div>`,
-    css: `.marco {
-  display: grid;
-  gap: 8px;
-}
-.hud {
+    css: `.card {
+  width: 340px;
+  padding: 22px 24px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #1b2132, #141824);
+  border: 1px solid #2c3550;
   display: flex;
-  justify-content: space-between;
-  padding: 8px 14px;
-  border-radius: 10px;
-  background: #171b27;
-  border: 1px solid #2b334a;
-  font-size: 12px;
-  font-weight: 700;
+  align-items: center;
+  gap: 18px;
+  cursor: pointer;
+  transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.35s ease;
 }
-.pts {
-  color: #fbbf24;
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #22d3ee;
+  box-shadow: 0 18px 40px rgba(34, 211, 238, 0.2);
 }
-canvas {
-  background: #0b0e17;
-  border: 1px solid #2c354f;
+
+.cohete {
+  width: 56px;
+  height: 56px;
   border-radius: 16px;
-  outline: none;
-  max-width: 100%;
-}`,
-    js: `const canvas = document.getElementById('juego');
-const ctx = canvas.getContext('2d');
-const ptsEl = document.querySelector('.pts');
-
-const teclas = {};
-const nave = { x: 240, y: 252, w: 36, h: 28 };
-const balas = [];
-const particulas = [];
-const dianas = [
-  { x: 90, y: 60, w: 34, h: 26, vx: 120 },
-  { x: 260, y: 105, w: 34, h: 26, vx: -150 },
-  { x: 390, y: 55, w: 34, h: 26, vx: 135 }
-];
-let cooldown = 0;
-let puntos = 0;
-
-window.addEventListener('keydown', (e) => {
-  if (['ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
-  teclas[e.key] = true;
-});
-window.addEventListener('keyup', (e) => { teclas[e.key] = false; });
-
-function hayChoque(a, b) {
-  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  background: rgba(34, 211, 238, 0.14);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-function crearExplosion(x, y, color) {
-  // TU TURNO: empuja 18 chispas a particulas con ángulo y velocidad aleatorios
+h3 { margin: 0 0 4px; font-size: 18px; }
+p  { margin: 0; font-size: 13px; color: #94a3b8; }
+
+.flecha {
+  margin-left: auto;
+  font-size: 22px;
+  color: #22d3ee;
+  transition: transform 0.3s ease;
 }
 
-function actualizar(dt) {
-  if (teclas['ArrowLeft'] || teclas['a']) nave.x -= 280 * dt;
-  if (teclas['ArrowRight'] || teclas['d']) nave.x += 280 * dt;
-  nave.x = Math.max(10, Math.min(canvas.width - nave.w - 10, nave.x));
-
-  cooldown -= dt;
-  if (teclas[' '] && cooldown <= 0) {
-    balas.push({ x: nave.x + nave.w / 2 - 2, y: nave.y - 10, w: 4, h: 14 });
-    cooldown = 0.2;
-  }
-
-  dianas.forEach((d) => {
-    d.x += d.vx * dt;
-    if (d.x < 10 || d.x + d.w > canvas.width - 10) d.vx *= -1;
-  });
-
-  for (let i = balas.length - 1; i >= 0; i--) {
-    balas[i].y -= 540 * dt;
-    if (balas[i].y < -20) { balas.splice(i, 1); continue; }
-    for (let j = 0; j < dianas.length; j++) {
-      const d = dianas[j];
-      if (hayChoque(balas[i], d)) {
-        crearExplosion(d.x + d.w / 2, d.y + d.h / 2, '#fbbf24');
-        balas.splice(i, 1);
-        d.x = Math.random() * (canvas.width - 60) + 15;
-        puntos += 100;
-        ptsEl.textContent = 'Puntos: ' + puntos;
-        break;
-      }
-    }
-  }
-
-  for (let i = particulas.length - 1; i >= 0; i--) {
-    const p = particulas[i];
-    p.x += p.vx * dt;
-    p.y += p.vy * dt;
-    p.vida -= dt * 2.2;
-    if (p.vida <= 0) particulas.splice(i, 1);
-  }
-}
-
-function dibujar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.fillStyle = '#2dd4bf';
-  balas.forEach((b) => ctx.fillRect(b.x, b.y, b.w, b.h));
-
-  ctx.fillStyle = '#f8fafc';
-  dianas.forEach((d) => ctx.fillRect(d.x, d.y, d.w, d.h));
-
-  // TU TURNO: pinta cada chispa desvaneciendo su transparencia según su vida restante
-
-  ctx.fillStyle = '#38bdf8';
-  ctx.fillRect(nave.x, nave.y, nave.w, nave.h);
-}
-
-let ultimo = performance.now();
-function loop(ahora) {
-  const dt = Math.min((ahora - ultimo) / 1000, 0.05);
-  ultimo = ahora;
-  actualizar(dt);
-  dibujar();
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);`,
+/* 👇 Haz que .card:hover mueva a .cohete */`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('juego');
-const ctx = canvas.getContext('2d');
-const ptsEl = document.querySelector('.pts');
-
-const teclas = {};
-const nave = { x: 240, y: 252, w: 36, h: 28 };
-const balas = [];
-const particulas = [];
-const dianas = [
-  { x: 90, y: 60, w: 34, h: 26, vx: 120 },
-  { x: 260, y: 105, w: 34, h: 26, vx: -150 },
-  { x: 390, y: 55, w: 34, h: 26, vx: 135 }
-];
-let cooldown = 0;
-let puntos = 0;
-
-window.addEventListener('keydown', (e) => {
-  if (['ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
-  teclas[e.key] = true;
-});
-window.addEventListener('keyup', (e) => { teclas[e.key] = false; });
-
-function hayChoque(a, b) {
-  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+      css: `.card {
+  width: 340px;
+  padding: 22px 24px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #1b2132, #141824);
+  border: 1px solid #2c3550;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  cursor: pointer;
+  transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.35s ease;
 }
 
-function crearExplosion(x, y, color) {
-  for (let i = 0; i < 18; i++) {
-    const ang = Math.random() * Math.PI * 2;
-    const vel = 80 + Math.random() * 180;
-    particulas.push({
-      x,
-      y,
-      vx: Math.cos(ang) * vel,
-      vy: Math.sin(ang) * vel,
-      vida: 1,
-      color
-    });
-  }
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #22d3ee;
+  box-shadow: 0 18px 40px rgba(34, 211, 238, 0.2);
 }
 
-function actualizar(dt) {
-  if (teclas['ArrowLeft'] || teclas['a']) nave.x -= 280 * dt;
-  if (teclas['ArrowRight'] || teclas['d']) nave.x += 280 * dt;
-  nave.x = Math.max(10, Math.min(canvas.width - nave.w - 10, nave.x));
-
-  cooldown -= dt;
-  if (teclas[' '] && cooldown <= 0) {
-    balas.push({ x: nave.x + nave.w / 2 - 2, y: nave.y - 10, w: 4, h: 14 });
-    cooldown = 0.2;
-  }
-
-  dianas.forEach((d) => {
-    d.x += d.vx * dt;
-    if (d.x < 10 || d.x + d.w > canvas.width - 10) d.vx *= -1;
-  });
-
-  for (let i = balas.length - 1; i >= 0; i--) {
-    balas[i].y -= 540 * dt;
-    if (balas[i].y < -20) { balas.splice(i, 1); continue; }
-    for (let j = 0; j < dianas.length; j++) {
-      const d = dianas[j];
-      if (hayChoque(balas[i], d)) {
-        crearExplosion(d.x + d.w / 2, d.y + d.h / 2, '#fbbf24');
-        balas.splice(i, 1);
-        d.x = Math.random() * (canvas.width - 60) + 15;
-        puntos += 100;
-        ptsEl.textContent = 'Puntos: ' + puntos;
-        break;
-      }
-    }
-  }
-
-  for (let i = particulas.length - 1; i >= 0; i--) {
-    const p = particulas[i];
-    p.x += p.vx * dt;
-    p.y += p.vy * dt;
-    p.vida -= dt * 2.2;
-    if (p.vida <= 0) particulas.splice(i, 1);
-  }
+.cohete {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(34, 211, 238, 0.14);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-function dibujar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+h3 { margin: 0 0 4px; font-size: 18px; }
+p  { margin: 0; font-size: 13px; color: #94a3b8; }
 
-  ctx.fillStyle = '#2dd4bf';
-  balas.forEach((b) => ctx.fillRect(b.x, b.y, b.w, b.h));
-
-  ctx.fillStyle = '#f8fafc';
-  dianas.forEach((d) => ctx.fillRect(d.x, d.y, d.w, d.h));
-
-  particulas.forEach((p) => {
-    ctx.globalAlpha = Math.max(0, p.vida);
-    ctx.fillStyle = p.color;
-    ctx.fillRect(p.x - 2, p.y - 2, 5, 5);
-  });
-  ctx.globalAlpha = 1;
-
-  ctx.fillStyle = '#38bdf8';
-  ctx.fillRect(nave.x, nave.y, nave.w, nave.h);
+.flecha {
+  margin-left: auto;
+  font-size: 22px;
+  color: #22d3ee;
+  transition: transform 0.3s ease;
 }
 
-let ultimo = performance.now();
-function loop(ahora) {
-  const dt = Math.min((ahora - ultimo) / 1000, 0.05);
-  ultimo = ahora;
-  actualizar(dt);
-  dibujar();
-  requestAnimationFrame(loop);
+.card:hover .cohete {
+  transform: translateY(-14px) rotate(-12deg) scale(1.2);
 }
-requestAnimationFrame(loop);`
+
+.card:hover .flecha {
+  transform: translateX(8px);
+}`
     }
   },
 
   {
     id: 149,
     stage: 15,
-    title: 'Pantallas de Game Over y Reintentar sin recargar',
-    hook: '¿Por qué los juegos profesionales nunca recargan la página al perder?',
+    title: 'Magia invisible',
+    hook: '¿Cómo crear un subrayado animado que nace desde el centro sin agregar ni una sola etiqueta extra al HTML?',
     concept: [
-      'Un juego bien construido usa estados: <code>estado = "jugando"</code> o <code>estado = "gameover"</code>.',
-      'Al perder todas las vidas muestras la pantalla final, y al pulsar <b>Reintentar</b> una función <code>reiniciarJuego()</code> limpia arreglos, devuelve las vidas a 3 y oculta el cartel en un milisegundo.'
+      '<code>::before</code> y <code>::after</code> crean elementos fantasma dentro de un elemento usando solo CSS. Siempre necesitan <code>content: ""</code> para existir.',
+      'Si dibujas una línea con <code>transform: scaleX(0)</code> y en hover la pasas a <code>scaleX(1)</code>, crece suavemente desde el centro.'
     ],
-    analogy: 'Es como volver a acomodar las fichas en el tablero después de una partida, en vez de tirar la mesa entera.',
+    analogy: 'Son como bolsillos ocultos en una chaqueta: por fuera el HTML se ve limpio, pero guardas un truco listo para salir.',
     observe: [
-      'Caen meteoros rojos veloces; quédate quieto para perder tus 2 vidas o esquívalos para sumar puntos.',
-      'Cuando llegas a 0 vidas, el juego sigue en negativo y nunca aparece el botón Reintentar.'
+      'Mira el HTML: solo hay un enlace limpio sin divs extra.',
+      'Pasa el mouse sobre el texto: hoy solo cambia de color, sin línea luminosa debajo.'
     ],
-    mission: 'Cambia <code>estado = "gameover"</code> cuando <code>vidas <= 0</code> para mostrar la pantalla final y conecta <code>reiniciarJuego()</code> al botón Reintentar.',
+    mission: 'Crea .link::after con content: "", escóndelo con transform: scaleX(0) y despliégalo en .link:hover::after con transform: scaleX(1).',
     steps: [
-      'Cuando <code>vidas <= 0</code>, cambia <code>estado = \'gameover\';</code> y muestra el cartel con <code>overlay.classList.add(\'visible\');</code>.',
-      'Crea <code>function reiniciarJuego()</code> que restaure <code>vidas = 2</code>, <code>puntos = 0</code>, limpie <code>meteoros.length = 0</code>, quite <code>.visible</code> y ponga <code>estado = \'jugando\'</code>.',
-      'Conecta el botón: <code>btnReintentar.addEventListener(\'click\', reiniciarJuego);</code>.'
+      'Agrega .link::after con content: "", position: absolute, left: 0, bottom: 0, width: 100%, height: 4px, background: #22d3ee y transform: scaleX(0).',
+      'Añade transition: transform 0.35s ease; dentro de .link::after.',
+      'Agrega .link:hover::after con transform: scaleX(1);.'
     ],
     checks: [
-      { in: 'js', re: 'estado\\s*=\\s*[\'"`]gameover[\'"`]', hint: 'Cambia estado = "gameover" cuando vidas llegue a 0' },
-      { in: 'js', re: 'function\\s+reiniciarJuego|const\\s+reiniciarJuego', hint: 'Define la función reiniciarJuego() para resetear variables y limpiar enemigos' },
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]click[\'"`][\\s\\S]*reiniciarJuego', hint: 'Conecta btnReintentar con addEventListener("click", reiniciarJuego)' }
+      {
+        in: 'css',
+        re: '\\.link::?(?:after|before)\\s*\\{[^}]*content\\s*:',
+        hint: 'Crea .link::after con la propiedad content: ""'
+      },
+      {
+        in: 'css',
+        re: 'scaleX\\s*\\(\\s*0\\s*\\)',
+        hint: 'Esconde la línea inicialmente con transform: scaleX(0)'
+      },
+      {
+        in: 'css',
+        re: '\\.link:hover::?(?:after|before)\\s*\\{[^}]*scaleX\\s*\\(\\s*1\\s*\\)',
+        hint: 'En .link:hover::after cambia a transform: scaleX(1)'
+      }
     ],
     challenges: [
-      'Guarda un récord máximo (<code>mejorPuntaje</code>) y muéstralo en la pantalla de Game Over.',
-      'Permite reiniciar también presionando la tecla <code>R</code> cuando estés en Game Over.'
+      'Agrega transform-origin: left; en .link::after: ahora la línea barre de izquierda a derecha.',
+      'Cambia background por linear-gradient(90deg, #22d3ee, #f472b6) para un subrayado neón.'
     ],
-    goldenRule: 'Reiniciar sin recargar es solo resetear tus variables, vaciar los arreglos y volver al estado jugando.',
+    goldenRule: 'Sin content: "" un ::before o ::after no existe; con position: absolute y scaleX haces subrayados y brillos sin ensuciar el HTML.',
     libs: [],
-    html: `<div class="marco">
-  <div class="hud">
-    <span class="vidas">❤️❤️</span>
-    <span class="pts">Tiempo: 0</span>
-  </div>
-  <div class="escenario">
-    <canvas id="juego" width="520" height="300" tabindex="0"></canvas>
-    <div class="overlay">
-      <h2>💀 GAME OVER</h2>
-      <p class="resumen">Sobreviviste 0 puntos</p>
-      <button class="btn-reintentar">🔄 Reintentar</button>
-    </div>
-  </div>
-</div>`,
-    css: `.marco {
-  display: grid;
-  gap: 8px;
-}
-.hud {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 14px;
-  border-radius: 10px;
-  background: #171b27;
-  border: 1px solid #2b334a;
-  font-size: 13px;
-  font-weight: 700;
-}
-.escenario {
+    html: `<a class="link" href="#" onclick="return false">Explorar el futuro</a>`,
+    css: `.link {
   position: relative;
-}
-canvas {
-  display: block;
-  background: #0b0e17;
-  border: 1px solid #2c354f;
-  border-radius: 16px;
-  outline: none;
-  max-width: 100%;
-}
-.overlay {
-  position: absolute;
-  inset: 0;
-  border-radius: 16px;
-  background: rgba(9, 11, 18, 0.84);
-  backdrop-filter: blur(5px);
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 10px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
-}
-.overlay.visible {
-  opacity: 1;
-  pointer-events: auto;
-}
-.overlay h2 {
-  margin: 0;
-  color: #ef4444;
-  font-size: 28px;
-}
-.overlay p {
-  margin: 0 0 6px;
-  color: #cbd5e1;
-  font-size: 14px;
-}
-.btn-reintentar {
-  padding: 11px 22px;
-  border: 0;
-  border-radius: 12px;
-  background: #ef4444;
-  color: #fff;
+  display: inline-block;
+  padding: 10px 4px;
+  font-size: 32px;
   font-weight: 800;
-  cursor: pointer;
-}`,
-    js: `const canvas = document.getElementById('juego');
-const ctx = canvas.getContext('2d');
-const vidasEl = document.querySelector('.vidas');
-const ptsEl = document.querySelector('.pts');
-const overlay = document.querySelector('.overlay');
-const resumen = document.querySelector('.resumen');
-const btnReintentar = document.querySelector('.btn-reintentar');
-
-const teclas = {};
-const nave = { x: 242, y: 248, w: 36, h: 28 };
-const meteoros = [];
-let vidas = 2;
-let puntos = 0;
-let spawn = 0.2;
-let estado = 'jugando';
-
-window.addEventListener('keydown', (e) => {
-  if (['ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault();
-  teclas[e.key] = true;
-});
-window.addEventListener('keyup', (e) => { teclas[e.key] = false; });
-
-function hayChoque(a, b) {
-  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  text-decoration: none;
+  color: #e2e8f0;
+  transition: color 0.25s ease;
 }
 
-// TU TURNO: crea reiniciarJuego() y conéctala al clic de btnReintentar
-
-function actualizar(dt) {
-  if (estado !== 'jugando') return;
-
-  if (teclas['ArrowLeft'] || teclas['a']) nave.x -= 270 * dt;
-  if (teclas['ArrowRight'] || teclas['d']) nave.x += 270 * dt;
-  nave.x = Math.max(10, Math.min(canvas.width - nave.w - 10, nave.x));
-
-  puntos += dt * 10;
-  spawn -= dt;
-  if (spawn <= 0) {
-    meteoros.push({ x: Math.random() * (canvas.width - 30), y: -30, w: 30, h: 30, vy: 210 });
-    spawn = 0.42;
-  }
-
-  for (let i = meteoros.length - 1; i >= 0; i--) {
-    const m = meteoros[i];
-    m.y += m.vy * dt;
-    if (hayChoque(nave, m)) {
-      meteoros.splice(i, 1);
-      vidas--;
-      // TU TURNO: si te quedas sin vidas, pasa al estado final y muestra el cartel
-      continue;
-    }
-    if (m.y > canvas.height + 30) meteoros.splice(i, 1);
-  }
+.link:hover {
+  color: #67e8f9;
 }
 
-function dibujar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#ef4444';
-  meteoros.forEach((m) => ctx.fillRect(m.x, m.y, m.w, m.h));
-  ctx.fillStyle = '#38bdf8';
-  ctx.fillRect(nave.x, nave.y, nave.w, nave.h);
-
-  vidasEl.textContent = vidas > 0 ? '❤️'.repeat(vidas) : '💀 0';
-  ptsEl.textContent = 'Puntos: ' + Math.floor(puntos);
-}
-
-let ultimo = performance.now();
-function loop(ahora) {
-  const dt = Math.min((ahora - ultimo) / 1000, 0.05);
-  ultimo = ahora;
-  actualizar(dt);
-  dibujar();
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);`,
+/* 👇 Crea aquí .link::after y .link:hover::after */`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('juego');
-const ctx = canvas.getContext('2d');
-const vidasEl = document.querySelector('.vidas');
-const ptsEl = document.querySelector('.pts');
-const overlay = document.querySelector('.overlay');
-const resumen = document.querySelector('.resumen');
-const btnReintentar = document.querySelector('.btn-reintentar');
-
-const teclas = {};
-const nave = { x: 242, y: 248, w: 36, h: 28 };
-const meteoros = [];
-let vidas = 2;
-let puntos = 0;
-let spawn = 0.2;
-let estado = 'jugando';
-
-window.addEventListener('keydown', (e) => {
-  if (['ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault();
-  teclas[e.key] = true;
-});
-window.addEventListener('keyup', (e) => { teclas[e.key] = false; });
-
-function hayChoque(a, b) {
-  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+      css: `.link {
+  position: relative;
+  display: inline-block;
+  padding: 10px 4px;
+  font-size: 32px;
+  font-weight: 800;
+  text-decoration: none;
+  color: #e2e8f0;
+  transition: color 0.25s ease;
 }
 
-function reiniciarJuego() {
-  vidas = 2;
-  puntos = 0;
-  meteoros.length = 0;
-  nave.x = 242;
-  estado = 'jugando';
-  overlay.classList.remove('visible');
+.link:hover {
+  color: #67e8f9;
 }
 
-btnReintentar.addEventListener('click', reiniciarJuego);
-
-function actualizar(dt) {
-  if (estado !== 'jugando') return;
-
-  if (teclas['ArrowLeft'] || teclas['a']) nave.x -= 270 * dt;
-  if (teclas['ArrowRight'] || teclas['d']) nave.x += 270 * dt;
-  nave.x = Math.max(10, Math.min(canvas.width - nave.w - 10, nave.x));
-
-  puntos += dt * 10;
-  spawn -= dt;
-  if (spawn <= 0) {
-    meteoros.push({ x: Math.random() * (canvas.width - 30), y: -30, w: 30, h: 30, vy: 210 });
-    spawn = 0.42;
-  }
-
-  for (let i = meteoros.length - 1; i >= 0; i--) {
-    const m = meteoros[i];
-    m.y += m.vy * dt;
-    if (hayChoque(nave, m)) {
-      meteoros.splice(i, 1);
-      vidas--;
-      if (vidas <= 0) {
-        estado = 'gameover';
-        resumen.textContent = 'Sobreviviste ' + Math.floor(puntos) + ' puntos';
-        overlay.classList.add('visible');
-      }
-      continue;
-    }
-    if (m.y > canvas.height + 30) meteoros.splice(i, 1);
-  }
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #22d3ee, #a78bfa);
+  transform: scaleX(0);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-function dibujar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#ef4444';
-  meteoros.forEach((m) => ctx.fillRect(m.x, m.y, m.w, m.h));
-  ctx.fillStyle = '#38bdf8';
-  ctx.fillRect(nave.x, nave.y, nave.w, nave.h);
-
-  vidasEl.textContent = vidas > 0 ? '❤️'.repeat(vidas) : '💀 0';
-  ptsEl.textContent = 'Puntos: ' + Math.floor(puntos);
-}
-
-let ultimo = performance.now();
-function loop(ahora) {
-  const dt = Math.min((ahora - ultimo) / 1000, 0.05);
-  ultimo = ahora;
-  actualizar(dt);
-  dibujar();
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);`
+.link:hover::after {
+  transform: scaleX(1);
+}`
     }
   },
 
   {
     id: 150,
     stage: 15,
-    title: 'JEFE: Mini-juego espacial completo',
-    hook: '¡Jefe final de etapa! ¿Listo para terminar tu propio arcade espacial jugable desde cero?',
+    title: 'JEFE: El botón premium',
+    hook: 'Hora del jefe final de la Etapa 1: construye un botón nivel agencia con relleno deslizante, rebote y click físico.',
     concept: [
-      'Aquí se juntan las 9 piezas de la Fábrica de Juegos: <code>deltaTime</code>, teclas mantenidas, disparos, oleadas enemigas, colisiones AABB, partículas, sacudida de cámara y pantalla de Game Over.',
-      'El motor de estrellas, el movimiento de tu nave, los disparos y las oleadas ya rugen en pantalla; solo falta conectar los impactos para que el juego sea 100% real.'
+      'Vas a combinar todo lo aprendido: <b>transiciones</b> con <code>cubic-bezier</code>, un telón oculto con <code>::before</code>, <code>overflow: hidden</code> para recortarlo y <code>:active</code> para el golpe al hacer click.',
+      'El texto va dentro de un <code>&lt;span&gt;</code> con <code>z-index: 1</code> para quedar siempre encima del relleno deslizante.'
     ],
-    analogy: 'Es como ensamblar el último chip de una máquina arcade: cuando conectes los choques y explosiones, cobra vida completa.',
+    analogy: 'Es como una cortina luminosa que cruza por detrás del vidrio de un letrero justo cuando acercas la mano.',
     observe: [
-      'Haz clic en el lienzo, vuela con WASD o Flechas y dispara láseres con Espacio.',
-      'Por ahora los disparos atraviesan a los invasores y los invasores tampoco dañan tu nave.'
+      'El botón ya tiene su forma, borde neón y brillo base, pero al pasar el mouse y hacer click aún no cobra vida.',
+      'Fíjate que .pro-btn ya tiene position: relative y overflow: hidden listos para el telón ::before.'
     ],
-    mission: 'Conecta los choques con <code>hayChoque(...)</code>: destruye enemigos lanzando <code>crearExplosion(...)</code>, resta vidas con sacudida al chocar contigo y activa <code>estado = "gameover"</code> al llegar a 0 vidas.',
+    mission: 'Completa el botón: 1) agrega transition con cubic-bezier elástico, 2) anima el telón .pro-btn:hover::before con transform, y 3) hunde el botón en .pro-btn:active.',
     steps: [
-      'Cuando una bala choque con un enemigo usando <code>hayChoque(balas[j], e)</code>, borra ambos, suma <code>puntos += 100</code> y llama a <code>crearExplosion(e.x + 15, e.y + 15, \'#fbbf24\')</code>.',
-      'Cuando un enemigo choque con <code>nave</code> usando <code>hayChoque(nave, e)</code> (y <code>invul <= 0</code>), resta <code>vidas--</code>, activa <code>shake = 16; invul = 1;</code> y si <code>vidas <= 0</code> cambia <code>estado = \'gameover\'</code> y muestra <code>overlay</code>.',
-      'Asegúrate de conectar <code>reiniciarJuego()</code> al botón <code>"🔄 Jugar de nuevo"</code>.'
+      'En .pro-btn agrega transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, color 0.25s ease;.',
+      'Agrega .pro-btn:hover::before { transform: translateX(0); } para deslizar el relleno.',
+      'Agrega .pro-btn:active { transform: translateY(2px) scale(0.96); } para el golpe táctil.'
     ],
     checks: [
-      { in: 'js', re: 'a\\.x\\s*<\\s*b\\.x\\s*\\+\\s*b\\.w', hint: 'Implementa hayChoque(a, b) con la fórmula AABB y úsala para detectar impactos' },
-      { in: 'js', re: 'actualizar\\s*\\(dt\\)[\\s\\S]*crearExplosion\\s*\\(', hint: 'Llama a crearExplosion(...) dentro de actualizar(dt) cuando destruyas un enemigo' },
-      { in: 'js', re: 'estado\\s*=\\s*[\'"`]gameover[\'"`]', hint: 'Cambia estado = "gameover" cuando vidas llegue a 0' }
+      {
+        in: 'css',
+        re: '\\.pro-btn\\s*\\{[^}]*cubic-bezier\\s*\\(',
+        hint: 'Agrega transition con cubic-bezier(...) dentro de .pro-btn para darle rebote elástico'
+      },
+      {
+        in: 'css',
+        re: ':hover::?(?:before|after)\\s*\\{[^}]*transform\\s*:',
+        hint: 'Desliza el relleno en .pro-btn:hover::before usando transform'
+      },
+      {
+        in: 'css',
+        re: ':active\\s*\\{[^}]*transform\\s*:',
+        hint: 'Agrega .pro-btn:active con transform para que el botón se hunda al hacer click'
+      }
     ],
     challenges: [
-      'Acelera la oleada conforme crece el puntaje reduciendo el tiempo de spawn.',
-      'Agrega un disparo triple cuando superes los <code>1000</code> puntos.'
+      'Cambia translateX(-100%) por translateY(100%) en ::before: ahora el líquido llena el botón desde abajo.',
+      'Inclina el telón con skewX(-20deg) para un barrido diagonal tipo videojuego.'
     ],
-    goldenRule: 'Un juego completo es un bucle limpio: leer entrada, actualizar física, resolver choques, pintar y manejar Game Over.',
+    goldenRule: 'Un botón memorable junta tres momentos: anticipación suave (hover), sorpresa visual (::before) y respuesta firme (active).',
     libs: [],
-    html: `<div class="arcade">
-  <div class="hud">
-    <span class="vidas">❤️❤️❤️</span>
-    <span class="controles">← → ↑ ↓ + Espacio</span>
-    <span class="pts">Puntos: 0</span>
-  </div>
-  <div class="escenario">
-    <canvas id="juego" width="520" height="320" tabindex="0"></canvas>
-    <div class="overlay">
-      <h2>💥 MISIÓN TERMINADA</h2>
-      <p class="resumen">Puntaje final: 0</p>
-      <button class="btn-reintentar">🔄 Jugar de nuevo</button>
-    </div>
-  </div>
-</div>`,
-    css: `.arcade {
-  display: grid;
-  gap: 8px;
-}
-.hud {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 14px;
-  border-radius: 10px;
-  background: #171b27;
-  border: 1px solid #2b334a;
-  font-size: 13px;
-  font-weight: 700;
-}
-.controles {
-  font-size: 11px;
-  color: #94a3b8;
-}
-.pts {
-  color: #fbbf24;
-}
-.escenario {
+    html: `<button class="pro-btn"><span>⚡ Desbloquear</span></button>`,
+    css: `.pro-btn {
   position: relative;
-}
-canvas {
-  display: block;
-  background: radial-gradient(circle at 50% 30%, #14192c, #090b12);
-  border: 1px solid #2c354f;
+  overflow: hidden;
+  border: 2px solid #22d3ee;
+  padding: 18px 44px;
   border-radius: 16px;
-  outline: none;
-  max-width: 100%;
+  background: #141926;
+  color: #67e8f9;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(34, 211, 238, 0.2);
+  /* 👇 1. Agrega aquí transition con cubic-bezier */
 }
-canvas:focus {
-  border-color: #ef4444;
+
+.pro-btn span {
+  position: relative;
+  z-index: 1;
 }
-.overlay {
+
+.pro-btn::before {
+  content: "";
   position: absolute;
   inset: 0;
-  border-radius: 16px;
-  background: rgba(9, 11, 18, 0.86);
-  backdrop-filter: blur(5px);
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 10px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
-}
-.overlay.visible {
-  opacity: 1;
-  pointer-events: auto;
-}
-.overlay h2 {
-  margin: 0;
-  color: #ef4444;
-  font-size: 26px;
-}
-.overlay p {
-  margin: 0 0 6px;
-  color: #cbd5e1;
-}
-.btn-reintentar {
-  padding: 11px 24px;
-  border: 0;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #ef4444, #f97316);
-  color: #fff;
-  font-weight: 800;
-  cursor: pointer;
-}`,
-    js: `const canvas = document.getElementById('juego');
-const ctx = canvas.getContext('2d');
-const vidasEl = document.querySelector('.vidas');
-const ptsEl = document.querySelector('.pts');
-const overlay = document.querySelector('.overlay');
-const resumen = document.querySelector('.resumen');
-const btnReintentar = document.querySelector('.btn-reintentar');
-
-const teclas = {};
-const estrellas = Array.from({ length: 45 }, () => ({
-  x: Math.random() * canvas.width,
-  y: Math.random() * canvas.height,
-  vel: 35 + Math.random() * 65
-}));
-
-const nave = { x: 242, y: 268, w: 36, h: 28 };
-const balas = [];
-const enemigos = [];
-const particulas = [];
-let vidas = 3;
-let puntos = 0;
-let cooldown = 0;
-let spawnTimer = 0.5;
-let invul = 0;
-let shake = 0;
-let estado = 'jugando';
-
-window.addEventListener('keydown', (e) => {
-  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
-  teclas[e.key] = true;
-});
-window.addEventListener('keyup', (e) => { teclas[e.key] = false; });
-
-function crearExplosion(x, y, color) {
-  for (let i = 0; i < 18; i++) {
-    const ang = Math.random() * Math.PI * 2;
-    const vel = 70 + Math.random() * 190;
-    particulas.push({ x, y, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel, vida: 1, color });
-  }
+  background: linear-gradient(135deg, #22d3ee, #818cf8);
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-function reiniciarJuego() {
-  vidas = 3;
-  puntos = 0;
-  invul = 0;
-  shake = 0;
-  balas.length = 0;
-  enemigos.length = 0;
-  particulas.length = 0;
-  nave.x = 242;
-  nave.y = 268;
-  estado = 'jugando';
-  overlay.classList.remove('visible');
+.pro-btn:hover {
+  color: #08121a;
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 18px 42px rgba(34, 211, 238, 0.5);
 }
 
-btnReintentar.addEventListener('click', reiniciarJuego);
+/* 👇 2. Desliza el telón con .pro-btn:hover::before */
 
-// TU TURNO: escribe la función hayChoque(a, b) para detectar colisiones AABB
-
-function actualizar(dt) {
-  estrellas.forEach((s) => {
-    s.y += s.vel * dt;
-    if (s.y > canvas.height) { s.y = 0; s.x = Math.random() * canvas.width; }
-  });
-
-  if (estado !== 'jugando') return;
-
-  if (teclas['ArrowLeft'] || teclas['a']) nave.x -= 280 * dt;
-  if (teclas['ArrowRight'] || teclas['d']) nave.x += 280 * dt;
-  if (teclas['ArrowUp'] || teclas['w']) nave.y -= 220 * dt;
-  if (teclas['ArrowDown'] || teclas['s']) nave.y += 220 * dt;
-  nave.x = Math.max(8, Math.min(canvas.width - nave.w - 8, nave.x));
-  nave.y = Math.max(40, Math.min(canvas.height - nave.h - 8, nave.y));
-
-  if (invul > 0) invul -= dt;
-  shake *= 0.88;
-
-  cooldown -= dt;
-  if (teclas[' '] && cooldown <= 0) {
-    balas.push({ x: nave.x + nave.w / 2 - 2, y: nave.y - 12, w: 4, h: 14 });
-    cooldown = 0.16;
-  }
-
-  spawnTimer -= dt;
-  if (spawnTimer <= 0) {
-    enemigos.push({
-      x: Math.random() * (canvas.width - 30),
-      y: -30,
-      w: 30,
-      h: 28,
-      vy: 110 + Math.random() * 75
-    });
-    spawnTimer = 0.7;
-  }
-
-  for (let i = balas.length - 1; i >= 0; i--) {
-    balas[i].y -= 550 * dt;
-    if (balas[i].y < -20) balas.splice(i, 1);
-  }
-
-  for (let i = enemigos.length - 1; i >= 0; i--) {
-    const e = enemigos[i];
-    e.y += e.vy * dt;
-    if (e.y > canvas.height + 30) { enemigos.splice(i, 1); continue; }
-
-    // TU TURNO: resuelve aquí los impactos bala-enemigo y enemigo-nave
-  }
-
-  for (let i = particulas.length - 1; i >= 0; i--) {
-    const p = particulas[i];
-    p.x += p.vx * dt;
-    p.y += p.vy * dt;
-    p.vida -= dt * 2.2;
-    if (p.vida <= 0) particulas.splice(i, 1);
-  }
-}
-
-function dibujar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.save();
-  if (shake > 0.4) {
-    ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
-  }
-
-  ctx.fillStyle = 'rgba(226, 232, 240, 0.55)';
-  estrellas.forEach((s) => ctx.fillRect(s.x, s.y, 2, 2));
-
-  ctx.fillStyle = '#2dd4bf';
-  balas.forEach((b) => ctx.fillRect(b.x, b.y, b.w, b.h));
-
-  ctx.save();
-  ctx.shadowBlur = 12;
-  ctx.shadowColor = '#ef4444';
-  ctx.fillStyle = '#ef4444';
-  enemigos.forEach((e) => ctx.fillRect(e.x, e.y, e.w, e.h));
-  ctx.restore();
-
-  particulas.forEach((p) => {
-    ctx.globalAlpha = Math.max(0, p.vida);
-    ctx.fillStyle = p.color;
-    ctx.fillRect(p.x - 2, p.y - 2, 4, 4);
-  });
-  ctx.globalAlpha = 1;
-
-  if (invul <= 0 || Math.floor(invul * 16) % 2 === 0) {
-    ctx.save();
-    ctx.shadowBlur = 16;
-    ctx.shadowColor = '#38bdf8';
-    ctx.fillStyle = '#38bdf8';
-    ctx.beginPath();
-    ctx.moveTo(nave.x + nave.w / 2, nave.y);
-    ctx.lineTo(nave.x + nave.w, nave.y + nave.h);
-    ctx.lineTo(nave.x, nave.y + nave.h);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  }
-
-  ctx.restore();
-
-  vidasEl.textContent = vidas > 0 ? '❤️'.repeat(vidas) : '💀 0';
-  ptsEl.textContent = 'Puntos: ' + puntos;
-}
-
-let ultimo = performance.now();
-function loop(ahora) {
-  const dt = Math.min((ahora - ultimo) / 1000, 0.05);
-  ultimo = ahora;
-  actualizar(dt);
-  dibujar();
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);`,
+/* 👇 3. Hunde el botón con .pro-btn:active */`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('juego');
-const ctx = canvas.getContext('2d');
-const vidasEl = document.querySelector('.vidas');
-const ptsEl = document.querySelector('.pts');
-const overlay = document.querySelector('.overlay');
-const resumen = document.querySelector('.resumen');
-const btnReintentar = document.querySelector('.btn-reintentar');
-
-const teclas = {};
-const estrellas = Array.from({ length: 45 }, () => ({
-  x: Math.random() * canvas.width,
-  y: Math.random() * canvas.height,
-  vel: 35 + Math.random() * 65
-}));
-
-const nave = { x: 242, y: 268, w: 36, h: 28 };
-const balas = [];
-const enemigos = [];
-const particulas = [];
-let vidas = 3;
-let puntos = 0;
-let cooldown = 0;
-let spawnTimer = 0.5;
-let invul = 0;
-let shake = 0;
-let estado = 'jugando';
-
-window.addEventListener('keydown', (e) => {
-  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
-  teclas[e.key] = true;
-});
-window.addEventListener('keyup', (e) => { teclas[e.key] = false; });
-
-function hayChoque(a, b) {
-  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+      css: `.pro-btn {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #22d3ee;
+  padding: 18px 44px;
+  border-radius: 16px;
+  background: #141926;
+  color: #67e8f9;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(34, 211, 238, 0.2);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, color 0.25s ease;
 }
 
-function crearExplosion(x, y, color) {
-  for (let i = 0; i < 18; i++) {
-    const ang = Math.random() * Math.PI * 2;
-    const vel = 70 + Math.random() * 190;
-    particulas.push({ x, y, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel, vida: 1, color });
-  }
+.pro-btn span {
+  position: relative;
+  z-index: 1;
 }
 
-function reiniciarJuego() {
-  vidas = 3;
-  puntos = 0;
-  invul = 0;
-  shake = 0;
-  balas.length = 0;
-  enemigos.length = 0;
-  particulas.length = 0;
-  nave.x = 242;
-  nave.y = 268;
-  estado = 'jugando';
-  overlay.classList.remove('visible');
+.pro-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #22d3ee, #818cf8);
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-btnReintentar.addEventListener('click', reiniciarJuego);
-
-function actualizar(dt) {
-  estrellas.forEach((s) => {
-    s.y += s.vel * dt;
-    if (s.y > canvas.height) { s.y = 0; s.x = Math.random() * canvas.width; }
-  });
-
-  if (estado !== 'jugando') return;
-
-  if (teclas['ArrowLeft'] || teclas['a']) nave.x -= 280 * dt;
-  if (teclas['ArrowRight'] || teclas['d']) nave.x += 280 * dt;
-  if (teclas['ArrowUp'] || teclas['w']) nave.y -= 220 * dt;
-  if (teclas['ArrowDown'] || teclas['s']) nave.y += 220 * dt;
-  nave.x = Math.max(8, Math.min(canvas.width - nave.w - 8, nave.x));
-  nave.y = Math.max(40, Math.min(canvas.height - nave.h - 8, nave.y));
-
-  if (invul > 0) invul -= dt;
-  shake *= 0.88;
-
-  cooldown -= dt;
-  if (teclas[' '] && cooldown <= 0) {
-    balas.push({ x: nave.x + nave.w / 2 - 2, y: nave.y - 12, w: 4, h: 14 });
-    cooldown = 0.16;
-  }
-
-  spawnTimer -= dt;
-  if (spawnTimer <= 0) {
-    enemigos.push({
-      x: Math.random() * (canvas.width - 30),
-      y: -30,
-      w: 30,
-      h: 28,
-      vy: 110 + Math.random() * 75
-    });
-    spawnTimer = 0.7;
-  }
-
-  for (let i = balas.length - 1; i >= 0; i--) {
-    balas[i].y -= 550 * dt;
-    if (balas[i].y < -20) balas.splice(i, 1);
-  }
-
-  for (let i = enemigos.length - 1; i >= 0; i--) {
-    const e = enemigos[i];
-    e.y += e.vy * dt;
-    if (e.y > canvas.height + 30) { enemigos.splice(i, 1); continue; }
-
-    let destruido = false;
-    for (let j = balas.length - 1; j >= 0; j--) {
-      if (hayChoque(balas[j], e)) {
-        crearExplosion(e.x + e.w / 2, e.y + e.h / 2, '#fbbf24');
-        balas.splice(j, 1);
-        enemigos.splice(i, 1);
-        puntos += 100;
-        destruido = true;
-        break;
-      }
-    }
-    if (destruido) continue;
-
-    if (invul <= 0 && hayChoque(nave, e)) {
-      crearExplosion(nave.x + nave.w / 2, nave.y + nave.h / 2, '#ef4444');
-      enemigos.splice(i, 1);
-      vidas--;
-      invul = 1.0;
-      shake = 16;
-      if (vidas <= 0) {
-        estado = 'gameover';
-        resumen.textContent = 'Puntaje final: ' + puntos;
-        overlay.classList.add('visible');
-      }
-    }
-  }
-
-  for (let i = particulas.length - 1; i >= 0; i--) {
-    const p = particulas[i];
-    p.x += p.vx * dt;
-    p.y += p.vy * dt;
-    p.vida -= dt * 2.2;
-    if (p.vida <= 0) particulas.splice(i, 1);
-  }
+.pro-btn:hover {
+  color: #08121a;
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 18px 42px rgba(34, 211, 238, 0.5);
 }
 
-function dibujar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.save();
-  if (shake > 0.4) {
-    ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
-  }
-
-  ctx.fillStyle = 'rgba(226, 232, 240, 0.55)';
-  estrellas.forEach((s) => ctx.fillRect(s.x, s.y, 2, 2));
-
-  ctx.fillStyle = '#2dd4bf';
-  balas.forEach((b) => ctx.fillRect(b.x, b.y, b.w, b.h));
-
-  ctx.save();
-  ctx.shadowBlur = 12;
-  ctx.shadowColor = '#ef4444';
-  ctx.fillStyle = '#ef4444';
-  enemigos.forEach((e) => ctx.fillRect(e.x, e.y, e.w, e.h));
-  ctx.restore();
-
-  particulas.forEach((p) => {
-    ctx.globalAlpha = Math.max(0, p.vida);
-    ctx.fillStyle = p.color;
-    ctx.fillRect(p.x - 2, p.y - 2, 4, 4);
-  });
-  ctx.globalAlpha = 1;
-
-  if (invul <= 0 || Math.floor(invul * 16) % 2 === 0) {
-    ctx.save();
-    ctx.shadowBlur = 16;
-    ctx.shadowColor = '#38bdf8';
-    ctx.fillStyle = '#38bdf8';
-    ctx.beginPath();
-    ctx.moveTo(nave.x + nave.w / 2, nave.y);
-    ctx.lineTo(nave.x + nave.w, nave.y + nave.h);
-    ctx.lineTo(nave.x, nave.y + nave.h);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  }
-
-  ctx.restore();
-
-  vidasEl.textContent = vidas > 0 ? '❤️'.repeat(vidas) : '💀 0';
-  ptsEl.textContent = 'Puntos: ' + puntos;
+.pro-btn:hover::before {
+  transform: translateX(0);
 }
 
-let ultimo = performance.now();
-function loop(ahora) {
-  const dt = Math.min((ahora - ultimo) / 1000, 0.05);
-  ultimo = ahora;
-  actualizar(dt);
-  dibujar();
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);`
+.pro-btn:active {
+  transform: translateY(2px) scale(0.96);
+  box-shadow: 0 6px 18px rgba(34, 211, 238, 0.35);
+}`
     }
   }
 ]);

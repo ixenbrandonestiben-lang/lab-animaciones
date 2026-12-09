@@ -1,895 +1,1356 @@
-// Etapa 16 · El Atajo (anime.js v5) — niveles 151-160
+// Etapa 6 · Doblar el Espacio (Transform y 3D) — niveles 51-60
 LAB.addLevels([
   {
     id: 151,
     stage: 16,
-    title: 'Tu primer hechizo con anime.js',
-    hook: 'Acabas de sufrir con matemáticas a mano... ¿y si ahora movieras cosas con 3 líneas?',
+    title: 'Teletransportación suave',
+    hook: '¿Cómo mover una tarjeta sin empujar ni despeinar nada de lo que tiene alrededor?',
     concept: [
-      '<b>anime.js</b> es una librería que hace el trabajo pesado por ti: tú solo le dices <b>qué</b> elemento mover y <b>a dónde</b>.',
-      'Su comando base es <code>anime.animate(".selector", { x: 220 })</code>. Sin <code>@keyframes</code>, sin <code>requestAnimationFrame</code>.'
+      '<code>transform: translate(X, Y)</code> desliza un elemento en horizontal (X) y vertical (Y) sin alterar el espacio que ocupa en la página.',
+      'Valores negativos suben (<code>translateY(-14px)</code>) o van a la izquierda; positivos bajan o van a la derecha.'
     ],
-    analogy: 'Si JavaScript puro es armar un motor pieza por pieza, anime.js es apretar el botón de piloto automático.',
+    analogy: 'Es como levantar una ficha de ajedrez del tablero: su casilla sigue ahí, pero la ficha flota donde tú quieras.',
     observe: [
-      'Mira la cápsula espacial en la pista: su motor brilla, pero todavía no despega.',
-      'Arriba ya cargamos <code>anime.js</code> por ti, listo para usarse en el panel JS.'
+      'Pasa el mouse sobre la notificación: el borde violeta brilla, pero la tarjeta sigue pegada al suelo.',
+      'La sombra ya está lista para acompañar el efecto de levitación.'
     ],
-    mission: 'Usa <code>anime.animate(".capsula", { x: 240 })</code> para lanzar la cápsula hasta la meta.',
+    mission: 'En .toast:hover agrega transform: translateY(-14px); (o translate con X e Y) para que la tarjeta levite.',
     steps: [
-      'Escribe <code>anime.animate(".capsula", { x: 240 });</code> en el panel JS.',
-      'Haz click en el botón <b>Relanzar</b> si quieres volver a ver el despegue.'
+      'Busca la regla .toast:hover en el CSS.',
+      'Agrega transform: translateY(-14px); dentro de .toast:hover.',
+      'Pasa el mouse y mira cómo flota suavemente sobre su sombra.'
     ],
     checks: [
-      { in: 'js', re: 'anime\\.animate\\s*\\(', hint: 'Llama a anime.animate(...) para iniciar la animación' },
-      { in: 'js', re: '\\bx\\s*:', hint: 'Incluye la propiedad x: 240 dentro del objeto de opciones' }
+      {
+        in: 'css',
+        re: ':hover\\s*\\{[^}]*transform\\s*:[^;]*translate(?:X|Y)?\\s*\\(',
+        hint: 'En .toast:hover agrega transform con translate(), translateX() o translateY()'
+      }
     ],
     challenges: [
-      'Agrega <code>y: -40</code> junto a <code>x: 240</code> para que despegue en diagonal.',
-      'Cambia <code>x: 240</code> por <code>x: "16rem"</code>: anime.js entiende cualquier unidad CSS.'
+      'Prueba translate(18px, -14px): ahora despega en diagonal.',
+      'Usa porcentajes como translateY(-50%): se mueve exactamente la mitad de su propia altura.'
     ],
-    goldenRule: 'anime.animate(objetivo, destino) resume en una línea lo que antes tomaba veinte.',
-    libs: ['anime'],
-    html: `<div class="escena">
-  <div class="pista">
-    <div class="capsula">🚀</div>
-    <div class="meta">META</div>
+    goldenRule: 'Para mover elementos con fluidez usa siempre translate(), nunca margin o top/left: es mucho más rápido para el navegador.',
+    libs: [],
+    html: `<div class="toast">
+  <div class="icono">⚡</div>
+  <div>
+    <strong>Nuevo logro desbloqueado</strong>
+    <p>Maestro del movimiento en el eje Y</p>
   </div>
-  <button id="btn">Relanzar</button>
 </div>`,
-    css: `.escena { display: grid; gap: 18px; place-items: center; }
-.pista {
-  position: relative;
-  width: 360px;
-  height: 90px;
-  background: #171b29;
-  border: 1px solid #2b344f;
-  border-radius: 18px;
+    css: `.toast {
+  width: 340px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #1d1b33, #151726);
+  border: 1px solid #3b3663;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
   display: flex;
   align-items: center;
-  padding: 0 20px;
+  gap: 16px;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.3s ease;
 }
-.capsula {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #60a5fa, #3b82f6);
-  box-shadow: 0 0 24px rgba(96, 165, 250, 0.55);
+
+.toast:hover {
+  border-color: #a78bfa;
+  box-shadow: 0 26px 45px rgba(167, 139, 250, 0.28);
+  /* 👇 Hazla flotar hacia arriba aquí */
+}
+
+.icono {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #a78bfa, #ec4899);
   display: grid;
   place-items: center;
-  font-size: 26px;
-}
-.meta {
-  margin-left: auto;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: #60a5fa;
-  border: 1px dashed #60a5fa66;
-  padding: 8px 12px;
-  border-radius: 10px;
-}
-button {
-  background: #2563eb;
-  color: #fff;
-  border: none;
-  padding: 8px 18px;
-  border-radius: 10px;
-  font-weight: 600;
-  cursor: pointer;
-}`,
-    js: `function despegar() {
-  // TU TURNO: lanza la cápsula hacia la derecha usando anime.js
+  font-size: 22px;
 }
 
-despegar();
-document.getElementById('btn').addEventListener('click', despegar);`,
+strong { display: block; font-size: 15px; margin-bottom: 3px; }
+p { margin: 0; font-size: 13px; color: #94a3b8; }`,
+    js: ``,
     solution: {
-      js: `function despegar() {
-  anime.animate('.capsula', {
-    x: [0, 240]
-  });
+      css: `.toast {
+  width: 340px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #1d1b33, #151726);
+  border: 1px solid #3b3663;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.3s ease;
 }
 
-despegar();
-document.getElementById('btn').addEventListener('click', despegar);`
+.toast:hover {
+  border-color: #a78bfa;
+  box-shadow: 0 26px 45px rgba(167, 139, 250, 0.28);
+  transform: translateY(-14px);
+}
+
+.icono {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #a78bfa, #ec4899);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+strong { display: block; font-size: 15px; margin-bottom: 3px; }
+p { margin: 0; font-size: 13px; color: #94a3b8; }`
     }
   },
 
   {
     id: 152,
     stage: 16,
-    title: 'Movimiento con personalidad propia',
-    hook: 'Mover algo de A a B es aburrido. ¿Qué lo hace sentir vivo? Giro, escala y rebote elástico.',
+    title: 'Zoom sin romper nada',
+    hook: 'Agranda una insignia frente a tus ojos sin empujar ni un milímetro a sus vecinas.',
     concept: [
-      'En el mismo objeto puedes mezclar <code>x</code>, <code>y</code>, <code>rotate</code> (ej. <code>"1turn"</code>) y <code>scale</code>.',
-      '<code>duration</code> controla los milisegundos y <code>ease</code> le da personalidad: prueba <code>"outElastic(1, .5)"</code> o <code>"outBack"</code>.'
+      '<code>transform: scale(1.25)</code> multiplica el tamaño visual del elemento: <code>1</code> es normal, mayor que <code>1</code> agranda y menor que <code>1</code> encoge.',
+      'A diferencia de cambiar <code>width</code> o <code>height</code>, <code>scale</code> no mueve a los elementos de al lado.'
     ],
-    analogy: 'Sin <code>ease</code> tu objeto camina como robot; con <code>outElastic</code> aterriza como gelatina viva.',
+    analogy: 'Es acercar una lupa sobre una estampilla: la ves gigante, pero las demás estampillas de la mesa ni se enteran.',
     observe: [
-      'El emblema azul ya se desplaza a la derecha, pero se ve rígido y sin gracia.',
-      'Fíjate qué pasa cuando le das más tiempo y una curva con rebote.'
+      'Pasa el mouse sobre cada una de las 3 medallas: hoy solo cambia el color del borde.',
+      'Fíjate en la distancia entre ellas: cuando apliques scale, las vecinas se quedarán quietas.'
     ],
-    mission: 'Agrega <code>rotate</code>, <code>scale</code>, <code>duration</code> y <code>ease</code> dentro de <code>anime.animate</code> para darle una entrada espectacular al emblema.',
+    mission: 'En .badge:hover agrega transform: scale(1.25); (cualquier número mayor a 1) para hacer zoom limpio.',
     steps: [
-      'Dentro del objeto de <code>anime.animate(".emblema", { ... })</code>, añade <code>rotate: "1turn"</code> y <code>scale: 1.35</code>.',
-      'Agrega <code>duration: 1200</code> y <code>ease: "outElastic(1, .5)"</code>.'
+      'Ubica .badge:hover en el editor CSS.',
+      'Agrega transform: scale(1.25); dentro de .badge:hover.',
+      'Pasa el mouse de una medalla a otra y disfruta el efecto lupa.'
     ],
     checks: [
-      { in: 'js', re: 'rotate\\s*:', hint: 'Agrega la propiedad rotate (por ejemplo rotate: "1turn" o 360)' },
-      { in: 'js', re: 'scale\\s*:', hint: 'Agrega la propiedad scale (por ejemplo scale: 1.35)' },
-      { in: 'js', re: 'ease\\s*:', hint: 'Agrega la propiedad ease (por ejemplo ease: "outElastic(1, .5)")' }
+      {
+        in: 'css',
+        re: '\\.badge:hover\\s*\\{[^}]*transform\\s*:[^;]*scale(?:X|Y)?\\s*\\(\\s*(?:1\\.[0-9]*[1-9]|[2-9])',
+        hint: 'En .badge:hover usa transform: scale(...) con un número mayor que 1 (por ejemplo 1.25)'
+      }
     ],
     challenges: [
-      'Cambia <code>"outElastic(1, .5)"</code> por <code>"outBounce"</code> para que caiga como pelota.',
-      'Añade <code>borderRadius: "50%"</code> para que el cuadrado se convierta en círculo durante el vuelo.'
+      'Prueba scale(1.3, 0.85): se aplasta a lo ancho como un personaje de dibujos animados.',
+      'Prueba scale(-1, 1): ¡voltea el ícono como un espejo!'
     ],
-    goldenRule: 'Combinar transformaciones + un buen ease convierte un simple movimiento en carácter.',
-    libs: ['anime'],
-    html: `<div class="escena">
-  <div class="emblema">★</div>
-  <button id="btn">Repetir</button>
+    goldenRule: 'Usa scale() para zoom y énfasis: nunca empuja el layout y corre a 60 cuadros por segundo.',
+    libs: [],
+    html: `<div class="fila">
+  <div class="badge">🔥</div>
+  <div class="badge">💎</div>
+  <div class="badge">👾</div>
 </div>`,
-    css: `.escena { display: grid; gap: 36px; place-items: center; }
-.emblema {
-  width: 74px;
-  height: 74px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #60a5fa, #a78bfa);
-  box-shadow: 0 14px 34px rgba(96, 165, 250, 0.45);
+    css: `.fila {
+  display: flex;
+  gap: 24px;
+}
+
+.badge {
+  width: 92px;
+  height: 92px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #221f3b, #151726);
+  border: 2px solid #3b3663;
   display: grid;
   place-items: center;
-  font-size: 34px;
-  color: #fff;
-  transform: translateX(-100px);
-}
-button {
-  background: #1e293b;
-  color: #93c5fd;
-  border: 1px solid #3b82f688;
-  padding: 8px 18px;
-  border-radius: 10px;
-  font-weight: 600;
+  font-size: 38px;
   cursor: pointer;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.badge:hover {
+  border-color: #c084fc;
+  box-shadow: 0 18px 40px rgba(192, 132, 252, 0.4);
+  /* 👇 Haz zoom a la insignia aquí */
 }`,
-    js: `function correr() {
-  anime.animate('.emblema', {
-    x: [-100, 100]
-    // TU TURNO: agrega rotate, scale, duration y ease
-  });
-}
-
-correr();
-document.getElementById('btn').addEventListener('click', correr);`,
+    js: ``,
     solution: {
-      js: `function correr() {
-  anime.animate('.emblema', {
-    x: [-100, 100],
-    rotate: [0, '1turn'],
-    scale: [0.8, 1.35],
-    duration: 1200,
-    ease: 'outElastic(1, .5)'
-  });
+      css: `.fila {
+  display: flex;
+  gap: 24px;
 }
 
-correr();
-document.getElementById('btn').addEventListener('click', correr);`
+.badge {
+  width: 92px;
+  height: 92px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #221f3b, #151726);
+  border: 2px solid #3b3663;
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.badge:hover {
+  border-color: #c084fc;
+  box-shadow: 0 18px 40px rgba(192, 132, 252, 0.4);
+  transform: scale(1.25);
+}`
     }
   },
 
   {
     id: 153,
     stage: 16,
-    title: 'El péndulo infinito',
-    hook: '¿Por qué hacer click en "Repetir" si tu animación puede respirar para siempre?',
+    title: 'El poder del giro',
+    hook: 'Este vinilo neón está listo para sonar, pero necesita que lo pongas a girar.',
     concept: [
-      '<code>loop: true</code> hace que la animación se repita sin fin (o pon un número como <code>loop: 3</code>).',
-      'Si además añades <code>alternate: true</code>, al llegar al final regresa suavemente hacia atrás en vez de saltar de golpe al inicio.'
+      '<code>transform: rotate(360deg)</code> gira un elemento como las agujas del reloj (números negativos giran al revés).',
+      'También puedes escribir vueltas completas con <code>turn</code>: <code>1turn</code> es igual a <code>360deg</code> y <code>0.5turn</code> es media vuelta.'
     ],
-    analogy: '<code>loop</code> solo es teletransportarse al principio; <code>loop + alternate</code> es un columpio que va y vuelve.',
+    analogy: 'Es un tocadiscos: 90deg es un cuarto de vuelta, 180deg lo pone cabeza abajo y 1turn da la vuelta completa.',
     observe: [
-      'El orbe luminoso hace un solo viaje hacia la derecha y se queda congelado.',
-      'Con solo dos propiedades booleanas lo convertimos en un movimiento hipnótico continuo.'
+      'Pasa el mouse sobre el disco: el aro exterior brilla, pero los surcos y el sello siguen quietos.',
+      'Fíjate en la marca blanca del sello: te ayudará a notar claramente cuántas vueltas da.'
     ],
-    mission: 'Agrega <code>loop: true</code> y <code>alternate: true</code> dentro de <code>anime.animate</code> para que el orbe oscile sin parar.',
+    mission: 'En .disco:hover agrega transform: rotate(360deg); (o 1turn) para hacer girar el vinilo.',
     steps: [
-      'Dentro del objeto de <code>anime.animate(".orbe", { ... })</code>, agrega <code>loop: true,</code>.',
-      'Justo debajo agrega <code>alternate: true</code>.'
+      'Encuentra .disco:hover en el CSS.',
+      'Agrega transform: rotate(360deg); dentro de las llaves.',
+      'Pasa el mouse y mira cómo da una vuelta completa; quítalo para verlo rebobinar.'
     ],
     checks: [
-      { in: 'js', re: 'loop\\s*:\\s*true', hint: 'Agrega loop: true para repetir infinitamente' },
-      { in: 'js', re: 'alternate\\s*:\\s*true', hint: 'Agrega alternate: true para que regrese suave en cada vuelta' }
+      {
+        in: 'css',
+        re: ':hover\\s*\\{[^}]*transform\\s*:[^;]*rotate\\s*\\(\\s*-?(?:[1-9]\\d*|0\\.\\d*[1-9])\\s*(?:deg|turn|rad)',
+        hint: 'En .disco:hover agrega transform: rotate(...) con un ángulo distinto de 0 (ej. 360deg o 1turn)'
+      }
     ],
     challenges: [
-      'Agrega <code>loopDelay: 250</code> para que haga una pequeña pausa dramática en cada extremo.',
-      'Añade <code>y: [-25, 25]</code> para que flote en diagonal.'
+      'Cambia 360deg por 3turn: ¡arranca como turbina!',
+      'Prueba -180deg para verlo girar al revés.'
     ],
-    goldenRule: 'loop repite; alternate elimina el salto brusco y crea movimiento orgánico.',
-    libs: ['anime'],
-    html: `<div class="riel">
-  <div class="orbe"></div>
+    goldenRule: 'Usa deg para ángulos precisos (15deg, 90deg) y turn cuando pienses en vueltas completas (1turn, 2turn).',
+    libs: [],
+    html: `<div class="disco">
+  <div class="sello">
+    <span class="marca"></span>
+    <span class="agujero"></span>
+  </div>
 </div>`,
-    css: `.riel {
-  width: 340px;
-  height: 12px;
-  border-radius: 99px;
-  background: #1e2538;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.orbe {
-  width: 58px;
-  height: 58px;
+    css: `.disco {
+  width: 190px;
+  height: 190px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #93c5fd, #3b82f6 65%, #1d4ed8);
-  box-shadow: 0 0 32px rgba(96, 165, 250, 0.75);
+  background: repeating-radial-gradient(
+    circle,
+    #181825 0px,
+    #181825 5px,
+    #25253a 6px,
+    #181825 8px
+  );
+  border: 3px solid #3b3663;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.disco:hover {
+  border-color: #a78bfa;
+  box-shadow: 0 0 42px rgba(167, 139, 250, 0.45);
+  /* 👇 Pon a girar el disco aquí */
+}
+
+.sello {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a78bfa, #f472b6);
+  display: grid;
+  place-items: center;
+}
+
+.marca {
+  position: absolute;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.agujero {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #11131a;
 }`,
-    js: `anime.animate('.orbe', {
-  x: [-130, 130],
-  scale: [0.85, 1.2],
-  duration: 950,
-  ease: 'inOutSine'
-  // TU TURNO: haz que se repita sin fin y regrese suave en cada vuelta
-});`,
+    js: ``,
     solution: {
-      js: `anime.animate('.orbe', {
-  x: [-130, 130],
-  scale: [0.85, 1.2],
-  duration: 950,
-  ease: 'inOutSine',
-  loop: true,
-  alternate: true
-});`
+      css: `.disco {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    #181825 0px,
+    #181825 5px,
+    #25253a 6px,
+    #181825 8px
+  );
+  border: 3px solid #3b3663;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.disco:hover {
+  border-color: #a78bfa;
+  box-shadow: 0 0 42px rgba(167, 139, 250, 0.45);
+  transform: rotate(360deg);
+}
+
+.sello {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a78bfa, #f472b6);
+  display: grid;
+  place-items: center;
+}
+
+.marca {
+  position: absolute;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.agujero {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #11131a;
+}`
     }
   },
 
   {
     id: 154,
     stage: 16,
-    title: 'Ola de barras con stagger',
-    hook: 'Cuando 8 barras se mueven a la vez parecen un ladrillo. Con un retraso escalonado parecen música.',
+    title: 'Velocidad inclinada',
+    hook: '¿Por qué los logos deportivos y de carreras siempre están inclinados? Porque skew grita velocidad.',
     concept: [
-      '<code>anime.stagger(90)</code> calcula automáticamente el retraso de cada elemento: el primero espera 0 ms, el segundo 90 ms, el tercero 180 ms...',
-      'Lo colocas en <code>delay: anime.stagger(90)</code> y anime.js crea una ola perfecta sin escribir bucles.'
+      '<code>transform: skewX(-16deg)</code> inclina un rectángulo empujando su parte superior hacia un lado y la inferior hacia el otro, convirtiéndolo en un paralelogramo.',
+      'También existe <code>skewY()</code> para inclinar en vertical y <code>skew(X, Y)</code> para ambos ejes.'
     ],
-    analogy: 'Es la "ola" en un estadio de fútbol: cada persona se levanta una fracción de segundo después de la anterior.',
+    analogy: 'Es como empujar de costado una pila de cartas: las cartas siguen rectas, pero la pila entera se inclina hacia adelante.',
     observe: [
-      'Mira las 9 barras de neón: suben y bajan todas pegadas como un solo bloque.',
-      'Solo tenemos que cambiar una línea (<code>delay</code>) para que cobren ritmo.'
+      'Pasa el mouse sobre el cartel TURBO MODE: se ilumina, pero sigue demasiado cuadrado y quieto.',
+      'Cuando lo inclines, parecerá que acaba de arrancar a toda velocidad.'
     ],
-    mission: 'Cambia <code>delay: 0</code> por <code>delay: anime.stagger(85)</code> para crear una ola fluida en el ecualizador.',
+    mission: 'En .etiqueta:hover inclina el cartel usando transform: skewX(-16deg); (o skew / skewY).',
     steps: [
-      'Ubica la línea <code>delay: 0,</code> en el panel JS.',
-      'Cámbiala por <code>delay: anime.stagger(85),</code>.'
+      'Encuentra .etiqueta:hover en el editor CSS.',
+      'Agrega transform: skewX(-16deg); dentro de la regla.',
+      'Pasa el mouse sobre la placa y siente el efecto cómic/deportivo.'
     ],
     checks: [
-      { in: 'js', re: 'anime\\.stagger\\s*\\(', hint: 'Usa anime.stagger(85) en la propiedad delay' }
+      {
+        in: 'css',
+        re: ':hover\\s*\\{[^}]*transform\\s*:[^;]*skew(?:X|Y)?\\s*\\(',
+        hint: 'En .etiqueta:hover agrega transform con skewX(), skewY() o skew()'
+      }
     ],
     challenges: [
-      'Prueba <code>anime.stagger(85, { from: "center" })</code> para que la ola nazca desde la barra del medio.',
-      'Usa <code>anime.stagger(85, { from: "last" })</code> para invertir la dirección de la ola.'
+      'Combina skewX(-16deg) con scale(1.08) en la misma línea de transform.',
+      'Prueba skewY(8deg) para crear un letrero estilo cómic inclinado hacia arriba.'
     ],
-    goldenRule: 'stagger convierte un grupo aburrido en una coreografía con una sola línea.',
-    libs: ['anime'],
-    html: `<div class="eq">
-  <div class="barra"></div>
-  <div class="barra"></div>
-  <div class="barra"></div>
-  <div class="barra"></div>
-  <div class="barra"></div>
-  <div class="barra"></div>
-  <div class="barra"></div>
-  <div class="barra"></div>
-  <div class="barra"></div>
-</div>`,
-    css: `.eq {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 180px;
+    goldenRule: 'Un skewX sutil (-10deg a -18deg) transmite velocidad y energía; si te pasas de 30deg el texto cuesta leerlo.',
+    libs: [],
+    html: `<div class="etiqueta">⚡ TURBO MODE</div>`,
+    css: `.etiqueta {
+  padding: 20px 44px;
+  border-radius: 14px;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #fff;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  box-shadow: 0 14px 34px rgba(139, 92, 246, 0.4);
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
 }
-.barra {
-  width: 22px;
-  height: 46px;
-  border-radius: 99px;
-  background: linear-gradient(180deg, #38bdf8, #6366f1);
-  box-shadow: 0 0 18px rgba(96, 165, 250, 0.45);
+
+.etiqueta:hover {
+  box-shadow: 0 18px 44px rgba(236, 72, 153, 0.55);
+  /* 👇 Inclina el cartel aquí */
 }`,
-    js: `anime.animate('.barra', {
-  scaleY: [1, 3.1],
-  duration: 600,
-  delay: 0, // TU TURNO: reemplaza el 0 por un retraso escalonado
-  ease: 'inOutSine',
-  loop: true,
-  alternate: true
-});`,
+    js: ``,
     solution: {
-      js: `anime.animate('.barra', {
-  scaleY: [1, 3.1],
-  duration: 600,
-  delay: anime.stagger(85),
-  ease: 'inOutSine',
-  loop: true,
-  alternate: true
-});`
+      css: `.etiqueta {
+  padding: 20px 44px;
+  border-radius: 14px;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #fff;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  box-shadow: 0 14px 34px rgba(139, 92, 246, 0.4);
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.etiqueta:hover {
+  box-shadow: 0 18px 44px rgba(236, 72, 153, 0.55);
+  transform: skewX(-16deg);
+}`
     }
   },
 
   {
     id: 155,
     stage: 16,
-    title: 'Onda expansiva en cuadrícula',
-    hook: '¿Y si en vez de una fila, lanzaras una piedra en el centro de un tablero 2D?',
+    title: 'La bisagra secreta',
+    hook: 'Esta puerta gira desde el centro como un molino loco. Mueve su bisagra al borde izquierdo.',
     concept: [
-      '<code>anime.stagger</code> entiende cuadrículas reales si le pasas el tamaño en columnas y filas: <code>{ grid: [7, 5], from: "center" }</code>.',
-      'Calcula la distancia radial de cada ficha al centro y dispara una onda circular perfecta.'
+      'Por defecto, todo gira y escala desde su <b>centro exacto</b> (<code>50% 50%</code>).',
+      '<code>transform-origin</code> mueve ese punto de apoyo donde tú quieras: <code>left center</code>, <code>top right</code>, <code>bottom</code> o coordenadas como <code>0 50%</code>.'
     ],
-    analogy: 'Es exactamente como tirar una gota en un estanque tranquilo: los anillos se abren desde el centro hacia los bordes.',
+    analogy: 'Es poner la chincheta en una esquina de una hoja en vez de clavarla en el medio: al girarla se abre como una puerta.',
     observe: [
-      'El tablero de 7 columnas por 5 filas ya se anima, pero en fila india de izquierda a derecha.',
-      'Mira qué cambia cuando le dices a <code>stagger</code> que es una cuadrícula.'
+      'Pasa el mouse sobre el marco oscuro: la puerta gira, pero rota sobre su propio centro y se sale del marco.',
+      'Mira la pequeña bisagra brillante a la izquierda: ahí debería estar el eje de giro.'
     ],
-    mission: 'Pasa las opciones <code>{ grid: [7, 5], from: "center" }</code> como segundo argumento de <code>anime.stagger(...)</code>.',
+    mission: 'Agrega transform-origin: left center; (o left / 0 50%) dentro de .puerta para que abra desde su borde izquierdo.',
     steps: [
-      'Busca <code>delay: anime.stagger(40),</code> en el panel JS.',
-      'Cámbialo por <code>delay: anime.stagger(75, { grid: [7, 5], from: "center" }),</code>.'
+      'Busca la regla .puerta en el CSS.',
+      'Agrega transform-origin: left center; dentro de .puerta.',
+      'Vuelve a pasar el mouse sobre el marco y mira cómo ahora gira sobre la bisagra.'
     ],
     checks: [
-      { in: 'js', re: 'grid\\s*:\\s*\\[', hint: 'Agrega grid: [7, 5] dentro de las opciones de anime.stagger' },
-      { in: 'js', re: 'from\\s*:\\s*[\'"]center[\'"]', hint: 'Agrega from: "center" para que la onda nazca desde el medio' }
+      {
+        in: 'css',
+        re: 'transform-origin\\s*:\\s*(?:left|0(?:px|%)?)',
+        hint: 'Agrega transform-origin: left center; (o left) dentro de .puerta'
+      }
     ],
     challenges: [
-      'Cambia <code>from: "center"</code> por <code>from: 0</code> (la esquina superior izquierda) o <code>from: 34</code>.',
-      'Agrega <code>axis: "x"</code> o <code>axis: "y"</code> dentro de las opciones de stagger para ver olas rectas.'
+      'Cambia left center por right center: ahora abre hacia el otro lado.',
+      'Prueba bottom left y gira -25deg: parece una tarjeta cayendo por su esquina.'
     ],
-    goldenRule: 'Con grid y from: "center", cualquier cuadrícula responde como un estanque vivo.',
-    libs: ['anime'],
-    html: `<div class="tablero" id="tablero"></div>`,
-    css: `.tablero {
-  display: grid;
-  grid-template-columns: repeat(7, 34px);
-  gap: 10px;
+    goldenRule: 'Antes de rotar o escalar algo que "nace" de un borde (puertas, agujas de reloj, menús), fija su transform-origin.',
+    libs: [],
+    html: `<div class="marco">
+  <div class="puerta">
+    <span class="bisagra"></span>
+    <span class="manija"></span>
+  </div>
+</div>`,
+    css: `.marco {
+  width: 150px;
+  height: 210px;
+  padding: 10px;
+  border-radius: 18px;
+  background: #0d1018;
+  border: 2px dashed #475569;
+  cursor: pointer;
 }
-.ficha {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #60a5fa, #818cf8);
-  box-shadow: 0 0 12px rgba(96, 165, 250, 0.35);
+
+.puerta {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: linear-gradient(155deg, #a78bfa, #6366f1);
+  box-shadow: 0 14px 30px rgba(99, 102, 241, 0.4);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* 👇 Coloca el punto de bisagra en el borde izquierdo */
+}
+
+.marco:hover .puerta {
+  transform: rotate(-42deg);
+}
+
+.bisagra {
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 36px;
+  border-radius: 99px;
+  background: #facc15;
+}
+
+.manija {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fef08a;
+  box-shadow: 0 0 12px rgba(254, 240, 138, 0.8);
 }`,
-    js: `const tablero = document.getElementById('tablero');
-for (let i = 0; i < 35; i++) {
-  const div = document.createElement('div');
-  div.className = 'ficha';
-  tablero.appendChild(div);
-}
-
-anime.animate('.ficha', {
-  scale: [1, 0.25, 1],
-  rotate: [0, 90, 0],
-  duration: 900,
-  delay: anime.stagger(40), // TU TURNO: configura la cuadrícula 7x5 desde el centro
-  ease: 'inOutQuad',
-  loop: true
-});`,
+    js: ``,
     solution: {
-      js: `const tablero = document.getElementById('tablero');
-for (let i = 0; i < 35; i++) {
-  const div = document.createElement('div');
-  div.className = 'ficha';
-  tablero.appendChild(div);
+      css: `.marco {
+  width: 150px;
+  height: 210px;
+  padding: 10px;
+  border-radius: 18px;
+  background: #0d1018;
+  border: 2px dashed #475569;
+  cursor: pointer;
 }
 
-anime.animate('.ficha', {
-  scale: [1, 0.25, 1],
-  rotate: [0, 90, 0],
-  duration: 900,
-  delay: anime.stagger(75, { grid: [7, 5], from: 'center' }),
-  ease: 'inOutQuad',
-  loop: true
-});`
+.puerta {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: linear-gradient(155deg, #a78bfa, #6366f1);
+  box-shadow: 0 14px 30px rgba(99, 102, 241, 0.4);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: left center;
+}
+
+.marco:hover .puerta {
+  transform: rotate(-42deg);
+}
+
+.bisagra {
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 36px;
+  border-radius: 99px;
+  background: #facc15;
+}
+
+.manija {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fef08a;
+  box-shadow: 0 0 12px rgba(254, 240, 138, 0.8);
+}`
     }
   },
 
   {
     id: 156,
     stage: 16,
-    title: 'Coreografía paso a paso con keyframes',
-    hook: '¿Quieres que un mismo elemento haga 4 acrobacias seguidas sin crear 4 animaciones?',
+    title: 'El orden sí altera el producto',
+    hook: 'Mismo giro, misma distancia... ¿cómo pueden dos naves terminar en lugares completamente distintos?',
     concept: [
-      'Con la propiedad <code>keyframes: [ ... ]</code> le das a <code>anime.animate</code> una lista de paradas en orden.',
-      'Cada parada es un objeto con sus propios cambios y duración: <code>{ x: 140, duration: 500 }</code>.'
+      'En <code>transform</code> puedes encadenar funciones separadas por espacio, pero <b>el orden importa muchísimo</b>.',
+      '<code>translateX(120px) rotate(45deg)</code> avanza recto y luego gira en su sitio. <code>rotate(45deg) translateX(120px)</code> gira primero y avanza en diagonal.'
     ],
-    analogy: 'Es como marcar paradas en un GPS: primero ve a la derecha, luego sube, después gira y al final vuelve a casa.',
+    analogy: 'No es lo mismo caminar 5 pasos al frente y voltear a la derecha, que voltear a la derecha primero y caminar 5 pasos.',
     observe: [
-      'La nave solo va y viene en línea recta hacia la derecha.',
-      'Vamos a darle un recorrido rectangular acrobático alrededor del radar.'
+      'Pasa el mouse sobre el radar: ambas naves (A y B) hacen exactamente el mismo recorrido horizontal.',
+      'Observa qué pasará cuando la nave B gire ANTES de avanzar.'
     ],
-    mission: 'Reemplaza el movimiento simple por un array <code>keyframes: [ ... ]</code> con al menos 4 paradas para que la nave recorra un circuito completo.',
+    mission: 'En .radar:hover .nave-b invierte el orden para escribir primero rotate(45deg) y después translateX(120px).',
     steps: [
-      'Dentro de <code>anime.animate(".nave", { ... })</code>, reemplaza <code>x: 160</code> por <code>keyframes: [ ... ]</code>.',
-      'Escribe 4 paradas: <code>{ x: 140, rotate: 90 }</code>, <code>{ y: 110, rotate: 180 }</code>, <code>{ x: 0, rotate: 270 }</code> y <code>{ y: 0, rotate: 360 }</code>.'
+      'Localiza .radar:hover .nave-b al final del CSS.',
+      'Cambia transform: translateX(120px) rotate(45deg); por transform: rotate(45deg) translateX(120px);.',
+      'Pasa el mouse por el radar y mira cómo la nave B sale disparada en diagonal.'
     ],
     checks: [
-      { in: 'js', re: 'keyframes\\s*:\\s*\\[', hint: 'Define una lista keyframes: [ { ... }, { ... } ] dentro de anime.animate' }
+      {
+        in: 'css',
+        re: '\\.nave-b[^{]*\\{[^}]*transform\\s*:\\s*rotate\\s*\\([^)]+\\)\\s+translate(?:X|Y)?\\s*\\(',
+        hint: 'En .radar:hover .nave-b escribe primero rotate(...) y después translateX(...)'
+      }
     ],
     challenges: [
-      'Ponle <code>scale: 1.4</code> en una de las paradas para que haga un salto hacia la cámara.',
-      'Dale una <code>duration</code> distinta a cada parada (una lenta y otra turbo).'
+      'Cambia 45deg por -45deg en .nave-b: ahora sale volando hacia arriba.',
+      'Agrega scale(1.3) al final de .nave-b para que además crezca al despegar.'
     ],
-    goldenRule: 'keyframes encadena varias paradas del mismo elemento en un solo bloque limpio.',
-    libs: ['anime'],
+    goldenRule: 'CSS aplica las funciones de transform en cadena: si quieres moverte en línea recta, pon translate antes de rotate.',
+    libs: [],
     html: `<div class="radar">
-  <div class="nave">▲</div>
+  <div class="pista">
+    <span class="etiq">A · translate → rotate</span>
+    <div class="nave nave-a">➤</div>
+  </div>
+  <div class="pista">
+    <span class="etiq">B · rotate → translate</span>
+    <div class="nave nave-b">➤</div>
+  </div>
 </div>`,
     css: `.radar {
-  position: relative;
-  width: 240px;
-  height: 210px;
-  border: 1px dashed #3b82f655;
-  border-radius: 20px;
-  background: radial-gradient(circle, #172038, #0f1320);
-  padding: 24px;
+  width: 440px;
+  height: 260px;
+  padding: 24px 28px;
+  border-radius: 22px;
+  background: #161926;
+  border: 1px solid #2e3450;
+  display: grid;
+  align-content: space-between;
+  cursor: pointer;
 }
+
+.pista {
+  position: relative;
+  height: 80px;
+}
+
+.etiq {
+  display: block;
+  font-size: 12px;
+  font-family: monospace;
+  color: #94a3b8;
+  margin-bottom: 10px;
+}
+
 .nave {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #38bdf8, #3b82f6);
-  box-shadow: 0 0 22px rgba(56, 189, 248, 0.6);
   display: grid;
   place-items: center;
   font-size: 20px;
   color: #fff;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nave-a {
+  background: linear-gradient(135deg, #22d3ee, #3b82f6);
+}
+
+.nave-b {
+  background: linear-gradient(135deg, #a78bfa, #ec4899);
+}
+
+.radar:hover .nave-a {
+  transform: translateX(120px) rotate(45deg);
+}
+
+.radar:hover .nave-b {
+  transform: translateX(120px) rotate(45deg); /* 👈 Invierte el orden aquí */
 }`,
-    js: `anime.animate('.nave', {
-  // TU TURNO: reemplaza este destino simple por una lista de paradas acrobáticas
-  x: 140,
-  duration: 1800,
-  ease: 'inOutQuad',
-  loop: true
-});`,
+    js: ``,
     solution: {
-      js: `anime.animate('.nave', {
-  keyframes: [
-    { x: 145, rotate: 90,  duration: 500 },
-    { y: 115, rotate: 180, duration: 500 },
-    { x: 0,   rotate: 270, duration: 500 },
-    { y: 0,   rotate: 360, duration: 500 }
-  ],
-  ease: 'inOutQuad',
-  loop: true
-});`
+      css: `.radar {
+  width: 440px;
+  height: 260px;
+  padding: 24px 28px;
+  border-radius: 22px;
+  background: #161926;
+  border: 1px solid #2e3450;
+  display: grid;
+  align-content: space-between;
+  cursor: pointer;
+}
+
+.pista {
+  position: relative;
+  height: 80px;
+}
+
+.etiq {
+  display: block;
+  font-size: 12px;
+  font-family: monospace;
+  color: #94a3b8;
+  margin-bottom: 10px;
+}
+
+.nave {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: #fff;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nave-a {
+  background: linear-gradient(135deg, #22d3ee, #3b82f6);
+}
+
+.nave-b {
+  background: linear-gradient(135deg, #a78bfa, #ec4899);
+}
+
+.radar:hover .nave-a {
+  transform: translateX(120px) rotate(45deg);
+}
+
+.radar:hover .nave-b {
+  transform: rotate(45deg) translateX(120px);
+}`
     }
   },
 
   {
     id: 157,
     stage: 16,
-    title: 'Escenas en fila con Timeline',
-    hook: 'Cuando animas 3 cosas distintas a la vez se atropellan. Necesitas un director de escena.',
+    title: 'La cámara 3D',
+    hook: 'Este panel ya está girando en 3D... pero se ve aplastado como papel. Enciende la cámara con UNA línea.',
     concept: [
-      '<code>anime.createTimeline()</code> crea una línea de tiempo donde cada <code>.add(selector, opciones)</code> espera a que termine la anterior.',
-      'Puedes pasar un tercer parámetro como <code>"-=250"</code> para que una escena empiece 250 ms antes de que acabe la previa y todo fluya sin pausas muertas.'
+      '<code>rotateX()</code> y <code>rotateY()</code> inclinan un elemento en el espacio 3D, pero sin <b>perspectiva</b> el navegador lo dibuja plano.',
+      '<code>perspective: 700px;</code> en el contenedor padre define a qué distancia está tu ojo: números más chicos (<code>300px</code>) exageran el 3D; más grandes (<code>1200px</code>) lo hacen sutil.'
     ],
-    analogy: 'Es como una carrera de relevos: el segundo corredor sale justo cuando llega el primero, no todos al mismo tiempo.',
+    analogy: 'Es acercar o alejar una cámara fotográfica: muy cerca (250px) todo se deforma dramáticamente como un lente gran angular.',
     observe: [
-      'Mira la tarjeta de logro: la medalla, el texto y la barra de progreso aparecen todos atropellados al mismo instante.',
-      'Al pasarlos a una timeline, cada pieza tendrá su momento de gloria.'
+      'Pasa el mouse sobre el panel holográfico: se aplasta raro, sin sensación real de profundidad.',
+      'Fíjate que .panel ya tiene rotateX(38deg) rotateY(-24deg) en hover; solo falta la cámara en .escena.'
     ],
-    mission: 'Crea una línea de tiempo con <code>anime.createTimeline(...)</code> y encadena las tres animaciones (<code>.medalla</code>, <code>.texto</code> y <code>.progreso</code>) usando <code>.add(...)</code>.',
+    mission: 'Agrega perspective: 700px; dentro de .escena para activar la profundidad 3D real.',
     steps: [
-      'Crea <code>const tl = anime.createTimeline({ defaults: { ease: "outBack", duration: 600 } });</code>.',
-      'Encadena <code>tl.add(".medalla", { scale: [0, 1], rotate: [-180, 0] })</code>.',
-      'Encadena <code>.add(".texto", { opacity: [0, 1], y: [20, 0] }, "-=250")</code> y <code>.add(".progreso", { scaleX: [0, 1] }, "-=200")</code>.'
+      'Encuentra la regla .escena al principio del CSS.',
+      'Agrega perspective: 700px; dentro de .escena.',
+      'Pasa el mouse sobre el panel y mira cómo ahora sí se inclina hacia el fondo.'
     ],
     checks: [
-      { in: 'js', re: 'anime\\.createTimeline\\s*\\(', hint: 'Crea una línea de tiempo con anime.createTimeline(...)' },
-      { in: 'js', re: '\\.add\\s*\\(', hint: 'Encadena cada escena usando .add(selector, opciones)' }
+      {
+        in: 'css',
+        re: '\\.escena\\s*\\{[^}]*perspective\\s*:\\s*\\d+px',
+        hint: 'Agrega perspective (por ejemplo perspective: 700px;) dentro de .escena'
+      }
     ],
     challenges: [
-      'Agrega <code>loop: true, loopDelay: 900</code> dentro de <code>createTimeline({ ... })</code> para que la tarjeta se repita sola.',
-      'Cambia <code>"-=250"</code> por <code>"+=300"</code> para sentir la diferencia entre solapar y pausar.'
+      'Baja perspective a 250px: ¡efecto cine IMAX extremo!',
+      'Súbelo a 1600px: el 3D se vuelve mucho más elegante y discreto.'
     ],
-    goldenRule: 'Una timeline ordena distintos elementos en secuencia y los solapa con "-=ms" para ritmo natural.',
-    libs: ['anime'],
+    goldenRule: 'Sin perspective en el padre no hay 3D real; entre 600px y 1000px es el punto dulce para interfaces.',
+    libs: [],
     html: `<div class="escena">
-  <div class="logro">
-    <div class="medalla">🏆</div>
-    <div class="texto">
-      <strong>¡NIVEL DESBLOQUEADO!</strong>
-      <small>Maestro de Timelines</small>
-    </div>
-    <div class="barra-bg"><div class="progreso"></div></div>
+  <div class="panel">
+    <span class="chip">HOLO · 3D</span>
+    <h2>Profundidad</h2>
+    <p>Pasa el mouse para inclinar</p>
   </div>
-  <button id="btn">Repetir intro</button>
 </div>`,
-    css: `.escena { display: grid; gap: 20px; place-items: center; }
-.logro {
-  width: 310px;
-  padding: 22px;
-  border-radius: 20px;
-  background: #171c2c;
-  border: 1px solid #2e3b5c;
-  display: grid;
-  gap: 14px;
-  justify-items: center;
-  text-align: center;
-}
-.medalla {
-  width: 66px;
-  height: 66px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #facc15, #f97316);
-  display: grid;
-  place-items: center;
-  font-size: 32px;
-  box-shadow: 0 0 26px rgba(250, 204, 21, 0.45);
-}
-.texto strong { display: block; font-size: 16px; color: #f8fafc; }
-.texto small { color: #93c5fd; font-size: 13px; }
-.barra-bg {
-  width: 100%;
-  height: 10px;
-  background: #0e121f;
-  border-radius: 99px;
-  overflow: hidden;
-}
-.progreso {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, #60a5fa, #34d399);
-  transform-origin: left center;
-}
-button {
-  background: #2563eb;
-  color: #fff;
-  border: none;
-  padding: 8px 18px;
-  border-radius: 10px;
-  font-weight: 600;
+    css: `.escena {
   cursor: pointer;
-}`,
-    js: `function reproducir() {
-  // TU TURNO: reemplaza estos 3 bloques sueltos por una línea de tiempo encadenada
-  anime.animate('.medalla', { scale: [0, 1], rotate: [-180, 0], duration: 600, ease: 'outBack' });
-  anime.animate('.texto', { opacity: [0, 1], y: [20, 0], duration: 500, ease: 'outQuad' });
-  anime.animate('.progreso', { scaleX: [0, 1], duration: 700, ease: 'outExpo' });
+  /* 👇 Enciende la cámara 3D aquí */
 }
 
-reproducir();
-document.getElementById('btn').addEventListener('click', reproducir);`,
+.panel {
+  width: 270px;
+  height: 170px;
+  padding: 24px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #6d28d9, #a855f7 55%, #ec4899);
+  box-shadow: 0 22px 48px rgba(139, 92, 246, 0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.escena:hover .panel {
+  transform: rotateX(38deg) rotateY(-24deg);
+}
+
+.chip {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+h2 { margin: 0; font-size: 26px; }
+p  { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.8); }`,
+    js: ``,
     solution: {
-      js: `function reproducir() {
-  anime.createTimeline({
-    defaults: { ease: 'outBack', duration: 600 }
-  })
-    .add('.medalla', { scale: [0, 1], rotate: [-180, 0] })
-    .add('.texto', { opacity: [0, 1], y: [20, 0], ease: 'outQuad' }, '-=250')
-    .add('.progreso', { scaleX: [0, 1], ease: 'outExpo' }, '-=200');
+      css: `.escena {
+  cursor: pointer;
+  perspective: 700px;
 }
 
-reproducir();
-document.getElementById('btn').addEventListener('click', reproducir);`
+.panel {
+  width: 270px;
+  height: 170px;
+  padding: 24px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #6d28d9, #a855f7 55%, #ec4899);
+  box-shadow: 0 22px 48px rgba(139, 92, 246, 0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.escena:hover .panel {
+  transform: rotateX(38deg) rotateY(-24deg);
+}
+
+.chip {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+h2 { margin: 0; font-size: 26px; }
+p  { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.8); }`
     }
   },
 
   {
     id: 158,
     stage: 16,
-    title: 'Control remoto del tiempo',
-    hook: '¿Y si pudieras pausar, reproducir y rebobinar una animación con el dedo como si fuera un video?',
+    title: 'La moneda de dos caras',
+    hook: 'Una tarjeta con secreto oculto en la espalda. Voltéala 180° en el aire sin que se transparente al revés.',
     concept: [
-      'Cada animación que creas con <code>anime.animate</code> devuelve un objeto controlador con métodos <code>.play()</code>, <code>.pause()</code> y <code>.seek(milisegundos)</code>.',
-      'Con un slider HTML (<code>&lt;input type="range"&gt;</code>) multiplicas su porcentaje por <code>anim.duration</code> y viajas a cualquier instante exacto.'
+      'Para voltear una tarjeta necesitas dos caras pegadas espalda con espalda: el <code>.reverso</code> empieza ya girado con <code>rotateY(180deg)</code>.',
+      '<code>backface-visibility: hidden</code> esconde cualquier cara cuando te da la espalda, evitando ver texto invertido como en espejo.'
     ],
-    analogy: 'Es exactamente la barra de tiempo de YouTube: arrastras el punto y la escena salta al milisegundo que elijas.',
+    analogy: 'Son dos cartas pegadas por detrás: cuando giras la mano, la de adelante desaparece de tu vista y aparece la de atrás.',
     observe: [
-      'El cohete cruza de planeta en planeta en bucle.',
-      'Abajo tienes botones de Play, Pausa y una barra deslizante, pero todavía no hacen nada.'
+      'Ahora mismo ves el reverso atravesando el frente (¡y al revés!) porque falta backface-visibility: hidden.',
+      'Además, al pasar el mouse todavía no gira 180deg en Y.'
     ],
-    mission: 'Conecta los botones a <code>anim.play()</code> y <code>anim.pause()</code>, y el evento <code>input</code> del slider a <code>anim.seek(...)</code>.',
+    mission: 'Agrega backface-visibility: hidden; en .cara y gira .flip-card con transform: rotateY(180deg); en .escena:hover .flip-card.',
     steps: [
-      'Al hacer click en <code>#play</code>, llama a <code>anim.play()</code>.',
-      'Al hacer click en <code>#pause</code>, llama a <code>anim.pause()</code>.',
-      'En el evento <code>input</code> de <code>#slider</code>, llama a <code>anim.pause()</code> y <code>anim.seek(anim.duration * (slider.value / 100))</code>.'
+      'En .cara agrega backface-visibility: hidden;.',
+      'En .escena:hover .flip-card agrega transform: rotateY(180deg);.',
+      'Pasa el mouse sobre la carta para revelar el mensaje secreto.'
     ],
     checks: [
-      { in: 'js', re: '\\.play\\s*\\(', hint: 'Conecta el botón Play usando anim.play()' },
-      { in: 'js', re: '\\.pause\\s*\\(', hint: 'Conecta el botón Pausa usando anim.pause()' },
-      { in: 'js', re: '\\.seek\\s*\\(', hint: 'Usa anim.seek(...) dentro del evento input del slider' }
+      {
+        in: 'css',
+        re: 'backface-visibility\\s*:\\s*hidden',
+        hint: 'Agrega backface-visibility: hidden; dentro de .cara'
+      },
+      {
+        in: 'css',
+        re: ':hover[^{]*\\{[^}]*rotateY\\s*\\(\\s*-?180deg\\s*\\)',
+        hint: 'En .escena:hover .flip-card gira con transform: rotateY(180deg);'
+      }
     ],
     challenges: [
-      'Agrega un botón <b>Reversa</b> que llame a <code>anim.reverse()</code>.',
-      'Cambia <code>anim.playbackRate = 2</code> para poner la animación en cámara rápida.'
+      'Cambia rotateY(180deg) por rotateX(180deg) tanto en .reverso como en :hover: ahora voltea hacia arriba como un calendario.',
+      'Usa cubic-bezier(0.68, -0.4, 0.32, 1.4) en .flip-card para que el giro tenga rebote.'
     ],
-    goldenRule: 'Guardar el resultado de anime.animate te da control total del tiempo: play, pause y seek.',
-    libs: ['anime'],
-    html: `<div class="panel">
-  <div class="espacio">
-    <span class="planeta">🪐</span>
-    <div class="cohete">🛸</div>
-    <span class="planeta">🌍</span>
-  </div>
-  <input id="slider" type="range" min="0" max="100" value="0" />
-  <div class="controles">
-    <button id="play">▶ Play</button>
-    <button id="pause">⏸ Pausa</button>
+    goldenRule: 'Toda tarjeta volteable usa el trío mágico: perspective en la escena, preserve-3d en la tarjeta y backface-visibility: hidden en cada cara.',
+    libs: [],
+    html: `<div class="escena">
+  <div class="flip-card">
+    <div class="cara frente">
+      <span class="emoji">🃏</span>
+      <strong>CARTA MISTERIOSA</strong>
+      <small>Pasa el mouse</small>
+    </div>
+    <div class="cara reverso">
+      <span class="emoji">🏆</span>
+      <strong>¡NIVEL PRO!</strong>
+      <small>Dominas el flip 3D</small>
+    </div>
   </div>
 </div>`,
-    css: `.panel { display: grid; gap: 18px; width: 380px; }
-.espacio {
-  position: relative;
-  height: 110px;
-  border-radius: 18px;
-  background: radial-gradient(circle at 50% 50%, #192138, #0c101b);
-  border: 1px solid #2b3554;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 22px;
-  overflow: hidden;
-}
-.planeta { font-size: 32px; }
-.cohete {
-  position: absolute;
-  left: 56px;
-  font-size: 34px;
-  filter: drop-shadow(0 0 12px #60a5fa);
-}
-input[type="range"] { width: 100%; accent-color: #60a5fa; cursor: pointer; }
-.controles { display: flex; gap: 10px; justify-content: center; }
-button {
-  background: #1e293b;
-  color: #e2e8f0;
-  border: 1px solid #3b82f688;
-  padding: 8px 18px;
-  border-radius: 10px;
-  font-weight: 600;
+    css: `.escena {
+  perspective: 900px;
   cursor: pointer;
 }
-button:hover { background: #2563eb; }`,
-    js: `const slider = document.getElementById('slider');
-const btnPlay = document.getElementById('play');
-const btnPause = document.getElementById('pause');
 
-const anim = anime.animate('.cohete', {
-  x: [0, 230],
-  y: [0, -28, 0],
-  rotate: [-15, 15, -15],
-  duration: 2400,
-  ease: 'inOutSine',
-  loop: true,
-  alternate: true,
-  onUpdate: (self) => {
-    slider.value = Math.round(self.progress * 100);
-  }
-});
+.flip-card {
+  position: relative;
+  width: 220px;
+  height: 280px;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
-// TU TURNO: conecta btnPlay, btnPause y slider para controlar el tiempo de anim
-`,
+.escena:hover .flip-card {
+  /* 👇 Gira la tarjeta media vuelta en el eje Y */
+}
+
+.cara {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+  /* 👇 Esconde la cara trasera cuando dé la espalda */
+}
+
+.frente {
+  background: linear-gradient(155deg, #2e1065, #6d28d9);
+  border: 2px solid #a78bfa;
+}
+
+.reverso {
+  background: linear-gradient(155deg, #0f766e, #22d3ee);
+  color: #08121a;
+  transform: rotateY(180deg);
+}
+
+.emoji { font-size: 48px; }
+strong { font-size: 17px; letter-spacing: 1px; }
+small  { opacity: 0.8; }`,
+    js: ``,
     solution: {
-      js: `const slider = document.getElementById('slider');
-const btnPlay = document.getElementById('play');
-const btnPause = document.getElementById('pause');
+      css: `.escena {
+  perspective: 900px;
+  cursor: pointer;
+}
 
-const anim = anime.animate('.cohete', {
-  x: [0, 230],
-  y: [0, -28, 0],
-  rotate: [-15, 15, -15],
-  duration: 2400,
-  ease: 'inOutSine',
-  loop: true,
-  alternate: true,
-  onUpdate: (self) => {
-    slider.value = Math.round(self.progress * 100);
-  }
-});
+.flip-card {
+  position: relative;
+  width: 220px;
+  height: 280px;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
-btnPlay.addEventListener('click', () => anim.play());
-btnPause.addEventListener('click', () => anim.pause());
-slider.addEventListener('input', () => {
-  anim.pause();
-  anim.seek(anim.duration * (slider.value / 100));
-});`
+.escena:hover .flip-card {
+  transform: rotateY(180deg);
+}
+
+.cara {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+  backface-visibility: hidden;
+}
+
+.frente {
+  background: linear-gradient(155deg, #2e1065, #6d28d9);
+  border: 2px solid #a78bfa;
+}
+
+.reverso {
+  background: linear-gradient(155deg, #0f766e, #22d3ee);
+  color: #08121a;
+  transform: rotateY(180deg);
+}
+
+.emoji { font-size: 48px; }
+strong { font-size: 17px; letter-spacing: 1px; }
+small  { opacity: 0.8; }`
     }
   },
 
   {
     id: 159,
     stage: 16,
-    title: 'Trazos vivos y formas mutantes en SVG',
-    hook: '¿Recuerdas sufrir calculando stroke-dasharray? anime.js lo hace con 2 superpoderes SVG.',
+    title: 'El cubo imposible',
+    hook: 'Seis cuadrados planos que al activar el espacio 3D se arman solos en un cubo holográfico real.',
     concept: [
-      '<code>anime.svg.createDrawable(".trazo")</code> prepara cualquier línea SVG para dibujarse animando <code>draw: ["0 0", "0 1"]</code>.',
-      '<code>anime.svg.morphTo("#destino")</code> transforma el atributo <code>d</code> de un <code>&lt;path&gt;</code> en otro suavemente, sin importar cuántos puntos tengan.'
+      '<code>translateZ(65px)</code> empuja un elemento hacia ti (fuera de la pantalla). Así colocas cada cara de un cubo a la mitad de su tamaño desde el centro.',
+      'Sin <code>transform-style: preserve-3d</code> en el contenedor <code>.cubo</code>, el navegador aplasta todas las caras como una calcomanía.'
     ],
-    analogy: '<code>createDrawable</code> es un marcador invisible que dibuja el contorno; <code>morphTo</code> es plastilina líquida que cambia de figura.',
+    analogy: 'Es doblar una caja de cartón: translateZ separa las paredes del centro y preserve-3d evita que alguien la pise y la vuelva plana.',
     observe: [
-      'El emblema SVG ya respira con un leve pulso de escala.',
-      'Su anillo exterior está fijo y la estrella central nunca cambia de forma (aunque la forma destino ya vive oculta en el SVG).'
+      'Ahora el cubo se ve aplastado y raro porque .cubo aún no preserva el 3D de sus caras.',
+      'Además, la cara .frente todavía está hundida en el centro: le falta avanzar 65px hacia ti.'
     ],
-    mission: 'Dibuja el anillo usando <code>anime.svg.createDrawable(".anillo")</code> con <code>draw</code>, y transforma <code>#formaA</code> en <code>#formaB</code> con <code>anime.svg.morphTo("#formaB")</code>.',
+    mission: 'Agrega transform-style: preserve-3d; en .cubo y empuja .frente hacia ti con transform: translateZ(65px);.',
     steps: [
-      'Llama a <code>anime.animate(anime.svg.createDrawable(".anillo"), { draw: ["0 0", "0 1"], duration: 1600, loop: true, alternate: true, ease: "inOutSine" });</code>.',
-      'Llama a <code>anime.animate("#formaA", { d: anime.svg.morphTo("#formaB"), duration: 1400, loop: true, alternate: true, ease: "inOutQuad" });</code>.'
+      'En .cubo agrega transform-style: preserve-3d;.',
+      'En .frente agrega transform: translateZ(65px);.',
+      'Pasa el mouse sobre la escena para girar tu cubo 3D en el aire.'
     ],
     checks: [
-      { in: 'js', re: 'createDrawable\\s*\\(', hint: 'Usa anime.svg.createDrawable(".anillo") para animar el trazo SVG' },
-      { in: 'js', re: 'morphTo\\s*\\(', hint: 'Usa anime.svg.morphTo("#formaB") en la propiedad d de #formaA' }
+      {
+        in: 'css',
+        re: 'transform-style\\s*:\\s*preserve-3d',
+        hint: 'Agrega transform-style: preserve-3d; dentro de .cubo'
+      },
+      {
+        in: 'css',
+        re: '\\.frente\\s*\\{[^}]*translateZ\\s*\\(\\s*[1-9]\\d*px\\s*\\)',
+        hint: 'En .frente agrega transform: translateZ(65px);'
+      }
     ],
     challenges: [
-      'Cambia <code>draw: ["0 0", "0 1"]</code> por <code>draw: ["0 0.25", "0.75 1"]</code> para que un segmento luminoso recorra el anillo.',
-      'Agrega <code>fill: ["#60a5fa", "#f472b6"]</code> en la animación del morph para que también cambie de color al mutar.'
+      'Sube translateZ(65px) a 95px en todas las caras: ¡el cubo explota y las 6 caras flotan separadas!',
+      'En .escena:hover .cubo cambia el ángulo a rotateX(340deg) rotateY(380deg) para una voltereta completa.'
     ],
-    goldenRule: 'createDrawable dibuja trazos sin medir longitudes; morphTo funde cualquier path en otro.',
-    libs: ['anime'],
-    html: `<svg viewBox="0 0 220 220" width="240" height="240" class="emblema">
-  <circle class="anillo" cx="110" cy="110" r="92" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" />
-  <path id="formaA" fill="#60a5fa" d="M110 38 L131 82 L180 88 L144 121 L153 170 L110 146 L67 170 L76 121 L40 88 L89 82 Z" />
-  <path id="formaB" opacity="0" d="M110 35 L178 110 L110 185 L42 110 Z" />
-</svg>`,
-    css: `.emblema {
-  filter: drop-shadow(0 0 22px rgba(96, 165, 250, 0.45));
-}`,
-    js: `// Pulso suave inicial
-anime.animate('.emblema', {
-  scale: [0.96, 1.04],
-  duration: 1800,
-  ease: 'inOutSine',
-  loop: true,
-  alternate: true
-});
+    goldenRule: 'Siempre que un objeto 3D tenga hijos posicionados en profundidad (translateZ), su padre directo necesita transform-style: preserve-3d.',
+    libs: [],
+    html: `<div class="escena">
+  <div class="cubo">
+    <div class="cara frente">1</div>
+    <div class="cara atras">2</div>
+    <div class="cara derecha">3</div>
+    <div class="cara izquierda">4</div>
+    <div class="cara arriba">5</div>
+    <div class="cara abajo">6</div>
+  </div>
+</div>`,
+    css: `.escena {
+  perspective: 800px;
+  padding: 50px;
+  cursor: pointer;
+}
 
-// TU TURNO:
-// 1) Dibuja el contorno .anillo usando el helper SVG de dibujo
-// 2) Transforma #formaA hacia #formaB usando el helper SVG de morfosis
-`,
+.cubo {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  transform: rotateX(-22deg) rotateY(-30deg);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  /* 👇 1. Activa el espacio 3D para las caras hijas */
+}
+
+.escena:hover .cubo {
+  transform: rotateX(200deg) rotateY(220deg);
+}
+
+.cara {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 36px;
+  font-weight: 800;
+  color: #fff;
+  background: rgba(139, 92, 246, 0.32);
+  border: 2px solid #c4b5fd;
+  box-shadow: inset 0 0 24px rgba(167, 139, 250, 0.35);
+}
+
+.frente    { /* 👇 2. Empuja esta cara 65px hacia ti */ }
+.atras     { transform: rotateY(180deg) translateZ(65px); }
+.derecha   { transform: rotateY(90deg)  translateZ(65px); }
+.izquierda { transform: rotateY(-90deg) translateZ(65px); }
+.arriba    { transform: rotateX(90deg)  translateZ(65px); }
+.abajo     { transform: rotateX(-90deg) translateZ(65px); }`,
+    js: ``,
     solution: {
-      js: `anime.animate('.emblema', {
-  scale: [0.96, 1.04],
-  duration: 1800,
-  ease: 'inOutSine',
-  loop: true,
-  alternate: true
-});
+      css: `.escena {
+  perspective: 800px;
+  padding: 50px;
+  cursor: pointer;
+}
 
-anime.animate(anime.svg.createDrawable('.anillo'), {
-  draw: ['0 0', '0 1'],
-  duration: 1600,
-  ease: 'inOutSine',
-  loop: true,
-  alternate: true
-});
+.cubo {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  transform: rotateX(-22deg) rotateY(-30deg);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
 
-anime.animate('#formaA', {
-  d: anime.svg.morphTo('#formaB'),
-  fill: ['#60a5fa', '#f472b6'],
-  duration: 1400,
-  ease: 'inOutQuad',
-  loop: true,
-  alternate: true
-});`
+.escena:hover .cubo {
+  transform: rotateX(200deg) rotateY(220deg);
+}
+
+.cara {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 36px;
+  font-weight: 800;
+  color: #fff;
+  background: rgba(139, 92, 246, 0.32);
+  border: 2px solid #c4b5fd;
+  box-shadow: inset 0 0 24px rgba(167, 139, 250, 0.35);
+}
+
+.frente    { transform: translateZ(65px); }
+.atras     { transform: rotateY(180deg) translateZ(65px); }
+.derecha   { transform: rotateY(90deg)  translateZ(65px); }
+.izquierda { transform: rotateY(-90deg) translateZ(65px); }
+.arriba    { transform: rotateX(90deg)  translateZ(65px); }
+.abajo     { transform: rotateX(-90deg) translateZ(65px); }`
     }
   },
 
   {
     id: 160,
     stage: 16,
-    title: 'JEFE: Intro cinematográfica de marca',
-    hook: 'Es tu examen final de anime.js: arma una intro de logo digna de estudio de cine.',
+    title: 'JEFE: Tarjeta 3D con capas flotantes',
+    hook: 'Jefe final de la Etapa 2: una tarjeta de perfil que se voltea en 3D con su avatar flotando fuera del vidrio.',
     concept: [
-      '<code>anime.splitText(".titulo", { chars: true })</code> parte una frase en letras individuales (<code>.chars</code>) para animarlas una por una.',
-      'Al juntar <code>createDrawable</code> + <code>splitText</code> + <code>stagger</code> dentro de una <code>createTimeline</code>, logras una intro profesional en menos de 20 líneas.'
+      'Cuando pones <code>transform-style: preserve-3d</code> tanto en la tarjeta como en cada cara, sus elementos internos (avatar, título, insignia) pueden despegarse con <code>translateZ()</code>.',
+      'Al girar <code>180deg</code> en Y verás la magia: las capas flotan en distintos planos de profundidad.'
     ],
-    analogy: 'Es como los créditos de inicio de una película: primero se dibuja el símbolo, luego caen las letras con ritmo y al final aparece el lema.',
+    analogy: 'Es una tarjeta holográfica coleccionable dentro de un cubo de cristal: el personaje flota por delante del fondo.',
     observe: [
-      'Mira la pantalla de marca <b>NOVA LAB</b>: el emblema, el título y el subtítulo ya están listos y centrados.',
-      'Solo les falta la coreografía de entrada para sentirse vivos.'
+      'La escena ya tiene perspective: 1000px y las caras ya ocultan su espalda con backface-visibility: hidden.',
+      'Pero la tarjeta todavía está plana y congelada: le falta activar preserve-3d, elevar las capas con translateZ y voltear 180deg en hover.'
     ],
-    mission: 'Divide el título con <code>anime.splitText(".titulo", { chars: true })</code> y usa <code>anime.createTimeline</code> + <code>anime.stagger</code> para animar primero el logo SVG, luego las letras una a una y al final el subtítulo.',
+    mission: 'Activa el 3D completo: 1) agrega transform-style: preserve-3d en .perfil-card y .cara, 2) eleva .avatar con transform: translateZ(50px), y 3) voltea la tarjeta con rotateY(180deg) en .escena:hover .perfil-card.',
     steps: [
-      'Divide el texto una sola vez: <code>const { chars } = anime.splitText(".titulo", { chars: true });</code>.',
-      'Dentro de <code>reproducir()</code>, crea <code>const tl = anime.createTimeline();</code>.',
-      'Encadena: 1) <code>tl.add(anime.svg.createDrawable(".trazo"), { draw: ["0 0", "0 1"], duration: 900, ease: "inOutQuad" })</code>, 2) <code>.add(chars, { y: [40, 0], opacity: [0, 1], delay: anime.stagger(55), ease: "outBack" }, "-=300")</code>, 3) <code>.add(".subtitulo", { opacity: [0, 1], letterSpacing: ["0.6em", "0.25em"] }, "-=200")</code>.'
+      'Agrega transform-style: preserve-3d; en .perfil-card y también en .cara.',
+      'En .avatar agrega transform: translateZ(50px); (y si quieres, translateZ(30px) en .nombre).',
+      'En .escena:hover .perfil-card agrega transform: rotateY(180deg); y observa cómo flotan las capas al girar.'
     ],
     checks: [
-      { in: 'js', re: 'splitText\\s*\\(', hint: 'Usa anime.splitText(".titulo", { chars: true }) para separar las letras' },
-      { in: 'js', re: 'createTimeline\\s*\\(', hint: 'Orquesta toda la intro dentro de anime.createTimeline()' },
-      { in: 'js', re: 'stagger\\s*\\(', hint: 'Usa anime.stagger(...) para que las letras entren una tras otra' }
+      {
+        in: 'css',
+        re: 'transform-style\\s*:\\s*preserve-3d',
+        hint: 'Agrega transform-style: preserve-3d; en .perfil-card y en .cara'
+      },
+      {
+        in: 'css',
+        re: 'translateZ\\s*\\(\\s*[1-9]\\d*px\\s*\\)',
+        hint: 'Eleva una capa interna (como .avatar) usando transform: translateZ(50px);'
+      },
+      {
+        in: 'css',
+        re: ':hover[^{]*\\{[^}]*rotateY\\s*\\(\\s*-?180deg\\s*\\)',
+        hint: 'En .escena:hover .perfil-card gira con transform: rotateY(180deg);'
+      }
     ],
     challenges: [
-      'Haz que cada letra entre también rotando con <code>rotate: [-25, 0]</code>.',
-      'Agrega al final de la timeline un brillo extra en el emblema con <code>scale: [1, 1.12, 1]</code>.'
+      'Agrega transform: translateZ(45px) también a .stats en el reverso para que las estadísticas floten por detrás.',
+      'Cambia rotateY(180deg) por rotateY(180deg) rotateX(8deg) para un ángulo cinematográfico.'
     ],
-    goldenRule: 'Timeline + splitText + stagger + SVG: el combo definitivo de anime.js para intros memorables.',
-    libs: ['anime'],
-    html: `<div class="intro">
-  <svg class="logo" viewBox="0 0 120 120" width="92" height="92">
-    <polygon class="trazo" points="60,8 110,36 110,84 60,112 10,84 10,36" fill="none" stroke="#60a5fa" stroke-width="5" stroke-linejoin="round" />
-    <path class="trazo" d="M38 78 L38 42 L82 78 L82 42" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-  </svg>
-  <h1 class="titulo">NOVA LAB</h1>
-  <p class="subtitulo">ANIMACIÓN EN VIVO</p>
-  <button id="btn">↻ Repetir intro</button>
+    goldenRule: 'Combinar preserve-3d + capas con distintos translateZ convierte una tarjeta normal en un objeto 3D inolvidable.',
+    libs: [],
+    html: `<div class="escena">
+  <div class="perfil-card">
+    <div class="cara frente">
+      <div class="avatar">🦊</div>
+      <h2 class="nombre">Alex Nova</h2>
+      <span class="rol">Motion Designer</span>
+    </div>
+    <div class="cara reverso">
+      <h3>Stats 3D</h3>
+      <div class="stats">
+        <span>⚡ Velocidad · 99</span>
+        <span>🎨 Estilo · 100</span>
+        <span>🧊 3D · Pro</span>
+      </div>
+      <span class="badge">ETAPA 2 SUPERADA</span>
+    </div>
+  </div>
 </div>`,
-    css: `.intro {
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  text-align: center;
-}
-.logo {
-  filter: drop-shadow(0 0 22px rgba(96, 165, 250, 0.55));
-}
-.titulo {
-  margin: 4px 0 0;
-  font-size: 42px;
-  font-weight: 900;
-  letter-spacing: 4px;
-  color: #f8fafc;
-}
-.titulo span { display: inline-block; }
-.subtitulo {
-  margin: 0 0 14px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.25em;
-  color: #60a5fa;
-}
-button {
-  background: #1e293b;
-  color: #93c5fd;
-  border: 1px solid #3b82f688;
-  padding: 8px 18px;
-  border-radius: 10px;
-  font-weight: 600;
+    css: `.escena {
+  perspective: 1000px;
   cursor: pointer;
 }
-button:hover { background: #2563eb; color: #fff; }`,
-    js: `// TU TURNO:
-// 1) Separa las letras de .titulo para animarlas una por una
-// 2) Orquesta el trazo del logo, las letras escalonadas y el subtítulo en una línea de tiempo
 
-function reproducir() {
-  anime.animate('.logo', {
-    scale: [0.92, 1],
-    duration: 600,
-    ease: 'outQuad'
-  });
+.perfil-card {
+  position: relative;
+  width: 250px;
+  height: 310px;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  /* 👇 1. Activa el espacio 3D para las caras */
 }
 
-reproducir();
-document.getElementById('btn').addEventListener('click', reproducir);`,
+.escena:hover .perfil-card {
+  /* 👇 3. Gira la tarjeta media vuelta en Y */
+}
+
+.cara {
+  position: absolute;
+  inset: 0;
+  padding: 26px;
+  border-radius: 26px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+  /* 👇 1b. Preserva el 3D también para las capas internas */
+}
+
+.frente {
+  background: linear-gradient(155deg, #1e1b4b, #4c1d95 60%, #7c3aed);
+  border: 2px solid #a78bfa;
+}
+
+.reverso {
+  background: linear-gradient(155deg, #111827, #312e81);
+  border: 2px solid #22d3ee;
+  transform: rotateY(180deg);
+}
+
+.avatar {
+  width: 86px;
+  height: 86px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #f472b6, #a78bfa);
+  display: grid;
+  place-items: center;
+  font-size: 44px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  /* 👇 2. Eleva el avatar en el eje Z para que flote */
+}
+
+.nombre {
+  margin: 4px 0 0;
+  font-size: 22px;
+}
+
+.rol {
+  font-size: 13px;
+  color: #ddd6fe;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+h3 { margin: 0; color: #67e8f9; font-size: 20px; }
+
+.stats {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.stats span {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+  text-align: center;
+}
+
+.badge {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: #22d3ee;
+  color: #08121a;
+}`,
+    js: ``,
     solution: {
-      js: `const { chars } = anime.splitText('.titulo', { chars: true });
-
-function reproducir() {
-  const tl = anime.createTimeline();
-
-  tl.add(anime.svg.createDrawable('.trazo'), {
-    draw: ['0 0', '0 1'],
-    duration: 900,
-    ease: 'inOutQuad'
-  })
-  .add(chars, {
-    y: [40, 0],
-    opacity: [0, 1],
-    rotate: [-18, 0],
-    duration: 550,
-    delay: anime.stagger(55),
-    ease: 'outBack'
-  }, '-=300')
-  .add('.subtitulo', {
-    opacity: [0, 1],
-    y: [12, 0],
-    duration: 500,
-    ease: 'outQuad'
-  }, '-=200');
+      css: `.escena {
+  perspective: 1000px;
+  cursor: pointer;
 }
 
-reproducir();
-document.getElementById('btn').addEventListener('click', reproducir);`
+.perfil-card {
+  position: relative;
+  width: 250px;
+  height: 310px;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.escena:hover .perfil-card {
+  transform: rotateY(180deg);
+}
+
+.cara {
+  position: absolute;
+  inset: 0;
+  padding: 26px;
+  border-radius: 26px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+  transform-style: preserve-3d;
+}
+
+.frente {
+  background: linear-gradient(155deg, #1e1b4b, #4c1d95 60%, #7c3aed);
+  border: 2px solid #a78bfa;
+}
+
+.reverso {
+  background: linear-gradient(155deg, #111827, #312e81);
+  border: 2px solid #22d3ee;
+  transform: rotateY(180deg);
+}
+
+.avatar {
+  width: 86px;
+  height: 86px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #f472b6, #a78bfa);
+  display: grid;
+  place-items: center;
+  font-size: 44px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  transform: translateZ(50px);
+}
+
+.nombre {
+  margin: 4px 0 0;
+  font-size: 22px;
+  transform: translateZ(30px);
+}
+
+.rol {
+  font-size: 13px;
+  color: #ddd6fe;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateZ(20px);
+}
+
+h3 { margin: 0; color: #67e8f9; font-size: 20px; transform: translateZ(35px); }
+
+.stats {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  margin: 8px 0;
+  transform: translateZ(45px);
+}
+
+.stats span {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+  text-align: center;
+}
+
+.badge {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: #22d3ee;
+  color: #08121a;
+  transform: translateZ(30px);
+}`
     }
   }
 ]);

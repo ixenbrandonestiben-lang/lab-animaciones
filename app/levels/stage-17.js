@@ -1,831 +1,1317 @@
-// Etapa 17 · El Director de Orquesta (GSAP) — niveles 161-170
+// Etapa 7 · El Motor Autónomo (CSS Keyframes) — niveles 61-70
 LAB.addLevels([
   {
     id: 161,
     stage: 17,
-    title: 'El primer golpe de batuta',
-    hook: '¿Puedes mover, girar y agrandar una nave con UNA sola línea de GSAP?',
+    title: 'El fantasma que flota',
+    hook: 'Hasta ahora tus cosas solo se mueven si las tocas. ¿Y si cobran vida solas?',
     concept: [
-      '<b>GSAP</b> es el motor favorito de los estudios profesionales porque anima casi cualquier cosa con fluidez brutal.',
-      '<code>gsap.to(elemento, { ... })</code> le dice a un objeto: "ve desde donde estás ahora hasta este destino".'
+      'Con <code>@keyframes</code> escribes el guion de una película cuadro por cuadro (de <code>0%</code> a <code>100%</code>).',
+      'Luego le pegas ese guion a un elemento con la propiedad <code>animation</code> y ya tiene motor propio.'
     ],
-    analogy: 'Es como dar una orden a un dron: solo le dices el punto de llegada y él calcula todo el vuelo.',
+    analogy: 'Es como un juguete de cuerda: defines los pasos una vez y se mueve sin que le pongas el dedo encima.',
     observe: [
-      'La cápsula neón ya se desliza hacia la derecha al cargar.',
-      'Pulsa "Relanzar" para ver el viaje de nuevo: le falta girar y crecer en el camino.'
+      'Mira al fantasma: brilla y reacciona si le pasas el mouse, pero está quieto en el aire.',
+      'Fíjate en la sombra debajo: está esperando a que empiece a levitar.'
     ],
-    mission: 'Agrega <code>rotation: 360</code> y <code>scale: 1.25</code> dentro del <code>gsap.to()</code> de <code>.nave</code>.',
+    mission: 'Crea un <code>@keyframes flotar</code> que mueva el fantasma arriba y abajo con <code>translateY</code>, y aplícalo a <code>.fantasma</code> con <code>animation</code>.',
     steps: [
-      'Localiza la llamada <code>gsap.to(\'.nave\', { ... })</code> en la pestaña JS.',
-      'Añade <code>rotation: 360</code> para que dé una vuelta completa.',
-      'Añade <code>scale: 1.25</code> para que crezca al despegar.'
+      'Al final del CSS, escribe <code>@keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-22px); } }</code>.',
+      'Dentro de <code>.fantasma</code>, agrega <code>animation: flotar 2.4s ease-in-out infinite;</code>.'
     ],
     checks: [
-      { in: 'js', re: 'gsap\\.to\\s*\\(', hint: 'Usa gsap.to() para animar .nave' },
-      { in: 'js', re: 'rotat(e|ion)\\s*:\\s*[^,\\s}]+', hint: 'Agrega rotation: 360 dentro de gsap.to()' },
-      { in: 'js', re: 'scale\\s*:\\s*[^,\\s}]+', hint: 'Agrega scale: 1.25 dentro de gsap.to()' }
+      { in: 'css', re: '@keyframes\\s+[\\w-]+', hint: 'Define una regla @keyframes con un nombre (ej. @keyframes flotar)' },
+      { in: 'css', re: 'animation\\s*:', hint: 'Aplica la propiedad animation dentro de .fantasma' },
+      { in: 'css', re: 'translateY\\s*\\(', hint: 'Usa translateY(...) dentro de tus @keyframes para que suba y baje' }
     ],
     challenges: [
-      'Cambia rotation a -720: ¡doble giro en reversa!',
-      'Agrega borderRadius: "50%" para que se transforme en esfera mientras vuela.',
-      'Baja duration a 0.35 para un despegue súper agresivo.'
+      'Cambia <code>-22px</code> por <code>-45px</code> y agrega un leve <code>rotate(6deg)</code> en el <code>50%</code>.',
+      'Anima también <code>.sombra</code> para que se haga más chica cuando el fantasma sube.'
     ],
-    goldenRule: 'gsap.to() anima desde el estado actual hasta el estado que tú pidas.',
-    libs: ['gsap'],
+    goldenRule: 'transition reacciona a ti; @keyframes + animation vive solo.',
+    libs: [],
     html: `<div class="escena">
-  <div class="pista">
-    <div class="nave">🚀</div>
+  <div class="fantasma">
+    <div class="ojos"><span></span><span></span></div>
+    <div class="cola"><i></i><i></i><i></i></div>
   </div>
-  <button id="replay">↻ Relanzar</button>
+  <div class="sombra"></div>
 </div>`,
-    css: `.escena { display: grid; gap: 24px; place-items: center; }
-.pista {
-  width: 440px; height: 120px; padding: 0 28px;
-  border-radius: 20px; display: flex; align-items: center;
-  background: linear-gradient(135deg, #161b2e, #1d2540);
-  border: 1px solid #2e3a5c; box-shadow: inset 0 0 30px rgba(34,211,238,.08);
-}
-.nave {
-  width: 68px; height: 68px; border-radius: 18px;
-  display: grid; place-items: center; font-size: 32px;
-  background: linear-gradient(135deg, #86efac, #22d3ee);
-  box-shadow: 0 0 28px rgba(134,239,172,.45);
-}
-button {
-  padding: 10px 22px; border: 0; border-radius: 999px; cursor: pointer;
-  font-weight: 700; background: #86efac; color: #0b1320;
-}
-button:hover { filter: brightness(1.1); }`,
-    js: `function despegar() {
-  gsap.set('.nave', { clearProps: 'all' });
-  gsap.to('.nave', {
-    x: 290,
-    duration: 1.1,
-    ease: 'power2.out'
-  });
+    css: `.escena {
+  display: grid;
+  place-items: center;
+  gap: 26px;
 }
 
-despegar();
-document.getElementById('replay').addEventListener('click', despegar);`,
+.fantasma {
+  position: relative;
+  width: 110px;
+  height: 126px;
+  border-radius: 55px 55px 18px 18px;
+  background: linear-gradient(180deg, #fff 0%, #f9a8d4 100%);
+  box-shadow: 0 0 36px rgba(244, 114, 182, 0.55);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: filter 0.3s;
+}
+
+.fantasma:hover {
+  filter: brightness(1.15);
+}
+
+.ojos {
+  display: flex;
+  gap: 20px;
+  margin-top: -18px;
+}
+
+.ojos span {
+  width: 15px;
+  height: 20px;
+  border-radius: 50%;
+  background: #11131a;
+  box-shadow: inset 3px 3px 0 #fff;
+}
+
+.cola {
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cola i {
+  width: 36px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f9a8d4;
+}
+
+.sombra {
+  width: 84px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(244, 114, 182, 0.25);
+  filter: blur(4px);
+}`,
+    js: ``,
     solution: {
-      js: `function despegar() {
-  gsap.set('.nave', { clearProps: 'all' });
-  gsap.to('.nave', {
-    x: 290,
-    rotation: 360,
-    scale: 1.25,
-    duration: 1.1,
-    ease: 'power2.out'
-  });
+      css: `.escena {
+  display: grid;
+  place-items: center;
+  gap: 26px;
 }
 
-despegar();
-document.getElementById('replay').addEventListener('click', despegar);`
+.fantasma {
+  position: relative;
+  width: 110px;
+  height: 126px;
+  border-radius: 55px 55px 18px 18px;
+  background: linear-gradient(180deg, #fff 0%, #f9a8d4 100%);
+  box-shadow: 0 0 36px rgba(244, 114, 182, 0.55);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: filter 0.3s;
+  animation: flotar 2.4s ease-in-out infinite;
+}
+
+.fantasma:hover {
+  filter: brightness(1.15);
+}
+
+.ojos {
+  display: flex;
+  gap: 20px;
+  margin-top: -18px;
+}
+
+.ojos span {
+  width: 15px;
+  height: 20px;
+  border-radius: 50%;
+  background: #11131a;
+  box-shadow: inset 3px 3px 0 #fff;
+}
+
+.cola {
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cola i {
+  width: 36px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f9a8d4;
+}
+
+.sombra {
+  width: 84px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(244, 114, 182, 0.25);
+  filter: blur(4px);
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-22px); }
+}`
     }
   },
-
   {
     id: 162,
     stage: 17,
-    title: 'Llegar desde el futuro',
-    hook: '¿Y si en vez de empujar un objeto, le dices de dónde viene?',
+    title: 'Latido de corazón',
+    hook: 'Un corazón real no crece y se encoge aburrido: hace "¡pum-pum... pausa!".',
     concept: [
-      '<code>gsap.from()</code> arranca en valores inventados y aterriza en el diseño normal del CSS.',
-      '<code>gsap.fromTo(el, inicio, fin)</code> te da control total: tú eliges el punto de partida y el de llegada.'
+      'En <code>@keyframes</code> no estás limitado a principio y fin: puedes poner todos los porcentajes que quieras (<code>14%</code>, <code>28%</code>, <code>42%</code>, <code>70%</code>...).',
+      'Cada porcentaje es una parada exacta en el tiempo. Así creas ritmos con personalidad.'
     ],
-    analogy: 'Con <code>from</code> le dices al actor "entra desde la sombra y quédate en tu marca". Con <code>fromTo</code> le marcas tanto la salida como la meta.',
+    analogy: 'Es como una partitura musical: los porcentajes dicen exactamente en qué golpe suena el tambor y cuándo hay silencio.',
     observe: [
-      'El título entra desde arriba gracias a <code>gsap.from()</code>.',
-      'La tarjeta VIP se queda quieta: todavía no tiene su entrada espectacular.'
+      'Mira el corazón ahora: solo tiene <code>0%</code> y <code>100%</code>, así que se infla lento y regresa de golpe.',
+      'Imagina el ritmo real: golpe rápido, baja un poco, segundo golpe más fuerte y descanso largo.'
     ],
-    mission: 'Usa <code>gsap.fromTo()</code> para animar <code>.tarjeta</code> desde <code>opacity: 0</code> y <code>scale: 0.5</code> hasta <code>opacity: 1</code> y <code>scale: 1</code>.',
+    mission: 'Agrega paradas intermedias (como <code>14%</code>, <code>28%</code>, <code>42%</code> y <code>70%</code>) en <code>@keyframes latir</code> para lograr el doble latido con pausa.',
     steps: [
-      'Dentro de <code>entrar()</code>, agrega una llamada <code>gsap.fromTo(\'.tarjeta\', { ... }, { ... })</code>.',
-      'En el primer objeto pon <code>opacity: 0, scale: 0.5, y: 40</code>.',
-      'En el segundo objeto pon <code>opacity: 1, scale: 1, y: 0, duration: 0.9, ease: \'back.out(1.5)\'</code>.'
+      'En <code>@keyframes latir</code>, deja <code>0%</code> y <code>100%</code> en <code>scale(1)</code>.',
+      'Agrega <code>14% { transform: scale(1.25); }</code> y <code>28% { transform: scale(1); }</code> para el primer golpe.',
+      'Agrega <code>42% { transform: scale(1.32); }</code> y <code>70% { transform: scale(1); }</code> para el segundo golpe y el descanso.'
     ],
     checks: [
-      { in: 'js', re: 'gsap\\.fromTo\\s*\\(', hint: 'Usa gsap.fromTo() para animar .tarjeta' },
-      { in: 'js', re: 'opacity\\s*:\\s*0', hint: 'Empieza con opacity: 0 en el primer objeto de fromTo' },
-      { in: 'js', re: 'scale\\s*:\\s*0?\\.\\d+', hint: 'Empieza con un scale menor que 1 (por ejemplo scale: 0.5)' }
+      { in: 'css', re: '(1[0-9]|2[0-9]|3[0-9])%', hint: 'Agrega un porcentaje temprano (ej. 14% o 25%) dentro de @keyframes latir' },
+      { in: 'css', re: '(4[0-9]|5[0-9]|6[0-9]|7[0-9])%', hint: 'Agrega otro porcentaje intermedio (ej. 42% o 70%) para el segundo golpe y la pausa' }
     ],
     challenges: [
-      'Agrega rotation: -12 en el inicio y rotation: 0 en el final para una entrada con estilo.',
-      'Cambia el final de .tarjeta a scale: 1.06 para que termine un poco más grande.',
-      'Pulsa "Repetir entrada" varias veces seguidas y observa cómo fromTo nunca se queda a medias.'
+      'Baja la duración de <code>1.3s</code> a <code>0.6s</code>: ¡taquicardia instantánea!',
+      'Aumenta el <code>drop-shadow</code> justo en el <code>42%</code> para que brille con cada latido.'
     ],
-    goldenRule: 'Usa from() para entradas rápidas y fromTo() cuando quieres cero sorpresas en ambos extremos.',
-    libs: ['gsap'],
-    html: `<div class="escena">
-  <h2 class="titulo">ACCESO CONCEDIDO</h2>
-  <div class="tarjeta">
-    <span class="chip">VIP · 09</span>
-    <div class="nombre">Pase Galáctico</div>
-    <p>Control total de inicio y destino.</p>
-  </div>
-  <button id="replay">↻ Repetir entrada</button>
+    goldenRule: 'Los porcentajes intermedios convierten un movimiento robótico en un ritmo vivo.',
+    libs: [],
+    html: `<div class="monitor">
+  <div class="corazon"></div>
+  <span class="bpm">72 BPM</span>
 </div>`,
-    css: `.escena { display: grid; gap: 18px; place-items: center; text-align: center; }
-.titulo {
-  margin: 0; font-size: 14px; letter-spacing: .28em; color: #86efac;
+    css: `.monitor {
+  display: grid;
+  place-items: center;
+  gap: 34px;
 }
-.tarjeta {
-  width: 300px; padding: 24px; border-radius: 22px; text-align: left;
-  background: linear-gradient(145deg, #1b2238, #14192b);
-  border: 1px solid #334168; box-shadow: 0 20px 50px rgba(0,0,0,.45);
+
+.corazon {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  background: #f43f5e;
+  transform: rotate(-45deg);
+  filter: drop-shadow(0 0 24px rgba(244, 63, 94, 0.7));
+  animation: latir 1.3s ease-in-out infinite;
 }
-.chip {
-  display: inline-block; padding: 4px 10px; border-radius: 999px;
-  font-size: 11px; font-weight: 700; background: #22d3ee22; color: #22d3ee;
+
+.corazon::before,
+.corazon::after {
+  content: '';
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #f43f5e;
 }
-.nombre { font-size: 22px; font-weight: 800; margin: 12px 0 6px; }
-.tarjeta p { margin: 0; font-size: 13px; color: #94a3b8; }
-button {
-  padding: 9px 20px; border: 0; border-radius: 999px; cursor: pointer;
-  font-weight: 700; background: #22d3ee; color: #09131c;
+
+.corazon::before { top: -42px; left: 0; }
+.corazon::after  { top: 0; left: 42px; }
+
+.bpm {
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #fda4af;
+  font-weight: 700;
+}
+
+@keyframes latir {
+  0%   { transform: rotate(-45deg) scale(1); }
+  100% { transform: rotate(-45deg) scale(1.28); }
 }`,
-    js: `function entrar() {
-  gsap.from('.titulo', { y: -24, opacity: 0, duration: 0.6, ease: 'power2.out' });
-  // Anima .tarjeta aquí desde un inicio exacto hasta su destino
-}
-
-entrar();
-document.getElementById('replay').addEventListener('click', entrar);`,
+    js: ``,
     solution: {
-      js: `function entrar() {
-  gsap.from('.titulo', { y: -24, opacity: 0, duration: 0.6, ease: 'power2.out' });
-  gsap.fromTo('.tarjeta',
-    { opacity: 0, scale: 0.5, y: 40 },
-    { opacity: 1, scale: 1, y: 0, duration: 0.9, ease: 'back.out(1.5)' }
-  );
+      css: `.monitor {
+  display: grid;
+  place-items: center;
+  gap: 34px;
 }
 
-entrar();
-document.getElementById('replay').addEventListener('click', entrar);`
+.corazon {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  background: #f43f5e;
+  transform: rotate(-45deg);
+  filter: drop-shadow(0 0 24px rgba(244, 63, 94, 0.7));
+  animation: latir 1.3s ease-in-out infinite;
+}
+
+.corazon::before,
+.corazon::after {
+  content: '';
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #f43f5e;
+}
+
+.corazon::before { top: -42px; left: 0; }
+.corazon::after  { top: 0; left: 42px; }
+
+.bpm {
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #fda4af;
+  font-weight: 700;
+}
+
+@keyframes latir {
+  0%, 100% { transform: rotate(-45deg) scale(1); }
+  14%      { transform: rotate(-45deg) scale(1.24); }
+  28%      { transform: rotate(-45deg) scale(1); }
+  42%      { transform: rotate(-45deg) scale(1.32); }
+  70%      { transform: rotate(-45deg) scale(1); }
+}`
     }
   },
-
   {
     id: 163,
     stage: 17,
-    title: 'Muelle, goma y rebote',
-    hook: 'Tres fichas recorren la misma distancia... ¿por qué solo una parece viva?',
+    title: 'Ping-pong sin teletransporte',
+    hook: '¿Ves ese salto feo cuando la esfera llega al final? Arreglémoslo en dos palabras.',
     concept: [
-      'Un <b>ease</b> es la personalidad de la velocidad: cómo acelera y cómo frena un objeto.',
-      'GSAP incluye curvas con física increíble de serie: <code>back.out</code> (se pasa un poco y vuelve), <code>elastic.out</code> (banda elástica) y <code>bounce.out</code> (pelota que rebota).'
+      '<code>animation-iteration-count</code> decide cuántas veces se repite la animación: un número (como <code>3</code>) o <code>infinite</code> para siempre.',
+      '<code>animation-direction: alternate</code> hace que en las vueltas pares se reproduzca al revés: ida y vuelta suave, sin cortar.'
     ],
-    analogy: 'Imagina cerrar tres puertas: una con tope suave, una con resorte de goma y una que rebota contra el marco.',
+    analogy: 'Sin alternate es un tren que se teletransporta a la estación inicial; con alternate es una pelota de ping-pong.',
     observe: [
-      'La ficha verde (<code>back.out</code>) se pasa de la meta y regresa con actitud.',
-      'Las otras dos van planas y aburridas con <code>none</code>.'
+      'Observa la esfera neón: cruza la pista 3 veces, se teletransporta al inicio en cada vuelta y luego se rinde.',
+      'Fíjate en lo brusco que se ve el corte al llegar a la derecha.'
     ],
-    mission: 'Cambia el <code>ease</code> de <code>.f2</code> a <code>elastic.out(1, 0.4)</code> y el de <code>.f3</code> a <code>bounce.out</code>.',
+    mission: 'Haz que la esfera rebote de lado a lado para siempre usando <code>infinite</code> y <code>alternate</code> en <code>.esfera</code>.',
     steps: [
-      'En el segundo <code>gsap.to(\'.f2\', ...)</code>, reemplaza <code>\'none\'</code> por <code>\'elastic.out(1, 0.4)\'</code>.',
-      'En el tercer <code>gsap.to(\'.f3\', ...)</code>, reemplaza <code>\'none\'</code> por <code>\'bounce.out\'</code>.',
-      'Pulsa "Correr otra vez" para comparar las tres personalidades.'
+      'En <code>.esfera</code>, cambia <code>animation-iteration-count: 3;</code> por <code>infinite</code>.',
+      'Agrega <code>animation-direction: alternate;</code> (o escríbelo todo junto en <code>animation</code>).'
     ],
     checks: [
-      { in: 'js', re: 'elastic\\.', hint: 'Usa un ease elastic (como elastic.out(1, 0.4)) en .f2' },
-      { in: 'js', re: 'bounce\\.', hint: 'Usa un ease bounce (como bounce.out) en .f3' }
+      { in: 'css', re: 'infinite', hint: 'Cambia el número de repeticiones a infinite' },
+      { in: 'css', re: 'alternate', hint: 'Agrega alternate para que regrese suavemente de derecha a izquierda' }
     ],
     challenges: [
-      'Prueba back.out(3) en .f1: el impulso extra se vuelve caricaturesco.',
-      'Cambia elastic.out(1, 0.4) a elastic.out(1.4, 0.25) para un resorte más loco.',
-      'Cambia .out por .inOut en cualquiera y mira cómo se siente al despegar.'
+      'Prueba <code>alternate-reverse</code>: ahora arranca desde la derecha.',
+      'Cambia <code>ease-in-out</code> por <code>cubic-bezier(0.68, -0.4, 0.32, 1.4)</code> para que rebote contra los topes.'
     ],
-    goldenRule: 'El mismo movimiento con distinto ease cambia por completo la emoción que siente el usuario.',
-    libs: ['gsap'],
-    html: `<div class="panel">
-  <div class="carril"><span>back</span><div class="ficha f1"></div></div>
-  <div class="carril"><span>elastic</span><div class="ficha f2"></div></div>
-  <div class="carril"><span>bounce</span><div class="ficha f3"></div></div>
-  <button id="go">▶ Correr otra vez</button>
+    goldenRule: 'infinite mantiene el motor encendido; alternate elimina el salto al volver.',
+    libs: [],
+    html: `<div class="pista">
+  <div class="esfera"></div>
 </div>`,
-    css: `.panel { width: 460px; display: grid; gap: 14px; }
-.carril {
-  position: relative; height: 56px; padding: 0 14px; border-radius: 14px;
-  background: #171c2d; border: 1px solid #29324d;
-  display: flex; align-items: center;
+    css: `.pista {
+  position: relative;
+  width: 320px;
+  height: 54px;
+  padding: 7px;
+  border-radius: 999px;
+  background: #1b1f2e;
+  border: 2px solid #313854;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.6);
 }
-.carril span {
-  position: absolute; right: 16px; font-size: 12px; font-weight: 700;
-  color: #64748b; text-transform: uppercase; letter-spacing: .12em;
+
+.esfera {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, #f472b6 55%, #a855f7);
+  box-shadow: 0 0 22px #f472b6;
+  animation-name: cruzar;
+  animation-duration: 1.1s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 3;
 }
-.ficha { width: 38px; height: 38px; border-radius: 12px; }
-.f1 { background: #86efac; box-shadow: 0 0 18px #86efac66; }
-.f2 { background: #38bdf8; box-shadow: 0 0 18px #38bdf866; }
-.f3 { background: #f472b6; box-shadow: 0 0 18px #f472b666; }
-button {
-  justify-self: center; margin-top: 6px; padding: 10px 22px; border: 0;
-  border-radius: 999px; font-weight: 700; cursor: pointer;
-  background: #e8e8f0; color: #11131a;
+
+@keyframes cruzar {
+  from { transform: translateX(0); }
+  to   { transform: translateX(266px); }
 }`,
-    js: `function correr() {
-  gsap.set('.ficha', { x: 0 });
-  gsap.to('.f1', { x: 320, duration: 1.4, ease: 'back.out(1.7)' });
-  gsap.to('.f2', { x: 320, duration: 1.4, ease: 'none' });
-  gsap.to('.f3', { x: 320, duration: 1.4, ease: 'none' });
-}
-
-correr();
-document.getElementById('go').addEventListener('click', correr);`,
+    js: ``,
     solution: {
-      js: `function correr() {
-  gsap.set('.ficha', { x: 0 });
-  gsap.to('.f1', { x: 320, duration: 1.4, ease: 'back.out(1.7)' });
-  gsap.to('.f2', { x: 320, duration: 1.4, ease: 'elastic.out(1, 0.4)' });
-  gsap.to('.f3', { x: 320, duration: 1.4, ease: 'bounce.out' });
+      css: `.pista {
+  position: relative;
+  width: 320px;
+  height: 54px;
+  padding: 7px;
+  border-radius: 999px;
+  background: #1b1f2e;
+  border: 2px solid #313854;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.6);
 }
 
-correr();
-document.getElementById('go').addEventListener('click', correr);`
+.esfera {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, #f472b6 55%, #a855f7);
+  box-shadow: 0 0 22px #f472b6;
+  animation-name: cruzar;
+  animation-duration: 1.1s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@keyframes cruzar {
+  from { transform: translateX(0); }
+  to   { transform: translateX(266px); }
+}`
     }
   },
-
   {
     id: 164,
     stage: 17,
-    title: 'La ola del estadio',
-    hook: '¿Por qué 15 bloques saltando a la vez aburren, pero con 0.06s de retraso hipnotizan?',
+    title: 'Quedarse en la meta',
+    hook: 'La medalla entra triunfal... y al segundo siguiente se cae de vuelta. ¿Por qué?',
     concept: [
-      '<code>stagger</code> escalona el arranque de varios elementos automáticamente sin escribir bucles ni delays a mano.',
-      'Puedes pasar un número simple (<code>stagger: 0.08</code>) o un objeto como <code>{ each: 0.06, from: "center" }</code> para que la ola nazca desde el medio.'
+      'Cuando una animación termina, CSS le quita los estilos del <code>@keyframes</code> y el elemento regresa a como estaba antes.',
+      'Con <code>animation-fill-mode: forwards</code> le dices: "cuando llegues al 100%, quédate ahí".'
     ],
-    analogy: 'Es la ola en un estadio de fútbol: cada persona se levanta una fracción de segundo después de la anterior.',
+    analogy: 'Es como ponerle freno de mano al estacionarte en una subida: sin él, el auto se desliza hacia atrás.',
     observe: [
-      'Las 15 fichas saltan en bloque como un ladrillo rígido.',
-      'Al añadir <code>stagger</code>, el mismo código se convierte en una coreografía.'
+      'Presiona el botón "Repetir" y mira cómo la medalla sube y brilla... pero al terminar vuelve a caerse apagada.',
+      'Ese "regreso" ocurre porque falta <code>fill-mode</code>.'
     ],
-    mission: 'Agrega la propiedad <code>stagger</code> dentro de <code>gsap.fromTo()</code> para que las fichas salten una tras otra.',
+    mission: 'Agrega <code>animation-fill-mode: forwards;</code> (o <code>forwards</code> en <code>animation</code>) a <code>.medalla</code> para que se quede arriba al terminar.',
     steps: [
-      'Busca el objeto final de <code>gsap.fromTo(\'.cubo\', ...)</code>.',
-      'Añade <code>stagger: 0.07</code> (o <code>stagger: { each: 0.06, from: \'center\' }</code>).',
-      'Pulsa "Lanzar ola" para disfrutar el efecto dominó.'
+      'Ubica la regla <code>.medalla</code> en el CSS.',
+      'Agrega <code>animation-fill-mode: forwards;</code> y pulsa "Repetir" para verla quedarse en la cima.'
     ],
     checks: [
-      { in: 'js', re: 'stagger\\s*:', hint: 'Agrega la propiedad stagger dentro de gsap.fromTo()' }
+      { in: 'css', re: 'forwards|both', hint: 'Agrega forwards (en animation-fill-mode o dentro de animation) para mantener el final' }
     ],
     challenges: [
-      'Usa stagger: { each: 0.06, from: "center", grid: [3, 5] } para una explosión radial 2D.',
-      'Prueba from: "edges" para que la ola cierre desde las esquinas hacia el centro.',
-      'Agrega rotation: 180 para que cada ficha gire al levantarse.'
+      'Agrega <code>animation-delay: 0.6s;</code> y cambia <code>forwards</code> por <code>both</code>: ahora también respeta el <code>0%</code> durante la espera.',
+      'Añade un giro de <code>rotate(-6deg)</code> a <code>rotate(0deg)</code> en <code>@keyframes aparecer</code>.'
     ],
-    goldenRule: 'Nunca hagas entrar diez elementos al mismo milisegundo: stagger convierte ruido en ritmo.',
-    libs: ['gsap'],
+    goldenRule: 'Sin forwards, toda animación de entrada se deshace sola al terminar.',
+    libs: [],
     html: `<div class="wrap">
-  <div class="grid">
-    <div class="cubo"></div><div class="cubo"></div><div class="cubo"></div><div class="cubo"></div><div class="cubo"></div>
-    <div class="cubo"></div><div class="cubo"></div><div class="cubo"></div><div class="cubo"></div><div class="cubo"></div>
-    <div class="cubo"></div><div class="cubo"></div><div class="cubo"></div><div class="cubo"></div><div class="cubo"></div>
+  <div class="medalla" id="medalla">
+    <span class="icono">🏆</span>
+    <strong>¡NIVEL SUPERADO!</strong>
   </div>
-  <button id="ola">🌊 Lanzar ola</button>
+  <button id="btn">↻ Repetir</button>
 </div>`,
-    css: `.wrap { display: grid; gap: 24px; place-items: center; }
-.grid { display: grid; grid-template-columns: repeat(5, 52px); gap: 12px; }
-.cubo {
-  width: 52px; height: 52px; border-radius: 14px;
-  background: linear-gradient(135deg, #86efac, #38bdf8);
-  box-shadow: 0 8px 20px rgba(56,189,248,.28);
+    css: `.wrap {
+  display: grid;
+  place-items: center;
+  gap: 28px;
 }
+
+.medalla {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 28px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  box-shadow: 0 14px 36px rgba(236, 72, 153, 0.45);
+  font-size: 18px;
+  opacity: 0.2;
+  transform: translateY(36px) scale(0.85);
+  animation: aparecer 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.icono { font-size: 28px; }
+
 button {
-  padding: 10px 22px; border: 0; border-radius: 999px; cursor: pointer;
-  font-weight: 700; background: #86efac; color: #09131c;
+  padding: 10px 20px;
+  border: 1px solid #3f4663;
+  border-radius: 999px;
+  background: #1b1f2e;
+  color: #e8e8f0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover { background: #262c42; }
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(40px) scale(0.8); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }`,
-    js: `function lanzar() {
-  gsap.fromTo('.cubo',
-    { scale: 0.2, opacity: 0, y: 24 },
-    { scale: 1, opacity: 1, y: 0, duration: 0.6, ease: 'back.out(1.8)' }
-  );
-}
-
-lanzar();
-document.getElementById('ola').addEventListener('click', lanzar);`,
+    js: `const m = document.getElementById('medalla');
+document.getElementById('btn').onclick = () => {
+  m.style.animation = 'none';
+  m.offsetHeight;
+  m.style.animation = '';
+};`,
     solution: {
-      js: `function lanzar() {
-  gsap.fromTo('.cubo',
-    { scale: 0.2, opacity: 0, y: 24 },
-    {
-      scale: 1,
-      opacity: 1,
-      y: 0,
-      duration: 0.6,
-      ease: 'back.out(1.8)',
-      stagger: { each: 0.06, from: 'center', grid: [3, 5] }
-    }
-  );
+      css: `.wrap {
+  display: grid;
+  place-items: center;
+  gap: 28px;
 }
 
-lanzar();
-document.getElementById('ola').addEventListener('click', lanzar);`
+.medalla {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 28px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  box-shadow: 0 14px 36px rgba(236, 72, 153, 0.45);
+  font-size: 18px;
+  opacity: 0.2;
+  transform: translateY(36px) scale(0.85);
+  animation: aparecer 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.icono { font-size: 28px; }
+
+button {
+  padding: 10px 20px;
+  border: 1px solid #3f4663;
+  border-radius: 999px;
+  background: #1b1f2e;
+  color: #e8e8f0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover { background: #262c42; }
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(40px) scale(0.8); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}`
     }
   },
-
   {
     id: 165,
     stage: 17,
-    title: 'El pulso infinito',
-    hook: 'Un núcleo de energía que late una sola vez parece apagado. ¿Lo haces respirar para siempre?',
+    title: 'Loader de 3 puntos',
+    hook: 'Tres bolitas saltando a la vez aburren. Desfásalas una décima de segundo y nace la magia.',
     concept: [
-      '<code>repeat: -1</code> repite la animación sin parar (si pones <code>repeat: 2</code>, se repite 2 veces extra).',
-      '<code>yoyo: true</code> hace que en cada vuelta regrese suavemente hacia atrás, en lugar de saltar de golpe al inicio.'
+      'Con <code>animation-delay</code> haces que cada elemento arranque un poquito después del anterior, creando un efecto ola.',
+      'Truco pro: un delay <b>negativo</b> (ej. <code>-0.3s</code>) arranca la animación ya empezada, sin que el usuario espere al principio.'
     ],
-    analogy: 'Sin <code>yoyo</code> es un disco rayado que vuelve a empezar de golpe; con <code>yoyo</code> es un péndulo que va y viene.',
+    analogy: 'Es como la ola en un estadio: todos hacen el mismo salto, pero cada fila espera una fracción de segundo.',
     observe: [
-      'El núcleo brilla y crece una vez... y luego se congela para siempre.',
-      'Los anillos esperan a que el latido sea continuo.'
+      'Mira los 3 puntos neón: suben y bajan al mismo tiempo como soldados.',
+      'Fíjate que cada punto ya tiene su clase: <code>.p1</code>, <code>.p2</code> y <code>.p3</code>.'
     ],
-    mission: 'Agrega <code>repeat: -1</code> y <code>yoyo: true</code> en el <code>gsap.to()</code> del núcleo para que lata sin parar.',
+    mission: 'Agrega <code>animation-delay</code> distintos a <code>.p2</code> y <code>.p3</code> (por ejemplo <code>0.15s</code> y <code>0.3s</code>, o negativos) para convertirlos en una ola.',
     steps: [
-      'Abre la pestaña JS y busca <code>gsap.to(\'.nucleo\', ...)</code>.',
-      'Añade <code>repeat: -1</code> para hacerlo infinito.',
-      'Añade <code>yoyo: true</code> para que crezca y se encoja con suavidad.'
+      'En <code>.p2</code>, agrega <code>animation-delay: 0.15s;</code> (o <code>-0.3s</code>).',
+      'En <code>.p3</code>, agrega <code>animation-delay: 0.3s;</code> (o <code>-0.15s</code>).'
     ],
     checks: [
-      { in: 'js', re: 'repeat\\s*:\\s*-1', hint: 'Agrega repeat: -1 para repetir infinitamente' },
-      { in: 'js', re: 'yoyo\\s*:\\s*true', hint: 'Agrega yoyo: true para ir y volver sin saltos' }
+      { in: 'css', re: 'animation-delay\\s*:', hint: 'Agrega animation-delay para desfasar los puntos' },
+      { in: 'css', re: 'animation-delay\\s*:[^;]+;[\\s\\S]*animation-delay\\s*:', hint: 'Usa animation-delay en al menos dos puntos (.p2 y .p3)' }
     ],
     challenges: [
-      'Agrega repeatDelay: 0.25 para dar una micro-pausa entre latidos.',
-      'Cambia ease a "sine.inOut" para una respiración más meditativa.',
-      'Anima también .aro con scale: 1.5, opacity: 0 y repeat: -1 (sin yoyo) para ondas de radar.'
+      'Prueba delays negativos: <code>-0.4s</code> en <code>.p1</code>, <code>-0.2s</code> en <code>.p2</code> y <code>0s</code> en <code>.p3</code>. ¡Arranca en movimiento al instante!',
+      'Cambia la duración a <code>0.5s</code> para un loader hiperactivo.'
     ],
-    goldenRule: 'repeat: -1 da vida eterna; yoyo: true elimina el salto brusco al reiniciar.',
-    libs: ['gsap'],
-    html: `<div class="reactor">
-  <div class="aro"></div>
-  <div class="nucleo">⚡</div>
+    goldenRule: 'La misma animación con delays escalonados crea ritmo de grupo; con delays negativos arranca sin pausa inicial.',
+    libs: [],
+    html: `<div class="loader">
+  <span class="punto p1"></span>
+  <span class="punto p2"></span>
+  <span class="punto p3"></span>
 </div>`,
-    css: `.reactor { position: relative; width: 200px; height: 200px; display: grid; place-items: center; }
-.aro {
-  position: absolute; inset: 22px; border-radius: 50%;
-  border: 2px solid #86efac66;
+    css: `.loader {
+  display: flex;
+  gap: 16px;
+  padding: 22px 34px;
+  border-radius: 999px;
+  background: #1a1e2e;
+  border: 1px solid #2d344e;
 }
-.nucleo {
-  width: 96px; height: 96px; border-radius: 50%;
-  display: grid; place-items: center; font-size: 38px;
-  background: radial-gradient(circle at 35% 35%, #bbf7d0, #22c55e 65%, #14532d);
-  box-shadow: 0 0 28px rgba(134,239,172,.55);
+
+.punto {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  animation: saltar 0.8s ease-in-out infinite alternate;
+}
+
+.p1 {
+  background: #f472b6;
+  box-shadow: 0 0 18px #f472b6;
+}
+
+.p2 {
+  background: #a78bfa;
+  box-shadow: 0 0 18px #a78bfa;
+}
+
+.p3 {
+  background: #22d3ee;
+  box-shadow: 0 0 18px #22d3ee;
+}
+
+@keyframes saltar {
+  from { transform: translateY(0) scale(0.9); opacity: 0.55; }
+  to   { transform: translateY(-20px) scale(1.15); opacity: 1; }
 }`,
-    js: `gsap.to('.nucleo', {
-  scale: 1.24,
-  boxShadow: '0 0 58px rgba(134,239,172,.95)',
-  duration: 0.75,
-  ease: 'power1.inOut'
-});`,
+    js: ``,
     solution: {
-      js: `gsap.to('.nucleo', {
-  scale: 1.24,
-  boxShadow: '0 0 58px rgba(134,239,172,.95)',
-  duration: 0.75,
-  ease: 'power1.inOut',
-  repeat: -1,
-  yoyo: true
-});`
+      css: `.loader {
+  display: flex;
+  gap: 16px;
+  padding: 22px 34px;
+  border-radius: 999px;
+  background: #1a1e2e;
+  border: 1px solid #2d344e;
+}
+
+.punto {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  animation: saltar 0.8s ease-in-out infinite alternate;
+}
+
+.p1 {
+  background: #f472b6;
+  box-shadow: 0 0 18px #f472b6;
+  animation-delay: -0.3s;
+}
+
+.p2 {
+  background: #a78bfa;
+  box-shadow: 0 0 18px #a78bfa;
+  animation-delay: -0.15s;
+}
+
+.p3 {
+  background: #22d3ee;
+  box-shadow: 0 0 18px #22d3ee;
+  animation-delay: 0s;
+}
+
+@keyframes saltar {
+  from { transform: translateY(0) scale(0.9); opacity: 0.55; }
+  to   { transform: translateY(-20px) scale(1.15); opacity: 1; }
+}`
     }
   },
-
   {
     id: 166,
     stage: 17,
-    title: 'La escena en cadena',
-    hook: '¿Por qué calcular delays a mano cuando puedes dirigir una película entera en orden?',
+    title: 'Máquina de escribir con steps()',
+    hook: '¿Y si en vez de suavizar el movimiento, lo cortamos en saltos exactos?',
     concept: [
-      '<code>gsap.timeline()</code> es un carril de tiempo donde encadenas animaciones una detrás de otra.',
-      'Cuando termina la primera, arranca la segunda automáticamente. Si cambias la duración de una, todo lo demás se ajusta solo.'
+      'Normalmente CSS suaviza todo entre 0% y 100%. Pero <code>steps(N)</code> divide la animación en <b>N saltos secos</b>, sin puntos intermedios.',
+      'Es el secreto detrás de textos tipo máquina de escribir, cursores que parpadean y sprites de videojuegos retro.'
     ],
-    analogy: 'Es una ficha de dominó tras otra: solo empujas la primera y GSAP se encarga de la secuencia exacta.',
+    analogy: 'Es la diferencia entre una rampa suave y una escalera: con steps() bajas escalón por escalón.',
     observe: [
-      'Ahora mismo el badge, el título y el botón salen todos atropellados al mismo tiempo.',
-      'Pulsa "Repetir" y nota el desorden visual.'
+      'Mira la terminal: las letras aparecen cortadas por la mitad como si corrieran una cortina.',
+      'La frase <code>> HOLA, CIBERMUNDO</code> tiene exactamente 18 caracteres (contando espacios).'
     ],
-    mission: 'Crea una <code>gsap.timeline()</code> y encadena las entradas de <code>.paso1</code>, <code>.paso2</code> y <code>.paso3</code> una tras otra.',
+    mission: 'Cambia <code>linear</code> por <code>steps(18)</code> en la animación de <code>.texto</code> para que aparezca letra por letra.',
     steps: [
-      'Crea <code>const tl = gsap.timeline();</code> dentro de <code>reproducir()</code>.',
-      'Encadena <code>tl.from(\'.paso1\', ...).from(\'.paso2\', ...).from(\'.paso3\', ...)</code>.',
-      'Asegúrate de quitar los <code>gsap.from</code> sueltos para que no choquen.'
+      'En <code>.texto</code>, busca <code>escribir 2.6s linear infinite alternate</code>.',
+      'Reemplaza <code>linear</code> por <code>steps(18)</code> y mira cómo cada letra entra entera.'
     ],
     checks: [
-      { in: 'js', re: 'gsap\\.timeline\\s*\\(', hint: 'Crea una línea de tiempo con gsap.timeline()' },
-      { in: 'js', re: '\\.(to|from|fromTo)\\s*\\([\\s\\S]*\\.(to|from|fromTo)\\s*\\(', hint: 'Encadena al menos dos animaciones en tu timeline' }
+      { in: 'css', re: 'steps\\s*\\(\\s*\\d+', hint: 'Usa steps(18) (u otro número de pasos) en la animación de .texto' }
     ],
     challenges: [
-      'Pasa { defaults: { duration: 0.5, ease: "power3.out" } } a gsap.timeline() para no repetir duration ni ease.',
-      'Agrega un cuarto paso que haga vibrar el botón al final con scale: 1.08.',
-      'Prueba tl.timeScale(1.8) para acelerar toda la escena sin tocar ninguna duración.'
+      'Cambia también el cursor (<code>parpadear</code>) para que use <code>steps(2)</code> en vez de <code>ease</code>.',
+      'Prueba <code>steps(4)</code> en <code>.texto</code> y mira cómo escribe por bloques de palabras.'
     ],
-    goldenRule: 'Si más de dos cosas ocurren en secuencia, usa gsap.timeline(): nunca más hagas cuentas con delay.',
-    libs: ['gsap'],
-    html: `<div class="escena">
-  <div class="paso1">NIVEL DESBLOQUEADO</div>
-  <h1 class="paso2">Director de Orquesta</h1>
-  <button class="paso3" id="replay">↻ Repetir escena</button>
+    goldenRule: 'Usa steps(N) cuando quieras saltos discretos en lugar de deslizamiento suave.',
+    libs: [],
+    html: `<div class="terminal">
+  <div class="barra"><i></i><i></i><i></i></div>
+  <div class="linea">
+    <span class="texto">&gt; HOLA, CIBERMUNDO</span>
+  </div>
 </div>`,
-    css: `.escena { display: grid; gap: 16px; place-items: center; text-align: center; }
-.paso1 {
-  padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800;
-  letter-spacing: .16em; background: #86efac22; color: #86efac; border: 1px solid #86efac55;
+    css: `.terminal {
+  width: 340px;
+  border-radius: 14px;
+  background: #0d1017;
+  border: 1px solid #2b324a;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
 }
-.paso2 { margin: 0; font-size: 36px; line-height: 1.1; }
-.paso3 {
-  padding: 11px 24px; border: 0; border-radius: 12px; cursor: pointer;
-  font-weight: 700; font-size: 15px;
-  background: linear-gradient(135deg, #86efac, #22d3ee); color: #09131c;
+
+.barra {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #171b26;
+}
+
+.barra i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3b425e;
+}
+.barra i:first-child { background: #f43f5e; }
+.barra i:nth-child(2) { background: #fbbf24; }
+.barra i:nth-child(3) { background: #34d399; }
+
+.linea {
+  padding: 26px 20px;
+}
+
+.texto {
+  display: inline-block;
+  font-family: ui-monospace, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: #f472b6;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #22d3ee;
+  width: 0;
+  animation: escribir 2.6s linear infinite alternate;
+}
+
+@keyframes escribir {
+  from { width: 0; }
+  to   { width: 18ch; }
 }`,
-    js: `function reproducir() {
-  gsap.set(['.paso1', '.paso2', '.paso3'], { clearProps: 'all' });
-  // Ahora salen todos a la vez. Encadénalos con una línea de tiempo
-  gsap.from('.paso1', { y: -20, opacity: 0, duration: 0.5 });
-  gsap.from('.paso2', { scale: 0.7, opacity: 0, duration: 0.6, ease: 'back.out(1.6)' });
-  gsap.from('.paso3', { y: 24, opacity: 0, duration: 0.5 });
-}
-
-reproducir();
-document.getElementById('replay').addEventListener('click', reproducir);`,
+    js: ``,
     solution: {
-      js: `function reproducir() {
-  gsap.set(['.paso1', '.paso2', '.paso3'], { clearProps: 'all' });
-  const tl = gsap.timeline();
-  tl.from('.paso1', { y: -20, opacity: 0, duration: 0.45 })
-    .from('.paso2', { scale: 0.7, opacity: 0, duration: 0.55, ease: 'back.out(1.6)' })
-    .from('.paso3', { y: 24, opacity: 0, duration: 0.45 });
+      css: `.terminal {
+  width: 340px;
+  border-radius: 14px;
+  background: #0d1017;
+  border: 1px solid #2b324a;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
 }
 
-reproducir();
-document.getElementById('replay').addEventListener('click', reproducir);`
+.barra {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #171b26;
+}
+
+.barra i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3b425e;
+}
+.barra i:first-child { background: #f43f5e; }
+.barra i:nth-child(2) { background: #fbbf24; }
+.barra i:nth-child(3) { background: #34d399; }
+
+.linea {
+  padding: 26px 20px;
+}
+
+.texto {
+  display: inline-block;
+  font-family: ui-monospace, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: #f472b6;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #22d3ee;
+  width: 0;
+  animation: escribir 2.6s steps(18) infinite alternate;
+}
+
+@keyframes escribir {
+  from { width: 0; }
+  to   { width: 18ch; }
+}`
     }
   },
-
   {
     id: 167,
     stage: 17,
-    title: 'El truco del solape',
-    hook: 'Esperar a que cada pieza se detenga por completo hace que tu UI se sienta lenta. ¿Cómo se arregla?',
+    title: 'Dos motores en una pieza',
+    hook: '¿Y si una gema flota lento... mientras su aura cambia de color rápido?',
     concept: [
-      'El tercer argumento de <code>tl.to()</code> o <code>tl.from()</code> es la <b>posición en el tiempo</b>.',
-      '<code>"-=0.35"</code> arranca 0.35s ANTES de que acabe el paso anterior. <code>"<"</code> arranca a la vez que el paso anterior. Y <code>tl.addLabel("nombre")</code> crea un marcador para saltar o sincronizar.'
+      'Un mismo elemento puede correr <b>varias animaciones a la vez</b>: solo sepáralas con una coma dentro de <code>animation</code>.',
+      'Regla clave: que cada animación toque propiedades distintas (por ejemplo, una <code>transform</code> y otra <code>filter</code>) para no pelearse.'
     ],
-    analogy: 'Es como un buen diálogo de cine: un personaje empieza a hablar justo antes de que el otro termine la última sílaba.',
+    analogy: 'Es como caminar y mascar chicle al mismo tiempo: cada acción lleva su propio ritmo sin estorbarse.',
     observe: [
-      'Mira la entrada del anillo, el ícono y el texto: cada uno espera demasiado al anterior.',
-      'Con solapes pequeños, la misma escena se vuelve eléctrica.'
+      'La gema ya flota suavemente gracias a <code>@keyframes flotar</code>.',
+      'Abajo en el CSS ya existe <code>@keyframes aura</code>, pero todavía nadie la está usando.'
     ],
-    mission: 'Agrega un marcador con <code>tl.addLabel()</code> y usa un solape como <code>\'-=0.35\'</code> o <code>\'<\'</code> para que los pasos se encabalguen.',
+    mission: 'Combina <code>flotar</code> y <code>aura</code> en la propiedad <code>animation</code> de <code>.gema</code> separándolas con una coma.',
     steps: [
-      'Agrega <code>.addLabel(\'climax\')</code> antes del paso del ícono o del texto.',
-      'Pasa <code>\'-=0.35\'</code> (o <code>\'<\'</code>) como tercer argumento en al menos un <code>.from()</code>.',
-      'Pulsa "Ver ritmo" y compara lo ágil que se siente ahora.'
+      'En <code>.gema</code>, busca la línea <code>animation: flotar 2.4s ease-in-out infinite alternate;</code>.',
+      'Antes del punto y coma, agrega <code>, aura 3s linear infinite</code>.'
     ],
     checks: [
-      { in: 'js', re: 'addLabel\\s*\\(', hint: 'Agrega una etiqueta con .addLabel("climax") en tu timeline' },
-      { in: 'js', re: '[\'"]\\s*(<|-=\\d*\\.?\\d+)\\s*[\'"]', hint: 'Usa "<" o "-=0.35" como parámetro de posición en un paso de la timeline' }
+      { in: 'css', re: 'animation\\s*:[^;]*(flotar[^;]*,[^;]*aura|aura[^;]*,[^;]*flotar)', hint: 'Combina flotar y aura en animation separadas por coma (,)' }
     ],
     challenges: [
-      'Pon "<" en el texto para que entre exactamente al mismo tiempo que el ícono.',
-      'Usa "climax+=0.15" en el subtítulo para referenciar tu etiqueta por nombre.',
-      'Compara "-=0.1" vs "-=0.5" y encuentra el punto exacto donde se siente más profesional.'
+      'Crea una tercera animación <code>@keyframes borde</code> que cambie <code>border-radius</code> y súmala con otra coma.',
+      'Pon duraciones que no sean múltiplos (ej. <code>2.3s</code> y <code>3.7s</code>) para que el movimiento nunca se sienta repetitivo.'
     ],
-    goldenRule: 'El secreto de las animaciones fluidas es el solape: empieza el siguiente paso antes de que muera el anterior.',
-    libs: ['gsap'],
-    html: `<div class="stage">
-  <div class="emblema">
-    <div class="aro"></div>
-    <div class="icono">⚡</div>
-  </div>
-  <h2 class="titulo">MODO TURBO</h2>
-  <p class="sub">Sincronizado al milisegundo</p>
-  <button id="replay">↻ Ver ritmo</button>
-</div>`,
-    css: `.stage { display: grid; gap: 12px; place-items: center; text-align: center; }
-.emblema { position: relative; width: 110px; height: 110px; display: grid; place-items: center; }
-.aro {
-  position: absolute; inset: 0; border-radius: 50%;
-  border: 4px solid #86efac; box-shadow: 0 0 24px #86efac55;
+    goldenRule: 'Separa animaciones con coma y dales propiedades distintas para sumar movimientos con ritmos independientes.',
+    libs: [],
+    html: `<div class="gema"></div>`,
+    css: `.gema {
+  width: 116px;
+  height: 116px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #f472b6, #a855f7 55%, #22d3ee);
+  box-shadow: 0 0 38px rgba(244, 114, 182, 0.75);
+  animation: flotar 2.4s ease-in-out infinite alternate;
 }
-.icono { font-size: 44px; }
-.titulo { margin: 4px 0 0; font-size: 28px; letter-spacing: .12em; }
-.sub { margin: 0 0 8px; color: #94a3b8; font-size: 14px; }
-button {
-  padding: 9px 20px; border: 0; border-radius: 999px; cursor: pointer;
-  font-weight: 700; background: #86efac; color: #09131c;
+
+@keyframes flotar {
+  from { transform: translateY(14px) rotate(45deg) scale(0.95); }
+  to   { transform: translateY(-18px) rotate(45deg) scale(1.06); }
+}
+
+@keyframes aura {
+  from { filter: hue-rotate(0deg) brightness(1); }
+  to   { filter: hue-rotate(360deg) brightness(1.2); }
 }`,
-    js: `function animar() {
-  gsap.set(['.aro', '.icono', '.titulo', '.sub'], { clearProps: 'all' });
-  const tl = gsap.timeline({ defaults: { duration: 0.6, ease: 'power3.out' } });
-  tl.from('.aro', { scale: 0, rotation: -90, opacity: 0 })
-    .from('.icono', { scale: 0, ease: 'back.out(2)' })
-    .from('.titulo', { y: 24, opacity: 0 })
-    .from('.sub', { y: 16, opacity: 0 });
-}
-
-animar();
-document.getElementById('replay').addEventListener('click', animar);`,
+    js: ``,
     solution: {
-      js: `function animar() {
-  gsap.set(['.aro', '.icono', '.titulo', '.sub'], { clearProps: 'all' });
-  const tl = gsap.timeline({ defaults: { duration: 0.6, ease: 'power3.out' } });
-  tl.from('.aro', { scale: 0, rotation: -90, opacity: 0 })
-    .addLabel('climax')
-    .from('.icono', { scale: 0, ease: 'back.out(2)' }, '-=0.35')
-    .from('.titulo', { y: 24, opacity: 0 }, '-=0.35')
-    .from('.sub', { y: 16, opacity: 0 }, '<');
+      css: `.gema {
+  width: 116px;
+  height: 116px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #f472b6, #a855f7 55%, #22d3ee);
+  box-shadow: 0 0 38px rgba(244, 114, 182, 0.75);
+  animation:
+    flotar 2.4s ease-in-out infinite alternate,
+    aura 3s linear infinite;
 }
 
-animar();
-document.getElementById('replay').addEventListener('click', animar);`
+@keyframes flotar {
+  from { transform: translateY(14px) rotate(45deg) scale(0.95); }
+  to   { transform: translateY(-18px) rotate(45deg) scale(1.06); }
+}
+
+@keyframes aura {
+  from { filter: hue-rotate(0deg) brightness(1); }
+  to   { filter: hue-rotate(360deg) brightness(1.2); }
+}`
     }
   },
-
   {
     id: 168,
     stage: 17,
-    title: 'Tu propio control remoto',
-    hook: 'Una timeline no es un GIF tonto: puedes pausarla, rebobinarla o lanzarla cuando quieras.',
+    title: 'Congelar el tiempo con hover',
+    hook: 'Pon tu mano sobre el vinilo y detenlo justo donde va, sin reiniciar nada.',
     concept: [
-      'Guardar tu timeline en una variable (<code>const tl = gsap.timeline()</code>) te da mandos reales: <code>tl.play()</code>, <code>tl.pause()</code>, <code>tl.reverse()</code> y <code>tl.restart()</code>.',
-      'Rebobinar con <code>reverse()</code> reproduce toda la película hacia atrás sin escribir una sola línea extra.'
+      '<code>animation-play-state</code> es el botón de pausa de CSS: solo tiene dos valores, <code>running</code> y <code>paused</code>.',
+      'A diferencia de quitar la animación, pausarla congela el cuadro exacto y continúa desde ahí al soltar.'
     ],
-    analogy: 'Es el control remoto de un reproductor de video, pero para cualquier elemento de tu página.',
+    analogy: 'Es como presionar pausa en un video: no te devuelve al minuto 0:00, solo congela la imagen.',
     observe: [
-      'La puerta blindada se abre sola al cargar y el botón "Abrir" ya funciona.',
-      'Prueba "Pausar" y "Cerrar (reversa)": todavía no hacen nada.'
+      'El vinilo neón gira sin parar.',
+      'Pasa el mouse encima: brilla un poco más, pero sigue girando sin hacerte caso.'
     ],
-    mission: 'Conecta el botón <code>#btnPause</code> a <code>tl.pause()</code> y el botón <code>#btnRev</code> a <code>tl.reverse()</code>.',
+    mission: 'Agrega <code>animation-play-state: paused;</code> dentro de <code>.vinilo:hover</code> para congelar el disco al pasar el mouse.',
     steps: [
-      'En el click de <code>#btnPause</code>, llama a <code>tl.pause()</code>.',
-      'En el click de <code>#btnRev</code>, llama a <code>tl.reverse()</code>.',
-      'Prueba abrir, pausar a mitad de camino y cerrar en reversa.'
+      'Encuentra la regla <code>.vinilo:hover</code> en el CSS.',
+      'Agrega <code>animation-play-state: paused;</code> y prueba pasar y quitar el mouse sobre el disco.'
     ],
     checks: [
-      { in: 'js', re: '\\.pause\\s*\\(\\s*\\)', hint: 'Llama a tl.pause() al hacer click en el botón de pausa' },
-      { in: 'js', re: '\\.reverse\\s*\\(\\s*\\)', hint: 'Llama a tl.reverse() al hacer click en el botón de reversa' }
+      { in: 'css', re: ':hover[\\s\\S]*?animation-play-state\\s*:\\s*paused', hint: 'Agrega animation-play-state: paused; dentro de .vinilo:hover' }
     ],
     challenges: [
-      'Agrega tl.timeScale(2) dentro de #btnRev para que cierre el doble de rápido que abre.',
-      'Cambia #btnPlay para que haga tl.timeScale(1).play() y siempre abra a velocidad normal.',
-      'Añade un botón extra que llame a tl.restart() para empezar siempre desde cero.'
+      'Invierte la idea: pon <code>animation-play-state: paused;</code> en <code>.vinilo</code> y <code>running</code> en <code>:hover</code> (solo gira si lo tocas).',
+      'Cambia la duración a <code>0.8s</code> para un modo turbo difícil de atrapar.'
     ],
-    goldenRule: 'Una timeline guardada en una variable es interactiva: play, pause y reverse son gratis.',
-    libs: ['gsap'],
-    html: `<div class="escena">
-  <div class="boveda">
-    <div class="tesoro">💎</div>
-    <div class="puerta izq"></div>
-    <div class="puerta der"></div>
+    goldenRule: 'animation-play-state: paused congela cualquier animación en su cuadro exacto.',
+    libs: [],
+    html: `<div class="toca">
+  <div class="vinilo">
+    <div class="etiqueta">DJ</div>
   </div>
-  <div class="controles">
-    <button id="btnPlay">▶ Abrir</button>
-    <button id="btnPause">⏸ Pausar</button>
-    <button id="btnRev">◀ Cerrar</button>
-  </div>
+  <p>Pasa el mouse para pausar</p>
 </div>`,
-    css: `.escena { display: grid; gap: 22px; place-items: center; }
-.boveda {
-  position: relative; width: 320px; height: 170px; border-radius: 20px;
-  overflow: hidden; display: grid; place-items: center;
-  background: radial-gradient(circle, #1e293b, #0f172a);
-  border: 2px solid #334155;
+    css: `.toca {
+  display: grid;
+  place-items: center;
+  gap: 18px;
 }
-.tesoro { font-size: 56px; filter: drop-shadow(0 0 24px #38bdf8); }
-.puerta {
-  position: absolute; top: 0; bottom: 0; width: 50%;
-  background: linear-gradient(180deg, #27324d, #182034);
-  border: 1px solid #475569;
-}
-.izq { left: 0; }
-.der { right: 0; }
-.controles { display: flex; gap: 10px; }
-button {
-  padding: 10px 16px; border: 0; border-radius: 12px; cursor: pointer;
-  font-weight: 700; background: #1e293b; color: #e8e8f0; border: 1px solid #334155;
-}
-button:hover { border-color: #86efac; color: #86efac; }`,
-    js: `const tl = gsap.timeline();
-tl.to('.izq', { xPercent: -100, duration: 0.9, ease: 'power2.inOut' })
-  .to('.der', { xPercent: 100, duration: 0.9, ease: 'power2.inOut' }, '<')
-  .from('.tesoro', { scale: 0.3, rotation: -35, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, '-=0.35');
 
-document.getElementById('btnPlay').addEventListener('click', () => tl.play());
-document.getElementById('btnPause').addEventListener('click', () => {
-  // Pausa la timeline aquí
-});
-document.getElementById('btnRev').addEventListener('click', () => {
-  // Reproduce la timeline en reversa aquí
-});`,
+.vinilo {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #111 0 28%, transparent 29%),
+    repeating-radial-gradient(circle, #1d2233 0 4px, #121521 4px 8px);
+  border: 3px solid #f472b6;
+  box-shadow: 0 0 30px rgba(244, 114, 182, 0.4);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  animation: girar 3.5s linear infinite;
+}
+
+.vinilo::before {
+  content: '';
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border-top: 3px solid rgba(34, 211, 238, 0.8);
+  border-right: 3px solid transparent;
+}
+
+.vinilo:hover {
+  box-shadow: 0 0 44px rgba(34, 211, 238, 0.75);
+}
+
+.etiqueta {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f472b6, #a855f7);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: #11131a;
+  letter-spacing: 1px;
+}
+
+p {
+  margin: 0;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}`,
+    js: ``,
     solution: {
-      js: `const tl = gsap.timeline();
-tl.to('.izq', { xPercent: -100, duration: 0.9, ease: 'power2.inOut' })
-  .to('.der', { xPercent: 100, duration: 0.9, ease: 'power2.inOut' }, '<')
-  .from('.tesoro', { scale: 0.3, rotation: -35, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, '-=0.35');
+      css: `.toca {
+  display: grid;
+  place-items: center;
+  gap: 18px;
+}
 
-document.getElementById('btnPlay').addEventListener('click', () => tl.play());
-document.getElementById('btnPause').addEventListener('click', () => tl.pause());
-document.getElementById('btnRev').addEventListener('click', () => tl.reverse());`
+.vinilo {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #111 0 28%, transparent 29%),
+    repeating-radial-gradient(circle, #1d2233 0 4px, #121521 4px 8px);
+  border: 3px solid #f472b6;
+  box-shadow: 0 0 30px rgba(244, 114, 182, 0.4);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  animation: girar 3.5s linear infinite;
+}
+
+.vinilo::before {
+  content: '';
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border-top: 3px solid rgba(34, 211, 238, 0.8);
+  border-right: 3px solid transparent;
+}
+
+.vinilo:hover {
+  box-shadow: 0 0 44px rgba(34, 211, 238, 0.75);
+  animation-play-state: paused;
+}
+
+.etiqueta {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f472b6, #a855f7);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: #11131a;
+  letter-spacing: 1px;
+}
+
+p {
+  margin: 0;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}`
     }
   },
-
   {
     id: 169,
     stage: 17,
-    title: 'El imán de 60 fps',
-    hook: '¿Qué pasa si creas un gsap.to() nuevo en cada pixel que mueves el mouse? Que el navegador suda. Hay un truco pro.',
+    title: 'Ecualizador con --i y calc()',
+    hook: '¿Escribir 8 reglas de delay a mano? Jamás. Una sola fórmula lo hace por ti.',
     concept: [
-      '<code>gsap.quickTo(elemento, propiedad, opciones)</code> prepara una animación ultra rápida que puedes actualizar 60 veces por segundo sin desperdiciar memoria.',
-      'Es la herramienta exacta para cursores personalizados, luces magnéticas y elementos que persiguen al puntero.'
+      'En el HTML cada barra tiene su número de turno en una variable CSS: <code>style="--i:0"</code>, <code>--i:1</code>, <code>--i:2</code>...',
+      'Con <code>calc(var(--i) * 0.1s)</code> CSS multiplica el turno de cada barra automáticamente. ¡Sirve igual para 8 o para 80 elementos!'
     ],
-    analogy: 'En vez de contratar un taxi nuevo cada metro que caminas, llevas un chofer listo que solo ajusta el volante.',
+    analogy: 'Es como dar boletos numerados en la fila: con una sola instrucción ("espera tu número × 1 segundo") todos saben cuándo salir.',
     observe: [
-      'Mueve el mouse por el recuadro: el punto central te sigue al instante, pero se ve rígido.',
-      'El halo brillante está congelado en la esquina esperando a que lo conectes con <code>quickTo</code>.'
+      'Mira las 8 barras del ecualizador: suben y bajan todas juntas como un muro plano.',
+      'Revisa el HTML: cada <code>&lt;span&gt;</code> ya trae su propio <code>--i</code> del 0 al 7.'
     ],
-    mission: 'Crea <code>xTo</code> y <code>yTo</code> con <code>gsap.quickTo(\'.halo\', \'x\', ...)</code> y <code>gsap.quickTo(\'.halo\', \'y\', ...)</code>, y llámalos al mover el puntero.',
+    mission: 'Agrega <code>animation-delay: calc(var(--i) * -0.12s);</code> (o positivo, ej. <code>0.1s</code>) dentro de <code>.barra</code> para convertir el muro en una ola musical.',
     steps: [
-      'Define <code>const xTo = gsap.quickTo(\'.halo\', \'x\', { duration: 0.45, ease: \'power3\' });</code>.',
-      'Define <code>const yTo = gsap.quickTo(\'.halo\', \'y\', { duration: 0.45, ease: \'power3\' });</code>.',
-      'Dentro del evento <code>pointermove</code>, llama a <code>xTo(x)</code> y <code>yTo(y)</code>.'
+      'Ubica la regla <code>.barra</code> en el CSS.',
+      'Agrega <code>animation-delay: calc(var(--i) * -0.12s);</code> y observa cómo las 8 barras cobran ritmo.'
     ],
     checks: [
-      { in: 'js', re: 'gsap\\.quickTo\\s*\\(', hint: 'Crea funciones rápidas con gsap.quickTo()' },
-      { in: 'js', re: 'quickTo\\s*\\([^)]*[\'"]x[\'"]', hint: 'Crea un quickTo para la propiedad "x"' },
-      { in: 'js', re: 'quickTo\\s*\\([^)]*[\'"]y[\'"]', hint: 'Crea un quickTo para la propiedad "y"' }
+      { in: 'css', re: 'animation-delay\\s*:\\s*calc\\s*\\(', hint: 'Usa animation-delay: calc(...) dentro de .barra' },
+      { in: 'css', re: 'var\\s*\\(\\s*--i\\s*\\)', hint: 'Usa var(--i) dentro de calc() para escalonar cada barra' }
     ],
     challenges: [
-      'Sube duration a 1.0 para que el halo sea más perezoso y soñador.',
-      'Baja duration a 0.12 para un seguimiento tipo mira láser.',
-      'Agrega un click en .arena que haga pulsar .halo con gsap.fromTo(".halo", { scale: 1.6 }, { scale: 1, duration: 0.4 }).'
+      'Cambia <code>-0.12s</code> por <code>-0.25s</code> para una onda más abierta.',
+      'Usa <code>filter: hue-rotate(calc(var(--i) * 24deg));</code> en <code>.barra</code> para crear un arcoíris automático.'
     ],
-    goldenRule: 'Para eventos que disparan sin parar (como mousemove), usa siempre gsap.quickTo().',
-    libs: ['gsap'],
-    html: `<div class="arena">
-  <span class="pista">Mueve el mouse aquí adentro</span>
-  <div class="halo"></div>
-  <div class="punto"></div>
+    goldenRule: 'Una variable --i + calc() reemplaza decenas de reglas repetitivas.',
+    libs: [],
+    html: `<div class="eq">
+  <span class="barra" style="--i:0"></span>
+  <span class="barra" style="--i:1"></span>
+  <span class="barra" style="--i:2"></span>
+  <span class="barra" style="--i:3"></span>
+  <span class="barra" style="--i:4"></span>
+  <span class="barra" style="--i:5"></span>
+  <span class="barra" style="--i:6"></span>
+  <span class="barra" style="--i:7"></span>
 </div>`,
-    css: `.arena {
-  position: relative; width: 480px; height: 320px; border-radius: 24px;
-  overflow: hidden; cursor: none; display: grid; place-items: center;
-  background: radial-gradient(circle at 50% 0%, #1d2642, #111524);
-  border: 1px solid #2e3a5c;
+    css: `.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 150px;
+  padding: 24px 28px;
+  border-radius: 20px;
+  background: #171b28;
+  border: 1px solid #2b324a;
 }
-.pista { color: #64748b; font-size: 14px; pointer-events: none; user-select: none; }
-.halo, .punto {
-  position: absolute; top: 0; left: 0; pointer-events: none;
-  border-radius: 50%; transform: translate(-50%, -50%);
+
+.barra {
+  width: 18px;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(to top, #f472b6, #a78bfa, #22d3ee);
+  box-shadow: 0 0 14px rgba(244, 114, 182, 0.45);
+  transform-origin: bottom;
+  animation: pulso 0.9s ease-in-out infinite alternate;
 }
-.halo {
-  width: 72px; height: 72px;
-  border: 2px solid #86efac; background: rgba(134,239,172,.14);
-  box-shadow: 0 0 32px rgba(134,239,172,.45);
-}
-.punto {
-  width: 12px; height: 12px; background: #22d3ee;
-  box-shadow: 0 0 14px #22d3ee;
+
+@keyframes pulso {
+  from { transform: scaleY(0.18); opacity: 0.6; }
+  to   { transform: scaleY(1); opacity: 1; }
 }`,
-    js: `const arena = document.querySelector('.arena');
-gsap.set(['.halo', '.punto'], { xPercent: -50, yPercent: -50, x: 240, y: 160 });
-
-// Crea aquí xTo y yTo para mover .halo suavemente en X e Y
-
-arena.addEventListener('pointermove', (e) => {
-  const rect = arena.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  gsap.set('.punto', { x, y });
-  // Llama a xTo(x) y yTo(y) aquí
-});`,
+    js: ``,
     solution: {
-      js: `const arena = document.querySelector('.arena');
-gsap.set(['.halo', '.punto'], { xPercent: -50, yPercent: -50, x: 240, y: 160 });
+      css: `.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 150px;
+  padding: 24px 28px;
+  border-radius: 20px;
+  background: #171b28;
+  border: 1px solid #2b324a;
+}
 
-const xTo = gsap.quickTo('.halo', 'x', { duration: 0.45, ease: 'power3' });
-const yTo = gsap.quickTo('.halo', 'y', { duration: 0.45, ease: 'power3' });
+.barra {
+  width: 18px;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(to top, #f472b6, #a78bfa, #22d3ee);
+  box-shadow: 0 0 14px rgba(244, 114, 182, 0.45);
+  transform-origin: bottom;
+  animation: pulso 0.9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.12s);
+}
 
-arena.addEventListener('pointermove', (e) => {
-  const rect = arena.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  gsap.set('.punto', { x, y });
-  xTo(x);
-  yTo(y);
-});`
+@keyframes pulso {
+  from { transform: scaleY(0.18); opacity: 0.6; }
+  to   { transform: scaleY(1); opacity: 1; }
+}`
     }
   },
-
   {
     id: 170,
     stage: 17,
-    title: 'JEFE: Hero de landing page',
-    hook: 'Tienes 3 segundos para enamorar a un visitante cuando entra a tu web. ¡Dirige toda la entrada!',
+    title: 'JEFE: Escena espacial viva',
+    hook: 'Hora de juntar todo el motor autónomo: cohete, estrellas escalonadas y botón de pausa.',
     concept: [
-      'Un <b>hero animado</b> combina todo lo de esta etapa: una <code>gsap.timeline()</code>, solapes ágiles (<code>-=0.3</code>), <code>stagger</code> en los botones y un bucle suave con <code>repeat: -1, yoyo: true</code> en la pieza flotante.',
-      'Así es exactamente como arrancan las páginas de producto que ves en premios de diseño.'
+      'En una escena real cada elemento tiene su propio ritmo: el planeta flota lento, la llama parpadea rápido y las estrellas titilan desfasadas con <code>--i</code>.',
+      'Y con <code>.escena:hover *</code> puedes congelar todo el universo de golpe.'
     ],
-    analogy: 'Eres el director de la escena inicial de una película: primero el sello, luego el titular, después el botón y el fondo ya respira.',
+    analogy: 'Eres el director de un diorama vivo: cada pieza tiene su cuerda, y tu mouse es el interruptor maestro.',
     observe: [
-      'La tarjeta holográfica de la derecha ya flota suavemente en bucle infinito.',
-      'El bloque de texto y los botones aparecen de golpe sin coreografía.'
+      'Mira la ventana espacial: el planeta ya orbita y la llama del cohete ya parpadea.',
+      'Pero el cohete está inmóvil, las estrellas parpadean todas igual y pasar el mouse no congela la escena.'
     ],
-    mission: 'Crea una <code>gsap.timeline()</code> que anime <code>.badge</code>, <code>.titulo</code>, <code>.desc</code> y <code>.btn</code> (con <code>stagger</code> y al menos un solape como <code>\'-=0.3\'</code> o <code>\'<\'</code>).',
+    mission: 'Completa la escena: 1) anima <code>.cohete</code> para que flote, 2) desfasa <code>.estrella</code> con <code>calc(var(--i) * ...)</code> y 3) pausa todo en <code>.escena:hover *</code> con <code>animation-play-state: paused</code>.',
     steps: [
-      'Dentro de <code>entrarHero()</code>, crea <code>const tl = gsap.timeline({ defaults: { ease: \'power3.out\' } });</code>.',
-      'Anima <code>.badge</code>, <code>.titulo</code> y <code>.desc</code> entrando desde abajo con opacidad 0 y solape <code>\'-=0.3\'</code>.',
-      'Anima <code>.btn</code> con <code>stagger: 0.12</code> para que los dos botones entren uno tras otro.'
+      'En <code>.cohete</code>, agrega <code>animation: navegar 2.2s ease-in-out infinite alternate;</code> (ya tienes <code>@keyframes navegar</code> listo abajo).',
+      'En <code>.estrella</code>, agrega <code>animation-delay: calc(var(--i) * -0.4s);</code>.',
+      'Agrega la regla <code>.escena:hover * { animation-play-state: paused; }</code>.'
     ],
     checks: [
-      { in: 'js', re: 'gsap\\.timeline\\s*\\(', hint: 'Usa gsap.timeline() para coreografiar el hero' },
-      { in: 'js', re: 'stagger\\s*:', hint: 'Usa stagger para escalonar la entrada de los botones .btn' },
-      { in: 'js', re: '[\'"]\\s*(<|-=\\d*\\.?\\d+)\\s*[\'"]', hint: 'Solapa al menos dos pasos con "-=0.3" o "<"' }
+      { in: 'css', re: '\\.cohete[\\s\\S]*?animation\\s*:', hint: 'Aplica animation a .cohete para que flote por el espacio' },
+      { in: 'css', re: 'calc\\s*\\([^)]*var\\s*\\(\\s*--i\\s*\\)', hint: 'Usa calc(var(--i) * ...) en .estrella para desfasar su parpadeo' },
+      { in: 'css', re: 'animation-play-state\\s*:\\s*paused', hint: 'Pausa la escena al pasar el mouse con animation-play-state: paused' }
     ],
     challenges: [
-      'Haz que .card-demo entre con scale: 0.85 y rotation: 6 antes de ponerse a flotar.',
-      'Conecta un gsap.quickTo() en .hero para que .brillo siga suavemente al mouse.',
-      'Agrega un botón de "Reproducir en cámara lenta" usando tl.timeScale(0.4).restart().'
+      'Agrega una estrella fugaz que cruce la ventana cada 4 segundos usando un nuevo <code>@keyframes</code>.',
+      'Haz que la llama use <code>steps(3)</code> para un fuego estilo pixel-art.'
     ],
-    goldenRule: 'Una gran entrada dura menos de 1.5 segundos: timeline + solape + stagger = nivel estudio.',
-    libs: ['gsap'],
-    html: `<section class="hero">
-  <div class="col">
-    <span class="badge">✦ NUEVA TEMPORADA</span>
-    <h1 class="titulo">Domina el ritmo de la web</h1>
-    <p class="desc">Coordina texto, botones y luz en una sola línea de tiempo sin sudar.</p>
-    <div class="acciones">
-      <button class="btn primario" id="replay">↻ Ver entrada</button>
-      <button class="btn secundario">Explorar</button>
-    </div>
+    goldenRule: 'Una gran escena animada es solo varias piezas simples con ritmos distintos trabajando juntas.',
+    libs: [],
+    html: `<div class="escena">
+  <span class="estrella" style="--i:0; top:18%; left:16%"></span>
+  <span class="estrella" style="--i:1; top:28%; left:76%"></span>
+  <span class="estrella" style="--i:2; top:68%; left:22%"></span>
+  <span class="estrella" style="--i:3; top:78%; left:78%"></span>
+  <span class="estrella" style="--i:4; top:14%; left:54%"></span>
+  <span class="estrella" style="--i:5; top:52%; left:86%"></span>
+
+  <div class="planeta"></div>
+
+  <div class="cohete">
+    <div class="cuerpo"><span class="ventana"></span></div>
+    <div class="llama"></div>
   </div>
-  <div class="card-demo">
-    <div class="brillo"></div>
-    <div class="orbe">🎛️</div>
-    <span>GSAP · 60 FPS</span>
-  </div>
-</section>`,
-    css: `.hero {
-  width: 540px; padding: 28px; border-radius: 26px;
-  display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 22px; align-items: center;
-  background: linear-gradient(145deg, #161b2e, #101422);
-  border: 1px solid #2b3554; box-shadow: 0 24px 60px rgba(0,0,0,.5);
+</div>`,
+    css: `.escena {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #1e1b4b, #0b0e18 72%);
+  border: 3px solid #313958;
+  box-shadow: 0 0 50px rgba(244, 114, 182, 0.25);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
 }
-.badge {
-  display: inline-block; padding: 5px 12px; border-radius: 999px;
-  font-size: 11px; font-weight: 800; letter-spacing: .12em;
-  background: #86efac22; color: #86efac; border: 1px solid #86efac44;
+
+.estrella {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px #fff;
+  animation: titilar 1.8s ease-in-out infinite alternate;
 }
-.titulo { margin: 12px 0 8px; font-size: 30px; line-height: 1.08; }
-.desc { margin: 0 0 18px; font-size: 13px; line-height: 1.5; color: #94a3b8; }
-.acciones { display: flex; gap: 10px; }
-.btn {
-  padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer;
+
+.planeta {
+  position: absolute;
+  top: 44px;
+  right: 48px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22d3ee, #6366f1);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+  animation: orbitar 4s ease-in-out infinite alternate;
 }
-.primario { border: 0; background: #86efac; color: #09131c; }
-.secundario { background: transparent; color: #e8e8f0; border: 1px solid #3b476b; }
-.card-demo {
-  position: relative; height: 220px; border-radius: 20px; overflow: hidden;
-  display: grid; place-items: center; align-content: center; gap: 10px;
-  background: linear-gradient(160deg, #223052, #151c33);
-  border: 1px solid #3c4d7a; font-size: 12px; font-weight: 700; color: #86efac;
+
+.planeta::after {
+  content: '';
+  position: absolute;
+  inset: 14px -14px;
+  border: 3px solid rgba(244, 114, 182, 0.75);
+  border-radius: 50%;
+  transform: rotate(-22deg);
 }
-.orbe { font-size: 52px; filter: drop-shadow(0 0 20px #86efac88); }
-.brillo {
-  position: absolute; width: 140px; height: 140px; border-radius: 50%;
-  background: radial-gradient(circle, #22d3ee44, transparent 70%);
-  top: -20px; right: -20px; pointer-events: none;
+
+.cohete {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.cuerpo {
+  width: 54px;
+  height: 92px;
+  border-radius: 50% 50% 18px 18px;
+  background: linear-gradient(180deg, #f472b6 0 24%, #f8fafc 24% 100%);
+  box-shadow: 0 0 24px rgba(244, 114, 182, 0.45);
+  display: grid;
+  place-items: center;
+}
+
+.ventana {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #22d3ee;
+  border: 4px solid #334155;
+  margin-top: 8px;
+}
+
+.llama {
+  width: 24px;
+  height: 36px;
+  margin-top: -4px;
+  border-radius: 0 0 50% 50%;
+  background: linear-gradient(180deg, #fde047, #fb923c, #f43f5e);
+  filter: blur(1px);
+  transform-origin: top;
+  animation: fuego 0.22s ease-in-out infinite alternate;
+}
+
+@keyframes titilar {
+  from { opacity: 0.2; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1.3); }
+}
+
+@keyframes orbitar {
+  from { transform: translateY(-6px); }
+  to   { transform: translateY(10px); }
+}
+
+@keyframes navegar {
+  from { transform: translateY(12px) rotate(-4deg); }
+  to   { transform: translateY(-16px) rotate(4deg); }
+}
+
+@keyframes fuego {
+  from { transform: scaleY(0.75) scaleX(0.9); }
+  to   { transform: scaleY(1.2) scaleX(1.05); }
 }`,
-    js: `// Flotación continua de la tarjeta (ya activa)
-gsap.to('.card-demo', {
-  y: -10,
-  duration: 2,
-  ease: 'sine.inOut',
-  repeat: -1,
-  yoyo: true
-});
-
-function entrarHero() {
-  gsap.set(['.badge', '.titulo', '.desc', '.btn'], { clearProps: 'all' });
-  // Crea aquí tu línea de tiempo con solape y escalonado en .btn
-}
-
-entrarHero();
-document.getElementById('replay').addEventListener('click', entrarHero);`,
+    js: ``,
     solution: {
-      js: `gsap.to('.card-demo', {
-  y: -10,
-  duration: 2,
-  ease: 'sine.inOut',
-  repeat: -1,
-  yoyo: true
-});
-
-function entrarHero() {
-  gsap.set(['.badge', '.titulo', '.desc', '.btn'], { clearProps: 'all' });
-  const tl = gsap.timeline({ defaults: { duration: 0.6, ease: 'power3.out' } });
-  tl.from('.badge', { y: 18, opacity: 0 })
-    .from('.titulo', { y: 26, opacity: 0 }, '-=0.35')
-    .from('.desc', { y: 20, opacity: 0 }, '-=0.35')
-    .from('.btn', { y: 18, opacity: 0, stagger: 0.12 }, '-=0.3');
+      css: `.escena {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #1e1b4b, #0b0e18 72%);
+  border: 3px solid #313958;
+  box-shadow: 0 0 50px rgba(244, 114, 182, 0.25);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
 }
 
-entrarHero();
-document.getElementById('replay').addEventListener('click', entrarHero);`
+.escena:hover * {
+  animation-play-state: paused;
+}
+
+.estrella {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px #fff;
+  animation: titilar 1.8s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.4s);
+}
+
+.planeta {
+  position: absolute;
+  top: 44px;
+  right: 48px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22d3ee, #6366f1);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+  animation: orbitar 4s ease-in-out infinite alternate;
+}
+
+.planeta::after {
+  content: '';
+  position: absolute;
+  inset: 14px -14px;
+  border: 3px solid rgba(244, 114, 182, 0.75);
+  border-radius: 50%;
+  transform: rotate(-22deg);
+}
+
+.cohete {
+  position: relative;
+  display: grid;
+  place-items: center;
+  animation: navegar 2.2s ease-in-out infinite alternate;
+}
+
+.cuerpo {
+  width: 54px;
+  height: 92px;
+  border-radius: 50% 50% 18px 18px;
+  background: linear-gradient(180deg, #f472b6 0 24%, #f8fafc 24% 100%);
+  box-shadow: 0 0 24px rgba(244, 114, 182, 0.45);
+  display: grid;
+  place-items: center;
+}
+
+.ventana {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #22d3ee;
+  border: 4px solid #334155;
+  margin-top: 8px;
+}
+
+.llama {
+  width: 24px;
+  height: 36px;
+  margin-top: -4px;
+  border-radius: 0 0 50% 50%;
+  background: linear-gradient(180deg, #fde047, #fb923c, #f43f5e);
+  filter: blur(1px);
+  transform-origin: top;
+  animation: fuego 0.22s ease-in-out infinite alternate;
+}
+
+@keyframes titilar {
+  from { opacity: 0.2; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1.3); }
+}
+
+@keyframes orbitar {
+  from { transform: translateY(-6px); }
+  to   { transform: translateY(10px); }
+}
+
+@keyframes navegar {
+  from { transform: translateY(12px) rotate(-4deg); }
+  to   { transform: translateY(-16px) rotate(4deg); }
+}
+
+@keyframes fuego {
+  from { transform: scaleY(0.75) scaleX(0.9); }
+  to   { transform: scaleY(1.2) scaleX(1.05); }
+}`
     }
   }
 ]);
