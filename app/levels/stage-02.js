@@ -454,5 +454,76 @@ cite {
   <cite>John Johnson</cite>
 </blockquote>`
     }
+  },
+
+  {
+    id: 19,
+    stage: 2,
+    vocab: { term: 'Superíndice y Tachado', category: 'HTML Contenido' },
+    title: 'Fórmulas y ofertas: sub, sup y del',
+    hook: 'En H2O el 2 va abajo, en x2 va arriba y en un descuento el precio viejo va tachado. ¡Tres etiquetas lo resuelven!',
+    concept: [
+      '<code>&lt;sub&gt;</code> baja el texto como subíndice (fórmulas químicas) y <code>&lt;sup&gt;</code> lo eleva como superíndice (exponentes).',
+      '<code>&lt;del&gt;</code> tacha un texto eliminado o un precio antiguo que ya fue reemplazado.'
+    ],
+    analogy: 'Son como los botones de elevar o bajar numeritos y el tachón rojo de una etiqueta de rebaja.',
+    observe: [
+      'Mira la tarjeta: H2O y x2 se ven planos, y $50 no parece tachado.',
+      'CSS ya pinta <sub> y <sup> en azul y <del> en rojo coral.'
+    ],
+    mission: 'Usa <sub>2</sub> en H2O, <sup>2</sup> en x2 y <del>$50</del> para tachar el precio anterior.',
+    steps: [
+      'Cambia H2O por H<sub>2</sub>O.',
+      'Cambia x2 por x<sup>2</sup>.',
+      'Envuelve $50 con <del>$50</del>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<sub[^>]*>\\s*[^<\\s][^<]*</sub>',
+        hint: 'Usa <sub>2</sub> para bajar el 2 en H2O'
+      },
+      {
+        in: 'html',
+        re: '<sup[^>]*>\\s*[^<\\s][^<]*</sup>',
+        hint: 'Usa <sup>2</sup> para subir el exponente en x2'
+      },
+      {
+        in: 'html',
+        re: '<del[^>]*>\\s*[^<\\s][^<]*</del>',
+        hint: 'Usa <del>$50</del> para tachar el precio anterior'
+      }
+    ],
+    challenges: [
+      'Agrega un símbolo de marca registrada con <sup>TM</sup> al lado de tu producto.',
+      'Cambia el color de del en CSS o agrega una oferta nueva debajo.'
+    ],
+    goldenRule: 'Usa <sub> para subíndices, <sup> para exponentes y <del> para contenido eliminado o tachado.',
+    libs: [],
+    html: `<div class="oferta">
+  <p>Fórmula H2O · Potencia x2</p>
+  <p>Antes $50 · Hoy $19</p>
+</div>`,
+    css: `.oferta {
+  padding: 20px 24px;
+  background: #1b2234;
+  border: 2px solid #34d399;
+  border-radius: 14px;
+  font-size: 19px;
+}
+del {
+  color: #fb7185;
+}
+sup,
+sub {
+  color: #38bdf8;
+}`,
+    js: ``,
+    solution: {
+      html: `<div class="oferta">
+  <p>Fórmula H<sub>2</sub>O · Potencia x<sup>2</sup></p>
+  <p>Antes <del>$50</del> · Hoy $19</p>
+</div>`
+    }
   }
 ]);
