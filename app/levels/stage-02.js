@@ -323,5 +323,50 @@ LAB.addLevels([
     "solution": {
       "css": ".escena {\n  perspective: 900px;\n  cursor: pointer;\n}\n\n.flip-card {\n  position: relative;\n  width: 220px;\n  height: 280px;\n  transform-style: preserve-3d;\n  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.escena:hover .flip-card {\n  transform: rotateY(180deg);\n}\n\n.cara {\n  position: absolute;\n  inset: 0;\n  border-radius: 24px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 10px;\n  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);\n  backface-visibility: hidden;\n}\n\n.frente {\n  background: linear-gradient(155deg, #2e1065, #6d28d9);\n  border: 2px solid #a78bfa;\n}\n\n.reverso {\n  background: linear-gradient(155deg, #0f766e, #22d3ee);\n  color: #08121a;\n  transform: rotateY(180deg);\n}\n\n.emoji { font-size: 48px; }\nstrong { font-size: 17px; letter-spacing: 1px; }\nsmall  { opacity: 0.8; }"
     }
+  },
+  {
+    "id": 19,
+    "stage": 2,
+    "title": "El cubo imposible",
+    "hook": "Seis cuadrados planos que al activar el espacio 3D se arman solos en un cubo holográfico real.",
+    "concept": [
+      "<code>translateZ(65px)</code> empuja un elemento hacia ti (fuera de la pantalla). Así colocas cada cara de un cubo a la mitad de su tamaño desde el centro.",
+      "Sin <code>transform-style: preserve-3d</code> en el contenedor <code>.cubo</code>, el navegador aplasta todas las caras como una calcomanía."
+    ],
+    "analogy": "Es doblar una caja de cartón: translateZ separa las paredes del centro y preserve-3d evita que alguien la pise y la vuelva plana.",
+    "observe": [
+      "Ahora el cubo se ve aplastado y raro porque .cubo aún no preserva el 3D de sus caras.",
+      "Además, la cara .frente todavía está hundida en el centro: le falta avanzar 65px hacia ti."
+    ],
+    "mission": "Agrega transform-style: preserve-3d; en .cubo y empuja .frente hacia ti con transform: translateZ(65px);.",
+    "steps": [
+      "En .cubo agrega transform-style: preserve-3d;.",
+      "En .frente agrega transform: translateZ(65px);.",
+      "Pasa el mouse sobre la escena para girar tu cubo 3D en el aire."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "transform-style\\s*:\\s*preserve-3d",
+        "hint": "Agrega transform-style: preserve-3d; dentro de .cubo"
+      },
+      {
+        "in": "css",
+        "re": "\\.frente\\s*\\{[^}]*translateZ\\s*\\(\\s*[1-9]\\d*px\\s*\\)",
+        "hint": "En .frente agrega transform: translateZ(65px);"
+      }
+    ],
+    "challenges": [
+      "Sube translateZ(65px) a 95px en todas las caras: ¡el cubo explota y las 6 caras flotan separadas!",
+      "En .escena:hover .cubo cambia el ángulo a rotateX(340deg) rotateY(380deg) para una voltereta completa."
+    ],
+    "goldenRule": "Siempre que un objeto 3D tenga hijos posicionados en profundidad (translateZ), su padre directo necesita transform-style: preserve-3d.",
+    "libs": [],
+    "html": "<div class=\"escena\">\n  <div class=\"cubo\">\n    <div class=\"cara frente\">1</div>\n    <div class=\"cara atras\">2</div>\n    <div class=\"cara derecha\">3</div>\n    <div class=\"cara izquierda\">4</div>\n    <div class=\"cara arriba\">5</div>\n    <div class=\"cara abajo\">6</div>\n  </div>\n</div>",
+    "css": ".escena {\n  perspective: 800px;\n  padding: 50px;\n  cursor: pointer;\n}\n\n.cubo {\n  position: relative;\n  width: 130px;\n  height: 130px;\n  transform: rotateX(-22deg) rotateY(-30deg);\n  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);\n  /* 👇 1. Activa el espacio 3D para las caras hijas */\n}\n\n.escena:hover .cubo {\n  transform: rotateX(200deg) rotateY(220deg);\n}\n\n.cara {\n  position: absolute;\n  inset: 0;\n  border-radius: 14px;\n  display: grid;\n  place-items: center;\n  font-size: 36px;\n  font-weight: 800;\n  color: #fff;\n  background: rgba(139, 92, 246, 0.32);\n  border: 2px solid #c4b5fd;\n  box-shadow: inset 0 0 24px rgba(167, 139, 250, 0.35);\n}\n\n.frente    { /* 👇 2. Empuja esta cara 65px hacia ti */ }\n.atras     { transform: rotateY(180deg) translateZ(65px); }\n.derecha   { transform: rotateY(90deg)  translateZ(65px); }\n.izquierda { transform: rotateY(-90deg) translateZ(65px); }\n.arriba    { transform: rotateX(90deg)  translateZ(65px); }\n.abajo     { transform: rotateX(-90deg) translateZ(65px); }",
+    "js": "",
+    "solution": {
+      "css": ".escena {\n  perspective: 800px;\n  padding: 50px;\n  cursor: pointer;\n}\n\n.cubo {\n  position: relative;\n  width: 130px;\n  height: 130px;\n  transform: rotateX(-22deg) rotateY(-30deg);\n  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);\n  transform-style: preserve-3d;\n}\n\n.escena:hover .cubo {\n  transform: rotateX(200deg) rotateY(220deg);\n}\n\n.cara {\n  position: absolute;\n  inset: 0;\n  border-radius: 14px;\n  display: grid;\n  place-items: center;\n  font-size: 36px;\n  font-weight: 800;\n  color: #fff;\n  background: rgba(139, 92, 246, 0.32);\n  border: 2px solid #c4b5fd;\n  box-shadow: inset 0 0 24px rgba(167, 139, 250, 0.35);\n}\n\n.frente    { transform: translateZ(65px); }\n.atras     { transform: rotateY(180deg) translateZ(65px); }\n.derecha   { transform: rotateY(90deg)  translateZ(65px); }\n.izquierda { transform: rotateY(-90deg) translateZ(65px); }\n.arriba    { transform: rotateX(90deg)  translateZ(65px); }\n.abajo     { transform: rotateX(-90deg) translateZ(65px); }"
+    }
   }
 ]);
