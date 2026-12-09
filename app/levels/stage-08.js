@@ -738,5 +738,165 @@ LAB.addLevels([
   outline-offset: 4px;
 }`
     }
+  },
+
+  {
+    id: 80,
+    stage: 8,
+    title: 'JEFE: Tarjeta Box Model con Medidas Exactas',
+    vocab: { term: 'UI Card Component', category: 'Componentes UI' },
+    hook: '¡Jefe de la Etapa 8! Toma esta estructura sin forma y construye un componente tarjeta exacto al píxel.',
+    concept: [
+      'Todo componente UI profesional domina las cuatro capas del Box Model: contenido con <code>width</code>, aire con <code>padding</code>, marco con <code>border</code> + <code>border-radius</code> y separación con <code>margin</code>.',
+      'Si además sumas <code>box-sizing: border-box</code> y una sombra <code>box-shadow</code>, la tarjeta se mantendrá fiel a su ancho y despegará del fondo.'
+    ],
+    analogy: 'Es ensamblar una vitrina de museo: medidas exactas (border-box + width), espacio interior cómodo (padding), cristal enmarcado (border + radius) y pedestal centrado (margin + box-shadow).',
+    observe: [
+      '.card-pro empieza con box-sizing: content-box;, pegada a la izquierda y sin padding, borde ni sombra.',
+      'Cuando completes las propiedades dentro de .card-pro, quedará centrada dentro de .escena con medidas exactas.'
+    ],
+    mission: 'En .card-pro aplica box-sizing: border-box;, width: 320px;, padding: 24px;, margin: 0 auto;, border: 2px solid #38bdf8;, border-radius: 20px; y box-shadow.',
+    steps: [
+      'Cambia box-sizing: content-box; por box-sizing: border-box; y agrega width: 320px;.',
+      'Agrega padding: 24px; y margin: 0 auto; para darle aire interior y centrarla.',
+      'Agrega border: 2px solid #38bdf8;, border-radius: 20px; y box-shadow: 0 20px 45px rgba(56, 189, 248, 0.22);.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.card-pro\\s*\\{[^}]*box-sizing\\s*:\\s*border-box[^}]*width\\s*:\\s*320px',
+        hint: 'En .card-pro usa box-sizing: border-box; y width: 320px;'
+      },
+      {
+        in: 'css',
+        re: '\\.card-pro\\s*\\{[^}]*padding\\s*:\\s*24px[^}]*margin\\s*:\\s*0(?:px)?\\s+auto',
+        hint: 'Agrega padding: 24px; y margin: 0 auto; en .card-pro'
+      },
+      {
+        in: 'css',
+        re: '\\.card-pro\\s*\\{[^}]*border\\s*:\\s*2px\\s+solid\\s+#38bdf8[^}]*border-radius\\s*:\\s*20px',
+        hint: 'Agrega border: 2px solid #38bdf8; y border-radius: 20px; en .card-pro'
+      },
+      {
+        in: 'css',
+        re: '\\.card-pro\\s*\\{[^}]*box-shadow\\s*:\\s*[^;\\s}]+',
+        hint: 'Agrega una sombra box-shadow a .card-pro'
+      }
+    ],
+    challenges: [
+      'Agrega outline: 2px solid rgba(56, 189, 248, 0.4); y outline-offset: 6px; para crear un doble marco flotante.',
+      'Prueba subir padding a 32px y comprueba que gracias a border-box el ancho total sigue siendo 320px exactos.'
+    ],
+    goldenRule: 'border-box + width + padding + margin + border + border-radius + box-shadow = componente UI preciso.',
+    libs: [],
+    html: `<div class="escena">
+  <article class="card-pro">
+    <span class="tag">BOX MODEL</span>
+    <h2>Componente Maestro</h2>
+    <p>Medidas exactas, aire interior, borde sutil y sombra profunda.</p>
+    <button class="accion">Confirmar diseño</button>
+  </article>
+</div>`,
+    css: `.escena {
+  width: 420px;
+  padding: 20px;
+  border: 1px dashed #334155;
+  border-radius: 24px;
+}
+
+.card-pro {
+  box-sizing: content-box;
+  background-color: #1e293b;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.card-pro h2 {
+  margin: 12px 0 8px 0;
+  color: #f8fafc;
+  font-size: 22px;
+}
+
+.card-pro p {
+  margin: 0 0 18px 0;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.accion {
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background-color: #22d3ee;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}`,
+    js: ``,
+    solution: {
+      css: `.escena {
+  width: 420px;
+  padding: 20px;
+  border: 1px dashed #334155;
+  border-radius: 24px;
+}
+
+.card-pro {
+  box-sizing: border-box;
+  width: 320px;
+  padding: 24px;
+  margin: 0 auto;
+  border: 2px solid #38bdf8;
+  border-radius: 20px;
+  background-color: #1e293b;
+  box-shadow: 0 20px 45px rgba(56, 189, 248, 0.22);
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.card-pro h2 {
+  margin: 12px 0 8px 0;
+  color: #f8fafc;
+  font-size: 22px;
+}
+
+.card-pro p {
+  margin: 0 0 18px 0;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.accion {
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background-color: #22d3ee;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}`
+    }
   }
 ]);
