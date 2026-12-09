@@ -329,5 +329,199 @@ LAB.addLevels([
   color: #cbd5e1;
 }`
     }
+  },
+
+  {
+    id: 54,
+    stage: 6,
+    title: 'Énfasis con font-style: italic',
+    vocab: { term: 'Italic Emphasis', category: 'Tipografía CSS' },
+    hook: 'Una cita inclinada cambia el tono de voz al leer. ¿Qué pasa si además combinas cursiva con negrita en la palabra clave?',
+    concept: [
+      '<code>font-style: italic;</code> inclina las letras con un diseño cursivo real para citas, pensamientos o términos especiales.',
+      'Puedes sumar <code>font-weight: 700;</code> junto con <code>font-style: italic;</code> para dar un golpe de énfasis doble.'
+    ],
+    analogy: 'Es cambiar tu tono de voz al contar una anécdota y remarcar justo la palabra que resume toda la historia.',
+    observe: [
+      'Ves una cita en fuente Georgia totalmente recta, incluida la frase resaltada (.destacado).',
+      'Inclina toda la cita y dale peso + cursiva a .destacado.'
+    ],
+    mission: 'Agrega font-style: italic; en .cita, y combina font-weight: 700; con font-style: italic; en .destacado.',
+    steps: [
+      'En .cita, añade font-style: italic;.',
+      'En .destacado, cambia font-weight a 700 y añade font-style: italic;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.cita\\s*\\{[^}]*font-style\\s*:\\s*italic',
+        hint: 'Agrega font-style: italic; dentro de .cita'
+      },
+      {
+        in: 'css',
+        re: '\\.destacado\\s*\\{(?=[^}]*font-weight\\s*:\\s*(?:[6-9]00|bold))(?=[^}]*font-style\\s*:\\s*italic)',
+        hint: 'En .destacado combina font-weight: 700; y font-style: italic;'
+      }
+    ],
+    challenges: [
+      'Cambia font-family de .cita por system-ui, sans-serif para comparar ambas cursivas.',
+      'Prueba quitar el color rosado de .destacado para ver si el peso + cursiva basta.'
+    ],
+    goldenRule: 'font-style: italic cambia el tono de voz; al sumarle font-weight: 700 creas un énfasis editorial claro.',
+    libs: [],
+    html: `<figure class="tarjeta-cita">
+  <blockquote class="cita">
+    “Los detalles no son adornos: son el <span class="destacado">diseño mismo</span>.”
+  </blockquote>
+  <figcaption class="autor">— Charles Eames</figcaption>
+</figure>`,
+    css: `.tarjeta-cita {
+  margin: 0;
+  width: 460px;
+  padding: 26px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #25192f, #161925);
+  border: 1px solid rgba(244, 114, 182, 0.35);
+}
+
+.cita {
+  margin: 0 0 14px;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  line-height: 1.45;
+  color: #f8fafc;
+}
+
+.destacado {
+  font-weight: 400;
+  color: #f472b6;
+}
+
+.autor {
+  font-size: 13px;
+  color: #cbd5e1;
+}`,
+    js: ``,
+    solution: {
+      css: `.tarjeta-cita {
+  margin: 0;
+  width: 460px;
+  padding: 26px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #25192f, #161925);
+  border: 1px solid rgba(244, 114, 182, 0.35);
+}
+
+.cita {
+  margin: 0 0 14px;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.45;
+  color: #f8fafc;
+}
+
+.destacado {
+  font-weight: 700;
+  font-style: italic;
+  color: #f472b6;
+}
+
+.autor {
+  font-size: 13px;
+  color: #cbd5e1;
+}`
+    }
+  },
+
+  {
+    id: 55,
+    stage: 6,
+    title: 'Aire para leer: line-height',
+    vocab: { term: 'Line Height / Leading', category: 'Tipografía CSS' },
+    hook: 'El título parece despegarse demasiado entre líneas, mientras el párrafo está tan apretado que da dolor de cabeza. ¿Ajustamos el aire?',
+    concept: [
+      '<code>line-height</code> define la altura vertical de cada renglón. Un número sin unidad (como <code>1.6</code>) multiplica el tamaño actual de la letra.',
+      'Los títulos grandes lucen compactos con <code>1.1</code>; los párrafos largos necesitan aire alrededor de <code>1.6</code> para no perder el renglón.'
+    ],
+    analogy: 'Es la distancia entre escalones de una escalera: muy juntos tropiezas al leer, demasiado separados en un cartel rompen la unidad.',
+    observe: [
+      'Mira la vista previa: las dos líneas del título .titular flotan muy lejos una de otra (1.5).',
+      'En cambio, las líneas del párrafo .lectura casi se chocan entre sí (1.05).'
+    ],
+    mission: 'Ajusta .titular a line-height: 1.1; y .lectura a line-height: 1.6;.',
+    steps: [
+      'En .titular, cambia line-height: 1.5; por line-height: 1.1;.',
+      'En .lectura, cambia line-height: 1.05; por line-height: 1.6;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.titular\\s*\\{[^}]*line-height\\s*:\\s*1\\.[012]\\b',
+        hint: 'Compacta el título .titular con line-height: 1.1;'
+      },
+      {
+        in: 'css',
+        re: '\\.lectura\\s*\\{[^}]*line-height\\s*:\\s*1\\.[5678]\\b',
+        hint: 'Dale aire al párrafo .lectura con line-height: 1.6;'
+      }
+    ],
+    challenges: [
+      'Prueba poner line-height: 1.75; en .lectura y observa qué tan relajado se siente.',
+      'Prueba 0.95 en .titular para ver cuándo empiezan a rozarse las letras.'
+    ],
+    goldenRule: 'Títulos apretados (line-height ~1.1); párrafos respirables (line-height ~1.6).',
+    libs: [],
+    html: `<article class="articulo">
+  <h1 class="titular">Cómo el espacio invisible mejora cualquier lectura</h1>
+  <p class="lectura">Cuando das suficiente aire vertical entre renglones, el ojo encuentra el inicio de la siguiente línea sin esfuerzo. Un buen interlineado convierte un muro pesado de texto en una conversación cómoda y fluida.</p>
+</article>`,
+    css: `.articulo {
+  width: 470px;
+  padding: 26px;
+  border-radius: 18px;
+  background: #181c28;
+  border: 1px solid #2e364f;
+}
+
+.titular {
+  margin: 0 0 14px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: #f8fafc;
+}
+
+.lectura {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.05;
+  color: #cbd5e1;
+}`,
+    js: ``,
+    solution: {
+      css: `.articulo {
+  width: 470px;
+  padding: 26px;
+  border-radius: 18px;
+  background: #181c28;
+  border: 1px solid #2e364f;
+}
+
+.titular {
+  margin: 0 0 14px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #f8fafc;
+}
+
+.lectura {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #cbd5e1;
+}`
+    }
   }
 ]);
