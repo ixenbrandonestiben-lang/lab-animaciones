@@ -546,5 +546,109 @@ LAB.addLevels([
   font-weight: 900;
 }`
     }
+  },
+
+  {
+    id: 78,
+    stage: 8,
+    title: 'Medidas fieles con box-sizing: border-box',
+    vocab: { term: 'Border-Box Sizing', category: 'Box Model' },
+    hook: 'Ambas cajas dicen medir 240px, pero la de abajo sobresale como si estuviera rota. ¿Quién la infló?',
+    concept: [
+      'Con el modo clásico <code>content-box</code>, el <code>padding</code> y el <code>border</code> se <b>suman por fuera</b> del <code>width</code>, agrandando tu caja sin avisar.',
+      'Con <code>box-sizing: border-box</code>, el padding y el borde crecen hacia adentro: si pides <code>240px</code>, medirá exactamente <code>240px</code> totales.'
+    ],
+    analogy: 'content-box es una maleta a la que le sumas el grosor de las ruedas por fuera; border-box es medir la maleta entera de borde a borde para que quepa en el estante.',
+    observe: [
+      'La barra superior .regla mide exactamente 240px.',
+      'La caja .caja-exacta también dice width: 240px;, pero mide 300px reales porque tiene content-box + 24px de padding + 6px de borde por cada lado.'
+    ],
+    mission: 'Cambia box-sizing: content-box; por box-sizing: border-box; en .caja-exacta para alinearla exactamente a 240px.',
+    steps: [
+      'Ve a la pestaña CSS y busca .caja-exacta { ... }.',
+      'Reemplaza box-sizing: content-box; por box-sizing: border-box;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.caja-exacta\\s*\\{[^}]*box-sizing\\s*:\\s*content-box',
+        not: true,
+        hint: 'Quita content-box de .caja-exacta'
+      },
+      {
+        in: 'css',
+        re: '\\.caja-exacta\\s*\\{[^}]*box-sizing\\s*:\\s*border-box',
+        hint: 'Escribe box-sizing: border-box; dentro de .caja-exacta'
+      }
+    ],
+    challenges: [
+      'Aumenta el padding de .caja-exacta a 36px y observa cómo sigue midiendo exactamente 240px de ancho.',
+      'Aumenta el border a 14px solid #f472b6 y comprueba que jamás se desborda de la regla.'
+    ],
+    goldenRule: 'box-sizing: border-box hace que padding y border vivan DENTRO del width declarado.',
+    libs: [],
+    html: `<div class="medidor">
+  <div class="regla">Regla exacta: 240px</div>
+  <div class="caja-exacta">width: 240px + padding + border</div>
+</div>`,
+    css: `.medidor {
+  width: 320px;
+  display: grid;
+  gap: 14px;
+}
+
+.regla {
+  box-sizing: border-box;
+  width: 240px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #22d3ee;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.caja-exacta {
+  box-sizing: content-box;
+  width: 240px;
+  padding: 24px;
+  border: 6px solid #f472b6;
+  border-radius: 12px;
+  background-color: #1e293b;
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 700;
+}`,
+    js: ``,
+    solution: {
+      css: `.medidor {
+  width: 320px;
+  display: grid;
+  gap: 14px;
+}
+
+.regla {
+  box-sizing: border-box;
+  width: 240px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #22d3ee;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.caja-exacta {
+  box-sizing: border-box;
+  width: 240px;
+  padding: 24px;
+  border: 6px solid #f472b6;
+  border-radius: 12px;
+  background-color: #1e293b;
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 700;
+}`
+    }
   }
 ]);
