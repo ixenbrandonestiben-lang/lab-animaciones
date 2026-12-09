@@ -1,0 +1,99 @@
+LAB.addLevels([
+  {
+    "id": 71,
+    "stage": 8,
+    "title": "Tu primer hechizo con anime.js",
+    "hook": "Acabas de sufrir con matemáticas a mano... ¿y si ahora movieras cosas con 3 líneas?",
+    "concept": [
+      "<b>anime.js</b> es una librería que hace el trabajo pesado por ti: tú solo le dices <b>qué</b> elemento mover y <b>a dónde</b>.",
+      "Su comando base es <code>anime.animate(\".selector\", { x: 220 })</code>. Sin <code>@keyframes</code>, sin <code>requestAnimationFrame</code>."
+    ],
+    "analogy": "Si JavaScript puro es armar un motor pieza por pieza, anime.js es apretar el botón de piloto automático.",
+    "observe": [
+      "Mira la cápsula espacial en la pista: su motor brilla, pero todavía no despega.",
+      "Arriba ya cargamos <code>anime.js</code> por ti, listo para usarse en el panel JS."
+    ],
+    "mission": "Usa <code>anime.animate(\".capsula\", { x: 240 })</code> para lanzar la cápsula hasta la meta.",
+    "steps": [
+      "Escribe <code>anime.animate(\".capsula\", { x: 240 });</code> en el panel JS.",
+      "Haz click en el botón <b>Relanzar</b> si quieres volver a ver el despegue."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "anime\\.animate\\s*\\(",
+        "hint": "Llama a anime.animate(...) para iniciar la animación"
+      },
+      {
+        "in": "js",
+        "re": "\\bx\\s*:",
+        "hint": "Incluye la propiedad x: 240 dentro del objeto de opciones"
+      }
+    ],
+    "challenges": [
+      "Agrega <code>y: -40</code> junto a <code>x: 240</code> para que despegue en diagonal.",
+      "Cambia <code>x: 240</code> por <code>x: \"16rem\"</code>: anime.js entiende cualquier unidad CSS."
+    ],
+    "goldenRule": "anime.animate(objetivo, destino) resume en una línea lo que antes tomaba veinte.",
+    "libs": [
+      "anime"
+    ],
+    "html": "<div class=\"escena\">\n  <div class=\"pista\">\n    <div class=\"capsula\">🚀</div>\n    <div class=\"meta\">META</div>\n  </div>\n  <button id=\"btn\">Relanzar</button>\n</div>",
+    "css": ".escena { display: grid; gap: 18px; place-items: center; }\n.pista {\n  position: relative;\n  width: 360px;\n  height: 90px;\n  background: #171b29;\n  border: 1px solid #2b344f;\n  border-radius: 18px;\n  display: flex;\n  align-items: center;\n  padding: 0 20px;\n}\n.capsula {\n  width: 56px;\n  height: 56px;\n  border-radius: 16px;\n  background: linear-gradient(135deg, #60a5fa, #3b82f6);\n  box-shadow: 0 0 24px rgba(96, 165, 250, 0.55);\n  display: grid;\n  place-items: center;\n  font-size: 26px;\n}\n.meta {\n  margin-left: auto;\n  font-size: 12px;\n  font-weight: 700;\n  letter-spacing: 2px;\n  color: #60a5fa;\n  border: 1px dashed #60a5fa66;\n  padding: 8px 12px;\n  border-radius: 10px;\n}\nbutton {\n  background: #2563eb;\n  color: #fff;\n  border: none;\n  padding: 8px 18px;\n  border-radius: 10px;\n  font-weight: 600;\n  cursor: pointer;\n}",
+    "js": "function despegar() {\n  // TU TURNO: lanza la cápsula hacia la derecha usando anime.js\n}\n\ndespegar();\ndocument.getElementById('btn').addEventListener('click', despegar);",
+    "solution": {
+      "js": "function despegar() {\n  anime.animate('.capsula', {\n    x: [0, 240]\n  });\n}\n\ndespegar();\ndocument.getElementById('btn').addEventListener('click', despegar);"
+    }
+  },
+  {
+    "id": 72,
+    "stage": 8,
+    "title": "Movimiento con personalidad propia",
+    "hook": "Mover algo de A a B es aburrido. ¿Qué lo hace sentir vivo? Giro, escala y rebote elástico.",
+    "concept": [
+      "En el mismo objeto puedes mezclar <code>x</code>, <code>y</code>, <code>rotate</code> (ej. <code>\"1turn\"</code>) y <code>scale</code>.",
+      "<code>duration</code> controla los milisegundos y <code>ease</code> le da personalidad: prueba <code>\"outElastic(1, .5)\"</code> o <code>\"outBack\"</code>."
+    ],
+    "analogy": "Sin <code>ease</code> tu objeto camina como robot; con <code>outElastic</code> aterriza como gelatina viva.",
+    "observe": [
+      "El emblema azul ya se desplaza a la derecha, pero se ve rígido y sin gracia.",
+      "Fíjate qué pasa cuando le das más tiempo y una curva con rebote."
+    ],
+    "mission": "Agrega <code>rotate</code>, <code>scale</code>, <code>duration</code> y <code>ease</code> dentro de <code>anime.animate</code> para darle una entrada espectacular al emblema.",
+    "steps": [
+      "Dentro del objeto de <code>anime.animate(\".emblema\", { ... })</code>, añade <code>rotate: \"1turn\"</code> y <code>scale: 1.35</code>.",
+      "Agrega <code>duration: 1200</code> y <code>ease: \"outElastic(1, .5)\"</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "rotate\\s*:",
+        "hint": "Agrega la propiedad rotate (por ejemplo rotate: \"1turn\" o 360)"
+      },
+      {
+        "in": "js",
+        "re": "scale\\s*:",
+        "hint": "Agrega la propiedad scale (por ejemplo scale: 1.35)"
+      },
+      {
+        "in": "js",
+        "re": "ease\\s*:",
+        "hint": "Agrega la propiedad ease (por ejemplo ease: \"outElastic(1, .5)\")"
+      }
+    ],
+    "challenges": [
+      "Cambia <code>\"outElastic(1, .5)\"</code> por <code>\"outBounce\"</code> para que caiga como pelota.",
+      "Añade <code>borderRadius: \"50%\"</code> para que el cuadrado se convierta en círculo durante el vuelo."
+    ],
+    "goldenRule": "Combinar transformaciones + un buen ease convierte un simple movimiento en carácter.",
+    "libs": [
+      "anime"
+    ],
+    "html": "<div class=\"escena\">\n  <div class=\"emblema\">★</div>\n  <button id=\"btn\">Repetir</button>\n</div>",
+    "css": ".escena { display: grid; gap: 36px; place-items: center; }\n.emblema {\n  width: 74px;\n  height: 74px;\n  border-radius: 18px;\n  background: linear-gradient(135deg, #60a5fa, #a78bfa);\n  box-shadow: 0 14px 34px rgba(96, 165, 250, 0.45);\n  display: grid;\n  place-items: center;\n  font-size: 34px;\n  color: #fff;\n  transform: translateX(-100px);\n}\nbutton {\n  background: #1e293b;\n  color: #93c5fd;\n  border: 1px solid #3b82f688;\n  padding: 8px 18px;\n  border-radius: 10px;\n  font-weight: 600;\n  cursor: pointer;\n}",
+    "js": "function correr() {\n  anime.animate('.emblema', {\n    x: [-100, 100]\n    // TU TURNO: agrega rotate, scale, duration y ease\n  });\n}\n\ncorrer();\ndocument.getElementById('btn').addEventListener('click', correr);",
+    "solution": {
+      "js": "function correr() {\n  anime.animate('.emblema', {\n    x: [-100, 100],\n    rotate: [0, '1turn'],\n    scale: [0.8, 1.35],\n    duration: 1200,\n    ease: 'outElastic(1, .5)'\n  });\n}\n\ncorrer();\ndocument.getElementById('btn').addEventListener('click', correr);"
+    }
+  }
+]);
