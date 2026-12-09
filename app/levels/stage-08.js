@@ -95,5 +95,92 @@ LAB.addLevels([
     "solution": {
       "js": "function correr() {\n  anime.animate('.emblema', {\n    x: [-100, 100],\n    rotate: [0, '1turn'],\n    scale: [0.8, 1.35],\n    duration: 1200,\n    ease: 'outElastic(1, .5)'\n  });\n}\n\ncorrer();\ndocument.getElementById('btn').addEventListener('click', correr);"
     }
+  },
+  {
+    "id": 73,
+    "stage": 8,
+    "title": "El péndulo infinito",
+    "hook": "¿Por qué hacer click en \"Repetir\" si tu animación puede respirar para siempre?",
+    "concept": [
+      "<code>loop: true</code> hace que la animación se repita sin fin (o pon un número como <code>loop: 3</code>).",
+      "Si además añades <code>alternate: true</code>, al llegar al final regresa suavemente hacia atrás en vez de saltar de golpe al inicio."
+    ],
+    "analogy": "<code>loop</code> solo es teletransportarse al principio; <code>loop + alternate</code> es un columpio que va y vuelve.",
+    "observe": [
+      "El orbe luminoso hace un solo viaje hacia la derecha y se queda congelado.",
+      "Con solo dos propiedades booleanas lo convertimos en un movimiento hipnótico continuo."
+    ],
+    "mission": "Agrega <code>loop: true</code> y <code>alternate: true</code> dentro de <code>anime.animate</code> para que el orbe oscile sin parar.",
+    "steps": [
+      "Dentro del objeto de <code>anime.animate(\".orbe\", { ... })</code>, agrega <code>loop: true,</code>.",
+      "Justo debajo agrega <code>alternate: true</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "loop\\s*:\\s*true",
+        "hint": "Agrega loop: true para repetir infinitamente"
+      },
+      {
+        "in": "js",
+        "re": "alternate\\s*:\\s*true",
+        "hint": "Agrega alternate: true para que regrese suave en cada vuelta"
+      }
+    ],
+    "challenges": [
+      "Agrega <code>loopDelay: 250</code> para que haga una pequeña pausa dramática en cada extremo.",
+      "Añade <code>y: [-25, 25]</code> para que flote en diagonal."
+    ],
+    "goldenRule": "loop repite; alternate elimina el salto brusco y crea movimiento orgánico.",
+    "libs": [
+      "anime"
+    ],
+    "html": "<div class=\"riel\">\n  <div class=\"orbe\"></div>\n</div>",
+    "css": ".riel {\n  width: 340px;\n  height: 12px;\n  border-radius: 99px;\n  background: #1e2538;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.orbe {\n  width: 58px;\n  height: 58px;\n  border-radius: 50%;\n  background: radial-gradient(circle at 30% 30%, #93c5fd, #3b82f6 65%, #1d4ed8);\n  box-shadow: 0 0 32px rgba(96, 165, 250, 0.75);\n}",
+    "js": "anime.animate('.orbe', {\n  x: [-130, 130],\n  scale: [0.85, 1.2],\n  duration: 950,\n  ease: 'inOutSine'\n  // TU TURNO: haz que se repita sin fin y regrese suave en cada vuelta\n});",
+    "solution": {
+      "js": "anime.animate('.orbe', {\n  x: [-130, 130],\n  scale: [0.85, 1.2],\n  duration: 950,\n  ease: 'inOutSine',\n  loop: true,\n  alternate: true\n});"
+    }
+  },
+  {
+    "id": 74,
+    "stage": 8,
+    "title": "Ola de barras con stagger",
+    "hook": "Cuando 8 barras se mueven a la vez parecen un ladrillo. Con un retraso escalonado parecen música.",
+    "concept": [
+      "<code>anime.stagger(90)</code> calcula automáticamente el retraso de cada elemento: el primero espera 0 ms, el segundo 90 ms, el tercero 180 ms...",
+      "Lo colocas en <code>delay: anime.stagger(90)</code> y anime.js crea una ola perfecta sin escribir bucles."
+    ],
+    "analogy": "Es la \"ola\" en un estadio de fútbol: cada persona se levanta una fracción de segundo después de la anterior.",
+    "observe": [
+      "Mira las 9 barras de neón: suben y bajan todas pegadas como un solo bloque.",
+      "Solo tenemos que cambiar una línea (<code>delay</code>) para que cobren ritmo."
+    ],
+    "mission": "Cambia <code>delay: 0</code> por <code>delay: anime.stagger(85)</code> para crear una ola fluida en el ecualizador.",
+    "steps": [
+      "Ubica la línea <code>delay: 0,</code> en el panel JS.",
+      "Cámbiala por <code>delay: anime.stagger(85),</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "anime\\.stagger\\s*\\(",
+        "hint": "Usa anime.stagger(85) en la propiedad delay"
+      }
+    ],
+    "challenges": [
+      "Prueba <code>anime.stagger(85, { from: \"center\" })</code> para que la ola nazca desde la barra del medio.",
+      "Usa <code>anime.stagger(85, { from: \"last\" })</code> para invertir la dirección de la ola."
+    ],
+    "goldenRule": "stagger convierte un grupo aburrido en una coreografía con una sola línea.",
+    "libs": [
+      "anime"
+    ],
+    "html": "<div class=\"eq\">\n  <div class=\"barra\"></div>\n  <div class=\"barra\"></div>\n  <div class=\"barra\"></div>\n  <div class=\"barra\"></div>\n  <div class=\"barra\"></div>\n  <div class=\"barra\"></div>\n  <div class=\"barra\"></div>\n  <div class=\"barra\"></div>\n  <div class=\"barra\"></div>\n</div>",
+    "css": ".eq {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  height: 180px;\n}\n.barra {\n  width: 22px;\n  height: 46px;\n  border-radius: 99px;\n  background: linear-gradient(180deg, #38bdf8, #6366f1);\n  box-shadow: 0 0 18px rgba(96, 165, 250, 0.45);\n}",
+    "js": "anime.animate('.barra', {\n  scaleY: [1, 3.1],\n  duration: 600,\n  delay: 0, // TU TURNO: reemplaza el 0 por un retraso escalonado\n  ease: 'inOutSine',\n  loop: true,\n  alternate: true\n});",
+    "solution": {
+      "js": "anime.animate('.barra', {\n  scaleY: [1, 3.1],\n  duration: 600,\n  delay: anime.stagger(85),\n  ease: 'inOutSine',\n  loop: true,\n  alternate: true\n});"
+    }
   }
 ]);
