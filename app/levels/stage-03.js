@@ -654,5 +654,97 @@ dd {
   </ul>
 </nav>`
     }
+  },
+
+  {
+    id: 30,
+    stage: 3,
+    title: 'JEFE: Barra Navbar + Lista de Acciones',
+    vocab: { term: 'Header Navigation', category: 'Componentes UI' },
+    hook: '¡Hora del jefe de la etapa! Construye un encabezado real con marca, menú en lista y botón CTA.',
+    concept: [
+      'Un encabezado profesional une tres piezas en <code>&lt;header&gt;</code>: el logo (<code>&lt;a&gt;</code>), el menú (<code>&lt;nav&gt;</code> con <code>&lt;ul&gt;</code>/<code>&lt;li&gt;</code>) y la acción principal (<code>&lt;button&gt;</code>).',
+      'Cada etiqueta cumple su rol exacto: navegar con <code>&lt;a&gt;</code>, agrupar con <code>&lt;ul&gt;</code> y actuar con <code>&lt;button&gt;</code>.'
+    ],
+    analogy: 'Es como la recepción de un edificio moderno: letrero a la izquierda, directorio al centro y timbre de acceso a la derecha.',
+    observe: [
+      'El header ahora solo tiene el logo "⚡ NovaLab" esperando al resto del equipo.',
+      'El CSS ya alinea marca, menú y botón .cta-btn en una sola barra elegante.'
+    ],
+    mission: 'Agrega un <nav> con <ul> de 2 enlaces <li><a>...</a></li> y un <button type="button" class="cta-btn">Empezar</button>.',
+    steps: [
+      'Debajo de <a class="marca">, agrega <nav> con <ul> y dos <li> con enlaces <a>.',
+      'Después de </nav>, agrega <button type="button" class="cta-btn">Empezar</button>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<header[^>]*>[\\s\\S]*<nav[^>]*>[\\s\\S]*<ul[^>]*>([\\s\\S]*<li[^>]*>[\\s\\S]*<a[^>]*href=[^>]*>){2}',
+        hint: 'Agrega <nav> con un <ul> que tenga al menos 2 <li> con enlaces <a href="...">'
+      },
+      {
+        in: 'html',
+        re: '<button[^>]*class=["\'][^"\']*\\bcta-btn\\b[^"\']*["\'][^>]*>\\s*[^<\\s][^<]*</button>',
+        hint: 'Agrega <button type="button" class="cta-btn">Empezar</button> dentro del header'
+      }
+    ],
+    challenges: [
+      'Agrega un tercer enlace en el menú, como Precios.',
+      'Cambia el texto del botón CTA por "Crear cuenta" y prueba presionarlo.'
+    ],
+    goldenRule: 'Marca con <code>&lt;a&gt;</code>, menú con <code>&lt;nav&gt;&lt;ul&gt;&lt;li&gt;&lt;a&gt;</code> y acción inmediata con <code>&lt;button&gt;</code>.',
+    libs: [],
+    html: `<header class="navbar">
+  <a class="marca" href="#top">⚡ NovaLab</a>
+</header>`,
+    css: `.navbar {
+  width: 500px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: #1a1f2e;
+  border: 1px solid #334155;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.marca {
+  color: #f8fafc;
+  font-weight: 800;
+  text-decoration: none;
+}
+nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 14px;
+}
+nav a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-weight: 600;
+}
+.cta-btn {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  color: #0f172a;
+  font-weight: 800;
+  cursor: pointer;
+}`,
+    js: ``,
+    solution: {
+      html: `<header class="navbar">
+  <a class="marca" href="#top">⚡ NovaLab</a>
+  <nav>
+    <ul>
+      <li><a href="#cursos">Cursos</a></li>
+      <li><a href="#guia">Guía</a></li>
+    </ul>
+  </nav>
+  <button type="button" class="cta-btn">Empezar</button>
+</header>`
+    }
   }
 ]);
