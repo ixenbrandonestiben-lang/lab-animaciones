@@ -2,6 +2,15 @@
 
 Todos los cambios importantes de **Lab Animaciones** se documentan aquí. El proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
+## [3.2.0] - 2026-12-09
+
+### Corregido
+- **Validación al 100% del Calco Fantasma:** exige copiar todas las líneas y estructura del calco completo (no marca ganado cuando falta la última línea o propiedad).
+
+### Agregado
+- **Escáner visual línea por línea (`LAB.scanner`):** al completar el código (o al pulsar `🔍 Revisar`) recorre cada línea marcándola en **rojo** mientras la revisa.
+- **Pantallita flotante de errores:** si encuentra un fallo (etiqueta sin cerrar, falta `;`, llave sin cerrar, error de escritura o fallo JS), detiene la revisión en esa línea exacta, muestra qué pasó, cómo corregirlo y permite saltar directo a la línea.
+
 ## [3.1.0] - 2026-12-09
 
 ### Corregido
