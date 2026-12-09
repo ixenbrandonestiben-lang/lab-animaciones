@@ -414,5 +414,64 @@ h2 {
   <p>Energía al 15%</p>
 </div>`
     }
+  },
+
+  {
+    id: 8,
+    stage: 1,
+    vocab: { term: 'Atributo ID', category: 'Selectores HTML' },
+    title: 'El carnet único: id',
+    hook: 'Además de apodos de grupo, a veces necesitas señalar a un único elemento irrepetible. Ahí entra id.',
+    concept: [
+      'El atributo <code>id="..."</code> asigna un identificador único a una sola etiqueta en toda la página.',
+      'En CSS se selecciona con numeral (<code>#campeon</code>) y suele tener prioridad sobre las clases.'
+    ],
+    analogy: 'Si class es el uniforme del equipo, id es el número único de pasaporte: nadie más en la página debe repetirlo.',
+    observe: [
+      'La ficha tiene fondo oscuro gracias a class="ficha", pero todavía no brilla en dorado.',
+      'En CSS ya existe la regla #campeon esperando ese identificador.'
+    ],
+    mission: 'Agrega id="campeon" a la etiqueta <div class="ficha"> para activar el marco dorado.',
+    steps: [
+      'Ubica la etiqueta <div class="ficha">.',
+      'Agrega un espacio después de "ficha" y escribe id="campeon".'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<div[^>]*id=["\']campeon["\'][^>]*>',
+        hint: 'Agrega id="campeon" a la etiqueta <div>'
+      }
+    ],
+    challenges: [
+      'Cambia el texto "Jugador Invitado" por tu nombre y sube el rango a Leyenda.',
+      'Observa cómo una misma etiqueta puede tener class e id al mismo tiempo.'
+    ],
+    goldenRule: 'class se puede repetir en muchos elementos; id debe ser único en toda la página.',
+    libs: [],
+    html: `<div class="ficha">
+  <h2>Jugador Invitado</h2>
+  <p>Rango: Novato</p>
+</div>`,
+    css: `.ficha {
+  padding: 18px 24px;
+  background: #1b1f30;
+  border-radius: 12px;
+}
+#campeon {
+  border: 2px solid #facc15;
+  box-shadow: 0 0 30px rgba(250, 204, 21, 0.32);
+}
+#campeon h2 {
+  color: #facc15;
+  margin: 0 0 6px;
+}`,
+    js: ``,
+    solution: {
+      html: `<div class="ficha" id="campeon">
+  <h2>Jugador Invitado</h2>
+  <p>Rango: Novato</p>
+</div>`
+    }
   }
 ]);
