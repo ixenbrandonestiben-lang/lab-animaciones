@@ -221,5 +221,101 @@ LAB.addLevels([
     "solution": {
       "js": "const canvas = document.getElementById('lienzo');\nconst ctx = canvas.getContext('2d');\nconst paleta = ['#f43f5e', '#fb923c', '#facc15', '#34d399', '#38bdf8', '#c084fc'];\nlet chispas = [];\n\nfunction explotar(x, y) {\n  for (let i = 0; i < 45; i++) {\n    const ang = Math.random() * Math.PI * 2;\n    const vel = 1.5 + Math.random() * 5.5;\n    chispas.push({\n      x, y,\n      vx: Math.cos(ang) * vel,\n      vy: Math.sin(ang) * vel,\n      r: 2.5 + Math.random() * 3.5,\n      color: paleta[Math.floor(Math.random() * paleta.length)],\n      vida: 1\n    });\n  }\n}\n\nexplotar(260, 175);\n\ncanvas.addEventListener('click', (e) => {\n  const rect = canvas.getBoundingClientRect();\n  const x = (e.clientX - rect.left) * (canvas.width / rect.width);\n  const y = (e.clientY - rect.top) * (canvas.height / rect.height);\n  explotar(x, y);\n});\n\nfunction animar() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n  for (const c of chispas) {\n    c.x += c.vx;\n    c.y += c.vy;\n    c.vx *= 0.98;\n    c.vy = c.vy * 0.98 + 0.12;\n    c.vida -= 0.018;\n\n    ctx.globalAlpha = Math.max(0, c.vida);\n    ctx.fillStyle = c.color;\n    ctx.beginPath();\n    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);\n    ctx.fill();\n  }\n  ctx.globalAlpha = 1;\n  chispas = chispas.filter(c => c.vida > 0);\n\n  ctx.fillStyle = '#64748b';\n  ctx.font = '13px system-ui';\n  ctx.fillText('Haz click en cualquier punto del lienzo', 16, 26);\n\n  requestAnimationFrame(animar);\n}\n\nanimar();"
     }
+  },
+  {
+    "id": 66,
+    "stage": 7,
+    "title": "Estelas de cometa en el cielo",
+    "hook": "¿Quieres colas luminosas dignas de videojuego con solo 2 líneas de código?",
+    "concept": [
+      "<code>clearRect</code> borra el 100% del cuadro anterior. ¿Y si solo borraras el <b>15%</b>?",
+      "Pintar un rectángulo oscuro semitransparente con <code>rgba(11, 14, 23, 0.14)</code> apaga el pasado poco a poco y regala estelas automáticas."
+    ],
+    "analogy": "Es como fotografiar autos de noche con la cámara abierta un segundo: las luces dejan cintas brillantes que se van apagando.",
+    "observe": [
+      "Cinco cometas de colores vuelan en curvas suaves por el cielo.",
+      "Como usamos <code>clearRect</code>, solo ves bolitas sueltas sin cola."
+    ],
+    "mission": "Reemplaza <code>ctx.clearRect(...)</code> por un fondo semitransparente con <code>rgba(...)</code> y <code>ctx.fillRect(0, 0, canvas.width, canvas.height)</code>.",
+    "steps": [
+      "Borra la línea de <code>ctx.clearRect(...)</code>.",
+      "En su lugar escribe <code>ctx.fillStyle = \"rgba(11, 14, 23, 0.14)\";</code>.",
+      "Pinta todo el lienzo con <code>ctx.fillRect(0, 0, canvas.width, canvas.height);</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "clearRect",
+        "not": true,
+        "hint": "Quita ctx.clearRect para que no borre la estela de golpe"
+      },
+      {
+        "in": "js",
+        "re": "rgba\\s*\\([^)]*,\\s*0?\\.\\d+\\s*\\)",
+        "hint": "Usa un color rgba con opacidad baja, por ejemplo rgba(11, 14, 23, 0.14)"
+      },
+      {
+        "in": "js",
+        "re": "fillRect\\s*\\(",
+        "hint": "Pinta el velo semitransparente con ctx.fillRect(0, 0, canvas.width, canvas.height)"
+      }
+    ],
+    "challenges": [
+      "Baja la opacidad a <code>0.04</code> para lograr estelas gigantes que casi pintan cuadros abstractos.",
+      "Súbela a <code>0.35</code> para colas cortas y rápidas."
+    ],
+    "goldenRule": "Un velo semitransparente en cada frame convierte cualquier punto en un cometa.",
+    "libs": [],
+    "html": "<canvas id=\"lienzo\" width=\"520\" height=\"350\"></canvas>",
+    "css": "canvas {\n  background: #0b0e17;\n  border: 1px solid #2b324a;\n  border-radius: 16px;\n  max-width: 100%;\n}",
+    "js": "const canvas = document.getElementById('lienzo');\nconst ctx = canvas.getContext('2d');\n\nconst cometas = [\n  { a: 0,   vel: 0.035, rx: 190, ry: 110, color: '#f87171', r: 6 },\n  { a: 1.3, vel: 0.042, rx: 150, ry: 130, color: '#38bdf8', r: 5 },\n  { a: 2.6, vel: -0.03, rx: 210, ry: 85,  color: '#facc15', r: 5.5 },\n  { a: 4.1, vel: 0.05,  rx: 120, ry: 120, color: '#c084fc', r: 4.5 },\n  { a: 5.2, vel: -0.045,rx: 175, ry: 95,  color: '#34d399', r: 5 }\n];\n\nfunction animar() {\n  // Reemplaza clearRect por fillStyle rgba + fillRect\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n  for (const c of cometas) {\n    c.a += c.vel;\n    const x = canvas.width / 2 + Math.cos(c.a) * c.rx;\n    const y = canvas.height / 2 + Math.sin(c.a * 1.5) * c.ry;\n\n    ctx.fillStyle = c.color;\n    ctx.beginPath();\n    ctx.arc(x, y, c.r, 0, Math.PI * 2);\n    ctx.fill();\n  }\n\n  requestAnimationFrame(animar);\n}\n\nanimar();",
+    "solution": {
+      "js": "const canvas = document.getElementById('lienzo');\nconst ctx = canvas.getContext('2d');\n\nconst cometas = [\n  { a: 0,   vel: 0.035, rx: 190, ry: 110, color: '#f87171', r: 6 },\n  { a: 1.3, vel: 0.042, rx: 150, ry: 130, color: '#38bdf8', r: 5 },\n  { a: 2.6, vel: -0.03, rx: 210, ry: 85,  color: '#facc15', r: 5.5 },\n  { a: 4.1, vel: 0.05,  rx: 120, ry: 120, color: '#c084fc', r: 4.5 },\n  { a: 5.2, vel: -0.045,rx: 175, ry: 95,  color: '#34d399', r: 5 }\n];\n\nfunction animar() {\n  ctx.fillStyle = 'rgba(11, 14, 23, 0.14)';\n  ctx.fillRect(0, 0, canvas.width, canvas.height);\n\n  for (const c of cometas) {\n    c.a += c.vel;\n    const x = canvas.width / 2 + Math.cos(c.a) * c.rx;\n    const y = canvas.height / 2 + Math.sin(c.a * 1.5) * c.ry;\n\n    ctx.fillStyle = c.color;\n    ctx.beginPath();\n    ctx.arc(x, y, c.r, 0, Math.PI * 2);\n    ctx.fill();\n  }\n\n  requestAnimationFrame(animar);\n}\n\nanimar();"
+    }
+  },
+  {
+    "id": 67,
+    "stage": 7,
+    "title": "El campo de fuerza repulsor",
+    "hook": "¿Puedes hacer que 90 partículas sientan pánico cuando acercas el cursor?",
+    "concept": [
+      "Para saber qué tan cerca está una partícula del mouse medimos la distancia: <code>const dist = Math.hypot(p.x - mouse.x, p.y - mouse.y)</code>.",
+      "Si <code>dist &lt; 90</code>, la empujamos en dirección contraria sumando a su velocidad <code>p.vx</code> y <code>p.vy</code>."
+    ],
+    "analogy": "Es como acercar dos imanes con el mismo polo: cuanto más los juntas, más fuerte se empujan.",
+    "observe": [
+      "Mueve el mouse sobre el lienzo: aparece un aro rojo que representa tu campo de fuerza.",
+      "Por ahora las bolitas pasan por encima del aro como si no existiera."
+    ],
+    "mission": "Calcula la distancia entre cada partícula y el mouse con <code>Math.hypot(dx, dy)</code> y empuja <code>p.vx</code> y <code>p.vy</code> cuando esté a menos de 90 px.",
+    "steps": [
+      "Calcula <code>const dx = p.x - mouse.x; const dy = p.y - mouse.y;</code> y <code>const dist = Math.hypot(dx, dy);</code>.",
+      "Si <code>dist &lt; 90 &amp;&amp; dist &gt; 0</code>, calcula <code>const fuerza = (90 - dist) / 90;</code>.",
+      "Empuja la partícula: <code>p.vx += (dx / dist) * fuerza * 1.4;</code> y <code>p.vy += (dy / dist) * fuerza * 1.4;</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "Math\\.(hypot|sqrt)\\s*\\(",
+        "hint": "Calcula la distancia al mouse con Math.hypot(dx, dy) o Math.sqrt(...)"
+      },
+      {
+        "in": "js",
+        "re": "p\\.vx\\s*[+-]=",
+        "hint": "Empuja la partícula modificando p.vx cuando esté cerca del mouse"
+      }
+    ],
+    "challenges": [
+      "Cambia <code>+=</code> por <code>-=</code> para invertir el imán y convertir el mouse en un agujero negro.",
+      "Sube el radio del campo de fuerza de 90 a 150 píxeles."
+    ],
+    "goldenRule": "Restar posiciones te da la dirección; Math.hypot te dice la distancia exacta.",
+    "libs": [],
+    "html": "<canvas id=\"lienzo\" width=\"520\" height=\"350\"></canvas>",
+    "css": "canvas {\n  background: #0b0e17;\n  border: 1px solid #2b324a;\n  border-radius: 16px;\n  cursor: none;\n  max-width: 100%;\n}",
+    "js": "const canvas = document.getElementById('lienzo');\nconst ctx = canvas.getContext('2d');\nconst mouse = { x: -999, y: -999 };\n\ncanvas.addEventListener('mousemove', (e) => {\n  const r = canvas.getBoundingClientRect();\n  mouse.x = (e.clientX - r.left) * (canvas.width / r.width);\n  mouse.y = (e.clientY - r.top) * (canvas.height / r.height);\n});\ncanvas.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });\n\nconst puntos = Array.from({ length: 90 }, () => ({\n  x: Math.random() * canvas.width,\n  y: Math.random() * canvas.height,\n  vx: (Math.random() - 0.5) * 1.6,\n  vy: (Math.random() - 0.5) * 1.6,\n  r: 3 + Math.random() * 3\n}));\n\nfunction animar() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n  for (const p of puntos) {\n    // TU TURNO: calcula la distancia al mouse y empuja la partícula si está a menos de 90 px\n\n    p.x += p.vx;\n    p.y += p.vy;\n    p.vx *= 0.97;\n    p.vy *= 0.97;\n    if (Math.abs(p.vx) < 0.35) p.vx = (Math.random() - 0.5) * 1.4;\n    if (Math.abs(p.vy) < 0.35) p.vy = (Math.random() - 0.5) * 1.4;\n\n    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;\n    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;\n\n    ctx.fillStyle = '#38bdf8';\n    ctx.beginPath();\n    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);\n    ctx.fill();\n  }\n\n  if (mouse.x > 0) {\n    ctx.strokeStyle = 'rgba(248, 113, 113, 0.55)';\n    ctx.lineWidth = 2;\n    ctx.beginPath();\n    ctx.arc(mouse.x, mouse.y, 90, 0, Math.PI * 2);\n    ctx.stroke();\n  }\n\n  requestAnimationFrame(animar);\n}\n\nanimar();",
+    "solution": {
+      "js": "const canvas = document.getElementById('lienzo');\nconst ctx = canvas.getContext('2d');\nconst mouse = { x: -999, y: -999 };\n\ncanvas.addEventListener('mousemove', (e) => {\n  const r = canvas.getBoundingClientRect();\n  mouse.x = (e.clientX - r.left) * (canvas.width / r.width);\n  mouse.y = (e.clientY - r.top) * (canvas.height / r.height);\n});\ncanvas.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });\n\nconst puntos = Array.from({ length: 90 }, () => ({\n  x: Math.random() * canvas.width,\n  y: Math.random() * canvas.height,\n  vx: (Math.random() - 0.5) * 1.6,\n  vy: (Math.random() - 0.5) * 1.6,\n  r: 3 + Math.random() * 3\n}));\n\nfunction animar() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n  for (const p of puntos) {\n    const dx = p.x - mouse.x;\n    const dy = p.y - mouse.y;\n    const dist = Math.hypot(dx, dy);\n    if (dist < 90 && dist > 0) {\n      const fuerza = (90 - dist) / 90;\n      p.vx += (dx / dist) * fuerza * 1.6;\n      p.vy += (dy / dist) * fuerza * 1.6;\n    }\n\n    p.x += p.vx;\n    p.y += p.vy;\n    p.vx *= 0.97;\n    p.vy *= 0.97;\n    if (Math.abs(p.vx) < 0.4) p.vx += (Math.random() - 0.5) * 0.2;\n    if (Math.abs(p.vy) < 0.4) p.vy += (Math.random() - 0.5) * 0.2;\n\n    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;\n    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;\n\n    ctx.fillStyle = '#38bdf8';\n    ctx.beginPath();\n    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);\n    ctx.fill();\n  }\n\n  if (mouse.x > 0) {\n    ctx.strokeStyle = 'rgba(248, 113, 113, 0.55)';\n    ctx.lineWidth = 2;\n    ctx.beginPath();\n    ctx.arc(mouse.x, mouse.y, 90, 0, Math.PI * 2);\n    ctx.stroke();\n  }\n\n  requestAnimationFrame(animar);\n}\n\nanimar();"
+    }
   }
 ]);
