@@ -195,5 +195,154 @@ button:active {
   <button type="button">Activar turbo</button>
 </div>`
     }
+  },
+
+  {
+    id: 24,
+    stage: 3,
+    title: 'Botones por estado y rol',
+    vocab: { term: 'Disabled State', category: 'Interacción UI' },
+    hook: 'No todos los botones mandan igual: uno invita a actuar y otro avisa que aún está bloqueado.',
+    concept: [
+      'Las clases como <code>primario</code> y <code>secundario</code> distinguen la acción principal de las opciones extra.',
+      'El atributo <code>disabled</code> apaga el botón: bloquea clics y activa el estilo <code>:disabled</code> de CSS.'
+    ],
+    analogy: 'Es como en un videojuego: el botón de "Jugar" brilla encendido y el de "Jefe Final" aparece gris con candado.',
+    observe: [
+      'Ahora ves dos botones grises iguales sin jerarquía ni bloqueo.',
+      'En CSS ya esperan las clases .btn, .primario, .secundario y el estado :disabled.'
+    ],
+    mission: 'Pon class="btn primario" al primer botón y class="btn secundario" disabled al segundo.',
+    steps: [
+      'En el primer <button>, agrega class="btn primario".',
+      'En el segundo <button>, agrega class="btn secundario" y el atributo disabled.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<button[^>]*class=["\'][^"\']*\\bbtn\\b[^"\']*\\bprimario\\b[^"\']*["\'][^>]*>',
+        hint: 'Agrega class="btn primario" al primer botón'
+      },
+      {
+        in: 'html',
+        re: '<button[^>]*class=["\'][^"\']*\\bbtn\\b[^"\']*\\bsecundario\\b[^"\']*["\'][^>]*>',
+        hint: 'Agrega class="btn secundario" al segundo botón'
+      },
+      {
+        in: 'html',
+        re: '<button[^>]*\\bdisabled\\b[^>]*>',
+        hint: 'Agrega el atributo disabled al botón secundario'
+      }
+    ],
+    challenges: [
+      'Intenta hacer clic en el botón bloqueado y nota el cursor de prohibido.',
+      'Prueba quitar disabled un segundo para ver cómo cambia su color.'
+    ],
+    goldenRule: 'Usa clases para jerarquía visual y el atributo <code>disabled</code> cuando una acción no esté disponible.',
+    libs: [],
+    html: `<div class="acciones">
+  <button type="button">Guardar</button>
+  <button type="button">Publicar</button>
+</div>`,
+    css: `.acciones {
+  display: flex;
+  gap: 12px;
+}
+.btn {
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.primario {
+  background: #6366f1;
+  color: #ffffff;
+}
+.secundario {
+  background: transparent;
+  border-color: #64748b;
+  color: #cbd5e1;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}`,
+    js: ``,
+    solution: {
+      html: `<div class="acciones">
+  <button type="button" class="btn primario">Guardar</button>
+  <button type="button" class="btn secundario" disabled>Publicar</button>
+</div>`
+    }
+  },
+
+  {
+    id: 25,
+    stage: 3,
+    title: 'Lista con viñetas',
+    vocab: { term: 'Unordered List', category: 'Estructura HTML' },
+    hook: 'Cuando el orden no importa —como tu mochila de viaje—, las viñetas ponen orden al instante.',
+    concept: [
+      '<code>&lt;ul&gt;</code> (<i>unordered list</i>) crea una lista con viñetas o puntos.',
+      'Cada elemento dentro debe ir envuelto en su propia etiqueta <code>&lt;li&gt;</code> (<i>list item</i>).'
+    ],
+    analogy: '<code>&lt;ul&gt;</code> es la bolsa donde guardas objetos y cada <code>&lt;li&gt;</code> es una etiqueta para cada objeto.',
+    observe: [
+      'Ves la tarjeta "Mochila" vacía esperando tus artículos.',
+      'CSS ya dio color azul a las viñetas y separó cada fila cómodamente.'
+    ],
+    mission: 'Crea una lista <ul> con al menos tres elementos <li> dentro de .tarjeta.',
+    steps: [
+      'Debajo del <h2>, abre <ul> y en la línea siguiente ciérralo con </ul>.',
+      'Adentro agrega tres líneas con <li>Linterna</li>, <li>Mapa</li> y <li>Agua</li>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<ul[^>]*>[\\s\\S]*<li[^>]*>[\\s\\S]*<li[^>]*>[\\s\\S]*<li[^>]*>[\\s\\S]*</ul>',
+        hint: 'Agrega un <ul> con al menos 3 etiquetas <li> adentro'
+      }
+    ],
+    challenges: [
+      'Agrega un cuarto <li> con tu objeto favorito de supervivencia.',
+      'Prueba poner emojis al inicio de cada <li>.'
+    ],
+    goldenRule: 'Dentro de <code>&lt;ul&gt;</code> solo deben vivir hijos directos <code>&lt;li&gt;</code>.',
+    libs: [],
+    html: `<div class="tarjeta">
+  <h2>Mochila</h2>
+</div>`,
+    css: `.tarjeta {
+  width: 260px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: #1a1f2e;
+  border: 1px solid #334155;
+}
+h2 {
+  margin: 0 0 12px;
+  color: #38bdf8;
+}
+ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+}
+li::marker {
+  color: #38bdf8;
+}`,
+    js: ``,
+    solution: {
+      html: `<div class="tarjeta">
+  <h2>Mochila</h2>
+  <ul>
+    <li>Linterna</li>
+    <li>Mapa</li>
+    <li>Agua</li>
+  </ul>
+</div>`
+    }
   }
 ]);
