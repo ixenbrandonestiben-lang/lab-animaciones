@@ -720,5 +720,118 @@ select {
   </fieldset>
 </form>`
     }
+  },
+
+  {
+    id: 40,
+    stage: 4,
+    title: 'JEFE: Formulario de Registro Accesible',
+    vocab: { term: 'Signup Form Pattern', category: 'Componentes UI' },
+    hook: '¡Jefe de la etapa! Combina todo lo aprendido en un formulario real de registro listo para producción.',
+    concept: [
+      'Un registro accesible une <code>&lt;form&gt;</code>, <code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code>, etiquetas <code>&lt;label&gt;</code> conectadas, campos <code>text</code>/<code>email</code>, un <code>&lt;select&gt;</code>, un <code>checkbox</code> y un <code>&lt;button type="submit"&gt;</code>.',
+      'Cada pieza aporta orden, validación nativa del navegador y claridad para cualquier usuario.'
+    ],
+    analogy: 'Es como armar el mostrador de bienvenida de una app: pide solo los datos justos, valida errores y guía paso a paso.',
+    observe: [
+      'El formulario ya tiene el marco <fieldset> y su <legend>Crear cuenta</legend>.',
+      'En CSS ya diseñamos todos los campos, el checkbox y el botón degradado.'
+    ],
+    mission: 'Completa el formulario con label+input text, label+input email required, select con option, checkbox en label y button type="submit".',
+    steps: [
+      'Agrega <label for="user">Usuario</label> con <input id="user" type="text" required>.',
+      'Agrega <label for="mail">Correo</label> con <input id="mail" type="email" required>.',
+      'Agrega un <select> con 2 <option>, un <label><input type="checkbox" required> Acepto términos</label> y <button type="submit">Registrarme</button>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<form[^>]*>[\\s\\S]*<fieldset[^>]*>[\\s\\S]*<legend[^>]*>',
+        hint: 'Conserva <form>, <fieldset> y <legend>'
+      },
+      {
+        in: 'html',
+        re: '<label[^>]*for=["\'][^"\']+["\'][^>]*>[\\s\\S]*<input[^>]*type=["\']text["\'][^>]*>[\\s\\S]*<input[^>]*type=["\']email["\'][^>]*>',
+        hint: 'Incluye un campo type="text" y otro type="email" con sus <label for="..."> conectados'
+      },
+      {
+        in: 'html',
+        re: '<select[^>]*>[\\s\\S]*<option[^>]*>[\\s\\S]*</select>[\\s\\S]*<input[^>]*type=["\']checkbox["\'][^>]*>[\\s\\S]*<button[^>]*type=["\']submit["\'][^>]*>',
+        hint: 'Agrega <select> con <option>, un <input type="checkbox"> y <button type="submit">'
+      }
+    ],
+    challenges: [
+      'Prueba enviar el formulario vacío para ver cómo te guía campo por campo.',
+      'Agrega un campo extra de contraseña con type="password" minlength="6".'
+    ],
+    goldenRule: 'Un buen formulario usa etiquetas semánticas, <code>label</code> vinculados y validación nativa antes de tocar JS.',
+    libs: [],
+    html: `<form class="registro">
+  <fieldset>
+    <legend>Crear cuenta</legend>
+  </fieldset>
+</form>`,
+    css: `.registro {
+  width: 310px;
+}
+fieldset {
+  padding: 18px;
+  border-radius: 16px;
+  border: 2px solid #334155;
+  background: #1a1f2e;
+  display: grid;
+  gap: 8px;
+}
+legend {
+  padding: 0 8px;
+  color: #38bdf8;
+  font-weight: 800;
+}
+input[type="text"],
+input[type="email"],
+select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: #f8fafc;
+}
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+}
+button {
+  margin-top: 6px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  color: #0f172a;
+  font-weight: 800;
+  cursor: pointer;
+}`,
+    js: `document.addEventListener('submit', (e) => {
+  e.preventDefault();
+});`,
+    solution: {
+      html: `<form class="registro">
+  <fieldset>
+    <legend>Crear cuenta</legend>
+    <label for="user">Usuario</label>
+    <input id="user" type="text" required>
+    <label for="mail">Correo</label>
+    <input id="mail" type="email" required>
+    <label for="nivel">Nivel</label>
+    <select id="nivel">
+      <option value="inicio">Principiante</option>
+      <option value="pro">Intermedio</option>
+    </select>
+    <label class="check"><input type="checkbox" required> Acepto términos</label>
+    <button type="submit">Registrarme</button>
+  </fieldset>
+</form>`
+    }
   }
 ]);
