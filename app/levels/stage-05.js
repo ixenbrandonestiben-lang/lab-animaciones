@@ -172,5 +172,51 @@ LAB.addLevels([
     "solution": {
       "js": "const arena = document.querySelector('.arena');\nconst heroe = document.querySelector('.heroe');\nconst demoBtn = document.querySelector('.demo-btn');\n\nlet x = 0;\nlet y = 0;\nconst paso = 32;\n\nfunction dibujar() {\n  x = Math.max(-190, Math.min(190, x));\n  y = Math.max(-110, Math.min(110, y));\n  heroe.style.transform = `translate(${x}px, ${y}px)`;\n}\n\narena.addEventListener('click', () => arena.focus());\ndemoBtn.addEventListener('click', () => {\n  x += paso;\n  dibujar();\n});\n\nwindow.addEventListener('keydown', (e) => {\n  if (e.key === 'ArrowRight') x += paso;\n  else if (e.key === 'ArrowLeft') x -= paso;\n  else if (e.key === 'ArrowUp') y -= paso;\n  else if (e.key === 'ArrowDown') y += paso;\n  else return;\n  e.preventDefault();\n  dibujar();\n});"
     }
+  },
+  {
+    "id": 45,
+    "stage": 5,
+    "title": "Encadenar escenas: transitionend",
+    "hook": "¿Cómo sabes el instante EXACTO en que terminó una animación sin adivinar milisegundos?",
+    "concept": [
+      "Adivinar tiempos con <code>setTimeout</code> falla en cuanto cambias la duración en CSS.",
+      "El navegador te avisa solo: el evento <code>transitionend</code> (y <code>animationend</code> para keyframes) se dispara justo cuando termina el movimiento."
+    ],
+    "analogy": "Es una carrera de relevos: el segundo corredor sale justo cuando le entregan el bastón, no mirando el reloj.",
+    "observe": [
+      "Haz clic en \"🔓 Abrir cápsula\". La compuerta se desliza y el texto dice \"Abriendo...\".",
+      "Fíjate que el tesoro nunca aparece porque nadie está avisando cuándo terminó de abrirse."
+    ],
+    "mission": "Escucha <code>transitionend</code> en <code>compuerta</code> para agregar la clase <code>visible</code> a <code>premio</code> justo al terminar.",
+    "steps": [
+      "Agrega <code>compuerta.addEventListener('transitionend', () => { ... })</code>.",
+      "Dentro, escribe <code>premio.classList.add('visible')</code>.",
+      "Opcional: cambia <code>estado.textContent = \"¡Tesoro revelado!\"</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "addEventListener\\s*\\(\\s*['\"`](transitionend|animationend)['\"`]",
+        "hint": "Escucha transitionend (o animationend) con addEventListener"
+      },
+      {
+        "in": "js",
+        "re": "premio\\.classList\\.add\\s*\\(\\s*['\"`]visible['\"`]\\s*\\)",
+        "hint": "Agrega la clase \"visible\" a premio cuando termine la transición"
+      }
+    ],
+    "challenges": [
+      "Cambia la duración de <code>.compuerta</code> en CSS a <code>1.8s</code>: ¡el premio sigue saliendo en el instante exacto!",
+      "Haz que al volver a pulsar el botón se cierre todo y se reinicie el texto.",
+      "Agrega una tercera fase: cuando <code>premio</code> termine su transición, cambia el color del borde de la cápsula."
+    ],
+    "goldenRule": "No adivines cuándo termina una transición: escucha transitionend y deja que el navegador te avise.",
+    "libs": [],
+    "html": "<div class=\"escena\">\n  <div class=\"capsula\">\n    <div class=\"premio\">💎</div>\n    <div class=\"compuerta\">🔒</div>\n  </div>\n  <p class=\"estado\">Cápsula sellada</p>\n  <button class=\"btn\">🔓 Abrir cápsula</button>\n</div>",
+    "css": ".escena {\n  display: grid;\n  place-items: center;\n  gap: 16px;\n}\n.capsula {\n  width: 170px;\n  height: 170px;\n  border-radius: 26px;\n  background: radial-gradient(circle, #1e293b, #0b0e17);\n  border: 2px solid #334155;\n  position: relative;\n  overflow: hidden;\n  display: grid;\n  place-items: center;\n}\n.compuerta {\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(135deg, #334155, #1e293b);\n  display: grid;\n  place-items: center;\n  font-size: 46px;\n  transition: transform 0.85s cubic-bezier(0.7, 0, 0.3, 1);\n}\n.compuerta.abierta {\n  transform: translateY(-100%);\n}\n.premio {\n  font-size: 64px;\n  opacity: 0;\n  transform: scale(0.3) rotate(-30deg);\n  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s;\n}\n.premio.visible {\n  opacity: 1;\n  transform: scale(1) rotate(0deg);\n  filter: drop-shadow(0 0 24px #38bdf8);\n}\n.estado {\n  margin: 0;\n  font-size: 14px;\n  color: #fbbf24;\n  font-weight: 600;\n}\n.btn {\n  padding: 11px 22px;\n  border: 0;\n  border-radius: 999px;\n  background: #fbbf24;\n  color: #11131a;\n  font-weight: 800;\n  cursor: pointer;\n}",
+    "js": "const compuerta = document.querySelector('.compuerta');\nconst premio = document.querySelector('.premio');\nconst estado = document.querySelector('.estado');\nconst btn = document.querySelector('.btn');\n\nbtn.addEventListener('click', () => {\n  estado.textContent = 'Abriendo compuerta...';\n  compuerta.classList.add('abierta');\n});\n\n// Escucha 'transitionend' en compuerta para mostrar el premio\n",
+    "solution": {
+      "js": "const compuerta = document.querySelector('.compuerta');\nconst premio = document.querySelector('.premio');\nconst estado = document.querySelector('.estado');\nconst btn = document.querySelector('.btn');\n\nbtn.addEventListener('click', () => {\n  estado.textContent = 'Abriendo compuerta...';\n  compuerta.classList.add('abierta');\n});\n\ncompuerta.addEventListener('transitionend', () => {\n  premio.classList.add('visible');\n  estado.textContent = '¡Tesoro revelado!';\n});"
+    }
   }
 ]);
