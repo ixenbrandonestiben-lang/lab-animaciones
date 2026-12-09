@@ -824,5 +824,108 @@ h2 {
   background-color: rgba(56, 189, 248, 0.22);
 }`
     }
+  },
+
+  {
+    id: 69,
+    stage: 7,
+    title: 'Texto con degradado usando background-clip',
+    vocab: { term: 'Gradient Text', category: 'Estética UI' },
+    hook: 'Ahora mismo el degradado es una barra detrás de las letras blancas. ¿Lo recortamos exactamente con la forma del texto?',
+    concept: [
+      'CSS no permite poner un <code>linear-gradient</code> directo en <code>color</code>, pero hay un truco famoso de 3 líneas.',
+      'Pones el degradado en <code>background</code>, recortas el fondo al contorno de las letras con <code>background-clip: text</code> y vuelves el relleno original de la letra invisible con <code>color: transparent</code>.'
+    ],
+    analogy: 'Es como colocar un papel arcoíris detrás de una cartulina negra y recortar la silueta de las letras para que el color brille solo a través de ellas.',
+    observe: [
+      'El título .titulo-degradado ya tiene el linear-gradient puesto, pero se ve como una caja pintada detrás de texto blanco.',
+      'Al aplicar el recorte de texto y color transparente, la caja desaparecerá y solo quedarán las letras degradadas.'
+    ],
+    mission: 'Agrega -webkit-background-clip: text;, background-clip: text; y cambia color a transparent en .titulo-degradado.',
+    steps: [
+      'Dentro de .titulo-degradado agrega -webkit-background-clip: text;.',
+      'Agrega debajo background-clip: text;.',
+      'Cambia color: #f8fafc; por color: transparent;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.titulo-degradado\\s*\\{[^}]*-webkit-background-clip\\s*:\\s*text',
+        hint: 'Agrega -webkit-background-clip: text; en .titulo-degradado'
+      },
+      {
+        in: 'css',
+        re: '\\.titulo-degradado\\s*\\{[^}]*\\bbackground-clip\\s*:\\s*text',
+        hint: 'Agrega background-clip: text; en .titulo-degradado'
+      },
+      {
+        in: 'css',
+        re: '\\.titulo-degradado\\s*\\{[^}]*color\\s*:\\s*transparent',
+        hint: 'Cambia color a transparent en .titulo-degradado para dejar ver el fondo recortado'
+      }
+    ],
+    challenges: [
+      'Cambia los colores del linear-gradient a tonos fuego: #facc15, #f97316, #ef4444.',
+      'Cambia 90deg por 135deg para inclinar el brillo del degradado sobre las letras.'
+    ],
+    goldenRule: 'Gradiente en texto = background: linear-gradient(...) + background-clip: text + color: transparent.',
+    libs: [],
+    html: `<div class="hero">
+  <h1 class="titulo-degradado">MODO NEÓN</h1>
+  <p>Tipografía protagonista sin usar imágenes ni archivos pesados.</p>
+</div>`,
+    css: `.hero {
+  width: 340px;
+  padding: 28px 24px;
+  border-radius: 18px;
+  background-color: #0f172a;
+  border: 1px solid #1e293b;
+  text-align: center;
+}
+
+.titulo-degradado {
+  margin: 0 0 10px 0;
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #22d3ee, #c084fc, #f472b6);
+  color: #f8fafc;
+}
+
+.hero p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.5;
+}`,
+    js: ``,
+    solution: {
+      css: `.hero {
+  width: 340px;
+  padding: 28px 24px;
+  border-radius: 18px;
+  background-color: #0f172a;
+  border: 1px solid #1e293b;
+  text-align: center;
+}
+
+.titulo-degradado {
+  margin: 0 0 10px 0;
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #22d3ee, #c084fc, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.5;
+}`
+    }
   }
 ]);
