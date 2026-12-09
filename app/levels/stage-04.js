@@ -361,5 +361,54 @@ LAB.addLevels([
     "solution": {
       "css": ".lienzo {\n  cursor: pointer;\n  filter: drop-shadow(0 0 24px rgba(52, 211, 153, 0.5));\n}\n\n.forma {\n  fill: #34d399;\n  d: path(\"M 50 15 C 72 15 85 28 85 50 C 85 72 72 85 50 85 C 28 85 15 72 15 50 C 15 28 28 15 50 15 Z\");\n  transition: d 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.45s ease;\n}\n\n.lienzo:hover .forma {\n  fill: #22d3ee;\n  d: path(\"M 50 8 C 58 38 62 42 92 50 C 62 58 58 62 50 92 C 42 62 38 58 8 50 C 38 42 42 38 50 8 Z\");\n}"
     }
+  },
+  {
+    "id": 39,
+    "stage": 4,
+    "title": "Órbita sin CSS ni JS (SMIL)",
+    "hook": "SVG tiene su propio motor secreto adentro del HTML: puedes poner un cometa a seguir una curva en 3 líneas.",
+    "concept": [
+      "<b>SMIL</b> son etiquetas de animación que viven dentro del propio SVG: <code>&lt;animate&gt;</code> cambia un atributo (como el radio <code>r</code>) y <code>&lt;animateMotion&gt;</code> hace que un objeto viaje sobre un camino.",
+      "Solo conectas <code>&lt;mpath href=\"#ruta\" /&gt;</code> y el elemento sigue la pista automáticamente."
+    ],
+    "analogy": "Es como poner un carrito sobre las vías de un tren: tú dibujas la vía una vez y el tren la recorre solo.",
+    "observe": [
+      "Mira la pista en forma de infinito (<code>#ruta</code>) y la bolita luminosa en la esquina superior izquierda.",
+      "La bolita ya late gracias a <code>&lt;animate attributeName=\"r\" ... /&gt;</code>, pero todavía no está montada en la pista."
+    ],
+    "mission": "Agrega <code>&lt;animateMotion dur=\"3s\" repeatCount=\"indefinite\"&gt;&lt;mpath href=\"#ruta\" /&gt;&lt;/animateMotion&gt;</code> dentro del círculo <code>.cometa</code> en el HTML.",
+    "steps": [
+      "En el HTML, busca la etiqueta <code>&lt;circle class=\"cometa\" ...&gt;</code>.",
+      "Justo debajo de <code>&lt;animate ... /&gt;</code>, agrega <code>&lt;animateMotion dur=\"3s\" repeatCount=\"indefinite\"&gt;&lt;mpath href=\"#ruta\" /&gt;&lt;/animateMotion&gt;</code>."
+    ],
+    "checks": [
+      {
+        "in": "html",
+        "re": "<animateMotion\\b",
+        "hint": "Agrega la etiqueta <animateMotion> dentro del círculo .cometa"
+      },
+      {
+        "in": "html",
+        "re": "<mpath\\b[^>]*href\\s*=\\s*[\"']#ruta[\"']",
+        "hint": "Agrega <mpath href=\"#ruta\" /> dentro de <animateMotion>"
+      },
+      {
+        "in": "html",
+        "re": "<animateMotion[^>]*repeatCount\\s*=\\s*[\"']indefinite[\"']",
+        "hint": "Pon repeatCount=\"indefinite\" en <animateMotion> para que viaje sin parar"
+      }
+    ],
+    "challenges": [
+      "Cambia <code>dur=\"3s\"</code> por <code>dur=\"1.2s\"</code> para modo hipervelocidad.",
+      "Duplica el <code>&lt;circle class=\"cometa\"&gt;</code> y agrega <code>begin=\"-1.5s\"</code> en su <code>&lt;animateMotion&gt;</code> para tener dos cometas persiguiéndose."
+    ],
+    "goldenRule": "Con <animateMotion> + <mpath href=\"#id\"> cualquier pieza SVG sigue una curva sin una línea de CSS ni JS.",
+    "libs": [],
+    "html": "<svg viewBox=\"0 0 280 150\" width=\"320\" height=\"172\">\n  <path id=\"ruta\" class=\"pista\"\n    d=\"M140 75 C185 15, 255 15, 255 75 C255 135, 185 135, 140 75 C95 15, 25 15, 25 75 C25 135, 95 135, 140 75 Z\" />\n  <circle class=\"cometa\" r=\"8\">\n    <animate attributeName=\"r\" values=\"7;11;7\" dur=\"1s\" repeatCount=\"indefinite\" />\n  </circle>\n</svg>",
+    "css": "svg {\n  overflow: visible;\n  filter: drop-shadow(0 0 14px rgba(52, 211, 153, 0.45));\n}\n\n.pista {\n  fill: none;\n  stroke: rgba(52, 211, 153, 0.35);\n  stroke-width: 4;\n  stroke-dasharray: 8 8;\n}\n\n.cometa {\n  fill: #34d399;\n  filter: drop-shadow(0 0 12px #22d3ee);\n}",
+    "js": "",
+    "solution": {
+      "html": "<svg viewBox=\"0 0 280 150\" width=\"320\" height=\"172\">\n  <path id=\"ruta\" class=\"pista\"\n    d=\"M140 75 C185 15, 255 15, 255 75 C255 135, 185 135, 140 75 C95 15, 25 15, 25 75 C25 135, 95 135, 140 75 Z\" />\n  <circle class=\"cometa\" r=\"8\">\n    <animate attributeName=\"r\" values=\"7;11;7\" dur=\"1s\" repeatCount=\"indefinite\" />\n    <animateMotion dur=\"3s\" repeatCount=\"indefinite\">\n      <mpath href=\"#ruta\" />\n    </animateMotion>\n  </circle>\n</svg>"
+    }
   }
 ]);
