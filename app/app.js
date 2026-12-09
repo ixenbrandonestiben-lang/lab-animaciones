@@ -1,7 +1,8 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'lab_animaciones_v1';
+  const STORAGE_KEY_V2 = 'lab_animaciones_v2';
+  const STORAGE_KEY_V1 = 'lab_animaciones_v1';
   const VENDOR_PATHS = {
     anime: 'vendor/anime.umd.min.js',
     gsap: 'vendor/gsap/gsap.min.js',
@@ -19,39 +20,80 @@
     ScrambleTextPlugin: 'vendor/gsap/ScrambleTextPlugin.min.js',
   };
 
+  const RANKS = [
+    { minStars: 0,   label: '🌱 Novato' },
+    { minStars: 15,  label: '⚡ Aprendiz de Píxeles' },
+    { minStars: 45,  label: '🧱 Constructor' },
+    { minStars: 90,  label: '🎨 Mago del Movimiento' },
+    { minStars: 165, label: '🎬 Director de Escena' },
+    { minStars: 250, label: '👑 Leyenda' },
+  ];
+
   const WIN_QUOTES = [
-    'Tu cerebro acaba de recibir una dosis limpia de dopamina. Eso es aprender sin sufrir.',
-    'Mientras el 99% sigue leyendo teoría, tú ya moviste píxeles de verdad.',
-    'Un nivel dominado vale más que 3 horas de videos en YouTube.',
-    'Recuerda: cuando termines tu sprint, cierra la compu. Has ganado el día.',
-    'Rompiste el código, lo arreglaste y ahora lo controlas. Así se aprende.',
+    'Lo escribiste desde cero. Eso ya vive en tu memoria muscular.',
+    'Mientras el 99% copia y pega, tú ya entiendes cada línea que mueve la pantalla.',
+    'Tu cerebro acaba de ganar dopamina limpia: crear algo de la nada.',
+    'Recuerda cerrar tu sprint cuando completes los 20 minutos. Mañana sigues con hambre.',
+    'HTML da el cuerpo, CSS da la forma y la vida. Lo estás dominando.',
   ];
 
   // ---------- Estado persistente ----------
   const defaultState = () => ({
-    done: [],          // ids de niveles superados
-    challenges: {},    // { [levelId]: [idx, ...] }
-    code: {},          // { [levelId]: { html, css, js } }
+    done: [],
+    stars: {},          // { [levelId]: 1|2|3 }
+    unlockedSpells: [], // [levelId, ...]
+    roundCode: {},      // { [levelId]: { r2: {html,css,js}, r3: {html,css,js} } }
+    r2DoneSteps: {},    // { [levelId]: count }
+    challenges: {},
+    arenaProjects: [],
     xp: 0,
     streak: 0,
     lastDay: null,
     lastLevel: 1,
     openStage: 1,
-    opts: { unlock: false, sound: true, sprintMin: 20 },
+    opts: {
+      voice: true,
+      voiceRate: 1.04,
+      voiceName: '',
+      xray: true,
+      unlock: false,
+      sound: true,
+      sprintMin: 20,
+    },
   });
 
   function loadState() {
     try {
-      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       const d = defaultState();
-      return {
-        ...d,
-        ...raw,
-        opts: { ...d.opts, ...(raw.opts || {}) },
-        done: Array.isArray(raw.done) ? raw.done : [],
-        challenges: raw.challenges && typeof raw.challenges === 'object' ? raw.challenges : {},
-        code: raw.code && typeof raw.code === 'object' ? raw.code : {},
-      };
+      const rawV2 = localStorage.getItem(STORAGE_KEY_V2);
+      if (rawV2) {
+        const parsed = JSON.parse(rawV2);
+        return {
+          ...d,
+          ...parsed,
+          opts: { ...d.opts, ...(parsed.opts || {}) },
+          done: Array.isArray(parsed.done) ? parsed.done : [],
+          unlockedSpells: Array.isArray(parsed.unlockedSpells) ? parsed.unlockedSpells : [],
+          stars: parsed.stars && typeof parsed.stars === 'object' ? parsed.stars : {},
+          roundCode: parsed.roundCode && typeof parsed.roundCode === 'object' ? parsed.roundCode : {},
+          r2DoneSteps: parsed.r2DoneSteps && typeof parsed.r2DoneSteps === 'object' ? parsed.r2DoneSteps : {},
+          challenges: parsed.challenges && typeof parsed.challenges === 'object' ? parsed.challenges : {},
+          arenaProjects: Array.isArray(parsed.arenaProjects) ? parsed.arenaProjects : [],
+        };
+      }
+      // Migrar v1 si existe
+      const rawV1 = localStorage.getItem(STORAGE_KEY_V1);
+      if (rawV1) {
+        const v1 = JSON.parse(rawV1);
+        const migrated = { ...d, xp: v1.xp || 0, streak: v1.streak || 0, lastDay: v1.lastDay || null, lastLevel: v1.lastLevel || 1 };
+        if (Array.isArray(v1.done)) {
+          migrated.done = [...v1.done];
+          migrated.unlockedSpells = [...v1.done];
+          v1.done.forEach(id => { migrated.stars[id] = 2; });
+        }
+        return migrated;
+      }
+      return d;
     } catch {
       return defaultState();
     }
@@ -59,7 +101,7 @@
 
   let state = loadState();
   const save = () => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    try { localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(state)); } catch {}
   };
 
   // ---------- Audio (Web Audio API 100% offline) ----------
@@ -84,6 +126,7 @@
     } catch {}
   }
   const sfxCheck = () => beep([[523, 0, 0.1], [659, 0.06, 0.12]]);
+  const sfxHit = () => beep([[320, 0, 0.08, 'sawtooth', 0.09], [540, 0.05, 0.12]]);
   const sfxWin = () => beep([[523, 0, 0.14], [659, 0.09, 0.14], [784, 0.18, 0.16], [1046, 0.28, 0.35]]);
   const sfxPhase = () => beep([[440, 0, 0.18], [554, 0.15, 0.22]]);
   const sfxEnd = () => beep([[587, 0, 0.18], [523, 0.18, 0.18], [659, 0.36, 0.35]]);
@@ -93,10 +136,21 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const byId = id => document.getElementById(id);
 
-  // Ordenar niveles por id
   LAB.levels.sort((a, b) => a.id - b.id);
   const getLevel = id => LAB.levels.find(l => l.id === id);
   const getStage = id => LAB.stages.find(s => s.id === id);
+
+  // Construir catalogo de Grimorio
+  const grimorioCatalog = LAB.buildGrimorio(LAB.stages, LAB.levels);
+
+  function totalStars() {
+    return Object.values(state.stars).reduce((acc, s) => acc + (Number(s) || 0), 0);
+  }
+  function rankForStars(n) {
+    let cur = RANKS[0].label;
+    for (const r of RANKS) if (n >= r.minStars) cur = r.label;
+    return cur;
+  }
 
   function highestUnlocked() {
     if (state.opts.unlock) return 100;
@@ -140,11 +194,32 @@
     state.lastDay = today;
   }
 
+  // ---------- Voz & Mentor ----------
+  function updateVoiceUI(isSpeaking = false) {
+    const on = Boolean(state.opts.voice);
+    const btn = byId('voiceToggleBtn');
+    btn.classList.toggle('on', on);
+    btn.classList.toggle('speaking', on && isSpeaking);
+    byId('voiceBtnIcon').textContent = on ? '🔊' : '🔇';
+    byId('voiceBtnLabel').textContent = on ? 'Voz' : 'Silencio';
+    byId('mentorAvatar').classList.toggle('speaking', on && isSpeaking);
+  }
+
+  function mentorSay(displayHtml, spokenText, speakNow = true) {
+    byId('mentorText').innerHTML = displayHtml;
+    const toSpeak = spokenText || displayHtml;
+    if (speakNow) LAB.voice.speak(toSpeak);
+  }
+
   // ---------- Render Sidebar & Home ----------
   function renderStats() {
+    const stars = totalStars();
     byId('statXP').textContent = state.xp;
+    byId('statStars').textContent = stars;
     byId('statStreak').textContent = state.streak;
-    byId('statDone').textContent = state.done.length;
+    byId('rankBadge').textContent = rankForStars(stars);
+    byId('statDoneMini').textContent = `${state.done.length}/100`;
+    byId('sideSpellCount').textContent = `${state.unlockedSpells.length}/100`;
     byId('progressBar').style.width = `${(state.done.length / Math.max(1, LAB.levels.length)) * 100}%`;
   }
 
@@ -179,10 +254,11 @@
       for (const lv of stLevels) {
         const unlocked = isUnlocked(lv.id);
         const done = state.done.includes(lv.id);
+        const stCount = state.stars[lv.id] || 0;
         const isCurrent = currentLevel && currentLevel.id === lv.id && !byId('level').classList.contains('hidden');
         const b = document.createElement('button');
         b.className = 'dot' + (done ? ' done' : '') + (isCurrent ? ' current' : '') + (unlocked ? '' : ' locked') + (lv.id % 10 === 0 ? ' boss' : '');
-        b.textContent = lv.id;
+        b.innerHTML = `<span>${lv.id}</span>${stCount ? `<small>${'★'.repeat(stCount)}</small>` : ''}`;
         b.title = `${lv.id}. ${lv.title}` + (unlocked ? '' : ' (bloqueado)');
         b.addEventListener('click', () => {
           if (!unlocked) {
@@ -208,7 +284,7 @@
     const btn = byId('continueBtn');
     btn.textContent = state.done.length ? `▶ Seguir en nivel ${nextId}` : '▶ Empezar misión de hoy (Nivel 1)';
     btn.onclick = () => openLevel(nextId);
-    byId('continueHint').textContent = nextLv ? `${nextLv.title} · ~20 min` : '';
+    byId('continueHint').textContent = nextLv ? `${nextLv.title} · 3 rondas prácticas` : '';
 
     const grid = byId('stageGrid');
     grid.innerHTML = '';
@@ -239,27 +315,39 @@
   }
 
   function showView(name) {
+    if (name !== 'level') LAB.voice.stop();
     byId('home').classList.toggle('hidden', name !== 'home');
     byId('level').classList.toggle('hidden', name !== 'level');
+    byId('arena').classList.toggle('hidden', name !== 'arena');
     if (name === 'home') renderHome();
+    if (name === 'arena') LAB.arena.open();
     renderSidebar();
   }
 
-  // ---------- CodeMirror Editor ----------
+  // ---------- Estado del nivel actual & 3 Rondas ----------
   let cm = null;
-  let activeLang = 'css';
+  let activeLang = 'html';
   let currentLevel = null;
+  let currentPlan = null;
+  let currentRound = 1; // 1 = Descubrir, 2 = Construir desde cero, 3 = Sin Red
+  let r2StepIdx = 0;
+  let r2UsedHint = false;
+  let r3UsedHint = false;
+  let r2Finished = false;
+  let r3Finished = false;
+  let combo = 1;
   let workingCode = { html: '', css: '', js: '' };
   let suppressChange = false;
   let runDebounce = null;
-  let prevCheckPass = [];
+  let lastProbe = { domCount: 0, hasVisible: false, hasMotion: false, errCount: 0 };
+  let showGhost = false;
 
   const CM_MODES = { html: 'htmlmixed', css: 'css', js: 'javascript' };
 
   function initEditor() {
     cm = CodeMirror(byId('editorHost'), {
       value: '',
-      mode: 'css',
+      mode: 'htmlmixed',
       theme: 'material-darker',
       lineNumbers: true,
       tabSize: 2,
@@ -277,13 +365,18 @@
     cm.on('change', () => {
       if (suppressChange || !currentLevel) return;
       workingCode[activeLang] = cm.getValue();
-      state.code[currentLevel.id] = { ...workingCode };
-      save();
-      evaluateChecks(true);
+      if (currentRound === 2 || currentRound === 3) {
+        const key = currentRound === 2 ? 'r2' : 'r3';
+        state.roundCode[currentLevel.id] = state.roundCode[currentLevel.id] || {};
+        state.roundCode[currentLevel.id][key] = { ...workingCode };
+        save();
+      }
       if (byId('autoRun').checked) {
         clearTimeout(runDebounce);
-        runDebounce = setTimeout(() => runPreview(false), 380);
+        runDebounce = setTimeout(() => runPreview(false), 260);
       }
+      if (currentRound === 2) evaluateRound2();
+      if (currentRound === 3) evaluateRound3();
     });
   }
 
@@ -299,41 +392,126 @@
     setTimeout(() => cm.refresh(), 10);
   }
 
-  function setLessonTab(tab) {
-    $$('#lessonTabs button[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-    $$('.lesson-body .pane').forEach(p => p.classList.toggle('active', p.dataset.pane === tab));
+  function bumpCombo(up) {
+    combo = up ? Math.min(10, combo + 1) : 1;
+    const el = byId('comboPill');
+    el.textContent = `🔥 x${combo}`;
+    if (up) {
+      el.classList.remove('bump');
+      void el.offsetWidth;
+      el.classList.add('bump');
+    }
   }
 
-  // ---------- Vista Previa en iframe ----------
+  // ---------- Vista Previa Viva + Rayos-X + Sonda Real ----------
   const BASE_PREVIEW_CSS = `*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#11131a;color:#e8e8f0;font-family:system-ui,-apple-system,sans-serif}`;
-
   const BASE_HREF = new URL('./', window.location.href).href;
 
-  function buildSrcdoc(level, code) {
+  function buildSrcdoc(level, code, opts = {}) {
     const libs = (level.libs || []).map(k => VENDOR_PATHS[k]).filter(Boolean);
     const libTags = libs.map(p => `<script src="${BASE_HREF}${p}"></script>`).join('\n');
     const safeJs = (code.js || '').replace(/<\/script>/gi, '<\\/script>');
     const safeCss = (code.css || '').replace(/<\/style>/gi, '<\\/style>');
+
+    const xrayBlock = opts.xray ? `
+      :where(div,section,article,button,a,span,p,h1,h2,h3,svg,canvas):not([data-lab-styled]){
+        outline: 1.5px dashed rgba(34,211,238,.55);
+        outline-offset: 2px;
+      }
+      :where(div,section,article,button,svg,canvas):empty:not([data-lab-styled]){
+        min-width: 76px;
+        min-height: 76px;
+        border-radius: 10px;
+        background: rgba(34,211,238,.08);
+      }
+    ` : '';
+
     return `<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <base href="${BASE_HREF}">
 <style>${BASE_PREVIEW_CSS}</style>
-<style>${safeCss}</style>
+<style id="lab-xray">${xrayBlock}</style>
+<style id="lab-user">${safeCss}</style>
+<style id="lab-r1-override"></style>
 </head>
 <body>
 ${code.html || ''}
 <script>
 (function(){
+  const isGhost = ${opts.ghost ? 'true' : 'false'};
+  if (isGhost) return;
+  let errCount = 0;
   const send = (kind, msg) => parent.postMessage({ type: 'lab-console', kind, msg: String(msg) }, '*');
-  window.addEventListener('error', e => send('err', e.message + (e.lineno ? ' (línea ' + e.lineno + ')' : '')));
-  window.addEventListener('unhandledrejection', e => send('err', e.reason));
+  window.addEventListener('error', e => { errCount++; send('err', e.message + (e.lineno ? ' (línea ' + e.lineno + ')' : '')); });
+  window.addEventListener('unhandledrejection', e => { errCount++; send('err', e.reason); });
   const origLog = console.log;
   console.log = function(...args){
     send('log', args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' '));
     origLog.apply(console, args);
   };
+
+  function probe() {
+    const els = [...document.body.querySelectorAll('*')].filter(el => el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE');
+    let hasVisible = false, hasMotion = false;
+    for (const el of els) {
+      const r = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      if (r.width >= 10 && r.height >= 10) hasVisible = true;
+      if (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent' && !el.hasAttribute('data-lab-styled')) {
+        el.setAttribute('data-lab-styled', '1');
+      }
+      if ((parseFloat(cs.transitionDuration) || 0) > 0 || (cs.animationName && cs.animationName !== 'none') || (cs.transform && cs.transform !== 'none')) {
+        hasMotion = true;
+      }
+    }
+    parent.postMessage({ type: 'lab-probe', domCount: els.length, hasVisible, hasMotion, errCount }, '*');
+  }
+  setInterval(probe, 420);
+  window.addEventListener('load', () => setTimeout(probe, 60));
+  ['mouseover','click','keydown'].forEach(ev => window.addEventListener(ev, () => setTimeout(probe, 120), true));
+
+  // Puente interactivo para Ronda 1
+  let paused = false;
+  let simHover = false;
+  let hoverRulesInjected = false;
+  function ensureHoverClone() {
+    if (hoverRulesInjected) return;
+    hoverRulesInjected = true;
+    const styleText = document.getElementById('lab-user')?.textContent || '';
+    const replaced = styleText.replace(/:hover/g, '.lab-sim-hover');
+    const st = document.createElement('style');
+    st.textContent = replaced;
+    document.head.appendChild(st);
+  }
+  window.addEventListener('message', e => {
+    const d = e.data;
+    if (!d || d.type !== 'lab-r1-ctrl') return;
+    const ov = document.getElementById('lab-r1-override');
+    if (d.id === 'dur') {
+      ov.textContent = '* { transition-duration: ' + d.value + 's !important; }';
+    } else if (d.id === 'ease') {
+      ov.textContent = '* { transition-timing-function: ' + d.value + ' !important; }';
+    } else if (d.id === 'speed') {
+      const spd = Number(d.value) || 1;
+      if (window.gsap?.globalTimeline) window.gsap.globalTimeline.timeScale(spd);
+      if (window.anime?.engine) window.anime.engine.speed = spd;
+      document.getAnimations().forEach(a => { try { a.playbackRate = spd; } catch {} });
+    } else if (d.id === 'pauseToggle') {
+      paused = !paused;
+      ov.textContent = paused ? '* { animation-play-state: paused !important; }' : '';
+      if (window.gsap?.globalTimeline) window.gsap.globalTimeline.paused(paused);
+      if (window.anime?.engine) paused ? window.anime.engine.pause() : window.anime.engine.resume();
+    } else if (d.id === 'hoverToggle') {
+      ensureHoverClone();
+      simHover = !simHover;
+      document.body.querySelectorAll('*').forEach(el => el.classList.toggle('lab-sim-hover', simHover));
+    } else if (d.id === 'triggerClick') {
+      const target = document.querySelector('button, .btn, .pro-btn, .tarjeta, .card, .caja, [class]') || document.body.firstElementChild;
+      if (target) target.click();
+    }
+  });
 })();
 </script>
 ${libTags}
@@ -350,153 +528,234 @@ ${safeJs}
 
   function runPreview(clearConsole = true) {
     if (!currentLevel) return;
-    if (clearConsole) byId('console').innerHTML = '';
-    const frame = byId('frame');
-    frame.srcdoc = buildSrcdoc(currentLevel, workingCode);
+    if (clearConsole) {
+      byId('console').innerHTML = '';
+      lastProbe = { domCount: 0, hasVisible: false, hasMotion: false, errCount: 0 };
+    }
+    const xray = currentRound !== 1 && byId('xrayToggle').checked;
+    byId('frame').srcdoc = buildSrcdoc(currentLevel, workingCode, { xray });
+    if (showGhost && currentRound !== 1) {
+      const sol = LAB.steps.levelSolution(currentLevel);
+      byId('ghostFrame').srcdoc = buildSrcdoc(currentLevel, sol, { ghost: true });
+    }
   }
 
   window.addEventListener('message', e => {
-    if (!e.data || e.data.type !== 'lab-console') return;
-    const con = byId('console');
-    const line = document.createElement('div');
-    line.className = e.data.kind === 'err' ? 'err' : 'log';
-    line.textContent = (e.data.kind === 'err' ? '⚠ ' : '› ') + e.data.msg;
-    con.appendChild(line);
-    con.scrollTop = con.scrollHeight;
+    if (!e.data) return;
+    if (e.data.type === 'lab-console') {
+      const con = byId('console');
+      const line = document.createElement('div');
+      line.className = e.data.kind === 'err' ? 'err' : 'log';
+      line.textContent = (e.data.kind === 'err' ? '⚠ ' : '› ') + e.data.msg;
+      con.appendChild(line);
+      con.scrollTop = con.scrollHeight;
+    } else if (e.data.type === 'lab-probe') {
+      lastProbe = e.data;
+      if (currentRound === 3) evaluateRound3();
+    }
   });
 
-  // ---------- Verificador de misión ----------
-  function testCheck(ch, code) {
-    try {
-      const ok = new RegExp(ch.re, ch.flags ?? 'i').test(code[ch.in] || '');
-      return ch.not ? !ok : ok;
-    } catch {
-      return false;
+  // ---------- Jefe HP Bar ----------
+  function updateBossBar(hp, hit = false) {
+    const bar = byId('bossBar');
+    if (!currentPlan?.isBoss || currentRound === 1) {
+      bar.classList.add('hidden');
+      return;
+    }
+    bar.classList.remove('hidden');
+    const clamped = Math.max(0, Math.round(hp));
+    byId('bossName').textContent = `👑 JEFE: ${currentPlan.bossName}`;
+    byId('bossHpText').textContent = `HP ${clamped} / 100`;
+    byId('bossHpFill').style.width = `${clamped}%`;
+    if (hit) {
+      bar.classList.remove('hit');
+      void bar.offsetWidth;
+      bar.classList.add('hit');
     }
   }
 
-  function evaluateChecks(allowCelebrate) {
-    if (!currentLevel) return;
-    const checks = currentLevel.checks || [];
-    const results = checks.map(ch => testCheck(ch, workingCode));
-    const list = byId('lvChecks');
-    const items = $$('li', list);
+  // ---------- Ronda 1: Controles interactivos ----------
+  function renderRound1() {
+    const r1 = currentPlan.round1;
+    byId('lvHook').textContent = currentLevel.hook;
+    byId('lvConcept').innerHTML = (currentLevel.concept || []).map(p => `<p>${p}</p>`).join('');
+    byId('lvAnalogy').innerHTML = currentLevel.analogy || '';
+    byId('r1Prompt').textContent = r1.prompt;
 
-    results.forEach((ok, i) => {
-      if (items[i]) {
-        items[i].classList.toggle('ok', ok);
-        items[i].querySelector('.ic').textContent = ok ? '✓' : '·';
+    const host = byId('r1Controls');
+    host.innerHTML = '';
+    r1.controls.forEach(ctrl => {
+      if (ctrl.type === 'range') {
+        const row = document.createElement('div');
+        row.className = 'r1-row';
+        row.innerHTML = `<span>${ctrl.label}</span><input type="range" min="${ctrl.min}" max="${ctrl.max}" step="${ctrl.step}" value="${ctrl.value}"><span class="r1-val">${ctrl.value}${ctrl.unit || ''}</span>`;
+        const inp = row.querySelector('input');
+        const valEl = row.querySelector('.r1-val');
+        inp.addEventListener('input', () => {
+          valEl.textContent = inp.value + (ctrl.unit || '');
+          byId('frame').contentWindow?.postMessage({ type: 'lab-r1-ctrl', id: ctrl.id, value: inp.value }, '*');
+        });
+        host.appendChild(row);
+      } else if (ctrl.type === 'choice') {
+        const row = document.createElement('div');
+        row.className = 'r1-row';
+        row.innerHTML = `<span>${ctrl.label}</span><div class="r1-choices"></div>`;
+        const box = row.querySelector('.r1-choices');
+        ctrl.options.forEach((opt, i) => {
+          const b = document.createElement('button');
+          b.className = 'r1-choice' + (i === 0 ? ' active' : '');
+          b.textContent = opt.label;
+          b.addEventListener('click', () => {
+            $$('button', box).forEach(x => x.classList.remove('active'));
+            b.classList.add('active');
+            byId('frame').contentWindow?.postMessage({ type: 'lab-r1-ctrl', id: ctrl.id, value: opt.value }, '*');
+          });
+          box.appendChild(b);
+        });
+        host.appendChild(row);
+      } else if (ctrl.type === 'button') {
+        const b = document.createElement('button');
+        b.className = 'ghost small';
+        b.textContent = ctrl.label;
+        b.addEventListener('click', () => {
+          if (ctrl.id === 'replay') runPreview(true);
+          else byId('frame').contentWindow?.postMessage({ type: 'lab-r1-ctrl', id: ctrl.id }, '*');
+        });
+        host.appendChild(b);
       }
-      if (allowCelebrate && ok && !prevCheckPass[i]) sfxCheck();
     });
-    prevCheckPass = results;
+  }
 
-    if (allowCelebrate && results.length && results.every(Boolean)) {
-      if (!state.done.includes(currentLevel.id)) {
-        state.done.push(currentLevel.id);
-        const xpGain = currentLevel.id % 10 === 0 ? 200 : 100;
-        state.xp += xpGain;
-        touchStreak();
-        save();
-        renderSidebar();
-        showWinModal(xpGain);
-      }
+  // ---------- Ronda 2: Construccion paso a paso desde vacio ----------
+  function renderRound2Step() {
+    const steps = currentPlan.round2;
+    const total = steps.length;
+    const idx = Math.min(r2StepIdx, total - 1);
+    const st = steps[idx];
+
+    byId('r2StepBadge').textContent = `Paso ${Math.min(r2StepIdx + 1, total)} de ${total}`;
+    byId('r2TabHint').textContent = `Pestaña: ${st.tab.toUpperCase()}`;
+    byId('r2BarFill').style.width = `${(r2StepIdx / total) * 100}%`;
+    byId('r2StepTitle').textContent = st.title;
+    byId('r2StepInstr').innerHTML = st.instruction;
+    byId('r2Snippet').classList.add('hidden');
+    byId('r2Snippet').querySelector('code').textContent = st.snippet || '';
+    byId('r2ScaffoldBtn').classList.toggle('hidden', !st.canInsertScaffold);
+
+    const list = byId('r2StepList');
+    list.innerHTML = steps.map((s, i) => {
+      const ok = i < r2StepIdx || r2Finished;
+      const cur = i === r2StepIdx && !r2Finished;
+      return `<li class="${ok ? 'ok' : ''} ${cur ? 'current-step' : ''}"><span class="ic">${ok ? '✓' : i + 1}</span><span><b>[${s.tab.toUpperCase()}]</b> ${s.title}</span></li>`;
+    }).join('');
+
+    if (currentPlan.isBoss) {
+      const hp = r2Finished ? 15 : 100 - (r2StepIdx / total) * 85;
+      updateBossBar(hp, false);
     }
   }
 
-  function showWinModal(xpGain) {
-    sfxWin();
-    const isBoss = currentLevel.id % 10 === 0;
-    byId('winEmoji').textContent = isBoss ? '👑' : '🏆';
-    byId('winTitle').textContent = isBoss ? `¡JEFE ${currentLevel.id} derrotado!` : `¡Nivel ${currentLevel.id} superado!`;
-    byId('winText').textContent = WIN_QUOTES[currentLevel.id % WIN_QUOTES.length];
-    byId('winXP').textContent = `+${xpGain} XP`;
+  function evaluateRound2() {
+    if (!currentPlan || r2Finished) return;
+    const steps = currentPlan.round2;
+    if (r2StepIdx >= steps.length) return;
 
-    const nextLv = getLevel(currentLevel.id + 1);
-    const nextBtn = byId('winNext');
-    nextBtn.textContent = nextLv ? `Siguiente: Nivel ${nextLv.id} →` : 'Volver al inicio';
-    nextBtn.onclick = () => {
-      byId('winModal').classList.add('hidden');
-      if (nextLv) openLevel(nextLv.id); else showView('home');
-    };
+    const step = steps[r2StepIdx];
+    if (!step.test(workingCode)) return;
 
-    // Confetti
-    const burst = byId('burst');
-    burst.innerHTML = '';
-    const colors = ['#22d3ee', '#a78bfa', '#f472b6', '#34d399', '#fbbf24', '#fb923c'];
-    for (let i = 0; i < 32; i++) {
-      const p = document.createElement('i');
-      const ang = (Math.PI * 2 * i) / 32 + (Math.random() - 0.5) * 0.3;
-      const dist = 90 + Math.random() * 140;
-      p.style.background = colors[i % colors.length];
-      p.style.setProperty('--dx', `${Math.cos(ang) * dist}px`);
-      p.style.setProperty('--dy', `${Math.sin(ang) * dist - 40}px`);
-      p.style.setProperty('--r', `${Math.round(Math.random() * 540 - 270)}deg`);
-      burst.appendChild(p);
+    // Paso completado!
+    r2StepIdx++;
+    if (!r2UsedHint) {
+      bumpCombo(true);
+      state.xp += 15 * combo;
+    } else {
+      state.xp += 10;
+    }
+    sfxCheck();
+
+    if (currentPlan.isBoss) {
+      const hp = r2StepIdx >= steps.length ? 15 : 100 - (r2StepIdx / steps.length) * 85;
+      updateBossBar(hp, true);
+      sfxHit();
     }
 
-    byId('winModal').classList.remove('hidden');
-  }
+    if (r2StepIdx >= steps.length) {
+      r2Finished = true;
+      byId('r2BarFill').style.width = '100%';
+      renderRound2Step();
+      completeRound2();
+      return;
+    }
 
-  // ---------- Abrir nivel ----------
-  function defaultTabForLevel(lv) {
-    const chIn = lv.checks?.[0]?.in;
-    if (chIn) return chIn;
-    if (lv.js && lv.js.trim()) return 'js';
-    return 'css';
-  }
-
-  function openLevel(id) {
-    const lv = getLevel(id);
-    if (!lv) return;
-    currentLevel = lv;
-    state.lastLevel = id;
-    state.openStage = lv.stage;
+    const nextStep = steps[r2StepIdx];
+    if (nextStep.tab !== activeLang) setCodeTab(nextStep.tab);
+    renderRound2Step();
+    renderStats();
     save();
+    mentorSay(`¡Bien! ${nextStep.instruction}`, nextStep.voiceLine);
+  }
 
-    const st = getStage(lv.stage);
-    document.documentElement.style.setProperty('--stage', st ? st.color : '#22d3ee');
+  function completeRound2() {
+    const earnedStars = r2UsedHint ? 1 : 2;
+    const prevStars = state.stars[currentLevel.id] || 0;
+    state.stars[currentLevel.id] = Math.max(prevStars, earnedStars);
 
-    byId('lvStage').textContent = `Etapa ${lv.stage} · Nivel ${lv.id}/100`;
-    byId('lvTitle').textContent = lv.title;
-    byId('lvHook').textContent = lv.hook;
-    byId('lvConcept').innerHTML = (lv.concept || []).map(p => `<p>${p}</p>`).join('');
-    byId('lvAnalogy').innerHTML = lv.analogy || '';
-    byId('lvObserve').innerHTML = (lv.observe || []).map(o => `<li>${o}</li>`).join('');
-    byId('lvMission').innerHTML = lv.mission || '';
-    byId('lvSteps').innerHTML = (lv.steps || []).map(s => `<li>${s}</li>`).join('');
-    byId('lvSteps').classList.toggle('hidden', !(lv.steps && lv.steps.length));
-    byId('lvGolden').innerHTML = lv.goldenRule || '';
+    const isFirstWin = !state.done.includes(currentLevel.id);
+    if (isFirstWin) state.done.push(currentLevel.id);
 
-    // Checks
-    byId('lvChecks').innerHTML = (lv.checks || []).map(c =>
-      `<li><span class="ic">·</span><span>${c.hint}</span></li>`
-    ).join('');
+    const spellUnlocked = !state.unlockedSpells.includes(currentLevel.id);
+    if (spellUnlocked) state.unlockedSpells.push(currentLevel.id);
 
-    // Retos anti-aburrimiento
-    const doneCh = new Set(state.challenges[lv.id] || []);
+    const xpGain = (currentLevel.id % 10 === 0 ? 150 : 80) + combo * 10;
+    state.xp += xpGain;
+    touchStreak();
+    save();
+    renderSidebar();
+
+    const spell = LAB.grimorio.getSpell(currentLevel.id);
+    if (spellUnlocked && spell) LAB.grimorio.showUnlockBanner(spell);
+
+    showWinModal({
+      stars: earnedStars,
+      xpGain,
+      spell: spellUnlocked ? spell : null,
+      fromRound: 2,
+    });
+  }
+
+  // ---------- Ronda 3: Sin Red ----------
+  function renderRound3() {
+    byId('r3Goal').innerHTML = currentPlan.round3.goal;
+    byId('r3HintText').innerHTML = currentPlan.round3.hint || '';
+    byId('r3HintBox').classList.toggle('hidden', !r3UsedHint);
+    renderChallenges();
+    evaluateRound3();
+  }
+
+  function renderChallenges() {
+    const doneCh = new Set(state.challenges[currentLevel.id] || []);
     const chList = byId('lvChallenges');
     chList.innerHTML = '';
-    (lv.challenges || []).forEach((text, idx) => {
+    (currentLevel.challenges || []).forEach((text, idx) => {
       const li = document.createElement('li');
       const lab = document.createElement('label');
       const cb = document.createElement('input');
       cb.type = 'checkbox';
       cb.checked = doneCh.has(idx);
       cb.addEventListener('change', () => {
-        const arr = new Set(state.challenges[lv.id] || []);
+        const arr = new Set(state.challenges[currentLevel.id] || []);
         if (cb.checked) {
           if (!arr.has(idx)) {
             arr.add(idx);
             state.xp += 25;
             sfxCheck();
-            toast('+25 XP por reto completado 🔥');
+            toast('+25 XP por reto extra 🔥');
           }
         } else {
           arr.delete(idx);
           state.xp = Math.max(0, state.xp - 25);
         }
-        state.challenges[lv.id] = [...arr];
+        state.challenges[currentLevel.id] = [...arr];
         save();
         renderStats();
       });
@@ -506,32 +765,209 @@ ${safeJs}
       li.appendChild(lab);
       chList.appendChild(li);
     });
+  }
 
-    // Código guardado o inicial
-    const saved = state.code[lv.id];
-    workingCode = saved
-      ? { html: saved.html ?? lv.html, css: saved.css ?? lv.css, js: saved.js ?? lv.js }
-      : { html: lv.html, css: lv.css, js: lv.js };
+  function setProbeState(id, ok) {
+    const el = byId(id);
+    if (!el) return;
+    el.classList.toggle('ok', ok);
+    el.querySelector('.ic').textContent = ok ? '✓' : '·';
+  }
 
-    // Marcar pestañas con punto si tienen código
-    $$('#codeTabs button[data-code]').forEach(b => {
-      const k = b.dataset.code;
-      const has = Boolean((workingCode[k] || '').trim());
-      b.textContent = k.toUpperCase() + (has ? '' : '');
+  function evaluateRound3() {
+    if (!currentPlan) return;
+    const req = currentPlan.round3.probeRequirements;
+    const domOk = !req.requireDom || lastProbe.domCount > 0;
+    const visOk = !req.requireDom || lastProbe.hasVisible;
+    const checksOk = currentPlan.round3.checks.every(ch => LAB.steps.testRegex(workingCode, ch));
+    const errOk = lastProbe.errCount === 0;
+
+    setProbeState('probeDom', domOk);
+    setProbeState('probeVis', visOk);
+    setProbeState('probeChecks', checksOk);
+    setProbeState('probeErr', errOk);
+
+    if (domOk && visOk && checksOk && errOk && !r3Finished) {
+      r3Finished = true;
+      if (currentPlan.isBoss) updateBossBar(0, true);
+      const earnedStars = r3UsedHint ? 2 : 3;
+      const prevStars = state.stars[currentLevel.id] || 0;
+      state.stars[currentLevel.id] = Math.max(prevStars, earnedStars);
+      if (!state.done.includes(currentLevel.id)) state.done.push(currentLevel.id);
+      if (!state.unlockedSpells.includes(currentLevel.id)) state.unlockedSpells.push(currentLevel.id);
+
+      const xpGain = (currentLevel.id % 10 === 0 ? 250 : 150) + combo * 15;
+      state.xp += xpGain;
+      touchStreak();
+      save();
+      renderSidebar();
+      showWinModal({ stars: earnedStars, xpGain, spell: null, fromRound: 3 });
+    }
+  }
+
+  // ---------- Cambiar de Ronda ----------
+  function setRound(roundNum, speak = true) {
+    if (!currentLevel || !currentPlan) return;
+    currentRound = roundNum;
+
+    $$('#roundStepper button').forEach(b => {
+      const r = Number(b.dataset.round);
+      b.classList.toggle('active', r === roundNum);
+      b.classList.toggle('done', (r === 2 && r2Finished) || (r === 3 && r3Finished));
     });
 
-    prevCheckPass = (lv.checks || []).map(ch => testCheck(ch, workingCode));
-    showView('level');
-    setLessonTab('learn');
-    setCodeTab(defaultTabForLevel(lv));
-    evaluateChecks(false);
+    byId('paneR1').classList.toggle('active', roundNum === 1);
+    byId('paneR2').classList.toggle('active', roundNum === 2);
+    byId('paneR3').classList.toggle('active', roundNum === 3);
+
+    if (roundNum === 1) {
+      showGhost = false;
+      byId('ghostFrame').classList.add('hidden');
+      byId('ghostBadge').classList.add('hidden');
+      byId('ghostToggleBtn').classList.remove('active');
+      workingCode = LAB.steps.levelSolution(currentLevel);
+      setCodeTab(currentLevel.js?.trim() ? 'js' : 'css');
+      renderRound1();
+      mentorSay(currentPlan.round1.prompt, currentPlan.round1.voiceLine, speak);
+    } else if (roundNum === 2) {
+      const savedR2 = state.roundCode[currentLevel.id]?.r2;
+      workingCode = savedR2
+        ? { html: savedR2.html || '', css: savedR2.css || '', js: savedR2.js || '' }
+        : { html: '', css: '', js: '' };
+      // Calcular hasta qué paso ya cumple el código guardado
+      r2StepIdx = 0;
+      while (r2StepIdx < currentPlan.round2.length && currentPlan.round2[r2StepIdx].test(workingCode)) {
+        r2StepIdx++;
+      }
+      r2Finished = r2StepIdx >= currentPlan.round2.length;
+      const activeStep = currentPlan.round2[Math.min(r2StepIdx, currentPlan.round2.length - 1)];
+      setCodeTab(activeStep.tab);
+      renderRound2Step();
+      if (r2Finished) {
+        mentorSay('¡Ya completaste la Ronda 2! Puedes ir a Ronda 3 Sin Red por la tercera estrella.', 'Ya completaste la ronda dos. Puedes ir a la ronda tres sin red por la tercera estrella.', speak);
+      } else {
+        mentorSay(activeStep.instruction, activeStep.voiceLine, speak);
+      }
+    } else {
+      const savedR3 = state.roundCode[currentLevel.id]?.r3;
+      workingCode = savedR3
+        ? { html: savedR3.html || '', css: savedR3.css || '', js: savedR3.js || '' }
+        : { html: '', css: '', js: '' };
+      r3Finished = false;
+      setCodeTab('html');
+      renderRound3();
+      mentorSay('Lienzo 100% en blanco. Crea toda la animación tú solo. Puedes consultar tu Grimorio gratis.', currentPlan.round3.voiceLine, speak);
+    }
+
+    updateBossBar(currentPlan.isBoss ? 100 : 0, false);
     runPreview(true);
+  }
+
+  // ---------- Modal de Victoria ----------
+  function showWinModal({ stars, xpGain, spell, fromRound }) {
+    sfxWin();
+    const isBoss = currentPlan.isBoss;
+    byId('winStars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+    byId('winTitle').textContent = fromRound === 3
+      ? (isBoss ? `¡JEFE ${currentLevel.id} DERROTADO!` : `¡Nivel ${currentLevel.id} dominado sin red!`)
+      : `¡Ronda 2 completada!`;
+    byId('winText').textContent = WIN_QUOTES[currentLevel.id % WIN_QUOTES.length];
+    byId('winXP').textContent = `+${xpGain} XP`;
+
+    const spellEl = byId('winSpell');
+    if (spell) {
+      spellEl.classList.remove('hidden');
+      spellEl.innerHTML = `${spell.icon} Nuevo hechizo en tu Grimorio: <b>${spell.name}</b>`;
+    } else {
+      spellEl.classList.add('hidden');
+    }
+
+    const actions = byId('winActions');
+    actions.innerHTML = '';
+
+    const stayBtn = document.createElement('button');
+    stayBtn.className = 'ghost';
+    stayBtn.textContent = 'Seguir jugando';
+    stayBtn.onclick = () => byId('winModal').classList.add('hidden');
+    actions.appendChild(stayBtn);
+
+    if (fromRound === 2) {
+      const r3Btn = document.createElement('button');
+      r3Btn.className = 'ghost';
+      r3Btn.textContent = '⚔️ Ronda 3: Sin Red (por 3⭐)';
+      r3Btn.onclick = () => {
+        byId('winModal').classList.add('hidden');
+        setRound(3, true);
+      };
+      actions.appendChild(r3Btn);
+    }
+
+    const nextLv = getLevel(currentLevel.id + 1);
+    const nextBtn = document.createElement('button');
+    nextBtn.className = 'primary';
+    nextBtn.textContent = nextLv ? `Siguiente: Nivel ${nextLv.id} →` : 'Volver al inicio';
+    nextBtn.onclick = () => {
+      byId('winModal').classList.add('hidden');
+      if (nextLv) openLevel(nextLv.id); else showView('home');
+    };
+    actions.appendChild(nextBtn);
+
+    // Confetti
+    const burst = byId('burst');
+    burst.innerHTML = '';
+    const colors = ['#22d3ee', '#a78bfa', '#f472b6', '#34d399', '#fbbf24', '#fb923c'];
+    for (let i = 0; i < 36; i++) {
+      const p = document.createElement('i');
+      const ang = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.3;
+      const dist = 95 + Math.random() * 150;
+      p.style.background = colors[i % colors.length];
+      p.style.setProperty('--dx', `${Math.cos(ang) * dist}px`);
+      p.style.setProperty('--dy', `${Math.sin(ang) * dist - 40}px`);
+      p.style.setProperty('--r', `${Math.round(Math.random() * 540 - 270)}deg`);
+      burst.appendChild(p);
+    }
+
+    byId('winModal').classList.remove('hidden');
+    if (spell) {
+      LAB.voice.speak(`¡Genial! Desbloqueaste el hechizo ${spell.name}.`);
+    } else {
+      LAB.voice.speak(fromRound === 3 ? '¡Victoria total sin red!' : '¡Ronda dos superada! ¿Listo para la ronda tres sin red?');
+    }
+  }
+
+  // ---------- Abrir nivel ----------
+  function openLevel(id) {
+    const lv = getLevel(id);
+    if (!lv) return;
+    currentLevel = lv;
+    currentPlan = LAB.steps.getGamePlan(lv);
+    r2UsedHint = false;
+    r3UsedHint = false;
+    r2Finished = false;
+    r3Finished = false;
+    combo = 1;
+    bumpCombo(false);
+
+    state.lastLevel = id;
+    state.openStage = lv.stage;
+    save();
+
+    const st = getStage(lv.stage);
+    document.documentElement.style.setProperty('--stage', st ? st.color : '#22d3ee');
+
+    byId('lvStage').textContent = `Etapa ${lv.stage} · Nv.${lv.id}/100`;
+    byId('lvMode').textContent = currentPlan.modeLabel;
+    byId('lvTitle').textContent = lv.title;
+    byId('xrayToggle').checked = state.opts.xray !== false;
+
+    showView('level');
+    setRound(1, true);
 
     byId('prevBtn').disabled = !getLevel(id - 1);
     byId('nextBtn').disabled = !getLevel(id + 1) || !isUnlocked(id + 1);
   }
 
-  // ---------- Sprint Timer (5 min mirar + 15 min romper) ----------
+  // ---------- Sprint Timer ----------
   const RING_LEN = 94.25;
   let sprintTimer = null;
   let sprintRunning = false;
@@ -543,12 +979,10 @@ ${safeJs}
     const observe = total <= 900 ? 240 : 300;
     return { total, observe };
   }
-
   function formatMMSS(sec) {
     const s = Math.max(0, Math.floor(sec));
     return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
   }
-
   function updateSprintUI() {
     const { total, observe } = sprintConfig();
     const wrap = byId('sprint');
@@ -560,8 +994,8 @@ ${safeJs}
     if (!sprintRunning && sprintElapsed === 0) {
       wrap.classList.remove('observe', 'break');
       ring.style.strokeDashoffset = RING_LEN;
-      phaseEl.textContent = `Sprint de ${Math.round(total / 60)} min`;
-      timeEl.textContent = `${Math.round(observe / 60)} mirar + ${Math.round((total - observe) / 60)} romper`;
+      phaseEl.textContent = `Sprint ${Math.round(total / 60)} min`;
+      timeEl.textContent = `${Math.round(observe / 60)} mirar + ${Math.round((total - observe) / 60)} crear`;
       iconEl.textContent = '▶';
       return;
     }
@@ -573,13 +1007,13 @@ ${safeJs}
     if (sprintElapsed < observe) {
       wrap.classList.add('observe');
       wrap.classList.remove('break');
-      phaseEl.textContent = '👀 Fase MIRAR';
-      timeEl.textContent = `${formatMMSS(observe - sprintElapsed)} para tocar código`;
+      phaseEl.textContent = '👀 Descubrir';
+      timeEl.textContent = `${formatMMSS(observe - sprintElapsed)}`;
     } else {
       wrap.classList.remove('observe');
       wrap.classList.add('break');
-      phaseEl.textContent = '🔨 Fase ROMPER';
-      timeEl.textContent = `${formatMMSS(total - sprintElapsed)} restantes`;
+      phaseEl.textContent = '🧱 Construir';
+      timeEl.textContent = `${formatMMSS(total - sprintElapsed)}`;
     }
   }
 
@@ -617,8 +1051,8 @@ ${safeJs}
       if (sprintElapsed === observe && !sprintPhaseShown) {
         sprintPhaseShown = true;
         sfxPhase();
-        setLessonTab('mission');
-        toast('🔨 ¡Tiempo de ROMPER código! Pasa a la misión.');
+        if (currentRound === 1) setRound(2, true);
+        toast('🧱 ¡Hora de construir desde cero!');
       }
       if (sprintElapsed >= total) {
         sprintRunning = false;
@@ -629,7 +1063,7 @@ ${safeJs}
         openSprintModal(
           '🧠',
           '¡Sprint completado! Detente aquí.',
-          'Cumpliste tus 20 minutos antes de que llegue el aburrimiento. Cierra la app y deja que tu cerebro consolide lo que moviste hoy. Mañana vuelves con ganas.',
+          'Cumpliste tu sesión antes de que llegue el aburrimiento. Cierra la app y deja que tu cerebro consolide lo que construiste hoy.',
           [
             { label: 'Seguir 5 min más', primary: false },
             { label: 'Volver al inicio (gané el día)', primary: true, onClick: () => showView('home') },
@@ -641,11 +1075,111 @@ ${safeJs}
   }
 
   // ---------- Eventos UI ----------
+  function populateVoiceList() {
+    const sel = byId('optVoiceName');
+    if (!sel) return;
+    const list = LAB.voice.listVoices();
+    const cur = state.opts.voiceName || '';
+    sel.innerHTML = `<option value="">Automática (español)</option>` +
+      list.map(v => `<option value="${v.name}">${v.name} (${v.lang})</option>`).join('');
+    sel.value = cur;
+  }
+
   function bindEvents() {
     byId('goHome').onclick = () => showView('home');
     byId('sprintBtn').onclick = toggleSprint;
     byId('runBtn').onclick = () => runPreview(true);
     byId('replayBtn').onclick = () => runPreview(true);
+
+    byId('openGrimorioSide').onclick = () => LAB.grimorio.open(currentLevel?.stage);
+    byId('homeGrimorioBtn').onclick = () => LAB.grimorio.open();
+    byId('levelGrimorioBtn').onclick = () => LAB.grimorio.open(currentLevel?.stage);
+    byId('r3GrimorioBtn').onclick = () => LAB.grimorio.open(currentLevel?.stage);
+    byId('arenaGrimorioBtn').onclick = () => LAB.grimorio.open();
+
+    byId('openArenaSide').onclick = () => showView('arena');
+    byId('homeArenaBtn').onclick = () => showView('arena');
+
+    byId('voiceToggleBtn').onclick = () => {
+      state.opts.voice = !state.opts.voice;
+      LAB.voice.setEnabled(state.opts.voice);
+      save();
+      updateVoiceUI(false);
+      if (state.opts.voice) LAB.voice.repeat();
+    };
+    byId('mentorRepeatBtn').onclick = () => LAB.voice.repeat();
+
+    $$('#roundStepper button[data-round]').forEach(b => {
+      b.onclick = () => setRound(Number(b.dataset.round), true);
+    });
+    byId('goR2Btn').onclick = () => setRound(2, true);
+
+    byId('r2HintBtn').onclick = () => {
+      r2UsedHint = true;
+      bumpCombo(false);
+      byId('r2Snippet').classList.toggle('hidden');
+    };
+
+    byId('r2ScaffoldBtn').onclick = () => {
+      const st = currentPlan?.round2?.[r2StepIdx];
+      if (!st?.scaffoldCode) return;
+      r2UsedHint = true;
+      bumpCombo(false);
+      workingCode[st.tab] = st.scaffoldCode;
+      state.roundCode[currentLevel.id] = state.roundCode[currentLevel.id] || {};
+      state.roundCode[currentLevel.id].r2 = { ...workingCode };
+      save();
+      setCodeTab(st.tab);
+      runPreview(true);
+      evaluateRound2();
+      toast('Escenario base cargado. ¡Ahora rómpelo y complétalo!');
+    };
+
+    const clearCurRound = () => {
+      if (!currentLevel) return;
+      workingCode = { html: '', css: '', js: '' };
+      if (state.roundCode[currentLevel.id]) {
+        delete state.roundCode[currentLevel.id][currentRound === 2 ? 'r2' : 'r3'];
+        save();
+      }
+      if (currentRound === 2) {
+        r2StepIdx = 0;
+        r2Finished = false;
+        setCodeTab('html');
+        renderRound2Step();
+      } else {
+        setCodeTab('html');
+        evaluateRound3();
+      }
+      runPreview(true);
+      toast('Editor limpio (100% en blanco).');
+    };
+    byId('r2ClearBtn').onclick = clearCurRound;
+    byId('r3ClearBtn').onclick = clearCurRound;
+
+    byId('r3HintBtn').onclick = () => {
+      r3UsedHint = true;
+      bumpCombo(false);
+      byId('r3HintBox').classList.remove('hidden');
+      if (currentPlan?.round3?.hint) LAB.voice.speak(currentPlan.round3.hint);
+    };
+
+    byId('xrayToggle').onchange = () => runPreview(false);
+
+    byId('ghostToggleBtn').onclick = () => {
+      if (currentRound === 1) {
+        toast('En Ronda 1 ya estás viendo la meta original.');
+        return;
+      }
+      showGhost = !showGhost;
+      byId('ghostToggleBtn').classList.toggle('active', showGhost);
+      byId('ghostFrame').classList.toggle('hidden', !showGhost);
+      byId('ghostBadge').classList.toggle('hidden', !showGhost);
+      if (showGhost && currentLevel) {
+        const sol = LAB.steps.levelSolution(currentLevel);
+        byId('ghostFrame').srcdoc = buildSrcdoc(currentLevel, sol, { ghost: true });
+      }
+    };
 
     byId('fullBtn').onclick = () => {
       const w = byId('frameWrap');
@@ -658,44 +1192,39 @@ ${safeJs}
       if (currentLevel && isUnlocked(currentLevel.id + 1)) openLevel(currentLevel.id + 1);
     };
 
-    $$('#lessonTabs button[data-tab]').forEach(b => b.onclick = () => setLessonTab(b.dataset.tab));
     $$('#codeTabs button[data-code]').forEach(b => b.onclick = () => setCodeTab(b.dataset.code));
-    $$('[data-goto]').forEach(b => b.onclick = () => setLessonTab(b.dataset.goto));
-
-    byId('resetCode').onclick = () => {
-      if (!currentLevel) return;
-      workingCode = { html: currentLevel.html, css: currentLevel.css, js: currentLevel.js };
-      delete state.code[currentLevel.id];
-      save();
-      setCodeTab(activeLang);
-      evaluateChecks(false);
-      runPreview(true);
-      toast('Código reiniciado al punto de partida.');
-    };
-
-    byId('showSolution').onclick = () => {
-      if (!currentLevel || !currentLevel.solution) return;
-      workingCode = {
-        html: currentLevel.solution.html ?? currentLevel.html,
-        css: currentLevel.solution.css ?? currentLevel.css,
-        js: currentLevel.solution.js ?? currentLevel.js,
-      };
-      state.code[currentLevel.id] = { ...workingCode };
-      save();
-      setCodeTab(activeLang);
-      evaluateChecks(false);
-      runPreview(true);
-      toast('Solución cargada. ¡Ahora rómpela para entenderla!');
-    };
-
-    byId('winStay').onclick = () => byId('winModal').classList.add('hidden');
 
     // Ajustes
     byId('openSettings').onclick = () => {
+      populateVoiceList();
+      byId('optVoice').checked = state.opts.voice !== false;
+      byId('optVoiceRate').value = String(state.opts.voiceRate || 1.04);
+      byId('optXray').checked = state.opts.xray !== false;
       byId('optUnlock').checked = Boolean(state.opts.unlock);
       byId('optSound').checked = state.opts.sound !== false;
       byId('optSprint').value = String(state.opts.sprintMin || 20);
       byId('settingsModal').classList.remove('hidden');
+    };
+    byId('optVoice').onchange = e => {
+      state.opts.voice = e.target.checked;
+      LAB.voice.setEnabled(state.opts.voice);
+      save();
+      updateVoiceUI(false);
+    };
+    byId('optVoiceName').onchange = e => {
+      state.opts.voiceName = e.target.value;
+      LAB.voice.setVoice(state.opts.voiceName);
+      save();
+      LAB.voice.speak('Hola, así suena mi voz para guiarte mientras programas.', { force: true });
+    };
+    byId('optVoiceRate').onchange = e => {
+      state.opts.voiceRate = Number(e.target.value) || 1.04;
+      LAB.voice.setRate(state.opts.voiceRate);
+      save();
+    };
+    byId('optXray').onchange = e => {
+      state.opts.xray = e.target.checked;
+      save();
     };
     byId('optUnlock').onchange = e => {
       state.opts.unlock = e.target.checked;
@@ -737,8 +1266,8 @@ ${safeJs}
       e.target.value = '';
     };
     byId('resetAll').onclick = () => {
-      if (!confirm('¿Seguro que quieres borrar todo tu progreso y código guardado?')) return;
-      localStorage.removeItem(STORAGE_KEY);
+      if (!confirm('¿Seguro que quieres borrar todo tu progreso, estrellas y hechizos?')) return;
+      localStorage.removeItem(STORAGE_KEY_V2);
       state = defaultState();
       byId('settingsModal').classList.add('hidden');
       showView('home');
@@ -748,7 +1277,6 @@ ${safeJs}
     $$('[data-close]').forEach(b => b.onclick = () => b.closest('.modal').classList.add('hidden'));
     $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.add('hidden'); }));
 
-    // Atajos de teclado
     window.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         byId('frameWrap').classList.remove('full');
@@ -766,8 +1294,29 @@ ${safeJs}
   }
 
   // ---------- Inicio ----------
+  LAB.voice.init({
+    enabled: state.opts.voice !== false,
+    rate: state.opts.voiceRate || 1.04,
+    voiceName: state.opts.voiceName || '',
+  });
+  LAB.voice.onStateChange(speaking => updateVoiceUI(speaking));
+
+  LAB.grimorio.init({
+    catalog: grimorioCatalog,
+    stages: LAB.stages,
+    getUnlocked: () => new Set(state.unlockedSpells),
+    onToast: toast,
+  });
+
+  LAB.arena.init({
+    getSaved: () => state.arenaProjects || [],
+    setSaved: arr => { state.arenaProjects = arr; save(); },
+    onToast: toast,
+  });
+
   initEditor();
   bindEvents();
+  updateVoiceUI(false);
   updateSprintUI();
   showView('home');
 })();

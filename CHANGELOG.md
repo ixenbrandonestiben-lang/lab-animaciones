@@ -2,6 +2,15 @@
 
 Todos los cambios importantes de **Lab Animaciones** se documentan aquí. El proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
+## [2.0.0] - 2026-12-08
+
+### Agregado
+- **Ciclo de 3 rondas por nivel:** Descubrir (controles en vivo) → Construir desde editor 100% vacío (HTML → CSS → JS) → Reto Sin Red.
+- **Construcción en vivo con Rayos-X y Silueta Meta:** ves nacer tus cajas HTML antes de pintarlas en CSS y puedes activar la guía fantasma translúcida.
+- **Voz offline del Mentor:** locución en español con Web Speech API, botón de silencio, repetición y selector de voz/velocidad.
+- **Grimorio de 100 hechizos:** cartas coleccionables por rareza (Común, Raro, Épico, Legendario) con sintaxis lista para copiar y escuchar.
+- **Progresión de juego real:** 3 estrellas por nivel, combos multiplicadores, rangos, barra de vida en Jefes y **Modo Arena Libre**.
+
 ## [1.0.0] - 2026-12-08
 
 ### Agregado

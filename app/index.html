@@ -14,20 +14,28 @@
   <aside id="sidebar">
     <button class="brand" id="goHome" title="Inicio">
       <span class="brand-logo"><i></i><i></i><i></i></span>
-      <span class="brand-text">LAB<b>ANIM</b></span>
+      <span class="brand-text">LAB<b>ANIM</b> <small class="ver-badge">v2</small></span>
     </button>
+
+    <div class="rank-pill" id="rankBadge">🌱 Novato</div>
 
     <div class="stats">
       <div class="stat"><span id="statXP">0</span><small>XP</small></div>
+      <div class="stat"><span id="statStars">0</span><small>/300 ⭐</small></div>
       <div class="stat"><span id="statStreak">0</span><small>racha 🔥</small></div>
-      <div class="stat"><span id="statDone">0</span><small>/100</small></div>
     </div>
     <div class="progress"><div id="progressBar"></div></div>
+
+    <div class="side-tools">
+      <button class="side-tool" id="openGrimorioSide">📖 Grimorio <b id="sideSpellCount">0/100</b></button>
+      <button class="side-tool" id="openArenaSide">🧪 Arena Libre</button>
+    </div>
 
     <nav id="stageList"></nav>
 
     <div class="sidebar-foot">
       <button class="ghost small" id="openSettings">⚙ Ajustes</button>
+      <span class="done-mini" id="statDoneMini">0/100</span>
     </div>
   </aside>
 
@@ -35,34 +43,36 @@
   <main id="home" class="view">
     <section class="hero">
       <p class="eyebrow" id="greeting">Hola 👋</p>
-      <h1>Aprende animación <span class="grad">mirando y rompiendo</span>.</h1>
-      <p class="lead">100 niveles. Sprints de 20 minutos. Sin internet, sin distracciones. Cuando tu cerebro empiece a aburrirse, ya habrás terminado.</p>
+      <h1>Aprende animación <span class="grad">escribiendo desde cero</span>.</h1>
+      <p class="lead">Un juego práctico 100% offline. Sin código regalado que solo lees: primero tocas, luego construyes línea por línea desde cero y al final demuestras que lo dominas sin red.</p>
       <div class="hero-actions">
         <button class="primary big" id="continueBtn">▶ Empezar misión de hoy</button>
-        <span class="hint" id="continueHint"></span>
+        <button class="ghost" id="homeGrimorioBtn">📖 Mi Grimorio</button>
+        <button class="ghost" id="homeArenaBtn">🧪 Arena Libre</button>
       </div>
+      <p class="hint" id="continueHint"></p>
     </section>
 
     <section class="method">
       <div class="method-card">
-        <div class="num">5<small>min</small></div>
-        <h3>👀 MIRAR</h3>
-        <p>Toca la vista previa. Fíjate en lo que te indica el nivel. Nada de leer manuales.</p>
+        <div class="num">1<small>👀</small></div>
+        <h3>Ronda 1 · Descubrir</h3>
+        <p>Mueve controles en vivo sobre la vista previa para entender la magia en 30 segundos.</p>
       </div>
       <div class="method-card">
-        <div class="num">15<small>min</small></div>
-        <h3>🔨 ROMPER</h3>
-        <p>Cambia números, borra líneas, exagera. Si algo se rompe, estás aprendiendo.</p>
+        <div class="num">2<small>🧱</small></div>
+        <h3>Ronda 2 · Construir</h3>
+        <p>Editor 100% en blanco. Creas el HTML, pintas en CSS y animas paso a paso en vivo.</p>
       </div>
       <div class="method-card">
-        <div class="num">✓</div>
-        <h3>🏆 GANAR EL DÍA</h3>
-        <p>Cumple la misión y cierra la compu. Un nivel al día gana a diez niveles un domingo.</p>
+        <div class="num">3<small>⚔️</small></div>
+        <h3>Ronda 3 · Sin Red</h3>
+        <p>Solo tú, tu Grimorio y la meta fantasma. Gana las 3 estrellas y sube tu combo.</p>
       </div>
     </section>
 
     <section>
-      <h2 class="section-title">Tu mapa</h2>
+      <h2 class="section-title">Tu mapa de 100 niveles</h2>
       <div id="stageGrid" class="stage-grid"></div>
     </section>
   </main>
@@ -72,54 +82,120 @@
     <header class="topbar">
       <div class="crumbs">
         <span id="lvStage" class="pill"></span>
+        <span id="lvMode" class="mode-badge"></span>
         <h2 id="lvTitle"></h2>
       </div>
+
+      <div class="round-stepper" id="roundStepper">
+        <button data-round="1" class="active" title="Ronda 1: Toca y descubre">1 👀</button>
+        <button data-round="2" title="Ronda 2: Construye desde cero">2 🧱</button>
+        <button data-round="3" title="Ronda 3: Reto sin red">3 ⚔️</button>
+      </div>
+
+      <div class="combo-pill" id="comboPill" title="Racha de pasos seguidos sin pistas">🔥 x1</div>
+
+      <button class="voice-btn" id="voiceToggleBtn" title="Activar o silenciar voz del mentor">
+        <span id="voiceBtnIcon">🔊</span>
+        <span id="voiceBtnLabel">Voz</span>
+      </button>
+
+      <button class="ghost small" id="levelGrimorioBtn" title="Abrir Grimorio de hechizos">📖</button>
+
       <div class="sprint" id="sprint">
         <button class="sprint-btn" id="sprintBtn" title="Iniciar sprint de 20 minutos">
           <svg viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15"/><circle id="sprintRing" class="ring" cx="18" cy="18" r="15"/></svg>
           <span id="sprintIcon">▶</span>
         </button>
         <div class="sprint-info">
-          <strong id="sprintPhase">Sprint de 20 min</strong>
-          <span id="sprintTime">5 mirar + 15 romper</span>
+          <strong id="sprintPhase">Sprint 20 min</strong>
+          <span id="sprintTime">5 mirar + 15 crear</span>
         </div>
       </div>
+
       <div class="nav-btns">
-        <button class="ghost" id="prevBtn" title="Nivel anterior (Alt+←)">←</button>
-        <button class="ghost" id="nextBtn" title="Nivel siguiente (Alt+→)">→</button>
+        <button class="ghost small" id="prevBtn" title="Nivel anterior (Alt+←)">←</button>
+        <button class="ghost small" id="nextBtn" title="Nivel siguiente (Alt+→)">→</button>
       </div>
     </header>
 
     <div class="workspace">
-      <!-- Lección -->
+      <!-- Panel Mentor & Rondas -->
       <section class="panel lesson">
-        <div class="tabs" id="lessonTabs">
-          <button data-tab="learn" class="active">💡 Entender</button>
-          <button data-tab="mission">🎯 Misión</button>
-          <button data-tab="extra">🔥 Retos</button>
+        <div class="mentor-box" id="mentorBox">
+          <div class="mentor-avatar" id="mentorAvatar">
+            <span>🤖</span>
+            <div class="voice-waves"><i></i><i></i><i></i></div>
+          </div>
+          <div class="mentor-bubble">
+            <div class="mentor-head">
+              <strong>Mentor</strong>
+              <button class="ghost tiny" id="mentorRepeatBtn" title="Escuchar de nuevo">🔊 Repetir</button>
+            </div>
+            <p id="mentorText">¡Listo para crear movimiento desde cero!</p>
+          </div>
         </div>
+
         <div class="lesson-body">
-          <div data-pane="learn" class="pane active">
+          <!-- RONDA 1: DESCUBRIR -->
+          <div id="paneR1" class="pane active">
             <p class="hook" id="lvHook"></p>
             <div id="lvConcept" class="concept"></div>
             <div class="analogy"><span>🧠 Imagínalo así</span><p id="lvAnalogy"></p></div>
-            <h4>👀 Mira esto en la vista previa</h4>
-            <ul id="lvObserve" class="observe"></ul>
-            <button class="primary full" data-goto="mission">Ya miré → ir a la misión</button>
+            <h4>🎛️ Juega en vivo antes de programar</h4>
+            <p class="r1-prompt" id="r1Prompt"></p>
+            <div class="r1-controls" id="r1Controls"></div>
+            <button class="primary full" id="goR2Btn">🧱 Ir a Ronda 2: Construir desde cero →</button>
           </div>
-          <div data-pane="mission" class="pane">
-            <div class="mission-box"><span>🎯 Tu misión</span><p id="lvMission"></p></div>
-            <ol id="lvSteps" class="steps"></ol>
-            <h4>Verificador en vivo</h4>
-            <ul id="lvChecks" class="checks"></ul>
-            <div class="golden"><span>⭐ Regla de oro</span><p id="lvGolden"></p></div>
-          </div>
-          <div data-pane="extra" class="pane">
-            <p class="muted">Retos anti-aburrimiento. Márcalos cuando los logres: <b>+25 XP</b> cada uno.</p>
-            <ul id="lvChallenges" class="challenges"></ul>
+
+          <!-- RONDA 2: CONSTRUIR DESDE CERO -->
+          <div id="paneR2" class="pane">
+            <div class="r2-prog-head">
+              <span id="r2StepBadge" class="pill">Paso 1 de 4</span>
+              <span id="r2TabHint" class="tab-pill">Pestaña: HTML</span>
+            </div>
+            <div class="r2-bar"><div id="r2BarFill"></div></div>
+
+            <div class="step-card" id="r2CurrentCard">
+              <h3 id="r2StepTitle"></h3>
+              <p id="r2StepInstr"></p>
+              <div class="step-actions">
+                <button class="ghost small" id="r2HintBtn">💡 Pista de este paso</button>
+                <button class="ghost small hidden" id="r2ScaffoldBtn">🧱 Cargar escenario base</button>
+              </div>
+              <pre class="step-snippet hidden" id="r2Snippet"><code></code></pre>
+            </div>
+
+            <h4>Progreso de construcción</h4>
+            <ul id="r2StepList" class="checks"></ul>
+
             <div class="danger-zone">
-              <button class="ghost small" id="resetCode">↺ Volver al código inicial</button>
-              <button class="ghost small" id="showSolution">🔑 Ver solución</button>
+              <button class="ghost small" id="r2ClearBtn">🔄 Limpiar editor</button>
+            </div>
+          </div>
+
+          <!-- RONDA 3: SIN RED -->
+          <div id="paneR3" class="pane">
+            <div class="mission-box"><span>⚔️ Reto Sin Red (desde cero)</span><p id="r3Goal"></p></div>
+
+            <h4>📡 Sensores reales en vivo</h4>
+            <ul class="checks" id="r3Probes">
+              <li id="probeDom"><span class="ic">·</span><span>Estructura HTML detectada en pantalla</span></li>
+              <li id="probeVis"><span class="ic">·</span><span>Elementos con tamaño o forma visible</span></li>
+              <li id="probeChecks"><span class="ic">·</span><span>Lógica de animación y movimiento activa</span></li>
+              <li id="probeErr"><span class="ic">✓</span><span>Sin errores de ejecución</span></li>
+            </ul>
+
+            <div class="r3-tools">
+              <button class="ghost small" id="r3GrimorioBtn">📖 Consultar mi Grimorio (gratis)</button>
+              <button class="ghost small" id="r3HintBtn">🆘 Pista (baja a 2⭐)</button>
+              <button class="ghost small" id="r3ClearBtn">🔄 Limpiar editor</button>
+            </div>
+
+            <div class="golden hidden" id="r3HintBox"><span>💡 Pista</span><p id="r3HintText"></p></div>
+
+            <div class="extra-challenges" id="r3ExtrasWrap">
+              <h4>🔥 Retos extra (+25 XP c/u)</h4>
+              <ul id="lvChallenges" class="challenges"></ul>
             </div>
           </div>
         </div>
@@ -132,7 +208,7 @@
           <button data-code="css" class="active">CSS</button>
           <button data-code="js">JS</button>
           <span class="tabs-spacer"></span>
-          <label class="toggle" title="Actualizar la vista previa mientras escribes"><input type="checkbox" id="autoRun" checked><span>auto</span></label>
+          <label class="toggle" title="Actualizar vista previa al escribir"><input type="checkbox" id="autoRun" checked><span>auto</span></label>
           <button class="run" id="runBtn" title="Ejecutar (Ctrl+Enter)">▶ Ejecutar</button>
         </div>
         <div class="editor-host" id="editorHost"></div>
@@ -140,16 +216,83 @@
 
       <!-- Vista previa -->
       <section class="panel preview">
+        <div class="boss-bar hidden" id="bossBar">
+          <div class="boss-info">
+            <span id="bossName">👑 JEFE</span>
+            <strong id="bossHpText">HP 100 / 100</strong>
+          </div>
+          <div class="boss-track"><div class="boss-fill" id="bossHpFill"></div></div>
+        </div>
+
         <div class="tabs">
           <span class="tab-title">👁 Vista previa</span>
           <span class="tabs-spacer"></span>
+          <label class="toggle" title="Mostrar contornos de elementos HTML aunque aún no tengan CSS">
+            <input type="checkbox" id="xrayToggle" checked><span>🛠 Rayos-X</span>
+          </label>
+          <button class="ghost small" id="ghostToggleBtn" title="Mostrar silueta fantasma del resultado final">👻 Meta</button>
           <button class="ghost small" id="replayBtn" title="Reiniciar animación">⟲ Repetir</button>
           <button class="ghost small" id="fullBtn" title="Pantalla completa">⛶</button>
         </div>
+
         <div class="frame-wrap" id="frameWrap">
           <iframe id="frame" title="Vista previa"></iframe>
+          <iframe id="ghostFrame" class="ghost-frame hidden" title="Silueta meta"></iframe>
+          <div class="ghost-badge hidden" id="ghostBadge">👻 Silueta Meta (referencia)</div>
         </div>
         <div class="console" id="console"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ ARENA LIBRE ============ -->
+  <main id="arena" class="view hidden">
+    <header class="topbar">
+      <div class="crumbs">
+        <span class="pill">🧪 Modo Arena Libre</span>
+        <h2>Lienzo 100% en blanco para crear sin límites</h2>
+      </div>
+      <div class="arena-libs">
+        <label class="toggle"><input type="checkbox" data-arena-lib="anime"><span>anime.js</span></label>
+        <label class="toggle"><input type="checkbox" data-arena-lib="gsap" checked><span>GSAP</span></label>
+        <label class="toggle"><input type="checkbox" data-arena-lib="ScrollTrigger"><span>ScrollTrigger</span></label>
+        <label class="toggle"><input type="checkbox" data-arena-lib="Draggable"><span>Draggable</span></label>
+      </div>
+      <button class="ghost small" id="arenaGrimorioBtn">📖 Grimorio</button>
+    </header>
+
+    <div class="arena-grid">
+      <section class="panel arena-saved">
+        <div class="tabs"><span class="tab-title">💾 Tus experimentos</span></div>
+        <div class="arena-save-box">
+          <input type="text" id="arenaName" placeholder="Nombre de tu idea...">
+          <button class="primary small" id="arenaSaveBtn">Guardar</button>
+        </div>
+        <div id="arenaSavedList" class="arena-saved-list"></div>
+      </section>
+
+      <section class="panel editor">
+        <div class="tabs" id="arenaCodeTabs">
+          <button data-acode="html" class="active">HTML</button>
+          <button data-acode="css">CSS</button>
+          <button data-acode="js">JS</button>
+          <span class="tabs-spacer"></span>
+          <button class="ghost small" id="arenaClearBtn">🗑 Vaciar</button>
+          <button class="run" id="arenaRunBtn">▶ Ejecutar</button>
+        </div>
+        <div class="editor-host" id="arenaEditorHost"></div>
+      </section>
+
+      <section class="panel preview">
+        <div class="tabs">
+          <span class="tab-title">👁 Vista previa Arena</span>
+          <span class="tabs-spacer"></span>
+          <label class="toggle"><input type="checkbox" id="arenaXray" checked><span>🛠 Rayos-X</span></label>
+        </div>
+        <div class="frame-wrap">
+          <iframe id="arenaFrame" title="Vista previa Arena"></iframe>
+        </div>
+        <div class="console" id="arenaConsole"></div>
       </section>
     </div>
   </main>
@@ -158,14 +301,37 @@
   <div class="modal hidden" id="winModal">
     <div class="modal-card win">
       <div class="burst" id="burst"></div>
-      <div class="win-emoji" id="winEmoji">🏆</div>
+      <div class="win-stars" id="winStars">☆☆☆</div>
       <h2 id="winTitle">¡Nivel superado!</h2>
       <p id="winText"></p>
       <div class="win-xp" id="winXP">+100 XP</div>
-      <div class="modal-actions">
-        <button class="ghost" id="winStay">Seguir rompiendo este</button>
+      <div class="win-spell hidden" id="winSpell"></div>
+      <div class="modal-actions" id="winActions">
+        <button class="ghost" id="winStay">Seguir jugando aquí</button>
         <button class="primary" id="winNext">Siguiente nivel →</button>
       </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="grimorioModal">
+    <div class="modal-card grimorio-card left">
+      <div class="grimorio-head">
+        <div>
+          <h2>📖 Grimorio de Hechizos</h2>
+          <p class="muted" id="grimorioCount">0 / 100 hechizos</p>
+        </div>
+        <button class="ghost small" data-close>✕ Cerrar</button>
+      </div>
+      <div class="grimorio-filters">
+        <input type="search" id="grimorioSearch" placeholder="Buscar hechizo o propiedad (ej. cubic-bezier, gsap)...">
+        <select id="grimorioStageFilter"></select>
+        <select id="grimorioStateFilter">
+          <option value="all">Todos</option>
+          <option value="unlocked">Desbloqueados</option>
+          <option value="locked">Bloqueados</option>
+        </select>
+      </div>
+      <div class="grimorio-grid" id="grimorioGrid"></div>
     </div>
   </div>
 
@@ -181,13 +347,21 @@
   <div class="modal hidden" id="settingsModal">
     <div class="modal-card left">
       <h2>⚙ Ajustes</h2>
+      <label class="row"><input type="checkbox" id="optVoice" checked> Voz del Mentor al hablar (offline)</label>
+      <label class="row">Voz preferida
+        <select id="optVoiceName"><option value="">Automática (español)</option></select>
+      </label>
+      <label class="row">Velocidad de voz
+        <input type="range" id="optVoiceRate" min="0.8" max="1.35" step="0.05" value="1.04">
+      </label>
+      <label class="row"><input type="checkbox" id="optXray" checked> Rayos-X activos por defecto al construir</label>
       <label class="row"><input type="checkbox" id="optUnlock"> Desbloquear todos los niveles <small>(modo libre)</small></label>
       <label class="row"><input type="checkbox" id="optSound" checked> Sonidos de recompensa</label>
       <label class="row">Duración del sprint
         <select id="optSprint">
-          <option value="15">15 min (4 + 11)</option>
-          <option value="20" selected>20 min (5 + 15)</option>
-          <option value="25">25 min (5 + 20)</option>
+          <option value="15">15 min</option>
+          <option value="20" selected>20 min</option>
+          <option value="25">25 min</option>
         </select>
       </label>
       <hr>
@@ -198,6 +372,14 @@
       </div>
       <button class="danger small" id="resetAll">Borrar todo el progreso</button>
       <div class="modal-actions"><button class="primary" data-close>Listo</button></div>
+    </div>
+  </div>
+
+  <div class="spell-banner" id="spellBanner">
+    <span class="sb-icon">✨</span>
+    <div>
+      <small class="sb-rarity">Hechizo desbloqueado</small>
+      <strong class="sb-name"></strong>
     </div>
   </div>
 
@@ -231,6 +413,13 @@
   <script src="levels/stage-08.js"></script>
   <script src="levels/stage-09.js"></script>
   <script src="levels/stage-10.js"></script>
+
+  <!-- Módulos de juego v2 -->
+  <script src="game/voice.js"></script>
+  <script src="game/grimorio-data.js"></script>
+  <script src="game/grimorio.js"></script>
+  <script src="game/steps-generator.js"></script>
+  <script src="game/arena.js"></script>
 
   <script src="app.js"></script>
 </body>
