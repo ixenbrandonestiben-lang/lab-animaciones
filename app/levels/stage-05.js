@@ -218,5 +218,92 @@ LAB.addLevels([
     "solution": {
       "js": "const compuerta = document.querySelector('.compuerta');\nconst premio = document.querySelector('.premio');\nconst estado = document.querySelector('.estado');\nconst btn = document.querySelector('.btn');\n\nbtn.addEventListener('click', () => {\n  estado.textContent = 'Abriendo compuerta...';\n  compuerta.classList.add('abierta');\n});\n\ncompuerta.addEventListener('transitionend', () => {\n  premio.classList.add('visible');\n  estado.textContent = '¡Tesoro revelado!';\n});"
     }
+  },
+  {
+    "id": 46,
+    "stage": 5,
+    "title": "El truco del reflow: reiniciar animación",
+    "hook": "¿Por qué tu animación funciona la primera vez… y luego muere para siempre?",
+    "concept": [
+      "Si quitas y pones una clase en dos líneas seguidas, el navegador es \"demasiado listo\": las agrupa y piensa que nunca cambió nada.",
+      "El truco secreto es leer <code>void elemento.offsetWidth;</code> en medio. Eso obliga al navegador a recalcular la pantalla (<b>reflow</b>) y reiniciar la animación desde cero."
+    ],
+    "analogy": "Es como parpadear entre dos fotos: si no cierras los ojos un instante, no notas el corte.",
+    "observe": [
+      "Haz clic en \"💥 Golpear escudo\": el primer golpe se sacude brutal.",
+      "Haz clic una segunda y tercera vez: el contador sube, pero el escudo ni se inmuta."
+    ],
+    "mission": "Antes de volver a agregar <code>golpe</code>, quítala con <code>escudo.classList.remove(\"golpe\")</code> y fuerza el reflow leyendo <code>void escudo.offsetWidth;</code>.",
+    "steps": [
+      "Dentro del <code>click</code>, antes de <code>classList.add('golpe')</code>, escribe <code>escudo.classList.remove('golpe')</code>.",
+      "Justo en la línea siguiente escribe <code>void escudo.offsetWidth;</code>.",
+      "Haz 5 clics seguidos rápido y disfruta el impacto repetible."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "classList\\.remove\\s*\\(\\s*['\"`]golpe['\"`]\\s*\\)",
+        "hint": "Quita primero la clase \"golpe\" con escudo.classList.remove(\"golpe\")"
+      },
+      {
+        "in": "js",
+        "re": "offsetWidth|offsetHeight|getBoundingClientRect\\s*\\(",
+        "hint": "Fuerza el reflow leyendo escudo.offsetWidth entre remove y add"
+      }
+    ],
+    "challenges": [
+      "Prueba comentar la línea de <code>offsetWidth</code> y verifica que vuelve a romperse.",
+      "Haz que cada golpe muestre \"+100\" saltando o cambie el color del borde.",
+      "Cambia la duración de <code>@keyframes sacudir</code> a <code>0.22s</code> para combos ultrarrápidos."
+    ],
+    "goldenRule": "Quitar clase + leer offsetWidth + poner clase = animación CSS reiniciable infinitas veces.",
+    "libs": [],
+    "html": "<div class=\"escena\">\n  <div class=\"escudo\">🛡️</div>\n  <div class=\"cuenta\">Golpes: <b>0</b></div>\n  <button class=\"btn\">💥 Golpear escudo</button>\n</div>",
+    "css": ".escena {\n  display: grid;\n  place-items: center;\n  gap: 18px;\n}\n.escudo {\n  width: 120px;\n  height: 120px;\n  border-radius: 30px;\n  background: linear-gradient(145deg, #1e293b, #0f172a);\n  border: 3px solid #fbbf24;\n  display: grid;\n  place-items: center;\n  font-size: 56px;\n  box-shadow: 0 0 30px rgba(251, 191, 36, 0.25);\n}\n.escudo.golpe {\n  animation: sacudir 0.4s ease;\n}\n@keyframes sacudir {\n  0%   { transform: translateX(0) scale(1); border-color: #ef4444; box-shadow: 0 0 42px #ef4444; }\n  20%  { transform: translateX(-16px) rotate(-10deg) scale(0.92); }\n  45%  { transform: translateX(14px) rotate(8deg) scale(1.06); }\n  70%  { transform: translateX(-8px) rotate(-4deg); }\n  100% { transform: translateX(0) rotate(0) scale(1); }\n}\n.cuenta {\n  font-size: 14px;\n  color: #94a3b8;\n}\n.cuenta b {\n  color: #fbbf24;\n}\n.btn {\n  padding: 12px 24px;\n  border: 0;\n  border-radius: 999px;\n  background: #ef4444;\n  color: #fff;\n  font-weight: 800;\n  cursor: pointer;\n}",
+    "js": "const escudo = document.querySelector('.escudo');\nconst num = document.querySelector('.cuenta b');\nconst btn = document.querySelector('.btn');\nlet golpes = 0;\n\nbtn.addEventListener('click', () => {\n  golpes++;\n  num.textContent = golpes;\n  // Quita 'golpe' y fuerza reflow antes de volver a agregarla\n  escudo.classList.add('golpe');\n});",
+    "solution": {
+      "js": "const escudo = document.querySelector('.escudo');\nconst num = document.querySelector('.cuenta b');\nconst btn = document.querySelector('.btn');\nlet golpes = 0;\n\nbtn.addEventListener('click', () => {\n  golpes++;\n  num.textContent = golpes;\n  escudo.classList.remove('golpe');\n  void escudo.offsetWidth;\n  escudo.classList.add('golpe');\n});"
+    }
+  },
+  {
+    "id": 47,
+    "stage": 5,
+    "title": "Puente directo: variables CSS desde JS",
+    "hook": "¿Y si un deslizador pudiera controlar el color y tamaño de toda una escena en tiempo real?",
+    "concept": [
+      "Las variables CSS (como <code>--hue</code>) no son fijas: JavaScript puede actualizarlas al instante con <code>elemento.style.setProperty(\"--hue\", valor)</code>.",
+      "Así un solo dato de JS puede mover colores, sombras, bordes y rotaciones en CSS sin tocar ninguna clase."
+    ],
+    "analogy": "Es una mesa de mezclas de DJ: mueves una perilla en JS y todos los instrumentos en CSS responden juntos.",
+    "observe": [
+      "Arrastra el deslizador de abajo: el número en grados cambia en vivo.",
+      "El anillo de plasma aún no cambia de color porque falta enviar el valor a la variable <code>--hue</code>."
+    ],
+    "mission": "Dentro del evento <code>input</code> del slider, actualiza la variable CSS <code>--hue</code> usando <code>reactor.style.setProperty(\"--hue\", slider.value)</code>.",
+    "steps": [
+      "Busca <code>slider.addEventListener('input', ...)</code> en el JS.",
+      "Agrega <code>reactor.style.setProperty('--hue', slider.value)</code>.",
+      "Desliza de 0° a 360° y observa cómo cambian color, brillo y rotación."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "style\\.setProperty\\s*\\(\\s*['\"`]--hue['\"`]",
+        "hint": "Usa .style.setProperty(\"--hue\", slider.value) dentro del evento input"
+      }
+    ],
+    "challenges": [
+      "Usa <code>--hue</code> también para rotar el anillo en CSS: <code>transform: rotate(calc(var(--hue) * 1deg))</code>.",
+      "Agrega un segundo slider para controlar <code>--tamano</code> entre 0.6 y 1.5.",
+      "Haz un botón \"🎲 Aleatorio\" que ponga un número al azar entre 0 y 360."
+    ],
+    "goldenRule": "style.setProperty(\"--var\", valor) es el cable de alta velocidad entre JavaScript y CSS.",
+    "libs": [],
+    "html": "<div class=\"escena\">\n  <div class=\"reactor\">\n    <div class=\"anillo\"></div>\n    <span class=\"valor\">45°</span>\n  </div>\n  <input class=\"slider\" type=\"range\" min=\"0\" max=\"360\" value=\"45\">\n</div>",
+    "css": ".escena {\n  display: grid;\n  place-items: center;\n  gap: 28px;\n}\n.reactor {\n  --hue: 45;\n  width: 170px;\n  height: 170px;\n  border-radius: 50%;\n  position: relative;\n  display: grid;\n  place-items: center;\n  background: radial-gradient(circle, hsla(var(--hue), 95%, 60%, 0.25), #0b0e17 70%);\n  box-shadow: 0 0 45px hsla(var(--hue), 95%, 55%, 0.45);\n}\n.anillo {\n  position: absolute;\n  inset: 0;\n  border-radius: 50%;\n  border: 6px solid transparent;\n  border-top-color: hsl(var(--hue), 95%, 60%);\n  border-right-color: hsl(calc(var(--hue) + 40), 95%, 60%);\n  transform: rotate(calc(var(--hue) * 1deg));\n}\n.valor {\n  font-size: 28px;\n  font-weight: 800;\n  color: hsl(var(--hue), 95%, 72%);\n}\n.slider {\n  width: 240px;\n  accent-color: #fbbf24;\n  cursor: pointer;\n}",
+    "js": "const reactor = document.querySelector('.reactor');\nconst valor = document.querySelector('.valor');\nconst slider = document.querySelector('.slider');\n\nslider.addEventListener('input', () => {\n  valor.textContent = slider.value + '°';\n  // Actualiza aquí la variable CSS --hue en reactor\n});",
+    "solution": {
+      "js": "const reactor = document.querySelector('.reactor');\nconst valor = document.querySelector('.valor');\nconst slider = document.querySelector('.slider');\n\nslider.addEventListener('input', () => {\n  valor.textContent = slider.value + '°';\n  reactor.style.setProperty('--hue', slider.value);\n});"
+    }
   }
 ]);
