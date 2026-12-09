@@ -339,5 +339,53 @@ LAB.addLevels([
     "solution": {
       "js": "function animar() {\n  gsap.set(['.aro', '.icono', '.titulo', '.sub'], { clearProps: 'all' });\n  const tl = gsap.timeline({ defaults: { duration: 0.6, ease: 'power3.out' } });\n  tl.from('.aro', { scale: 0, rotation: -90, opacity: 0 })\n    .addLabel('climax')\n    .from('.icono', { scale: 0, ease: 'back.out(2)' }, '-=0.35')\n    .from('.titulo', { y: 24, opacity: 0 }, '-=0.35')\n    .from('.sub', { y: 16, opacity: 0 }, '<');\n}\n\nanimar();\ndocument.getElementById('replay').addEventListener('click', animar);"
     }
+  },
+  {
+    "id": 88,
+    "stage": 9,
+    "title": "Tu propio control remoto",
+    "hook": "Una timeline no es un GIF tonto: puedes pausarla, rebobinarla o lanzarla cuando quieras.",
+    "concept": [
+      "Guardar tu timeline en una variable (<code>const tl = gsap.timeline()</code>) te da mandos reales: <code>tl.play()</code>, <code>tl.pause()</code>, <code>tl.reverse()</code> y <code>tl.restart()</code>.",
+      "Rebobinar con <code>reverse()</code> reproduce toda la película hacia atrás sin escribir una sola línea extra."
+    ],
+    "analogy": "Es el control remoto de un reproductor de video, pero para cualquier elemento de tu página.",
+    "observe": [
+      "La puerta blindada se abre sola al cargar y el botón \"Abrir\" ya funciona.",
+      "Prueba \"Pausar\" y \"Cerrar (reversa)\": todavía no hacen nada."
+    ],
+    "mission": "Conecta el botón <code>#btnPause</code> a <code>tl.pause()</code> y el botón <code>#btnRev</code> a <code>tl.reverse()</code>.",
+    "steps": [
+      "En el click de <code>#btnPause</code>, llama a <code>tl.pause()</code>.",
+      "En el click de <code>#btnRev</code>, llama a <code>tl.reverse()</code>.",
+      "Prueba abrir, pausar a mitad de camino y cerrar en reversa."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "\\.pause\\s*\\(\\s*\\)",
+        "hint": "Llama a tl.pause() al hacer click en el botón de pausa"
+      },
+      {
+        "in": "js",
+        "re": "\\.reverse\\s*\\(\\s*\\)",
+        "hint": "Llama a tl.reverse() al hacer click en el botón de reversa"
+      }
+    ],
+    "challenges": [
+      "Agrega tl.timeScale(2) dentro de #btnRev para que cierre el doble de rápido que abre.",
+      "Cambia #btnPlay para que haga tl.timeScale(1).play() y siempre abra a velocidad normal.",
+      "Añade un botón extra que llame a tl.restart() para empezar siempre desde cero."
+    ],
+    "goldenRule": "Una timeline guardada en una variable es interactiva: play, pause y reverse son gratis.",
+    "libs": [
+      "gsap"
+    ],
+    "html": "<div class=\"escena\">\n  <div class=\"boveda\">\n    <div class=\"tesoro\">💎</div>\n    <div class=\"puerta izq\"></div>\n    <div class=\"puerta der\"></div>\n  </div>\n  <div class=\"controles\">\n    <button id=\"btnPlay\">▶ Abrir</button>\n    <button id=\"btnPause\">⏸ Pausar</button>\n    <button id=\"btnRev\">◀ Cerrar</button>\n  </div>\n</div>",
+    "css": ".escena { display: grid; gap: 22px; place-items: center; }\n.boveda {\n  position: relative; width: 320px; height: 170px; border-radius: 20px;\n  overflow: hidden; display: grid; place-items: center;\n  background: radial-gradient(circle, #1e293b, #0f172a);\n  border: 2px solid #334155;\n}\n.tesoro { font-size: 56px; filter: drop-shadow(0 0 24px #38bdf8); }\n.puerta {\n  position: absolute; top: 0; bottom: 0; width: 50%;\n  background: linear-gradient(180deg, #27324d, #182034);\n  border: 1px solid #475569;\n}\n.izq { left: 0; }\n.der { right: 0; }\n.controles { display: flex; gap: 10px; }\nbutton {\n  padding: 10px 16px; border: 0; border-radius: 12px; cursor: pointer;\n  font-weight: 700; background: #1e293b; color: #e8e8f0; border: 1px solid #334155;\n}\nbutton:hover { border-color: #86efac; color: #86efac; }",
+    "js": "const tl = gsap.timeline();\ntl.to('.izq', { xPercent: -100, duration: 0.9, ease: 'power2.inOut' })\n  .to('.der', { xPercent: 100, duration: 0.9, ease: 'power2.inOut' }, '<')\n  .from('.tesoro', { scale: 0.3, rotation: -35, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, '-=0.35');\n\ndocument.getElementById('btnPlay').addEventListener('click', () => tl.play());\ndocument.getElementById('btnPause').addEventListener('click', () => {\n  // Pausa la timeline aquí\n});\ndocument.getElementById('btnRev').addEventListener('click', () => {\n  // Reproduce la timeline en reversa aquí\n});",
+    "solution": {
+      "js": "const tl = gsap.timeline();\ntl.to('.izq', { xPercent: -100, duration: 0.9, ease: 'power2.inOut' })\n  .to('.der', { xPercent: 100, duration: 0.9, ease: 'power2.inOut' }, '<')\n  .from('.tesoro', { scale: 0.3, rotation: -35, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, '-=0.35');\n\ndocument.getElementById('btnPlay').addEventListener('click', () => tl.play());\ndocument.getElementById('btnPause').addEventListener('click', () => tl.pause());\ndocument.getElementById('btnRev').addEventListener('click', () => tl.reverse());"
+    }
   }
 ]);
