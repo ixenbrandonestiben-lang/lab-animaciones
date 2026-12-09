@@ -575,5 +575,84 @@ dd {
   </dl>
 </div>`
     }
+  },
+
+  {
+    id: 29,
+    stage: 3,
+    title: 'Barra de navegación profesional',
+    vocab: { term: 'Navbar Menu', category: 'Patrones Web' },
+    hook: 'Los menús de cualquier sitio real combinan una zona semántica <nav> con una lista <ul> horizontal.',
+    concept: [
+      '<code>&lt;nav&gt;</code> le avisa a navegadores y lectores de pantalla: "aquí está el menú principal".',
+      'Meter los <code>&lt;a&gt;</code> dentro de <code>&lt;ul&gt;</code> y <code>&lt;li&gt;</code> ordena los enlaces como un equipo listo para Flexbox.'
+    ],
+    analogy: '<code>&lt;nav&gt;</code> es la señal de tránsito del menú; <code>&lt;ul&gt;</code> y <code>&lt;li&gt;</code> son los carriles donde circula cada enlace.',
+    observe: [
+      'Ahora los tres enlaces están sueltos sin lista dentro del <nav>.',
+      'El CSS ya tiene reglas para nav ul y nav a que los convertirán en píldoras al instante.'
+    ],
+    mission: 'Envuelve los enlaces dentro de <ul> y cada <a> dentro de su propio <li>.',
+    steps: [
+      'Dentro de <nav class="menu">, abre <ul> y ciérralo al final.',
+      'Envuelve cada etiqueta <a> dentro de <li>...</li>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<nav[^>]*>[\\s\\S]*<ul[^>]*>[\\s\\S]*<li[^>]*>[\\s\\S]*<a[^>]*>[\\s\\S]*</a>[\\s\\S]*</li>[\\s\\S]*</ul>[\\s\\S]*</nav>',
+        hint: 'Coloca una lista <ul> con elementos <li><a>...</a></li> dentro de <nav>'
+      },
+      {
+        in: 'html',
+        re: '([\\s\\S]*<li[^>]*>[\\s\\S]*?<a[^>]*>){3}',
+        hint: 'Asegúrate de envolver los 3 enlaces en etiquetas <li>'
+      }
+    ],
+    challenges: [
+      'Pasa el mouse sobre cada enlace para ver el fondo iluminado.',
+      'Agrega un cuarto <li><a href="#blog">Blog</a></li> al menú.'
+    ],
+    goldenRule: 'El estándar de oro para menús web es <code>&lt;nav&gt; + &lt;ul&gt; + &lt;li&gt; + &lt;a&gt;</code>.',
+    libs: [],
+    html: `<nav class="menu">
+  <a href="#inicio">Inicio</a>
+  <a href="#proyectos">Proyectos</a>
+  <a href="#contacto">Contacto</a>
+</nav>`,
+    css: `.menu {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #1a1f2e;
+  border: 1px solid #334155;
+}
+.menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 8px;
+}
+.menu a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: #cbd5e1;
+  text-decoration: none;
+}
+.menu a:hover {
+  background: #38bdf8;
+  color: #0f172a;
+}`,
+    js: ``,
+    solution: {
+      html: `<nav class="menu">
+  <ul>
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>`
+    }
   }
 ]);
