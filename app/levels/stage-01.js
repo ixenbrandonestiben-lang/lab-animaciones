@@ -169,5 +169,51 @@ LAB.addLevels([
     "solution": {
       "css": ".gelatina {\n  border: 0;\n  padding: 22px 44px;\n  border-radius: 999px;\n  font-size: 22px;\n  font-weight: 800;\n  letter-spacing: 1px;\n  color: #fff;\n  background: linear-gradient(135deg, #ec4899, #f97316);\n  box-shadow: 0 14px 35px rgba(236, 72, 153, 0.45);\n  cursor: pointer;\n  transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);\n}\n\n.gelatina:hover {\n  transform: translateY(-14px) scale(1.25);\n}"
     }
+  },
+  {
+    "id": 5,
+    "stage": 1,
+    "title": "Cada cosa a su ritmo",
+    "hook": "¿Por qué el color tiene que tardar lo mismo que el tamaño? Sepáralos y el diseño sube de nivel al instante.",
+    "concept": [
+      "Escribir <code>transition: all 0.5s;</code> obliga a todas las propiedades a ir al mismo ritmo.",
+      "Puedes separar cada propiedad con una coma: por ejemplo, <code>background</code> súper rápido y <code>transform</code> lento y elástico."
+    ],
+    "analogy": "Cuando enciendes un coche, las luces prenden al instante (0.15s), pero el motor tarda un segundo en acelerar.",
+    "observe": [
+      "Pasa el mouse sobre el portal: el color y la forma cambian a la misma velocidad.",
+      "Cuando el color tarda mucho se siente lento, pero si el tamaño es muy rápido pierde elegancia."
+    ],
+    "mission": "Quita \"all\" en .portal y anima background rápido (0.15s) y transform lento (0.8s) separados por coma.",
+    "steps": [
+      "Localiza transition: all 0.5s ease; en .portal.",
+      "Reemplázala por: transition: background 0.15s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);.",
+      "Pasa el mouse y nota cómo el color reacciona al instante mientras la forma crece con calma."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "transition\\s*:[^;]*background[^;]*,[^;]*transform|transition\\s*:[^;]*transform[^;]*,[^;]*background",
+        "hint": "Escribe background y transform separados por una coma dentro de transition"
+      },
+      {
+        "in": "css",
+        "re": "transition\\s*:[^;]*\\ball\\b",
+        "not": true,
+        "hint": "Elimina la palabra all de transition para controlar cada propiedad por separado"
+      }
+    ],
+    "challenges": [
+      "Agrega una tercera coma para border-radius 0.9s ease y mira cómo se redondea después de cambiar de color.",
+      "Invierte los tiempos: background en 1.2s y transform en 0.15s. ¿Cuál se siente mejor?"
+    ],
+    "goldenRule": "Evita transition: all en proyectos reales; nombrar cada propiedad te da control fino y mejor rendimiento.",
+    "libs": [],
+    "html": "<div class=\"portal\">PORTAL</div>",
+    "css": ".portal {\n  width: 170px;\n  height: 110px;\n  border-radius: 20px;\n  display: grid;\n  place-items: center;\n  font-weight: 800;\n  letter-spacing: 2px;\n  color: #e2e8f0;\n  background: #1e293b;\n  border: 2px solid #22d3ee;\n  box-shadow: 0 0 25px rgba(34, 211, 238, 0.25);\n  cursor: pointer;\n  transition: all 0.5s ease; /* 👈 Separa background y transform */\n}\n\n.portal:hover {\n  background: #06b6d4;\n  color: #08121a;\n  border-radius: 60px;\n  transform: scale(1.28) rotate(-4deg);\n  box-shadow: 0 0 45px rgba(34, 211, 238, 0.65);\n}",
+    "js": "",
+    "solution": {
+      "css": ".portal {\n  width: 170px;\n  height: 110px;\n  border-radius: 20px;\n  display: grid;\n  place-items: center;\n  font-weight: 800;\n  letter-spacing: 2px;\n  color: #e2e8f0;\n  background: #1e293b;\n  border: 2px solid #22d3ee;\n  box-shadow: 0 0 25px rgba(34, 211, 238, 0.25);\n  cursor: pointer;\n  transition: background 0.15s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.8s ease;\n}\n\n.portal:hover {\n  background: #06b6d4;\n  color: #08121a;\n  border-radius: 60px;\n  transform: scale(1.28) rotate(-4deg);\n  box-shadow: 0 0 45px rgba(34, 211, 238, 0.65);\n}"
+    }
   }
 ]);
