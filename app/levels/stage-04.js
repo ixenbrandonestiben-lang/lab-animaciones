@@ -555,5 +555,90 @@ input[type="radio"] {
   </label>
 </form>`
     }
+  },
+
+  {
+    id: 38,
+    stage: 4,
+    title: 'Área de texto multilínea',
+    vocab: { term: 'Textarea', category: 'Formularios HTML' },
+    hook: 'Un input normal solo aguanta una línea apretada. Para reseñas o comentarios necesitas varias filas de altura.',
+    concept: [
+      'A diferencia de <code>&lt;input&gt;</code>, la etiqueta <code>&lt;textarea&gt;...&lt;/textarea&gt;</code> sí lleva etiqueta de cierre.',
+      'Con <code>rows="3"</code> defines cuántas líneas de alto muestra desde el arranque.'
+    ],
+    analogy: 'Si <code>&lt;input&gt;</code> es una línea para firmar tu nombre, <code>&lt;textarea&gt;</code> es una hoja de notas completa.',
+    observe: [
+      'El formulario tiene la etiqueta "Tu comentario" y el botón, pero falta la caja donde escribir.',
+      'El CSS ya le da fondo oscuro, esquinas suaves y ancho completo.'
+    ],
+    mission: 'Agrega <textarea id="mensaje" rows="3" placeholder="Escribe tu comentario..."></textarea> entre label y button.',
+    steps: [
+      'Entre <label> y <button>, abre <textarea id="mensaje" rows="3" placeholder="Escribe tu comentario...">.',
+      'Cierra inmediatamente con </textarea>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<textarea[^>]*>[^<]*</textarea>',
+        hint: 'Agrega <textarea ...></textarea> con su etiqueta de cierre'
+      },
+      {
+        in: 'html',
+        re: '<textarea[^>]*rows=["\']3["\'][^>]*>',
+        hint: 'Agrega rows="3" dentro de <textarea>'
+      },
+      {
+        in: 'html',
+        re: '<textarea[^>]*placeholder=["\'][^"\']+["\'][^>]*>',
+        hint: 'Agrega un atributo placeholder="..." en <textarea>'
+      }
+    ],
+    challenges: [
+      'Escribe varias líneas presionando Enter dentro del cuadro.',
+      'Arrastra la esquina inferior derecha del textarea para agrandarlo en vivo.'
+    ],
+    goldenRule: 'Usa <code>&lt;textarea rows="3"&gt;&lt;/textarea&gt;</code> (con cierre) para textos de varias líneas.',
+    libs: [],
+    html: `<form class="caja-form">
+  <label for="mensaje">Tu comentario</label>
+  <button type="submit">Publicar</button>
+</form>`,
+    css: `.caja-form {
+  width: 300px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #1a1f2e;
+  border: 1px solid #334155;
+  display: grid;
+  gap: 10px;
+}
+textarea {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 2px solid #475569;
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: inherit;
+}
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 800;
+  cursor: pointer;
+}`,
+    js: `document.addEventListener('submit', (e) => {
+  e.preventDefault();
+});`,
+    solution: {
+      html: `<form class="caja-form">
+  <label for="mensaje">Tu comentario</label>
+  <textarea id="mensaje" rows="3" placeholder="Escribe tu comentario..."></textarea>
+  <button type="submit">Publicar</button>
+</form>`
+    }
   }
 ]);
