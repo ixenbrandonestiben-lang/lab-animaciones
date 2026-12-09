@@ -376,5 +376,56 @@ LAB.addLevels([
     "solution": {
       "js": "const barra = document.querySelector('.barra');\nconst pct = document.querySelector('.pct');\n\nfunction actualizar() {\n  const max = document.documentElement.scrollHeight - window.innerHeight;\n  const progreso = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;\n  barra.style.transform = `scaleX(${progreso})`;\n  pct.textContent = Math.round(progreso * 100) + '%';\n}\n\nwindow.addEventListener('scroll', actualizar);\nactualizar();"
     }
+  },
+  {
+    "id": 59,
+    "stage": 6,
+    "title": "Aparecer al hacer scroll: IntersectionObserver",
+    "hook": "¿Cómo hacen las páginas modernas para que cada tarjeta aparezca justo cuando entra en tu vista?",
+    "concept": [
+      "<code>IntersectionObserver</code> es un vigilante súper eficiente del navegador: te avisa automáticamente cuando un elemento entra en pantalla.",
+      "Solo revisas <code>if (entry.isIntersecting)</code> y le pones la clase <code>.visible</code>. Cero cálculos manuales en el evento scroll."
+    ],
+    "analogy": "Es un sensor de movimiento en un pasillo: enciende cada luz justo cuando pasas por delante.",
+    "observe": [
+      "Ves la primera tarjeta arriba y un aviso de bajar.",
+      "Haz scroll hacia abajo: las tarjetas 2, 3, 4 y 5 existen, pero siguen invisibles esperando al observador."
+    ],
+    "mission": "Crea un <code>new IntersectionObserver(...)</code> que agregue la clase <code>visible</code> cuando <code>entry.isIntersecting</code> sea verdadero, y observa cada tarjeta con <code>observer.observe(card)</code>.",
+    "steps": [
+      "Crea <code>const observer = new IntersectionObserver((entries) => { ... }, { threshold: 0.25 });</code>.",
+      "Dentro, recorre <code>entries</code>: si <code>entry.isIntersecting</code>, haz <code>entry.target.classList.add('visible')</code>.",
+      "Recorre <code>cards</code> y llama a <code>observer.observe(card)</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "new\\s+IntersectionObserver\\s*\\(",
+        "hint": "Crea el vigilante con new IntersectionObserver(...)"
+      },
+      {
+        "in": "js",
+        "re": "isIntersecting",
+        "hint": "Verifica entry.isIntersecting dentro del callback"
+      },
+      {
+        "in": "js",
+        "re": "\\.observe\\s*\\(",
+        "hint": "Activa la vigilancia llamando a observer.observe(card) en cada tarjeta"
+      }
+    ],
+    "challenges": [
+      "Agrega un <code>else { entry.target.classList.remove(\"visible\"); }</code> para que se oculten al salir y vuelvan a animarse al regresar.",
+      "Cambia <code>threshold: 0.25</code> por <code>0.8</code> para que esperen a estar casi completas en pantalla.",
+      "Haz que las tarjetas pares entren desde la derecha (<code>translateX(40px)</code>) y las impares desde la izquierda."
+    ],
+    "goldenRule": "Para revelar elementos al hacer scroll, usa IntersectionObserver en vez de calcular posiciones a mano.",
+    "libs": [],
+    "html": "<main class=\"lista\">\n  <div class=\"intro\">\n    <span>SCROLL REVEAL</span>\n    <h2>Baja para despertar las tarjetas ↓</h2>\n  </div>\n  <article class=\"card visible\"><b>01</b><h3>⚡ Velocidad</h3><p>Esta primera tarjeta ya está despierta.</p></article>\n  <article class=\"card\"><b>02</b><h3>🔥 Gravedad</h3><p>Despertaré cuando el observador me vea.</p></article>\n  <article class=\"card\"><b>03</b><h3>🧲 Resortes</h3><p>Física elástica que se siente viva.</p></article>\n  <article class=\"card\"><b>04</b><h3>🌊 Fluidez</h3><p>Transiciones limpias a 60 cuadros por segundo.</p></article>\n  <article class=\"card\"><b>05</b><h3>🏆 Maestro</h3><p>¡Llegaste al final de la lista!</p></article>\n</main>",
+    "css": "body {\n  display: block;\n  padding: 28px 20px 80px;\n}\n.lista {\n  max-width: 420px;\n  margin: 0 auto;\n  display: grid;\n  gap: 28px;\n}\n.intro {\n  text-align: center;\n  padding: 20px 0 10px;\n}\n.intro span {\n  font-size: 11px;\n  letter-spacing: 0.18em;\n  color: #fb923c;\n  font-weight: 800;\n}\n.intro h2 {\n  margin: 8px 0 0;\n  font-size: 22px;\n}\n.card {\n  padding: 26px;\n  border-radius: 20px;\n  background: linear-gradient(145deg, #1a2133, #121724);\n  border: 1px solid #2a3350;\n  opacity: 0;\n  transform: translateY(42px) scale(0.95);\n  transition: opacity 0.6s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);\n}\n.card.visible {\n  opacity: 1;\n  transform: translateY(0) scale(1);\n}\n.card b {\n  color: #fb923c;\n  font-size: 13px;\n}\n.card h3 {\n  margin: 6px 0;\n  font-size: 20px;\n}\n.card p {\n  margin: 0;\n  color: #94a3b8;\n  font-size: 14px;\n}",
+    "js": "const cards = document.querySelectorAll('.card');\n\n// Crea aquí el observador de intersección y vigila cada tarjeta\n",
+    "solution": {
+      "js": "const cards = document.querySelectorAll('.card');\n\nconst observer = new IntersectionObserver((entries) => {\n  entries.forEach((entry) => {\n    if (entry.isIntersecting) {\n      entry.target.classList.add('visible');\n    }\n  });\n}, { threshold: 0.25 });\n\ncards.forEach((card) => observer.observe(card));"
+    }
   }
 ]);
