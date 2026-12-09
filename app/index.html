@@ -67,5 +67,92 @@
     </section>
   </main>
 
+  <!-- ============ NIVEL ============ -->
+  <main id="level" class="view hidden">
+    <header class="topbar">
+      <div class="crumbs">
+        <span id="lvStage" class="pill"></span>
+        <h2 id="lvTitle"></h2>
+      </div>
+      <div class="sprint" id="sprint">
+        <button class="sprint-btn" id="sprintBtn" title="Iniciar sprint de 20 minutos">
+          <svg viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15"/><circle id="sprintRing" class="ring" cx="18" cy="18" r="15"/></svg>
+          <span id="sprintIcon">▶</span>
+        </button>
+        <div class="sprint-info">
+          <strong id="sprintPhase">Sprint de 20 min</strong>
+          <span id="sprintTime">5 mirar + 15 romper</span>
+        </div>
+      </div>
+      <div class="nav-btns">
+        <button class="ghost" id="prevBtn" title="Nivel anterior (Alt+←)">←</button>
+        <button class="ghost" id="nextBtn" title="Nivel siguiente (Alt+→)">→</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Lección -->
+      <section class="panel lesson">
+        <div class="tabs" id="lessonTabs">
+          <button data-tab="learn" class="active">💡 Entender</button>
+          <button data-tab="mission">🎯 Misión</button>
+          <button data-tab="extra">🔥 Retos</button>
+        </div>
+        <div class="lesson-body">
+          <div data-pane="learn" class="pane active">
+            <p class="hook" id="lvHook"></p>
+            <div id="lvConcept" class="concept"></div>
+            <div class="analogy"><span>🧠 Imagínalo así</span><p id="lvAnalogy"></p></div>
+            <h4>👀 Mira esto en la vista previa</h4>
+            <ul id="lvObserve" class="observe"></ul>
+            <button class="primary full" data-goto="mission">Ya miré → ir a la misión</button>
+          </div>
+          <div data-pane="mission" class="pane">
+            <div class="mission-box"><span>🎯 Tu misión</span><p id="lvMission"></p></div>
+            <ol id="lvSteps" class="steps"></ol>
+            <h4>Verificador en vivo</h4>
+            <ul id="lvChecks" class="checks"></ul>
+            <div class="golden"><span>⭐ Regla de oro</span><p id="lvGolden"></p></div>
+          </div>
+          <div data-pane="extra" class="pane">
+            <p class="muted">Retos anti-aburrimiento. Márcalos cuando los logres: <b>+25 XP</b> cada uno.</p>
+            <ul id="lvChallenges" class="challenges"></ul>
+            <div class="danger-zone">
+              <button class="ghost small" id="resetCode">↺ Volver al código inicial</button>
+              <button class="ghost small" id="showSolution">🔑 Ver solución</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editor -->
+      <section class="panel editor">
+        <div class="tabs" id="codeTabs">
+          <button data-code="html">HTML</button>
+          <button data-code="css" class="active">CSS</button>
+          <button data-code="js">JS</button>
+          <span class="tabs-spacer"></span>
+          <label class="toggle" title="Actualizar la vista previa mientras escribes"><input type="checkbox" id="autoRun" checked><span>auto</span></label>
+          <button class="run" id="runBtn" title="Ejecutar (Ctrl+Enter)">▶ Ejecutar</button>
+        </div>
+        <div class="editor-host" id="editorHost"></div>
+      </section>
+
+      <!-- Vista previa -->
+      <section class="panel preview">
+        <div class="tabs">
+          <span class="tab-title">👁 Vista previa</span>
+          <span class="tabs-spacer"></span>
+          <button class="ghost small" id="replayBtn" title="Reiniciar animación">⟲ Repetir</button>
+          <button class="ghost small" id="fullBtn" title="Pantalla completa">⛶</button>
+        </div>
+        <div class="frame-wrap" id="frameWrap">
+          <iframe id="frame" title="Vista previa"></iframe>
+        </div>
+        <div class="console" id="console"></div>
+      </section>
+    </div>
+  </main>
+
 </body>
 </html>
