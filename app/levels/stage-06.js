@@ -228,5 +228,102 @@ LAB.addLevels([
     "solution": {
       "js": "const punto = document.querySelector('.punto');\nconst aro = document.querySelector('.aro');\n\nlet mouseX = window.innerWidth / 2;\nlet mouseY = window.innerHeight / 2;\nlet x = mouseX, y = mouseY;\n\nwindow.addEventListener('mousemove', (e) => {\n  mouseX = e.clientX;\n  mouseY = e.clientY;\n  punto.style.transform = `translate(${mouseX}px, ${mouseY}px)`;\n});\n\nfunction loop() {\n  x += (mouseX - x) * 0.1;\n  y += (mouseY - y) * 0.1;\n\n  aro.style.transform = `translate(${x}px, ${y}px)`;\n  requestAnimationFrame(loop);\n}\nloop();"
     }
+  },
+  {
+    "id": 56,
+    "stage": 6,
+    "title": "Air-hockey: arrastrar, lanzar y fricción",
+    "hook": "¿Puedes agarrar este disco, lanzarlo contra las paredes y hacer que frene como en una mesa real?",
+    "concept": [
+      "Los <b>Pointer Events</b> (<code>pointerdown</code>, <code>pointermove</code>, <code>pointerup</code>) funcionan igual con mouse y con pantalla táctil.",
+      "Mientras arrastras, guardas cuánto se movió el cursor en <code>vx</code> y <code>vy</code>. Al soltar (<code>pointerup</code>), multiplicas la velocidad por <code>0.96</code> en cada frame: eso es <b>fricción</b>."
+    ],
+    "analogy": "Multiplicar por 0.96 cada frame es el roce del aire sobre el disco: lo frena poco a poco hasta detenerse.",
+    "observe": [
+      "Haz clic sobre el disco naranja y muévelo: se agarra bien, pero al soltar el mouse sigue pegado porque falta <code>pointerup</code>.",
+      "Además, sin fricción nunca se detendría al lanzarlo."
+    ],
+    "mission": "Escucha <code>pointerup</code> en <code>window</code> para soltar el disco (<code>arrastrando = false</code>) y aplica fricción en <code>loop()</code> multiplicando <code>vx *= 0.96</code> y <code>vy *= 0.96</code>.",
+    "steps": [
+      "Agrega <code>window.addEventListener('pointerup', () => { arrastrando = false; })</code>.",
+      "En <code>loop()</code>, dentro del bloque <code>if (!arrastrando)</code>, agrega <code>vx *= 0.96;</code> y <code>vy *= 0.96;</code>.",
+      "Agarra el disco, dale un tirón rápido y suéltalo contra las paredes."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "addEventListener\\s*\\(\\s*['\"`]pointerup['\"`]",
+        "hint": "Escucha pointerup para soltar el disco"
+      },
+      {
+        "in": "js",
+        "re": "vx\\s*\\*=\\s*0\\.\\d+",
+        "hint": "Aplica fricción en X multiplicando vx por un decimal menor a 1 (ej. vx *= 0.96)"
+      },
+      {
+        "in": "js",
+        "re": "vy\\s*\\*=\\s*0\\.\\d+",
+        "hint": "Aplica fricción en Y multiplicando vy por un decimal menor a 1 (ej. vy *= 0.96)"
+      }
+    ],
+    "challenges": [
+      "Cambia <code>0.96</code> por <code>0.992</code> para convertir la mesa en hielo resbaloso 🧊.",
+      "Cambia <code>0.96</code> por <code>0.85</code> para que parezca arena pesada.",
+      "Cambia el color del borde del disco mientras <code>arrastrando</code> sea verdadero."
+    ],
+    "goldenRule": "Fricción en programación es simplemente multiplicar la velocidad por 0.95–0.98 en cada frame.",
+    "libs": [],
+    "html": "<div class=\"mesa\">\n  <div class=\"hint\">Agarra el disco y lánzalo contra las paredes 🏒</div>\n  <div class=\"disco\">⚡</div>\n</div>",
+    "css": ".mesa {\n  width: 460px;\n  height: 320px;\n  border-radius: 22px;\n  background: radial-gradient(circle, #171e30, #0b0e17 80%);\n  border: 3px solid #2a3350;\n  position: relative;\n  overflow: hidden;\n  touch-action: none;\n}\n.hint {\n  position: absolute;\n  top: 12px;\n  width: 100%;\n  text-align: center;\n  font-size: 12px;\n  color: #64748b;\n  pointer-events: none;\n  user-select: none;\n}\n.disco {\n  width: 64px;\n  height: 64px;\n  border-radius: 50%;\n  background: radial-gradient(circle at 30% 30%, #fde047, #fb923c 55%, #ea580c);\n  box-shadow: 0 0 28px rgba(251, 146, 60, 0.7);\n  display: grid;\n  place-items: center;\n  font-size: 24px;\n  position: absolute;\n  top: 0;\n  left: 0;\n  cursor: grab;\n  user-select: none;\n}\n.disco:active {\n  cursor: grabbing;\n}",
+    "js": "const mesa = document.querySelector('.mesa');\nconst disco = document.querySelector('.disco');\n\nconst W = 460, H = 320, S = 64;\nlet x = 198, y = 128, vx = 0, vy = 0;\nlet arrastrando = false, lastX = 0, lastY = 0;\n\ndisco.addEventListener('pointerdown', (e) => {\n  arrastrando = true;\n  lastX = e.clientX;\n  lastY = e.clientY;\n  vx = 0; vy = 0;\n});\n\nwindow.addEventListener('pointermove', (e) => {\n  if (!arrastrando) return;\n  vx = e.clientX - lastX;\n  vy = e.clientY - lastY;\n  x += vx;\n  y += vy;\n  lastX = e.clientX;\n  lastY = e.clientY;\n});\n\n// Escucha aquí cuando sueltas el botón del mouse para poner arrastrando = false\n\nfunction loop() {\n  if (!arrastrando) {\n    x += vx;\n    y += vy;\n    // Aplica aquí fricción a vx y vy (ej. *= 0.96)\n\n    if (x < 0) { x = 0; vx *= -0.85; }\n    if (x > W - S) { x = W - S; vx *= -0.85; }\n    if (y < 0) { y = 0; vy *= -0.85; }\n    if (y > H - S) { y = H - S; vy *= -0.85; }\n  }\n  disco.style.transform = `translate(${x}px, ${y}px)`;\n  requestAnimationFrame(loop);\n}\nloop();",
+    "solution": {
+      "js": "const mesa = document.querySelector('.mesa');\nconst disco = document.querySelector('.disco');\n\nconst W = 460, H = 320, S = 64;\nlet x = 198, y = 128, vx = 0, vy = 0;\nlet arrastrando = false, lastX = 0, lastY = 0;\n\ndisco.addEventListener('pointerdown', (e) => {\n  arrastrando = true;\n  lastX = e.clientX;\n  lastY = e.clientY;\n  vx = 0; vy = 0;\n});\n\nwindow.addEventListener('pointermove', (e) => {\n  if (!arrastrando) return;\n  vx = e.clientX - lastX;\n  vy = e.clientY - lastY;\n  x += vx;\n  y += vy;\n  lastX = e.clientX;\n  lastY = e.clientY;\n});\n\nwindow.addEventListener('pointerup', () => {\n  arrastrando = false;\n});\n\nfunction loop() {\n  if (!arrastrando) {\n    x += vx;\n    y += vy;\n    vx *= 0.96;\n    vy *= 0.96;\n\n    if (x < 0) { x = 0; vx *= -0.85; }\n    if (x > W - S) { x = W - S; vx *= -0.85; }\n    if (y < 0) { y = 0; vy *= -0.85; }\n    if (y > H - S) { y = H - S; vy *= -0.85; }\n  }\n  disco.style.transform = `translate(${x}px, ${y}px)`;\n  requestAnimationFrame(loop);\n}\nloop();"
+    }
+  },
+  {
+    "id": 57,
+    "stage": 6,
+    "title": "Resorte (spring) hecho a mano",
+    "hook": "¿Por qué los botones de iOS se sienten tan vivos? Porque usan física de resortes.",
+    "concept": [
+      "A diferencia de lerp (que frena sin pasarse), un <b>resorte</b> tiene inercia: se pasa de largo y rebota alrededor del objetivo.",
+      "Solo son 3 pasos en cada frame: 1) fuerza = distancia × <code>rigidez</code>, 2) suma la fuerza a la velocidad y multiplícala por <code>amortiguacion</code>, 3) suma la velocidad a la posición."
+    ],
+    "analogy": "Imagina una banda elástica atada a un imán: cuanto más la estiras, más fuerte te jala, y al volver oscila un poco antes de calmarse.",
+    "observe": [
+      "Haz clic en cualquier parte de la caja: el punto objetivo cambia y la bola se acerca.",
+      "Por ahora se mueve con lerp normal y se frena seca, sin ningún rebote elástico."
+    ],
+    "mission": "Reemplaza el lerp en <code>loop()</code> por física de resorte: calcula la fuerza <code>(targetX - x) * rigidez</code>, aplícala a <code>vx</code> con <code>amortiguacion</code>, y actualiza <code>x += vx</code> (y lo mismo para Y).",
+    "steps": [
+      "Calcula <code>vx = (vx + (targetX - x) * rigidez) * amortiguacion;</code>.",
+      "Haz lo mismo con <code>vy</code> usando <code>targetY</code> e <code>y</code>.",
+      "Actualiza <code>x += vx;</code> y <code>y += vy;</code>, luego haz clic en varios lugares."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "\\(\\s*targetX\\s*-\\s*x\\s*\\)\\s*\\*\\s*rigidez",
+        "hint": "Calcula la fuerza del resorte en X: (targetX - x) * rigidez"
+      },
+      {
+        "in": "js",
+        "re": "vx\\s*\\*=\\s*(amortiguacion|0\\.\\d+)|vx\\s*=\\s*\\(\\s*vx\\s*\\+",
+        "hint": "Aplica amortiguación a la velocidad vx para que el resorte se estabilice"
+      }
+    ],
+    "challenges": [
+      "Sube <code>amortiguacion</code> a <code>0.94</code> para un resorte súper saltarín.",
+      "Sube <code>rigidez</code> a <code>0.25</code> para un elástico tenso y veloz.",
+      "Haz que el objetivo siga al mouse en lugar de esperar clics."
+    ],
+    "goldenRule": "Un resorte real = fuerza proporcional a la distancia + velocidad con amortiguación.",
+    "libs": [],
+    "html": "<div class=\"caja\">\n  <div class=\"hint\">Haz clic en cualquier punto para mover el imán 🧲</div>\n  <svg class=\"cuerda\" width=\"460\" height=\"320\">\n    <line class=\"linea\" x1=\"230\" y1=\"160\" x2=\"230\" y2=\"160\" />\n  </svg>\n  <div class=\"iman\"></div>\n  <div class=\"bola\">🟠</div>\n</div>",
+    "css": ".caja {\n  width: 460px;\n  height: 320px;\n  border-radius: 22px;\n  background: #0b0e17;\n  border: 1px solid #2a3148;\n  position: relative;\n  overflow: hidden;\n  cursor: crosshair;\n}\n.hint {\n  position: absolute;\n  top: 12px;\n  width: 100%;\n  text-align: center;\n  font-size: 12px;\n  color: #64748b;\n  pointer-events: none;\n  user-select: none;\n}\n.cuerda {\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n}\n.linea {\n  stroke: #fb923c;\n  stroke-width: 2.5;\n  stroke-dasharray: 5 5;\n  opacity: 0.7;\n}\n.iman {\n  width: 14px;\n  height: 14px;\n  margin: -7px 0 0 -7px;\n  border-radius: 50%;\n  border: 2px solid #22d3ee;\n  position: absolute;\n  top: 0;\n  left: 0;\n  pointer-events: none;\n}\n.bola {\n  width: 46px;\n  height: 46px;\n  margin: -23px 0 0 -23px;\n  border-radius: 50%;\n  background: radial-gradient(circle at 30% 30%, #fde047, #fb923c 60%, #c2410c);\n  box-shadow: 0 0 28px rgba(251, 146, 60, 0.75);\n  display: grid;\n  place-items: center;\n  font-size: 18px;\n  position: absolute;\n  top: 0;\n  left: 0;\n  pointer-events: none;\n}",
+    "js": "const caja = document.querySelector('.caja');\nconst bola = document.querySelector('.bola');\nconst iman = document.querySelector('.iman');\nconst linea = document.querySelector('.linea');\n\nlet x = 230, y = 160;\nlet vx = 0, vy = 0;\nlet targetX = 230, targetY = 160;\n\nconst rigidez = 0.08;\nconst amortiguacion = 0.82;\n\ncaja.addEventListener('click', (e) => {\n  const r = caja.getBoundingClientRect();\n  targetX = e.clientX - r.left;\n  targetY = e.clientY - r.top;\n});\n\nfunction loop() {\n  // Cambia este lerp por las ecuaciones del resorte (vx, vy, rigidez, amortiguacion)\n  x += (targetX - x) * 0.1;\n  y += (targetY - y) * 0.1;\n\n  bola.style.transform = `translate(${x}px, ${y}px)`;\n  iman.style.transform = `translate(${targetX}px, ${targetY}px)`;\n  linea.setAttribute('x1', targetX);\n  linea.setAttribute('y1', targetY);\n  linea.setAttribute('x2', x);\n  linea.setAttribute('y2', y);\n  requestAnimationFrame(loop);\n}\nloop();",
+    "solution": {
+      "js": "const caja = document.querySelector('.caja');\nconst bola = document.querySelector('.bola');\nconst iman = document.querySelector('.iman');\nconst linea = document.querySelector('.linea');\n\nlet x = 230, y = 160;\nlet vx = 0, vy = 0;\nlet targetX = 230, targetY = 160;\n\nconst rigidez = 0.08;\nconst amortiguacion = 0.82;\n\ncaja.addEventListener('click', (e) => {\n  const r = caja.getBoundingClientRect();\n  targetX = e.clientX - r.left;\n  targetY = e.clientY - r.top;\n});\n\nfunction loop() {\n  vx = (vx + (targetX - x) * rigidez) * amortiguacion;\n  vy = (vy + (targetY - y) * rigidez) * amortiguacion;\n  x += vx;\n  y += vy;\n\n  bola.style.transform = `translate(${x}px, ${y}px)`;\n  iman.style.transform = `translate(${targetX}px, ${targetY}px)`;\n  linea.setAttribute('x1', targetX);\n  linea.setAttribute('y1', targetY);\n  linea.setAttribute('x2', x);\n  linea.setAttribute('y2', y);\n  requestAnimationFrame(loop);\n}\nloop();"
+    }
   }
 ]);
