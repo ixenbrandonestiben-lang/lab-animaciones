@@ -741,5 +741,107 @@ h2 {
   transform: scale(0.96);
 }`
     }
+  },
+
+  {
+    id: 88,
+    stage: 9,
+    title: 'Selectores por posición en la lista',
+    vocab: { term: 'Structural Pseudo-classes', category: 'Selectores CSS' },
+    hook: '¿Pintar filas alternas y limpiar el último borde sin inventar clases en cada línea del HTML? CSS ya sabe contar.',
+    concept: [
+      '<code>:first-child</code> selecciona al primer hermano, y <code>:last-child</code> al último.',
+      '<code>:nth-child(even)</code> selecciona todas las filas pares (2, 4, 6...) para crear tablas tipo cebra automáticamente.'
+    ],
+    analogy: 'Es como pasar lista por número de asiento: primero, último o pares, sin ponerles gafete distinto.',
+    observe: [
+      'Todas las filas de la tabla de puntuaciones se ven idénticas.',
+      'La última fila todavía dibuja una línea divisoria abajo que sobra.'
+    ],
+    mission: 'Destaca la primera fila con :first-child, pinta las pares con :nth-child(even) y quita el borde inferior a :last-child.',
+    steps: [
+      'Agrega .fila:first-child con color: #facc15; y font-weight: 700;.',
+      'Agrega .fila:nth-child(even) con background: rgba(255, 255, 255, 0.04);.',
+      'Agrega .fila:last-child con border-bottom: none;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.fila:first-child\\s*\\{',
+        hint: 'Agrega .fila:first-child para destacar el primer lugar'
+      },
+      {
+        in: 'css',
+        re: '\\.fila:nth-child\\(\\s*even\\s*\\)\\s*\\{',
+        hint: 'Agrega .fila:nth-child(even) para las filas pares'
+      },
+      {
+        in: 'css',
+        re: '\\.fila:last-child\\s*\\{[^}]*border-bottom\\s*:\\s*none\\s*;',
+        hint: 'Agrega .fila:last-child con border-bottom: none;'
+      }
+    ],
+    challenges: [
+      'Prueba cambiar even por odd para invertir el rayado de cebra.',
+      'Agrega un quinto <li> en HTML y comprueba que todo sigue funcionando solo.'
+    ],
+    goldenRule: 'Usa pseudo-clases estructurales para estilizar listas dinámicas sin ensuciar el HTML con clases extra.',
+    libs: [],
+    html: `<ul class="lista-datos">
+  <li class="fila">1. Ana — 980 pts</li>
+  <li class="fila">2. Leo — 860 pts</li>
+  <li class="fila">3. Mia — 790 pts</li>
+  <li class="fila">4. Sol — 710 pts</li>
+</ul>`,
+    css: `.lista-datos {
+  width: 300px;
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  overflow: hidden;
+}
+
+.fila {
+  padding: 12px 18px;
+  border-bottom: 1px solid #2d344d;
+  color: #e2e8f0;
+  font-size: 15px;
+}`,
+    js: ``,
+    solution: {
+      css: `.lista-datos {
+  width: 300px;
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  overflow: hidden;
+}
+
+.fila {
+  padding: 12px 18px;
+  border-bottom: 1px solid #2d344d;
+  color: #e2e8f0;
+  font-size: 15px;
+}
+
+.fila:first-child {
+  color: #facc15;
+  font-weight: 700;
+}
+
+.fila:nth-child(even) {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.fila:last-child {
+  border-bottom: none;
+}`
+    }
   }
 ]);
