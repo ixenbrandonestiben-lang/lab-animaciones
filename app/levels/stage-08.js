@@ -650,5 +650,93 @@ LAB.addLevels([
   font-weight: 700;
 }`
     }
+  },
+
+  {
+    id: 79,
+    stage: 8,
+    title: 'Anillo externo sin empujar nada: outline',
+    vocab: { term: 'Focus Outline', category: 'Accesibilidad A11y' },
+    hook: 'Si agregas un borde grueso al seleccionar un botón, los vecinos saltan de lugar. ¿Cómo dibujamos un anillo de foco sin mover 1 píxel?',
+    concept: [
+      'A diferencia de <code>border</code>, la propiedad <code>outline</code> dibuja un contorno por fuera de la caja <b>sin ocupar espacio en el layout</b>.',
+      'Con <code>outline-offset</code> separas ese anillo unos píxeles hacia afuera: es la técnica ideal para estados de foco (<code>:focus-visible</code>) accesibles por teclado.'
+    ],
+    analogy: 'border engorda el cuerpo del botón y empuja a sus vecinos; outline es un halo de luz flotando alrededor sin tocar a nadie.',
+    observe: [
+      'Tienes dos botones lado a lado: .btn-activo representa el botón seleccionado por teclado.',
+      'Fíjate en el botón vecino: cuando añadas outline y outline-offset, el vecino no se moverá ni un milímetro.'
+    ],
+    mission: 'Agrega outline: 3px solid #facc15; y outline-offset: 4px; dentro de .btn-activo.',
+    steps: [
+      'En la pestaña CSS busca la regla .btn-activo { ... }.',
+      'Agrega la línea outline: 3px solid #facc15;.',
+      'Agrega debajo la línea outline-offset: 4px;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.btn-activo\\s*\\{[^}]*outline\\s*:\\s*\\d+px\\s+solid\\s+[^;\\s}]+',
+        hint: 'Agrega outline: 3px solid #facc15; dentro de .btn-activo'
+      },
+      {
+        in: 'css',
+        re: '\\.btn-activo\\s*\\{[^}]*outline-offset\\s*:\\s*\\d+px',
+        hint: 'Agrega outline-offset: 4px; dentro de .btn-activo'
+      }
+    ],
+    challenges: [
+      'Prueba poner outline-offset: -5px; (negativo) para meter el anillo luminoso por dentro del botón.',
+      'Cambia el color del outline a #38bdf8 y úsalo en una regla .btn:focus-visible en tus propios proyectos.'
+    ],
+    goldenRule: 'outline + outline-offset muestran dónde está el foco sin empujar ningún elemento vecino.',
+    libs: [],
+    html: `<div class="barra-botones">
+  <button class="btn btn-activo">Botón Enfoque</button>
+  <button class="btn">Botón Vecino</button>
+</div>`,
+    css: `.barra-botones {
+  display: flex;
+  gap: 16px;
+}
+
+.btn {
+  padding: 12px 20px;
+  border: 2px solid #38bdf8;
+  border-radius: 10px;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-activo {
+  background-color: #1e293b;
+}`,
+    js: ``,
+    solution: {
+      css: `.barra-botones {
+  display: flex;
+  gap: 16px;
+}
+
+.btn {
+  padding: 12px 20px;
+  border: 2px solid #38bdf8;
+  border-radius: 10px;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-activo {
+  background-color: #1e293b;
+  outline: 3px solid #facc15;
+  outline-offset: 4px;
+}`
+    }
   }
 ]);
