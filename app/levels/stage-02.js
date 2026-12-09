@@ -1,201 +1,109 @@
-// Etapa 2 · Doblar el Espacio (Transform y 3D) — Niveles 11 a 20
+// Etapa 2 · Pintar y Dar Forma (CSS · Cero absoluto) — niveles 11-20
 LAB.addLevels([
   {
     id: 11,
     stage: 2,
-    title: 'Teletransportación suave',
-    hook: '¿Cómo mover una tarjeta sin empujar ni despeinar nada de lo que tiene alrededor?',
+    title: 'Tu primer hechizo CSS',
+    hook: 'Esta caja solo tiene una línea punteada pidiendo color. ¿La rellenas con una sola línea de CSS?',
     concept: [
-      '<code>transform: translate(X, Y)</code> desliza un elemento en horizontal (X) y vertical (Y) sin alterar el espacio que ocupa en la página.',
-      'Valores negativos suben (<code>translateY(-14px)</code>) o van a la izquierda; positivos bajan o van a la derecha.'
+      'CSS funciona así: eliges una pieza por su nombre (como <code>.caja</code>) y entre llaves <code>{ ... }</code> le das órdenes.',
+      'Cada orden termina en punto y coma <code>;</code>. La propiedad <code>background</code> pinta el fondo.'
     ],
-    analogy: 'Es como levantar una ficha de ajedrez del tablero: su casilla sigue ahí, pero la ficha flota donde tú quieras.',
+    analogy: 'El selector (.caja) es señalar con el dedo qué mueble quieres pintar; background es elegir el bote de pintura.',
     observe: [
-      'Pasa el mouse sobre la notificación: el borde violeta brilla, pero la tarjeta sigue pegada al suelo.',
-      'La sombra ya está lista para acompañar el efecto de levitación.'
+      'Mira la vista previa: ves un recuadro transparente con borde punteado que dice "¡Píntame!".',
+      'En HTML ya no tocas nada: ahora tu poder vive en la pestaña CSS.'
     ],
-    mission: 'En .toast:hover agrega transform: translateY(-14px); (o translate con X e Y) para que la tarjeta levite.',
+    mission: 'Agrega background: #6366f1; dentro de .caja para rellenarla de color índigo.',
     steps: [
-      'Busca la regla .toast:hover en el CSS.',
-      'Agrega transform: translateY(-14px); dentro de .toast:hover.',
-      'Pasa el mouse y mira cómo flota suavemente sobre su sombra.'
+      'Ve a la pestaña CSS y haz clic dentro de .caja { ... }.',
+      'Agrega una línea nueva con background: #6366f1; antes de cerrar }.'
     ],
     checks: [
       {
         in: 'css',
-        re: ':hover\\s*\\{[^}]*transform\\s*:[^;]*translate(?:X|Y)?\\s*\\(',
-        hint: 'En .toast:hover agrega transform con translate(), translateX() o translateY()'
+        re: '\\.caja\\s*\\{[^}]*background(?:-color)?\\s*:\\s*[^;\\s}]+',
+        hint: 'Agrega background: #6366f1; dentro de .caja { ... }'
       }
     ],
     challenges: [
-      'Prueba translate(18px, -14px): ahora despega en diagonal.',
-      'Usa porcentajes como translateY(-50%): se mueve exactamente la mitad de su propia altura.'
+      'Prueba cambiar #6366f1 por crimson, gold o #22d3ee.',
+      'Cambia el color del texto (color: #0f172a;) si el fondo queda muy claro.'
     ],
-    goldenRule: 'Para mover elementos con fluidez usa siempre translate(), nunca margin o top/left: es mucho más rápido para el navegador.',
+    goldenRule: 'Toda regla CSS tiene tres partes: selector { propiedad: valor; }.',
     libs: [],
-    html: `<div class="toast">
-  <div class="icono">⚡</div>
-  <div>
-    <strong>Nuevo logro desbloqueado</strong>
-    <p>Maestro del movimiento en el eje Y</p>
-  </div>
-</div>`,
-    css: `.toast {
-  width: 340px;
-  padding: 20px 22px;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #1d1b33, #151726);
-  border: 1px solid #3b3663;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  cursor: pointer;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.3s ease;
-}
-
-.toast:hover {
-  border-color: #a78bfa;
-  box-shadow: 0 26px 45px rgba(167, 139, 250, 0.28);
-  /* 👇 Hazla flotar hacia arriba aquí */
-}
-
-.icono {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #a78bfa, #ec4899);
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-}
-
-strong { display: block; font-size: 15px; margin-bottom: 3px; }
-p { margin: 0; font-size: 13px; color: #94a3b8; }`,
+    html: `<div class="caja">¡Píntame!</div>`,
+    css: `.caja {
+  padding: 24px 36px;
+  border: 2px dashed #6366f1;
+  color: #e2e8f0;
+}`,
     js: ``,
     solution: {
-      css: `.toast {
-  width: 340px;
-  padding: 20px 22px;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #1d1b33, #151726);
-  border: 1px solid #3b3663;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  cursor: pointer;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.3s ease;
-}
-
-.toast:hover {
-  border-color: #a78bfa;
-  box-shadow: 0 26px 45px rgba(167, 139, 250, 0.28);
-  transform: translateY(-14px);
-}
-
-.icono {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #a78bfa, #ec4899);
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-}
-
-strong { display: block; font-size: 15px; margin-bottom: 3px; }
-p { margin: 0; font-size: 13px; color: #94a3b8; }`
+      css: `.caja {
+  padding: 24px 36px;
+  border: 2px dashed #6366f1;
+  color: #e2e8f0;
+  background: #6366f1;
+}`
     }
   },
 
   {
     id: 12,
     stage: 2,
-    title: 'Zoom sin romper nada',
-    hook: 'Agranda una insignia frente a tus ojos sin empujar ni un milímetro a sus vecinas.',
+    title: 'Tamaño real',
+    hook: 'Tu caja mide lo mismo que la palabra que lleva adentro. ¿Cómo la hacemos tan grande como queramos?',
     concept: [
-      '<code>transform: scale(1.25)</code> multiplica el tamaño visual del elemento: <code>1</code> es normal, mayor que <code>1</code> agranda y menor que <code>1</code> encoge.',
-      'A diferencia de cambiar <code>width</code> o <code>height</code>, <code>scale</code> no mueve a los elementos de al lado.'
+      'Por defecto, una caja se estira o encoge según su contenido. Tú puedes mandar sobre su tamaño exacto.',
+      '<code>width</code> controla el ancho (de izquierda a derecha) y <code>height</code> controla el alto (de arriba a abajo).'
     ],
-    analogy: 'Es acercar una lupa sobre una estampilla: la ves gigante, pero las demás estampillas de la mesa ni se enteran.',
+    analogy: 'Es como cortar una lámina de madera con cinta métrica: tantos centímetros de ancho y tantos de alto.',
     observe: [
-      'Pasa el mouse sobre cada una de las 3 medallas: hoy solo cambia el color del borde.',
-      'Fíjate en la distancia entre ellas: cuando apliques scale, las vecinas se quedarán quietas.'
+      'Ahora mismo el bloque morado se ve apretado alrededor de la palabra "Bloque".',
+      'Nota cómo cambia por completo su presencia cuando le das dimensiones fijas en píxeles (px).'
     ],
-    mission: 'En .badge:hover agrega transform: scale(1.25); (cualquier número mayor a 1) para hacer zoom limpio.',
+    mission: 'Agrega width: 220px; y height: 140px; dentro de .caja.',
     steps: [
-      'Ubica .badge:hover en el editor CSS.',
-      'Agrega transform: scale(1.25); dentro de .badge:hover.',
-      'Pasa el mouse de una medalla a otra y disfruta el efecto lupa.'
+      'En CSS, abre una línea dentro de .caja { ... }.',
+      'Escribe width: 220px; y debajo height: 140px;.'
     ],
     checks: [
       {
         in: 'css',
-        re: '\\.badge:hover\\s*\\{[^}]*transform\\s*:[^;]*scale(?:X|Y)?\\s*\\(\\s*(?:1\\.[0-9]*[1-9]|[2-9])',
-        hint: 'En .badge:hover usa transform: scale(...) con un número mayor que 1 (por ejemplo 1.25)'
+        re: '\\.caja\\s*\\{[^}]*width\\s*:\\s*\\d+px',
+        hint: 'Agrega width: 220px; dentro de .caja'
+      },
+      {
+        in: 'css',
+        re: '\\.caja\\s*\\{[^}]*height\\s*:\\s*\\d+px',
+        hint: 'Agrega height: 140px; dentro de .caja'
       }
     ],
     challenges: [
-      'Prueba scale(1.3, 0.85): se aplasta a lo ancho como un personaje de dibujos animados.',
-      'Prueba scale(-1, 1): ¡voltea el ícono como un espejo!'
+      'Pon el mismo número en width y height (por ejemplo 160px) para crear un cuadrado perfecto.',
+      'Exagera width: 340px; y height: 60px; para convertirla en una barra.'
     ],
-    goldenRule: 'Usa scale() para zoom y énfasis: nunca empuja el layout y corre a 60 cuadros por segundo.',
+    goldenRule: 'width manda en lo horizontal y height manda en lo vertical.',
     libs: [],
-    html: `<div class="fila">
-  <div class="badge">🔥</div>
-  <div class="badge">💎</div>
-  <div class="badge">👾</div>
-</div>`,
-    css: `.fila {
-  display: flex;
-  gap: 24px;
-}
-
-.badge {
-  width: 92px;
-  height: 92px;
-  border-radius: 24px;
-  background: linear-gradient(145deg, #221f3b, #151726);
-  border: 2px solid #3b3663;
+    html: `<div class="caja">Bloque</div>`,
+    css: `.caja {
+  background: #818cf8;
+  color: #0f172a;
+  font-weight: 700;
   display: grid;
   place-items: center;
-  font-size: 38px;
-  cursor: pointer;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.3s ease;
-}
-
-.badge:hover {
-  border-color: #c084fc;
-  box-shadow: 0 18px 40px rgba(192, 132, 252, 0.4);
-  /* 👇 Haz zoom a la insignia aquí */
 }`,
     js: ``,
     solution: {
-      css: `.fila {
-  display: flex;
-  gap: 24px;
-}
-
-.badge {
-  width: 92px;
-  height: 92px;
-  border-radius: 24px;
-  background: linear-gradient(145deg, #221f3b, #151726);
-  border: 2px solid #3b3663;
+      css: `.caja {
+  width: 220px;
+  height: 140px;
+  background: #818cf8;
+  color: #0f172a;
+  font-weight: 700;
   display: grid;
   place-items: center;
-  font-size: 38px;
-  cursor: pointer;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.3s ease;
-}
-
-.badge:hover {
-  border-color: #c084fc;
-  box-shadow: 0 18px 40px rgba(192, 132, 252, 0.4);
-  transform: scale(1.25);
 }`
     }
   },
@@ -203,143 +111,69 @@ p { margin: 0; font-size: 13px; color: #94a3b8; }`
   {
     id: 13,
     stage: 2,
-    title: 'El poder del giro',
-    hook: 'Este vinilo neón está listo para sonar, pero necesita que lo pongas a girar.',
+    title: 'Texto legible',
+    hook: 'El texto "NIVEL DESBLOQUEADO" parece letra pequeña de contrato. ¡Démosle presencia de cartel!',
     concept: [
-      '<code>transform: rotate(360deg)</code> gira un elemento como las agujas del reloj (números negativos giran al revés).',
-      'También puedes escribir vueltas completas con <code>turn</code>: <code>1turn</code> es igual a <code>360deg</code> y <code>0.5turn</code> es media vuelta.'
+      'Para vestir cualquier texto en CSS casi siempre usas tres propiedades juntas.',
+      '<code>color</code> pinta las letras, <code>font-size</code> define su tamaño y <code>font-weight</code> controla qué tan gruesas son (de 400 normal a 800 muy gruesa).'
     ],
-    analogy: 'Es un tocadiscos: 90deg es un cuarto de vuelta, 180deg lo pone cabeza abajo y 1turn da la vuelta completa.',
+    analogy: 'Es elegir el color de la tinta, el tamaño de la brocha y cuánta presión pones al escribir.',
     observe: [
-      'Pasa el mouse sobre el disco: el aro exterior brilla, pero los surcos y el sello siguen quietos.',
-      'Fíjate en la marca blanca del sello: te ayudará a notar claramente cuántas vueltas da.'
+      'Mira la vista previa: la caja oscura tiene buen marco, pero el texto adentro pasa desapercibido.',
+      'En CSS ya dejamos creada la regla .titulo esperando tus tres propiedades.'
     ],
-    mission: 'En .disco:hover agrega transform: rotate(360deg); (o 1turn) para hacer girar el vinilo.',
+    mission: 'Dentro de .titulo agrega color: #a5b4fc;, font-size: 28px; y font-weight: 800;.',
     steps: [
-      'Encuentra .disco:hover en el CSS.',
-      'Agrega transform: rotate(360deg); dentro de las llaves.',
-      'Pasa el mouse y mira cómo da una vuelta completa; quítalo para verlo rebobinar.'
+      'Ubica la regla .titulo { ... } en CSS.',
+      'Agrega color: #a5b4fc;.',
+      'Agrega font-size: 28px; y font-weight: 800;.'
     ],
     checks: [
       {
         in: 'css',
-        re: ':hover\\s*\\{[^}]*transform\\s*:[^;]*rotate\\s*\\(\\s*-?(?:[1-9]\\d*|0\\.\\d*[1-9])\\s*(?:deg|turn|rad)',
-        hint: 'En .disco:hover agrega transform: rotate(...) con un ángulo distinto de 0 (ej. 360deg o 1turn)'
+        re: '\\.titulo\\s*\\{[^}]*color\\s*:\\s*[^;\\s}]+',
+        hint: 'Agrega color: #a5b4fc; dentro de .titulo'
+      },
+      {
+        in: 'css',
+        re: '\\.titulo\\s*\\{[^}]*font-size\\s*:\\s*\\d+(px|rem|em)',
+        hint: 'Agrega font-size: 28px; dentro de .titulo'
+      },
+      {
+        in: 'css',
+        re: '\\.titulo\\s*\\{[^}]*font-weight\\s*:\\s*(\\d+|bold)',
+        hint: 'Agrega font-weight: 800; (o bold) dentro de .titulo'
       }
     ],
     challenges: [
-      'Cambia 360deg por 3turn: ¡arranca como turbina!',
-      'Prueba -180deg para verlo girar al revés.'
+      'Cambia font-weight: 800 por 300 para ver cómo adelgaza la letra.',
+      'Prueba letter-spacing: 3px; para separar las letras como título de cine.'
     ],
-    goldenRule: 'Usa deg para ángulos precisos (15deg, 90deg) y turn cuando pienses en vueltas completas (1turn, 2turn).',
+    goldenRule: 'Buen tamaño + peso claro + alto contraste contra el fondo = texto legible.',
     libs: [],
-    html: `<div class="disco">
-  <div class="sello">
-    <span class="marca"></span>
-    <span class="agujero"></span>
-  </div>
+    html: `<div class="cartel">
+  <p class="titulo">NIVEL DESBLOQUEADO</p>
 </div>`,
-    css: `.disco {
-  width: 190px;
-  height: 190px;
-  border-radius: 50%;
-  background: repeating-radial-gradient(
-    circle,
-    #181825 0px,
-    #181825 5px,
-    #25253a 6px,
-    #181825 8px
-  );
-  border: 3px solid #3b3663;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    css: `.cartel {
+  background: #1e1b4b;
+  padding: 28px 36px;
+  border: 2px solid #818cf8;
 }
-
-.disco:hover {
-  border-color: #a78bfa;
-  box-shadow: 0 0 42px rgba(167, 139, 250, 0.45);
-  /* 👇 Pon a girar el disco aquí */
-}
-
-.sello {
-  position: relative;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #a78bfa, #f472b6);
-  display: grid;
-  place-items: center;
-}
-
-.marca {
-  position: absolute;
-  top: 8px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #fff;
-}
-
-.agujero {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #11131a;
+.titulo {
+  margin: 0;
 }`,
     js: ``,
     solution: {
-      css: `.disco {
-  width: 190px;
-  height: 190px;
-  border-radius: 50%;
-  background: repeating-radial-gradient(
-    circle,
-    #181825 0px,
-    #181825 5px,
-    #25253a 6px,
-    #181825 8px
-  );
-  border: 3px solid #3b3663;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      css: `.cartel {
+  background: #1e1b4b;
+  padding: 28px 36px;
+  border: 2px solid #818cf8;
 }
-
-.disco:hover {
-  border-color: #a78bfa;
-  box-shadow: 0 0 42px rgba(167, 139, 250, 0.45);
-  transform: rotate(360deg);
-}
-
-.sello {
-  position: relative;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #a78bfa, #f472b6);
-  display: grid;
-  place-items: center;
-}
-
-.marca {
-  position: absolute;
-  top: 8px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #fff;
-}
-
-.agujero {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #11131a;
+.titulo {
+  margin: 0;
+  color: #a5b4fc;
+  font-size: 28px;
+  font-weight: 800;
 }`
     }
   },
@@ -347,72 +181,56 @@ p { margin: 0; font-size: 13px; color: #94a3b8; }`
   {
     id: 14,
     stage: 2,
-    title: 'Velocidad inclinada',
-    hook: '¿Por qué los logos deportivos y de carreras siempre están inclinados? Porque skew grita velocidad.',
+    title: 'Esquinas suaves',
+    hook: 'En HTML todas las cajas nacen cuadradas. ¿Y si queremos un círculo perfecto sin tocar ningún programa de dibujo?',
     concept: [
-      '<code>transform: skewX(-16deg)</code> inclina un rectángulo empujando su parte superior hacia un lado y la inferior hacia el otro, convirtiéndolo en un paralelogramo.',
-      'También existe <code>skewY()</code> para inclinar en vertical y <code>skew(X, Y)</code> para ambos ejes.'
+      'La propiedad <code>border-radius</code> lija y redondea las cuatro esquinas de una caja.',
+      'Con valores pequeños (<code>12px</code>) haces tarjetas suaves; si la caja es cuadrada y pones <code>50%</code>, ¡obtienes un círculo perfecto!'
     ],
-    analogy: 'Es como empujar de costado una pila de cartas: las cartas siguen rectas, pero la pila entera se inclina hacia adelante.',
+    analogy: 'Es como pasar una lija por las puntas filosas de una mesa hasta volverlas redondas.',
     observe: [
-      'Pasa el mouse sobre el cartel TURBO MODE: se ilumina, pero sigue demasiado cuadrado y quieto.',
-      'Cuando lo inclines, parecerá que acaba de arrancar a toda velocidad.'
+      'Ves un cuadrado perfecto de 150×150 con la palabra "ORBE".',
+      'Observa qué ocurre cuando el redondeo llega a la mitad del ancho.'
     ],
-    mission: 'En .etiqueta:hover inclina el cartel usando transform: skewX(-16deg); (o skew / skewY).',
+    mission: 'Agrega border-radius: 50%; dentro de .esfera para transformarla en un círculo.',
     steps: [
-      'Encuentra .etiqueta:hover en el editor CSS.',
-      'Agrega transform: skewX(-16deg); dentro de la regla.',
-      'Pasa el mouse sobre la placa y siente el efecto cómic/deportivo.'
+      'En CSS, ubica el final de .esfera { ... }.',
+      'Agrega la línea border-radius: 50%; antes de cerrar }.'
     ],
     checks: [
       {
         in: 'css',
-        re: ':hover\\s*\\{[^}]*transform\\s*:[^;]*skew(?:X|Y)?\\s*\\(',
-        hint: 'En .etiqueta:hover agrega transform con skewX(), skewY() o skew()'
+        re: '\\.esfera\\s*\\{[^}]*border-radius\\s*:\\s*(50%|999px|\\d{2,}px)',
+        hint: 'Agrega border-radius: 50%; dentro de .esfera'
       }
     ],
     challenges: [
-      'Combina skewX(-16deg) con scale(1.08) en la misma línea de transform.',
-      'Prueba skewY(8deg) para crear un letrero estilo cómic inclinado hacia arriba.'
+      'Prueba border-radius: 24px; para hacer un botón redondeado en vez de círculo.',
+      'Pon cuatro valores distintos: border-radius: 40px 8px 40px 8px; para crear forma de hoja.'
     ],
-    goldenRule: 'Un skewX sutil (-10deg a -18deg) transmite velocidad y energía; si te pasas de 30deg el texto cuesta leerlo.',
+    goldenRule: 'Cuadrado + border-radius: 50% = círculo perfecto en una línea.',
     libs: [],
-    html: `<div class="etiqueta">⚡ TURBO MODE</div>`,
-    css: `.etiqueta {
-  padding: 20px 44px;
-  border-radius: 14px;
-  font-size: 24px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  color: #fff;
-  background: linear-gradient(135deg, #8b5cf6, #ec4899);
-  box-shadow: 0 14px 34px rgba(139, 92, 246, 0.4);
-  cursor: pointer;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
-}
-
-.etiqueta:hover {
-  box-shadow: 0 18px 44px rgba(236, 72, 153, 0.55);
-  /* 👇 Inclina el cartel aquí */
+    html: `<div class="esfera">ORBE</div>`,
+    css: `.esfera {
+  width: 150px;
+  height: 150px;
+  background: #818cf8;
+  color: #0f172a;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
 }`,
     js: ``,
     solution: {
-      css: `.etiqueta {
-  padding: 20px 44px;
-  border-radius: 14px;
-  font-size: 24px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  color: #fff;
-  background: linear-gradient(135deg, #8b5cf6, #ec4899);
-  box-shadow: 0 14px 34px rgba(139, 92, 246, 0.4);
-  cursor: pointer;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
-}
-
-.etiqueta:hover {
-  box-shadow: 0 18px 44px rgba(236, 72, 153, 0.55);
-  transform: skewX(-16deg);
+      css: `.esfera {
+  width: 150px;
+  height: 150px;
+  background: #818cf8;
+  color: #0f172a;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
 }`
     }
   },
@@ -420,137 +238,54 @@ p { margin: 0; font-size: 13px; color: #94a3b8; }`
   {
     id: 15,
     stage: 2,
-    title: 'La bisagra secreta',
-    hook: 'Esta puerta gira desde el centro como un molino loco. Mueve su bisagra al borde izquierdo.',
+    title: 'Aire por dentro',
+    hook: 'El texto está pegado contra la pared del borde y casi se asfixia. ¡Dale espacio para respirar!',
     concept: [
-      'Por defecto, todo gira y escala desde su <b>centro exacto</b> (<code>50% 50%</code>).',
-      '<code>transform-origin</code> mueve ese punto de apoyo donde tú quieras: <code>left center</code>, <code>top right</code>, <code>bottom</code> o coordenadas como <code>0 50%</code>.'
+      '<code>padding</code> es el relleno interior entre el contenido (texto o imagen) y el borde de su propia caja.',
+      'Si escribes dos números, como <code>padding: 18px 28px;</code>, el primero empuja arriba/abajo y el segundo a los lados.'
     ],
-    analogy: 'Es poner la chincheta en una esquina de una hoja en vez de clavarla en el medio: al girarla se abre como una puerta.',
+    analogy: 'Es la espuma acolchada dentro de la caja de un paquete: protege lo que hay adentro para que no choque con las paredes.',
     observe: [
-      'Pasa el mouse sobre el marco oscuro: la puerta gira, pero rota sobre su propio centro y se sale del marco.',
-      'Mira la pequeña bisagra brillante a la izquierda: ahí debería estar el eje de giro.'
+      'Fíjate en la etiqueta "Nuevo mensaje sin leer": las letras tocan la línea morada del borde.',
+      'Siente cómo cambia de "apretado" a "diseño profesional" en cuanto agregues padding.'
     ],
-    mission: 'Agrega transform-origin: left center; (o left / 0 50%) dentro de .puerta para que abra desde su borde izquierdo.',
+    mission: 'Agrega padding: 18px 28px; dentro de .etiqueta para darle aire por dentro.',
     steps: [
-      'Busca la regla .puerta en el CSS.',
-      'Agrega transform-origin: left center; dentro de .puerta.',
-      'Vuelve a pasar el mouse sobre el marco y mira cómo ahora gira sobre la bisagra.'
+      'Abre una línea nueva dentro de .etiqueta { ... } en CSS.',
+      'Escribe padding: 18px 28px;.'
     ],
     checks: [
       {
         in: 'css',
-        re: 'transform-origin\\s*:\\s*(?:left|0(?:px|%)?)',
-        hint: 'Agrega transform-origin: left center; (o left) dentro de .puerta'
+        re: '\\.etiqueta\\s*\\{[^}]*padding(?:-(?:top|right|bottom|left))?\\s*:\\s*[^;\\s}]+',
+        hint: 'Agrega padding: 18px 28px; dentro de .etiqueta'
       }
     ],
     challenges: [
-      'Cambia left center por right center: ahora abre hacia el otro lado.',
-      'Prueba bottom left y gira -25deg: parece una tarjeta cayendo por su esquina.'
+      'Prueba padding: 40px; para hacer una tarjeta súper espaciosa.',
+      'Cambia border-radius a 999px junto con padding: 12px 26px; para volverla una píldora.'
     ],
-    goldenRule: 'Antes de rotar o escalar algo que "nace" de un borde (puertas, agujas de reloj, menús), fija su transform-origin.',
+    goldenRule: 'El padding siempre empuja hacia adentro: separa el contenido de su propio borde.',
     libs: [],
-    html: `<div class="marco">
-  <div class="puerta">
-    <span class="bisagra"></span>
-    <span class="manija"></span>
-  </div>
+    html: `<div class="etiqueta">
+  Nuevo mensaje sin leer
 </div>`,
-    css: `.marco {
-  width: 150px;
-  height: 210px;
-  padding: 10px;
-  border-radius: 18px;
-  background: #0d1018;
-  border: 2px dashed #475569;
-  cursor: pointer;
-}
-
-.puerta {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 12px;
-  background: linear-gradient(155deg, #a78bfa, #6366f1);
-  box-shadow: 0 14px 30px rgba(99, 102, 241, 0.4);
-  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-  /* 👇 Coloca el punto de bisagra en el borde izquierdo */
-}
-
-.marco:hover .puerta {
-  transform: rotate(-42deg);
-}
-
-.bisagra {
-  position: absolute;
-  left: -4px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 8px;
-  height: 36px;
-  border-radius: 99px;
-  background: #facc15;
-}
-
-.manija {
-  position: absolute;
-  right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #fef08a;
-  box-shadow: 0 0 12px rgba(254, 240, 138, 0.8);
+    css: `.etiqueta {
+  background: #312e81;
+  color: #e0e7ff;
+  border-radius: 14px;
+  border: 2px solid #818cf8;
+  font-weight: 600;
 }`,
     js: ``,
     solution: {
-      css: `.marco {
-  width: 150px;
-  height: 210px;
-  padding: 10px;
-  border-radius: 18px;
-  background: #0d1018;
-  border: 2px dashed #475569;
-  cursor: pointer;
-}
-
-.puerta {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 12px;
-  background: linear-gradient(155deg, #a78bfa, #6366f1);
-  box-shadow: 0 14px 30px rgba(99, 102, 241, 0.4);
-  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-  transform-origin: left center;
-}
-
-.marco:hover .puerta {
-  transform: rotate(-42deg);
-}
-
-.bisagra {
-  position: absolute;
-  left: -4px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 8px;
-  height: 36px;
-  border-radius: 99px;
-  background: #facc15;
-}
-
-.manija {
-  position: absolute;
-  right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #fef08a;
-  box-shadow: 0 0 12px rgba(254, 240, 138, 0.8);
+      css: `.etiqueta {
+  background: #312e81;
+  color: #e0e7ff;
+  border-radius: 14px;
+  border: 2px solid #818cf8;
+  font-weight: 600;
+  padding: 18px 28px;
 }`
     }
   },
@@ -558,149 +293,69 @@ p { margin: 0; font-size: 13px; color: #94a3b8; }`
   {
     id: 16,
     stage: 2,
-    title: 'El orden sí altera el producto',
-    hook: 'Mismo giro, misma distancia... ¿cómo pueden dos naves terminar en lugares completamente distintos?',
+    title: 'Distancia por fuera',
+    hook: 'Estos dos bloques están pegados hombro con hombro sin nada de espacio entre ellos. ¡Sepáralos!',
     concept: [
-      'En <code>transform</code> puedes encadenar funciones separadas por espacio, pero <b>el orden importa muchísimo</b>.',
-      '<code>translateX(120px) rotate(45deg)</code> avanza recto y luego gira en su sitio. <code>rotate(45deg) translateX(120px)</code> gira primero y avanza en diagonal.'
+      'Si <code>padding</code> es el aire por dentro, <code>margin</code> es la distancia por fuera de la caja.',
+      'Sirve para empujar a los vecinos y que tus elementos no queden aplastados unos contra otros.'
     ],
-    analogy: 'No es lo mismo caminar 5 pasos al frente y voltear a la derecha, que voltear a la derecha primero y caminar 5 pasos.',
+    analogy: 'Es el espacio personal alrededor de una persona en una fila: nadie se te pega porque mantienes tu margen.',
     observe: [
-      'Pasa el mouse sobre el radar: ambas naves (A y B) hacen exactamente el mismo recorrido horizontal.',
-      'Observa qué pasará cuando la nave B gire ANTES de avanzar.'
+      'Mira la vista previa: "Uno" y "Dos" están pegados sin un solo píxel de aire entre ellos.',
+      'Al agregar margin en .bloque, cada bloque empuja al otro y también se separa del contenedor oscuro.'
     ],
-    mission: 'En .radar:hover .nave-b invierte el orden para escribir primero rotate(45deg) y después translateX(120px).',
+    mission: 'Agrega margin: 12px; dentro de .bloque para separar las piezas por fuera.',
     steps: [
-      'Localiza .radar:hover .nave-b al final del CSS.',
-      'Cambia transform: translateX(120px) rotate(45deg); por transform: rotate(45deg) translateX(120px);.',
-      'Pasa el mouse por el radar y mira cómo la nave B sale disparada en diagonal.'
+      'Ve a la regla .bloque { ... } en CSS.',
+      'Agrega margin: 12px; al final de sus propiedades.'
     ],
     checks: [
       {
         in: 'css',
-        re: '\\.nave-b[^{]*\\{[^}]*transform\\s*:\\s*rotate\\s*\\([^)]+\\)\\s+translate(?:X|Y)?\\s*\\(',
-        hint: 'En .radar:hover .nave-b escribe primero rotate(...) y después translateX(...)'
+        re: '\\.bloque\\s*\\{[^}]*margin(?:-(?:top|right|bottom|left))?\\s*:\\s*[1-9]\\d*px',
+        hint: 'Agrega margin: 12px; dentro de .bloque'
       }
     ],
     challenges: [
-      'Cambia 45deg por -45deg en .nave-b: ahora sale volando hacia arriba.',
-      'Agrega scale(1.3) al final de .nave-b para que además crezca al despegar.'
+      'Cambia margin: 12px; por margin-bottom: 16px; para empujar solo hacia abajo.',
+      'Sube el margen a 28px y mira cómo crece la separación.'
     ],
-    goldenRule: 'CSS aplica las funciones de transform en cadena: si quieres moverte en línea recta, pon translate antes de rotate.',
+    goldenRule: 'padding = espacio por dentro del borde; margin = espacio por fuera del borde.',
     libs: [],
-    html: `<div class="radar">
-  <div class="pista">
-    <span class="etiq">A · translate → rotate</span>
-    <div class="nave nave-a">➤</div>
-  </div>
-  <div class="pista">
-    <span class="etiq">B · rotate → translate</span>
-    <div class="nave nave-b">➤</div>
-  </div>
+    html: `<div class="barra">
+  <div class="bloque">Uno</div>
+  <div class="bloque">Dos</div>
 </div>`,
-    css: `.radar {
-  width: 440px;
-  height: 260px;
-  padding: 24px 28px;
-  border-radius: 22px;
-  background: #161926;
-  border: 1px solid #2e3450;
-  display: grid;
-  align-content: space-between;
-  cursor: pointer;
+    css: `.barra {
+  width: 220px;
+  background: #1e1b4b;
+  padding: 12px;
+  border-radius: 16px;
 }
-
-.pista {
-  position: relative;
-  height: 80px;
-}
-
-.etiq {
-  display: block;
-  font-size: 12px;
-  font-family: monospace;
-  color: #94a3b8;
-  margin-bottom: 10px;
-}
-
-.nave {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 20px;
-  color: #fff;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.nave-a {
-  background: linear-gradient(135deg, #22d3ee, #3b82f6);
-}
-
-.nave-b {
-  background: linear-gradient(135deg, #a78bfa, #ec4899);
-}
-
-.radar:hover .nave-a {
-  transform: translateX(120px) rotate(45deg);
-}
-
-.radar:hover .nave-b {
-  transform: translateX(120px) rotate(45deg); /* 👈 Invierte el orden aquí */
+.bloque {
+  padding: 14px 20px;
+  background: #818cf8;
+  color: #0f172a;
+  font-weight: 700;
+  border-radius: 10px;
+  text-align: center;
 }`,
     js: ``,
     solution: {
-      css: `.radar {
-  width: 440px;
-  height: 260px;
-  padding: 24px 28px;
-  border-radius: 22px;
-  background: #161926;
-  border: 1px solid #2e3450;
-  display: grid;
-  align-content: space-between;
-  cursor: pointer;
+      css: `.barra {
+  width: 220px;
+  background: #1e1b4b;
+  padding: 12px;
+  border-radius: 16px;
 }
-
-.pista {
-  position: relative;
-  height: 80px;
-}
-
-.etiq {
-  display: block;
-  font-size: 12px;
-  font-family: monospace;
-  color: #94a3b8;
-  margin-bottom: 10px;
-}
-
-.nave {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 20px;
-  color: #fff;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.nave-a {
-  background: linear-gradient(135deg, #22d3ee, #3b82f6);
-}
-
-.nave-b {
-  background: linear-gradient(135deg, #a78bfa, #ec4899);
-}
-
-.radar:hover .nave-a {
-  transform: translateX(120px) rotate(45deg);
-}
-
-.radar:hover .nave-b {
-  transform: rotate(45deg) translateX(120px);
+.bloque {
+  padding: 14px 20px;
+  background: #818cf8;
+  color: #0f172a;
+  font-weight: 700;
+  border-radius: 10px;
+  text-align: center;
+  margin: 12px;
 }`
     }
   },
@@ -708,648 +363,261 @@ p { margin: 0; font-size: 13px; color: #94a3b8; }`
   {
     id: 17,
     stage: 2,
-    title: 'La cámara 3D',
-    hook: 'Este panel ya está girando en 3D... pero se ve aplastado como papel. Enciende la cámara con UNA línea.',
+    title: 'Marcos neón',
+    hook: 'Sobre fondo oscuro, un marco brillante convierte cualquier bloque simple en una placa futurista.',
     concept: [
-      '<code>rotateX()</code> y <code>rotateY()</code> inclinan un elemento en el espacio 3D, pero sin <b>perspectiva</b> el navegador lo dibuja plano.',
-      '<code>perspective: 700px;</code> en el contenedor padre define a qué distancia está tu ojo: números más chicos (<code>300px</code>) exageran el 3D; más grandes (<code>1200px</code>) lo hacen sutil.'
+      'La propiedad <code>border</code> dibuja el contorno de tu caja usando tres datos seguidos: grosor, estilo y color.',
+      'Por ejemplo: <code>border: 3px solid #22d3ee;</code> (3 píxeles, línea sólida, color cyan neón).'
     ],
-    analogy: 'Es acercar o alejar una cámara fotográfica: muy cerca (250px) todo se deforma dramáticamente como un lente gran angular.',
+    analogy: 'Es elegir qué tan grueso es el marco de un cuadro, si es línea continua o punteada, y de qué color pintarlo.',
     observe: [
-      'Pasa el mouse sobre el panel holográfico: se aplasta raro, sin sensación real de profundidad.',
-      'Fíjate que .panel ya tiene rotateX(38deg) rotateY(-24deg) en hover; solo falta la cámara en .escena.'
+      'El letrero "SISTEMA ONLINE" se pierde un poco contra el fondo oscuro porque no tiene contorno.',
+      'Observa cómo resalta al instante cuando le enciendes un borde cyan.'
     ],
-    mission: 'Agrega perspective: 700px; dentro de .escena para activar la profundidad 3D real.',
+    mission: 'Agrega border: 3px solid #22d3ee; dentro de .neon.',
     steps: [
-      'Encuentra la regla .escena al principio del CSS.',
-      'Agrega perspective: 700px; dentro de .escena.',
-      'Pasa el mouse sobre el panel y mira cómo ahora sí se inclina hacia el fondo.'
+      'Entra a la regla .neon { ... } en CSS.',
+      'Escribe border: 3px solid #22d3ee; antes de cerrar }.'
     ],
     checks: [
       {
         in: 'css',
-        re: '\\.escena\\s*\\{[^}]*perspective\\s*:\\s*\\d+px',
-        hint: 'Agrega perspective (por ejemplo perspective: 700px;) dentro de .escena'
+        re: '\\.neon\\s*\\{[^}]*border\\s*:\\s*\\d+px\\s+(solid|dashed|dotted|double)\\s+[^;\\s}]+',
+        hint: 'Agrega border con grosor, estilo y color (ej: border: 3px solid #22d3ee;)'
       }
     ],
     challenges: [
-      'Baja perspective a 250px: ¡efecto cine IMAX extremo!',
-      'Súbelo a 1600px: el 3D se vuelve mucho más elegante y discreto.'
+      'Cambia solid por dashed o double para ver estilos distintos de marco.',
+      'Agrega box-shadow: 0 0 24px rgba(34, 211, 238, 0.4); para que el neón ilumine alrededor.'
     ],
-    goldenRule: 'Sin perspective en el padre no hay 3D real; entre 600px y 1000px es el punto dulce para interfaces.',
+    goldenRule: 'border siempre pide tres ingredientes: grosor + tipo de línea + color.',
     libs: [],
-    html: `<div class="escena">
-  <div class="panel">
-    <span class="chip">HOLO · 3D</span>
-    <h2>Profundidad</h2>
-    <p>Pasa el mouse para inclinar</p>
-  </div>
-</div>`,
-    css: `.escena {
-  cursor: pointer;
-  /* 👇 Enciende la cámara 3D aquí */
-}
-
-.panel {
-  width: 270px;
-  height: 170px;
-  padding: 24px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #6d28d9, #a855f7 55%, #ec4899);
-  box-shadow: 0 22px 48px rgba(139, 92, 246, 0.45);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.escena:hover .panel {
-  transform: rotateX(38deg) rotateY(-24deg);
-}
-
-.chip {
-  align-self: flex-start;
-  font-size: 11px;
+    html: `<div class="neon">SISTEMA ONLINE</div>`,
+    css: `.neon {
+  padding: 18px 32px;
+  border-radius: 14px;
+  background: #151929;
+  color: #818cf8;
   font-weight: 800;
-  letter-spacing: 1.5px;
-  padding: 5px 10px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.2);
-}
-
-h2 { margin: 0; font-size: 26px; }
-p  { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.8); }`,
+  letter-spacing: 1px;
+}`,
     js: ``,
     solution: {
-      css: `.escena {
-  cursor: pointer;
-  perspective: 700px;
-}
-
-.panel {
-  width: 270px;
-  height: 170px;
-  padding: 24px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #6d28d9, #a855f7 55%, #ec4899);
-  box-shadow: 0 22px 48px rgba(139, 92, 246, 0.45);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.escena:hover .panel {
-  transform: rotateX(38deg) rotateY(-24deg);
-}
-
-.chip {
-  align-self: flex-start;
-  font-size: 11px;
+      css: `.neon {
+  padding: 18px 32px;
+  border-radius: 14px;
+  background: #151929;
+  color: #818cf8;
   font-weight: 800;
-  letter-spacing: 1.5px;
-  padding: 5px 10px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.2);
-}
-
-h2 { margin: 0; font-size: 26px; }
-p  { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.8); }`
+  letter-spacing: 1px;
+  border: 3px solid #22d3ee;
+}`
     }
   },
 
   {
     id: 18,
     stage: 2,
-    title: 'La moneda de dos caras',
-    hook: 'Una tarjeta con secreto oculto en la espalda. Voltéala 180° en el aire sin que se transparente al revés.',
+    title: 'Pintura doble',
+    hook: 'Un solo color plano está bien... pero mezclar dos colores en diagonal hace que todo parezca diseño de agencia.',
     concept: [
-      'Para voltear una tarjeta necesitas dos caras pegadas espalda con espalda: el <code>.reverso</code> empieza ya girado con <code>rotateY(180deg)</code>.',
-      '<code>backface-visibility: hidden</code> esconde cualquier cara cuando te da la espalda, evitando ver texto invertido como en espejo.'
+      'Con <code>linear-gradient(ángulo, color1, color2)</code> dentro de <code>background</code> creas un degradado suave entre dos o más colores.',
+      '<code>135deg</code> significa diagonal de arriba-izquierda hacia abajo-derecha.'
     ],
-    analogy: 'Son dos cartas pegadas por detrás: cuando giras la mano, la de adelante desaparece de tu vista y aparece la de atrás.',
+    analogy: 'Es pintar una pared empezando con pintura morada arriba, rosa abajo y mezclando el centro con rodillo para que se fundan.',
     observe: [
-      'Ahora mismo ves el reverso atravesando el frente (¡y al revés!) porque falta backface-visibility: hidden.',
-      'Además, al pasar el mouse todavía no gira 180deg en Y.'
+      'Ahora mismo .tarjeta tiene un fondo morado plano (#4f46e5).',
+      'En cuanto cambies ese color por linear-gradient, la tarjeta cobrará profundidad y energía.'
     ],
-    mission: 'Agrega backface-visibility: hidden; en .cara y gira .flip-card con transform: rotateY(180deg); en .escena:hover .flip-card.',
+    mission: 'Cambia el valor de background en .tarjeta por linear-gradient(135deg, #6366f1, #ec4899).',
     steps: [
-      'En .cara agrega backface-visibility: hidden;.',
-      'En .escena:hover .flip-card agrega transform: rotateY(180deg);.',
-      'Pasa el mouse sobre la carta para revelar el mensaje secreto.'
+      'Ubica la línea background: #4f46e5; en CSS.',
+      'Reemplaza #4f46e5 por linear-gradient(135deg, #6366f1, #ec4899).'
     ],
     checks: [
       {
         in: 'css',
-        re: 'backface-visibility\\s*:\\s*hidden',
-        hint: 'Agrega backface-visibility: hidden; dentro de .cara'
-      },
-      {
-        in: 'css',
-        re: ':hover[^{]*\\{[^}]*rotateY\\s*\\(\\s*-?180deg\\s*\\)',
-        hint: 'En .escena:hover .flip-card gira con transform: rotateY(180deg);'
+        re: '\\.tarjeta\\s*\\{[^}]*background(?:-image)?\\s*:\\s*linear-gradient\\([^)]+,[^)]+\\)',
+        hint: 'Usa linear-gradient(135deg, #6366f1, #ec4899) en background'
       }
     ],
     challenges: [
-      'Cambia rotateY(180deg) por rotateX(180deg) tanto en .reverso como en :hover: ahora voltea hacia arriba como un calendario.',
-      'Usa cubic-bezier(0.68, -0.4, 0.32, 1.4) en .flip-card para que el giro tenga rebote.'
+      'Agrega un tercer color al final: linear-gradient(135deg, #6366f1, #ec4899, #facc15).',
+      'Cambia 135deg por 90deg (horizontal) o 180deg (vertical).'
     ],
-    goldenRule: 'Toda tarjeta volteable usa el trío mágico: perspective en la escena, preserve-3d en la tarjeta y backface-visibility: hidden en cada cara.',
+    goldenRule: 'linear-gradient necesita un ángulo y al menos dos colores separados por coma.',
     libs: [],
-    html: `<div class="escena">
-  <div class="flip-card">
-    <div class="cara frente">
-      <span class="emoji">🃏</span>
-      <strong>CARTA MISTERIOSA</strong>
-      <small>Pasa el mouse</small>
-    </div>
-    <div class="cara reverso">
-      <span class="emoji">🏆</span>
-      <strong>¡NIVEL PRO!</strong>
-      <small>Dominas el flip 3D</small>
-    </div>
-  </div>
-</div>`,
-    css: `.escena {
-  perspective: 900px;
-  cursor: pointer;
-}
-
-.flip-card {
-  position: relative;
-  width: 220px;
-  height: 280px;
-  transform-style: preserve-3d;
-  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.escena:hover .flip-card {
-  /* 👇 Gira la tarjeta media vuelta en el eje Y */
-}
-
-.cara {
-  position: absolute;
-  inset: 0;
-  border-radius: 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
-  /* 👇 Esconde la cara trasera cuando dé la espalda */
-}
-
-.frente {
-  background: linear-gradient(155deg, #2e1065, #6d28d9);
-  border: 2px solid #a78bfa;
-}
-
-.reverso {
-  background: linear-gradient(155deg, #0f766e, #22d3ee);
-  color: #08121a;
-  transform: rotateY(180deg);
-}
-
-.emoji { font-size: 48px; }
-strong { font-size: 17px; letter-spacing: 1px; }
-small  { opacity: 0.8; }`,
+    html: `<div class="tarjeta">ENERGÍA AL 100%</div>`,
+    css: `.tarjeta {
+  padding: 28px 36px;
+  border-radius: 18px;
+  background: #4f46e5;
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 1px;
+}`,
     js: ``,
     solution: {
-      css: `.escena {
-  perspective: 900px;
-  cursor: pointer;
-}
-
-.flip-card {
-  position: relative;
-  width: 220px;
-  height: 280px;
-  transform-style: preserve-3d;
-  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.escena:hover .flip-card {
-  transform: rotateY(180deg);
-}
-
-.cara {
-  position: absolute;
-  inset: 0;
-  border-radius: 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
-  backface-visibility: hidden;
-}
-
-.frente {
-  background: linear-gradient(155deg, #2e1065, #6d28d9);
-  border: 2px solid #a78bfa;
-}
-
-.reverso {
-  background: linear-gradient(155deg, #0f766e, #22d3ee);
-  color: #08121a;
-  transform: rotateY(180deg);
-}
-
-.emoji { font-size: 48px; }
-strong { font-size: 17px; letter-spacing: 1px; }
-small  { opacity: 0.8; }`
+      css: `.tarjeta {
+  padding: 28px 36px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 1px;
+}`
     }
   },
 
   {
     id: 19,
     stage: 2,
-    title: 'El cubo imposible',
-    hook: 'Seis cuadrados planos que al activar el espacio 3D se arman solos en un cubo holográfico real.',
+    title: 'Centrar texto dentro de un botón',
+    hook: '¿Por qué este <span> ignora su width de 220px? Dale cuerpo de bloque y centra su texto.',
     concept: [
-      '<code>translateZ(65px)</code> empuja un elemento hacia ti (fuera de la pantalla). Así colocas cada cara de un cubo a la mitad de su tamaño desde el centro.',
-      'Sin <code>transform-style: preserve-3d</code> en el contenedor <code>.cubo</code>, el navegador aplasta todas las caras como una calcomanía.'
+      'Un <code>&lt;span&gt;</code> nace en modo en-línea e ignora <code>width</code>. Con <code>display: inline-block;</code> ya respeta ancho y alto sin romper la fila.',
+      'Una vez que tiene ancho real, <code>text-align: center;</code> centra sus letras justo a la mitad.'
     ],
-    analogy: 'Es doblar una caja de cartón: translateZ separa las paredes del centro y preserve-3d evita que alguien la pise y la vuelva plana.',
+    analogy: 'Es darle cuerpo sólido a una calcomanía de texto para convertirla en placa fija con el nombre centrado.',
     observe: [
-      'Ahora el cubo se ve aplastado y raro porque .cubo aún no preserva el 3D de sus caras.',
-      'Además, la cara .frente todavía está hundida en el centro: le falta avanzar 65px hacia ti.'
+      'Mira la vista previa: aunque CSS dice width: 220px, el botón "JUGAR AHORA" se encoge al tamaño del texto.',
+      'Cuando agregues display: inline-block; se estirará a 220px, y con text-align: center; el texto saltará al centro.'
     ],
-    mission: 'Agrega transform-style: preserve-3d; en .cubo y empuja .frente hacia ti con transform: translateZ(65px);.',
+    mission: 'Agrega display: inline-block; y text-align: center; dentro de .boton.',
     steps: [
-      'En .cubo agrega transform-style: preserve-3d;.',
-      'En .frente agrega transform: translateZ(65px);.',
-      'Pasa el mouse sobre la escena para girar tu cubo 3D en el aire.'
+      'Ubica la regla .boton { ... } en CSS.',
+      'Agrega display: inline-block;.',
+      'Agrega text-align: center;.'
     ],
     checks: [
       {
         in: 'css',
-        re: 'transform-style\\s*:\\s*preserve-3d',
-        hint: 'Agrega transform-style: preserve-3d; dentro de .cubo'
+        re: '\\.boton\\s*\\{[^}]*display\\s*:\\s*inline-block',
+        hint: 'Agrega display: inline-block; dentro de .boton'
       },
       {
         in: 'css',
-        re: '\\.frente\\s*\\{[^}]*translateZ\\s*\\(\\s*[1-9]\\d*px\\s*\\)',
-        hint: 'En .frente agrega transform: translateZ(65px);'
+        re: '\\.boton\\s*\\{[^}]*text-align\\s*:\\s*center',
+        hint: 'Agrega text-align: center; dentro de .boton'
       }
     ],
     challenges: [
-      'Sube translateZ(65px) a 95px en todas las caras: ¡el cubo explota y las 6 caras flotan separadas!',
-      'En .escena:hover .cubo cambia el ángulo a rotateX(340deg) rotateY(380deg) para una voltereta completa.'
+      'Quita por un segundo text-align: center; para ver cómo el texto se queda pegado a la izquierda.',
+      'Cambia width: 220px; por 280px; para hacer un botón ancho de pantalla de inicio.'
     ],
-    goldenRule: 'Siempre que un objeto 3D tenga hijos posicionados en profundidad (translateZ), su padre directo necesita transform-style: preserve-3d.',
+    goldenRule: 'display: inline-block desbloquea el tamaño en elementos de texto; text-align: center centra lo que hay adentro.',
     libs: [],
-    html: `<div class="escena">
-  <div class="cubo">
-    <div class="cara frente">1</div>
-    <div class="cara atras">2</div>
-    <div class="cara derecha">3</div>
-    <div class="cara izquierda">4</div>
-    <div class="cara arriba">5</div>
-    <div class="cara abajo">6</div>
-  </div>
+    html: `<div class="caja">
+  <span class="boton">JUGAR AHORA</span>
 </div>`,
-    css: `.escena {
-  perspective: 800px;
-  padding: 50px;
-  cursor: pointer;
+    css: `.caja {
+  padding: 24px;
+  background: #181c2a;
+  border-radius: 16px;
 }
-
-.cubo {
-  position: relative;
-  width: 130px;
-  height: 130px;
-  transform: rotateX(-22deg) rotateY(-30deg);
-  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
-  /* 👇 1. Activa el espacio 3D para las caras hijas */
-}
-
-.escena:hover .cubo {
-  transform: rotateX(200deg) rotateY(220deg);
-}
-
-.cara {
-  position: absolute;
-  inset: 0;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  font-size: 36px;
+.boton {
+  width: 220px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: #818cf8;
+  color: #0f172a;
   font-weight: 800;
-  color: #fff;
-  background: rgba(139, 92, 246, 0.32);
-  border: 2px solid #c4b5fd;
-  box-shadow: inset 0 0 24px rgba(167, 139, 250, 0.35);
-}
-
-.frente    { /* 👇 2. Empuja esta cara 65px hacia ti */ }
-.atras     { transform: rotateY(180deg) translateZ(65px); }
-.derecha   { transform: rotateY(90deg)  translateZ(65px); }
-.izquierda { transform: rotateY(-90deg) translateZ(65px); }
-.arriba    { transform: rotateX(90deg)  translateZ(65px); }
-.abajo     { transform: rotateX(-90deg) translateZ(65px); }`,
+}`,
     js: ``,
     solution: {
-      css: `.escena {
-  perspective: 800px;
-  padding: 50px;
-  cursor: pointer;
+      css: `.caja {
+  padding: 24px;
+  background: #181c2a;
+  border-radius: 16px;
 }
-
-.cubo {
-  position: relative;
-  width: 130px;
-  height: 130px;
-  transform: rotateX(-22deg) rotateY(-30deg);
-  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
-  transform-style: preserve-3d;
-}
-
-.escena:hover .cubo {
-  transform: rotateX(200deg) rotateY(220deg);
-}
-
-.cara {
-  position: absolute;
-  inset: 0;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  font-size: 36px;
+.boton {
+  display: inline-block;
+  text-align: center;
+  width: 220px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: #818cf8;
+  color: #0f172a;
   font-weight: 800;
-  color: #fff;
-  background: rgba(139, 92, 246, 0.32);
-  border: 2px solid #c4b5fd;
-  box-shadow: inset 0 0 24px rgba(167, 139, 250, 0.35);
-}
-
-.frente    { transform: translateZ(65px); }
-.atras     { transform: rotateY(180deg) translateZ(65px); }
-.derecha   { transform: rotateY(90deg)  translateZ(65px); }
-.izquierda { transform: rotateY(-90deg) translateZ(65px); }
-.arriba    { transform: rotateX(90deg)  translateZ(65px); }
-.abajo     { transform: rotateX(-90deg) translateZ(65px); }`
+}`
     }
   },
 
   {
     id: 20,
     stage: 2,
-    title: 'JEFE: Tarjeta 3D con capas flotantes',
-    hook: 'Jefe final de la Etapa 2: una tarjeta de perfil que se voltea en 3D con su avatar flotando fuera del vidrio.',
+    title: 'JEFE: Insignia Gamer estilizada desde cero',
+    hook: '¡Jefe de la Etapa 2! Transforma esta placa simple en una insignia épica usando degradado, esquinas y neón.',
     concept: [
-      'Cuando pones <code>transform-style: preserve-3d</code> tanto en la tarjeta como en cada cara, sus elementos internos (avatar, título, insignia) pueden despegarse con <code>translateZ()</code>.',
-      'Al girar <code>180deg</code> en Y verás la magia: las capas flotan en distintos planos de profundidad.'
+      'Un componente atractivo rara vez usa un truco mágico raro: casi siempre combina <code>border-radius</code>, <code>border</code> y <code>linear-gradient</code> bien elegidos.',
+      'Ya tienes el tamaño, los textos y la píldora dorada listos; solo falta vestir el cuerpo de <code>.insignia</code>.'
     ],
-    analogy: 'Es una tarjeta holográfica coleccionable dentro de un cubo de cristal: el personaje flota por delante del fondo.',
+    analogy: 'Es tomar el chasis gris de un trofeo y darle el acabado metálico degradado, las esquinas pulidas y el borde luminoso.',
     observe: [
-      'La escena ya tiene perspective: 1000px y las caras ya ocultan su espalda con backface-visibility: hidden.',
-      'Pero la tarjeta todavía está plana y congelada: le falta activar preserve-3d, elevar las capas con translateZ y voltear 180deg en hover.'
+      'La placa de "CYBER TITAN" se ve plana y con esquinas afiladas.',
+      'Combina las tres propiedades dentro de .insignia y mira cómo sube de nivel al instante.'
     ],
-    mission: 'Activa el 3D completo: 1) agrega transform-style: preserve-3d en .perfil-card y .cara, 2) eleva .avatar con transform: translateZ(50px), y 3) voltea la tarjeta con rotateY(180deg) en .escena:hover .perfil-card.',
+    mission: 'En .insignia agrega esquinas suaves (border-radius: 24px;), marco neón (border: 3px solid #818cf8;) y fondo con linear-gradient(...).',
     steps: [
-      'Agrega transform-style: preserve-3d; en .perfil-card y también en .cara.',
-      'En .avatar agrega transform: translateZ(50px); (y si quieres, translateZ(30px) en .nombre).',
-      'En .escena:hover .perfil-card agrega transform: rotateY(180deg); y observa cómo flotan las capas al girar.'
+      'En .insignia agrega border-radius: 24px;.',
+      'Agrega border: 3px solid #818cf8;.',
+      'Cambia background: #1e1b4b; por background: linear-gradient(135deg, #1e1b4b, #312e81);.'
     ],
     checks: [
       {
         in: 'css',
-        re: 'transform-style\\s*:\\s*preserve-3d',
-        hint: 'Agrega transform-style: preserve-3d; en .perfil-card y en .cara'
+        re: '\\.insignia\\s*\\{[^}]*border-radius\\s*:\\s*\\d+(px|%)',
+        hint: 'Agrega border-radius: 24px; dentro de .insignia'
       },
       {
         in: 'css',
-        re: 'translateZ\\s*\\(\\s*[1-9]\\d*px\\s*\\)',
-        hint: 'Eleva una capa interna (como .avatar) usando transform: translateZ(50px);'
+        re: '\\.insignia\\s*\\{[^}]*border\\s*:\\s*\\d+px\\s+solid\\s+[^;\\s}]+',
+        hint: 'Agrega un marco neón a .insignia (ej: border: 3px solid #818cf8;)'
       },
       {
         in: 'css',
-        re: ':hover[^{]*\\{[^}]*rotateY\\s*\\(\\s*-?180deg\\s*\\)',
-        hint: 'En .escena:hover .perfil-card gira con transform: rotateY(180deg);'
+        re: '\\.insignia\\s*\\{[^}]*linear-gradient\\([^)]+,[^)]+\\)',
+        hint: 'Usa linear-gradient(135deg, #1e1b4b, #312e81) en el background de .insignia'
       }
     ],
     challenges: [
-      'Agrega transform: translateZ(45px) también a .stats en el reverso para que las estadísticas floten por detrás.',
-      'Cambia rotateY(180deg) por rotateY(180deg) rotateX(8deg) para un ángulo cinematográfico.'
+      'Cambia los colores del degradado a tonos fuego (#450a0a, #9f1239) y el borde a #fb7185.',
+      'Prueba agregar box-shadow: 0 18px 40px rgba(129, 140, 248, 0.35); para hacerla flotar.'
     ],
-    goldenRule: 'Combinar preserve-3d + capas con distintos translateZ convierte una tarjeta normal en un objeto 3D inolvidable.',
+    goldenRule: 'Forma (width, padding, border-radius) + marco (border) + luz (linear-gradient) = UI lista para lucir.',
     libs: [],
-    html: `<div class="escena">
-  <div class="perfil-card">
-    <div class="cara frente">
-      <div class="avatar">🦊</div>
-      <h2 class="nombre">Alex Nova</h2>
-      <span class="rol">Motion Designer</span>
-    </div>
-    <div class="cara reverso">
-      <h3>Stats 3D</h3>
-      <div class="stats">
-        <span>⚡ Velocidad · 99</span>
-        <span>🎨 Estilo · 100</span>
-        <span>🧊 3D · Pro</span>
-      </div>
-      <span class="badge">ETAPA 2 SUPERADA</span>
-    </div>
-  </div>
+    html: `<div class="insignia">
+  <div class="rango">RANGO S+</div>
+  <p class="nombre">CYBER TITAN</p>
+  <span class="nivel">LVL 99</span>
 </div>`,
-    css: `.escena {
-  perspective: 1000px;
-  cursor: pointer;
-}
-
-.perfil-card {
-  position: relative;
-  width: 250px;
-  height: 310px;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  /* 👇 1. Activa el espacio 3D para las caras */
-}
-
-.escena:hover .perfil-card {
-  /* 👇 3. Gira la tarjeta media vuelta en Y */
-}
-
-.cara {
-  position: absolute;
-  inset: 0;
-  padding: 26px;
-  border-radius: 26px;
-  backface-visibility: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
-  /* 👇 1b. Preserva el 3D también para las capas internas */
-}
-
-.frente {
-  background: linear-gradient(155deg, #1e1b4b, #4c1d95 60%, #7c3aed);
-  border: 2px solid #a78bfa;
-}
-
-.reverso {
-  background: linear-gradient(155deg, #111827, #312e81);
-  border: 2px solid #22d3ee;
-  transform: rotateY(180deg);
-}
-
-.avatar {
-  width: 86px;
-  height: 86px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #f472b6, #a78bfa);
-  display: grid;
-  place-items: center;
-  font-size: 44px;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-  /* 👇 2. Eleva el avatar en el eje Z para que flote */
-}
-
-.nombre {
-  margin: 4px 0 0;
-  font-size: 22px;
-}
-
-.rol {
-  font-size: 13px;
-  color: #ddd6fe;
-  padding: 5px 12px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.14);
-}
-
-h3 { margin: 0; color: #67e8f9; font-size: 20px; }
-
-.stats {
-  width: 100%;
-  display: grid;
-  gap: 8px;
-  margin: 8px 0;
-}
-
-.stats span {
-  padding: 8px 12px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 13px;
+    css: `.insignia {
+  width: 260px;
+  padding: 24px;
+  background: #1e1b4b;
   text-align: center;
 }
-
-.badge {
-  margin-top: 6px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  padding: 6px 12px;
-  border-radius: 99px;
-  background: #22d3ee;
-  color: #08121a;
+.rango { color: #38bdf8; font-weight: 800; margin: 0 0 8px; }
+.nombre { color: #f8fafc; font-size: 22px; font-weight: 800; margin: 0 0 12px; }
+.nivel {
+  display: inline-block; padding: 6px 16px; border-radius: 999px;
+  background: #facc15; color: #0f172a; font-weight: 800;
 }`,
     js: ``,
     solution: {
-      css: `.escena {
-  perspective: 1000px;
-  cursor: pointer;
-}
-
-.perfil-card {
-  position: relative;
-  width: 250px;
-  height: 310px;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  transform-style: preserve-3d;
-}
-
-.escena:hover .perfil-card {
-  transform: rotateY(180deg);
-}
-
-.cara {
-  position: absolute;
-  inset: 0;
-  padding: 26px;
-  border-radius: 26px;
-  backface-visibility: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
-  transform-style: preserve-3d;
-}
-
-.frente {
-  background: linear-gradient(155deg, #1e1b4b, #4c1d95 60%, #7c3aed);
-  border: 2px solid #a78bfa;
-}
-
-.reverso {
-  background: linear-gradient(155deg, #111827, #312e81);
-  border: 2px solid #22d3ee;
-  transform: rotateY(180deg);
-}
-
-.avatar {
-  width: 86px;
-  height: 86px;
+      css: `.insignia {
+  width: 260px;
+  padding: 24px;
   border-radius: 24px;
-  background: linear-gradient(135deg, #f472b6, #a78bfa);
-  display: grid;
-  place-items: center;
-  font-size: 44px;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-  transform: translateZ(50px);
-}
-
-.nombre {
-  margin: 4px 0 0;
-  font-size: 22px;
-  transform: translateZ(30px);
-}
-
-.rol {
-  font-size: 13px;
-  color: #ddd6fe;
-  padding: 5px 12px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.14);
-  transform: translateZ(20px);
-}
-
-h3 { margin: 0; color: #67e8f9; font-size: 20px; transform: translateZ(35px); }
-
-.stats {
-  width: 100%;
-  display: grid;
-  gap: 8px;
-  margin: 8px 0;
-  transform: translateZ(45px);
-}
-
-.stats span {
-  padding: 8px 12px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 13px;
+  border: 3px solid #818cf8;
+  background: linear-gradient(135deg, #1e1b4b, #312e81);
   text-align: center;
 }
-
-.badge {
-  margin-top: 6px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  padding: 6px 12px;
-  border-radius: 99px;
-  background: #22d3ee;
-  color: #08121a;
-  transform: translateZ(30px);
+.rango { color: #38bdf8; font-weight: 800; margin: 0 0 8px; }
+.nombre { color: #f8fafc; font-size: 22px; font-weight: 800; margin: 0 0 12px; }
+.nivel {
+  display: inline-block; padding: 6px 16px; border-radius: 999px;
+  background: #facc15; color: #0f172a; font-weight: 800;
 }`
     }
   }
