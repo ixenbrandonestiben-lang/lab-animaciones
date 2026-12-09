@@ -61,6 +61,31 @@
     if (/[a-z-]+\s*:\s*[;}]/i.test(clean)) {
       return { ok: false, reason: 'Hay una propiedad CSS sin valor después de los dos puntos (:).' };
     }
+    // Detecta falta de ; entre dos propiedades dentro de una misma regla
+    const lines = clean.split('\n');
+    let depth = 0;
+    let pDepth = 0;
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i].trim();
+      const prevDepth = depth;
+      const prevP = pDepth;
+      for (const ch of l) {
+        if (ch === '{') depth++;
+        else if (ch === '}') depth = Math.max(0, depth - 1);
+        else if (ch === '(') pDepth++;
+        else if (ch === ')') pDepth = Math.max(0, pDepth - 1);
+      }
+      if (prevDepth > 0 && prevP === 0 && pDepth === 0 && /^[a-z-]+\s*:\s*[^;{},(]+$/i.test(l)) {
+        // Buscar la siguiente linea no vacia
+        let next = '';
+        for (let j = i + 1; j < lines.length; j++) {
+          if (lines[j].trim()) { next = lines[j].trim(); break; }
+        }
+        if (/^[a-z-]+\s*:/i.test(next) && !/,\s*$/.test(l)) {
+          return { ok: false, reason: `Falta el punto y coma ; al final de "${l}".` };
+        }
+      }
+    }
     return { ok: true, reason: '' };
   }
 
@@ -206,20 +231,20 @@
       complete = false;
       missingHint = syntax.reason;
     } else if (tierMode === 'full') {
-      const needLines = solLines >= 2 ? lineRatio >= 0.8 : true;
-      complete = structRatio === 1 && needLines && matchPct >= 86;
+      const needLines = userLines >= solLines;
+      complete = structRatio === 1 && needLines && matchPct >= 97;
       if (!complete) {
         missingHint = missing.length
           ? `Falta en ${lang.toUpperCase()}: ${missing.slice(0, 3).join(', ')}`
-          : `Completa todas las líneas del calco en ${lang.toUpperCase()} (${pct}%).`;
+          : `Termina de copiar todas las líneas en ${lang.toUpperCase()} (${pct}%).`;
       }
     } else if (tierMode === 'partial') {
-      const needLines = solLines >= 3 ? lineRatio >= 0.65 : true;
-      complete = structRatio >= 0.85 && needLines && matchPct >= 55;
+      const needLines = solLines >= 3 ? lineRatio >= 0.85 : userLines >= solLines;
+      complete = structRatio >= 0.90 && needLines && matchPct >= 62;
       if (!complete) {
         missingHint = missing.length
           ? `Falta en ${lang.toUpperCase()}: ${missing.slice(0, 3).join(', ')}`
-          : `Completa las propiedades clave en ${lang.toUpperCase()} (${pct}%).`;
+          : `Completa todas las propiedades clave en ${lang.toUpperCase()} (${pct}%).`;
       }
     } else {
       // comments / master: estructura principal + sintaxis limpia (checks del nivel validan el resto)
