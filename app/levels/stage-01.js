@@ -350,5 +350,55 @@ LAB.addLevels([
     "solution": {
       "css": ".card {\n  width: 340px;\n  padding: 22px 24px;\n  border-radius: 22px;\n  background: linear-gradient(145deg, #1b2132, #141824);\n  border: 1px solid #2c3550;\n  display: flex;\n  align-items: center;\n  gap: 18px;\n  cursor: pointer;\n  transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.35s ease;\n}\n\n.card:hover {\n  transform: translateY(-6px);\n  border-color: #22d3ee;\n  box-shadow: 0 18px 40px rgba(34, 211, 238, 0.2);\n}\n\n.cohete {\n  width: 56px;\n  height: 56px;\n  border-radius: 16px;\n  background: rgba(34, 211, 238, 0.14);\n  display: grid;\n  place-items: center;\n  font-size: 28px;\n  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n\nh3 { margin: 0 0 4px; font-size: 18px; }\np  { margin: 0; font-size: 13px; color: #94a3b8; }\n\n.flecha {\n  margin-left: auto;\n  font-size: 22px;\n  color: #22d3ee;\n  transition: transform 0.3s ease;\n}\n\n.card:hover .cohete {\n  transform: translateY(-14px) rotate(-12deg) scale(1.2);\n}\n\n.card:hover .flecha {\n  transform: translateX(8px);\n}"
     }
+  },
+  {
+    "id": 9,
+    "stage": 1,
+    "title": "Magia invisible",
+    "hook": "¿Cómo crear un subrayado animado que nace desde el centro sin agregar ni una sola etiqueta extra al HTML?",
+    "concept": [
+      "<code>::before</code> y <code>::after</code> crean elementos fantasma dentro de un elemento usando solo CSS. Siempre necesitan <code>content: \"\"</code> para existir.",
+      "Si dibujas una línea con <code>transform: scaleX(0)</code> y en hover la pasas a <code>scaleX(1)</code>, crece suavemente desde el centro."
+    ],
+    "analogy": "Son como bolsillos ocultos en una chaqueta: por fuera el HTML se ve limpio, pero guardas un truco listo para salir.",
+    "observe": [
+      "Mira el HTML: solo hay un enlace limpio sin divs extra.",
+      "Pasa el mouse sobre el texto: hoy solo cambia de color, sin línea luminosa debajo."
+    ],
+    "mission": "Crea .link::after con content: \"\", escóndelo con transform: scaleX(0) y despliégalo en .link:hover::after con transform: scaleX(1).",
+    "steps": [
+      "Agrega .link::after con content: \"\", position: absolute, left: 0, bottom: 0, width: 100%, height: 4px, background: #22d3ee y transform: scaleX(0).",
+      "Añade transition: transform 0.35s ease; dentro de .link::after.",
+      "Agrega .link:hover::after con transform: scaleX(1);."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "\\.link::?(?:after|before)\\s*\\{[^}]*content\\s*:",
+        "hint": "Crea .link::after con la propiedad content: \"\""
+      },
+      {
+        "in": "css",
+        "re": "scaleX\\s*\\(\\s*0\\s*\\)",
+        "hint": "Esconde la línea inicialmente con transform: scaleX(0)"
+      },
+      {
+        "in": "css",
+        "re": "\\.link:hover::?(?:after|before)\\s*\\{[^}]*scaleX\\s*\\(\\s*1\\s*\\)",
+        "hint": "En .link:hover::after cambia a transform: scaleX(1)"
+      }
+    ],
+    "challenges": [
+      "Agrega transform-origin: left; en .link::after: ahora la línea barre de izquierda a derecha.",
+      "Cambia background por linear-gradient(90deg, #22d3ee, #f472b6) para un subrayado neón."
+    ],
+    "goldenRule": "Sin content: \"\" un ::before o ::after no existe; con position: absolute y scaleX haces subrayados y brillos sin ensuciar el HTML.",
+    "libs": [],
+    "html": "<a class=\"link\" href=\"#\" onclick=\"return false\">Explorar el futuro</a>",
+    "css": ".link {\n  position: relative;\n  display: inline-block;\n  padding: 10px 4px;\n  font-size: 32px;\n  font-weight: 800;\n  text-decoration: none;\n  color: #e2e8f0;\n  transition: color 0.25s ease;\n}\n\n.link:hover {\n  color: #67e8f9;\n}\n\n/* 👇 Crea aquí .link::after y .link:hover::after */",
+    "js": "",
+    "solution": {
+      "css": ".link {\n  position: relative;\n  display: inline-block;\n  padding: 10px 4px;\n  font-size: 32px;\n  font-weight: 800;\n  text-decoration: none;\n  color: #e2e8f0;\n  transition: color 0.25s ease;\n}\n\n.link:hover {\n  color: #67e8f9;\n}\n\n.link::after {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  bottom: 0;\n  width: 100%;\n  height: 4px;\n  border-radius: 99px;\n  background: linear-gradient(90deg, #22d3ee, #a78bfa);\n  transform: scaleX(0);\n  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n\n.link:hover::after {\n  transform: scaleX(1);\n}"
+    }
   }
 ]);
