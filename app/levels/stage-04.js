@@ -236,5 +236,165 @@ button {
   <button type="submit">Suscribirme</button>
 </form>`
     }
+  },
+
+  {
+    id: 34,
+    stage: 4,
+    title: 'Campo secreto de contraseña',
+    vocab: { term: 'Password Field', category: 'Formularios HTML' },
+    hook: 'Si alguien mira tu pantalla mientras escribes tu clave, un input normal la delata letra por letra.',
+    concept: [
+      'Con <code>type="password"</code>, el navegador oculta cada carácter tras puntos o asteriscos.',
+      'El atributo <code>minlength="6"</code> exige un mínimo de 6 caracteres antes de permitir el envío.'
+    ],
+    analogy: 'Es como cubrir el teclado del cajero automático con la mano y exigir un PIN de al menos 6 dígitos.',
+    observe: [
+      'Ahora mismo si escribes en "Contraseña", el texto se ve completamente legible.',
+      'Prueba enviar una clave corta después de agregar minlength="6".'
+    ],
+    mission: 'Cambia el input a type="password" y agrega minlength="6".',
+    steps: [
+      'Cambia type="text" por type="password".',
+      'Agrega minlength="6" antes de cerrar >.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<input[^>]*type=["\']password["\'][^>]*>',
+        hint: 'Cambia type="text" por type="password"'
+      },
+      {
+        in: 'html',
+        re: '<input[^>]*minlength=["\']6["\'][^>]*>',
+        hint: 'Agrega minlength="6" al campo de contraseña'
+      }
+    ],
+    challenges: [
+      'Escribe "123" y presiona Entrar para ver el aviso del mínimo de 6 caracteres.',
+      'Agrega también required para impedir envíos vacíos.'
+    ],
+    goldenRule: 'Usa siempre <code>type="password"</code> y <code>minlength</code> en campos de clave.',
+    libs: [],
+    html: `<form class="caja-form">
+  <label for="clave">Contraseña</label>
+  <input id="clave" type="text" placeholder="Mínimo 6 caracteres">
+  <button type="submit">Entrar</button>
+</form>`,
+    css: `.caja-form {
+  width: 280px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #1a1f2e;
+  border: 1px solid #334155;
+  display: grid;
+  gap: 10px;
+}
+input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 2px solid #475569;
+  background: #0f172a;
+  color: #f8fafc;
+}
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #f472b6;
+  color: #0f172a;
+  font-weight: 800;
+  cursor: pointer;
+}`,
+    js: `document.addEventListener('submit', (e) => {
+  e.preventDefault();
+});`,
+    solution: {
+      html: `<form class="caja-form">
+  <label for="clave">Contraseña</label>
+  <input id="clave" type="password" minlength="6" placeholder="Mínimo 6 caracteres">
+  <button type="submit">Entrar</button>
+</form>`
+    }
+  },
+
+  {
+    id: 35,
+    stage: 4,
+    title: 'Números exactos y deslizador',
+    vocab: { term: 'Range Slider', category: 'Formularios HTML' },
+    hook: 'No todo se escribe con letras: para cantidades o volumen existen controles hechos a la medida.',
+    concept: [
+      '<code>type="number"</code> muestra flechas para subir o bajar números dentro de un rango <code>min</code> y <code>max</code>.',
+      '<code>type="range"</code> dibuja una barra deslizante visual ideal para brillo, volumen o velocidad.'
+    ],
+    analogy: '<code>number</code> es el contador digital del microondas; <code>range</code> es la perilla deslizante de una consola de audio.',
+    observe: [
+      'Arriba ves un campo de texto simple con "3" y abajo una etiqueta "Energía" sin control.',
+      'En CSS ya pintamos el color acento de la barra deslizante.'
+    ],
+    mission: 'Convierte #cantidad en type="number" con min="1" y max="10", y agrega un <input id="energia" type="range">.',
+    steps: [
+      'En el primer input cambia type="text" por type="number" y agrega min="1" max="10".',
+      'Debajo del label "Energía", agrega <input id="energia" type="range" min="0" max="100">.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<input[^>]*type=["\']number["\'][^>]*>',
+        hint: 'Cambia el primer input a type="number"'
+      },
+      {
+        in: 'html',
+        re: '<input[^>]*min=["\']1["\'][^>]*max=["\']10["\']|<input[^>]*max=["\']10["\'][^>]*min=["\']1["\']',
+        hint: 'Agrega min="1" y max="10" al input numérico'
+      },
+      {
+        in: 'html',
+        re: '<input[^>]*type=["\']range["\'][^>]*>',
+        hint: 'Agrega un segundo <input type="range"> debajo de Energía'
+      }
+    ],
+    challenges: [
+      'Intenta bajar el número por debajo de 1 con las flechas del input.',
+      'Agrega step="10" al input range para que brinque de 10 en 10.'
+    ],
+    goldenRule: 'Elige <code>type="number"</code> para cifras exactas y <code>type="range"</code> para ajustes visuales rápidos.',
+    libs: [],
+    html: `<form class="caja-form">
+  <label for="cantidad">Cantidad (1-10)</label>
+  <input id="cantidad" type="text" value="3">
+  <label for="energia">Energía</label>
+</form>`,
+    css: `.caja-form {
+  width: 280px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #1a1f2e;
+  border: 1px solid #334155;
+  display: grid;
+  gap: 10px;
+}
+input[type="number"],
+input[type="text"] {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 2px solid #475569;
+  background: #0f172a;
+  color: #f8fafc;
+}
+input[type="range"] {
+  accent-color: #22d3ee;
+  cursor: pointer;
+}`,
+    js: ``,
+    solution: {
+      html: `<form class="caja-form">
+  <label for="cantidad">Cantidad (1-10)</label>
+  <input id="cantidad" type="number" min="1" max="10" value="3">
+  <label for="energia">Energía</label>
+  <input id="energia" type="range" min="0" max="100">
+</form>`
+    }
   }
 ]);
