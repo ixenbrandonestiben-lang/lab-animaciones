@@ -126,11 +126,12 @@
 
     let totalChars = 0;
     let matchedChars = 0;
+    let doneLines = 0;
     const htmlLines = [];
 
     for (let i = 0; i < tLines.length; i++) {
-      const tLine = tLines[i];
-      const uLine = uLines[i] || '';
+      const tLine = tLines[i].replace(/\s+$/, '');
+      const uLine = (uLines[i] || '').replace(/\s+$/, '');
       totalChars += tLine.replace(/\s+/g, '').length;
 
       if (activeMode === 'comments') {
@@ -148,6 +149,7 @@
           okPrefix++;
         }
         matchedChars += tLine.slice(0, okPrefix).replace(/\s+/g, '').length;
+        if (okPrefix >= tLine.length && tLine.length > 0) doneLines++;
         if (okPrefix < uLine.length && okPrefix < tLine.length) {
           const mismatchLen = Math.min(uLine.length, tLine.length) - okPrefix;
           errPart = tLine.slice(okPrefix, okPrefix + mismatchLen);
@@ -156,10 +158,10 @@
           todoPart = tLine.slice(okPrefix);
         }
       } else {
-        // partial: oculta lo ya cubierto por longitud para no estorbar la lectura y conserva el resto visible
         const cover = Math.min(uLine.length, tLine.length);
         okPrefix = cover;
         matchedChars += tLine.slice(0, cover).replace(/\s+/g, '').length;
+        if (cover >= tLine.length && tLine.length > 0) doneLines++;
         todoPart = tLine.slice(cover);
       }
 
@@ -173,7 +175,7 @@
 
     ov.innerHTML = htmlLines.join('');
     const pct = totalChars > 0 ? Math.min(100, Math.round((matchedChars / totalChars) * 100)) : 0;
-    if (onProgressCb) onProgressCb({ active: true, pct });
+    if (onProgressCb) onProgressCb({ active: true, pct, doneLines, totalLines: tLines.length });
   }
 
   function attach(editorInstance, onProgress) {
