@@ -1,1316 +1,763 @@
-// Etapa 3 · El Motor Autónomo (CSS Keyframes) — niveles 21 a 30
+// Etapa 3 · Acomodar Todo (CSS · Flexbox y Grid) — niveles 21-30
 LAB.addLevels([
   {
     id: 21,
     stage: 3,
-    title: 'El fantasma que flota',
-    hook: 'Hasta ahora tus cosas solo se mueven si las tocas. ¿Y si cobran vida solas?',
+    title: 'Fila mágica',
+    hook: '¿Por qué estas tres fichas se apilan una debajo de otra si deberían viajar juntas en fila?',
     concept: [
-      'Con <code>@keyframes</code> escribes el guion de una película cuadro por cuadro (de <code>0%</code> a <code>100%</code>).',
-      'Luego le pegas ese guion a un elemento con la propiedad <code>animation</code> y ya tiene motor propio.'
+      'Por defecto, las cajas HTML son <b>egoístas</b>: cada <code>&lt;div&gt;</code> ocupa todo el renglón y empuja al siguiente abajo.',
+      'Al poner <code>display: flex;</code> en el contenedor padre, sus hijos directos se alinean en una fila horizontal automática.'
     ],
-    analogy: 'Es como un juguete de cuerda: defines los pasos una vez y se mueve sin que le pongas el dedo encima.',
+    analogy: 'Es como pasar de gente haciendo fila india en un pasillo a amigos sentados hombro con hombro en un sillón.',
     observe: [
-      'Mira al fantasma: brilla y reacciona si le pasas el mouse, pero está quieto en el aire.',
-      'Fíjate en la sombra debajo: está esperando a que empiece a levitar.'
+      'Mira el panel oscuro: los tres chips de colores están apilados en vertical.',
+      'Fíjate que cada chip mide solo lo que necesita su texto, pero no deja a nadie ponerse a su lado.'
     ],
-    mission: 'Crea un <code>@keyframes flotar</code> que mueva el fantasma arriba y abajo con <code>translateY</code>, y aplícalo a <code>.fantasma</code> con <code>animation</code>.',
+    mission: 'Agrega display: flex; dentro de .fila para colocar los tres chips uno al lado del otro.',
     steps: [
-      'Al final del CSS, escribe <code>@keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-22px); } }</code>.',
-      'Dentro de <code>.fantasma</code>, agrega <code>animation: flotar 2.4s ease-in-out infinite;</code>.'
+      'Ubica la regla .fila en el editor CSS.',
+      'Escribe display: flex; debajo de border-radius: 18px;.',
+      'Mira cómo saltan al instante a una fila horizontal.'
     ],
     checks: [
-      { in: 'css', re: '@keyframes\\s+[\\w-]+', hint: 'Define una regla @keyframes con un nombre (ej. @keyframes flotar)' },
-      { in: 'css', re: 'animation\\s*:', hint: 'Aplica la propiedad animation dentro de .fantasma' },
-      { in: 'css', re: 'translateY\\s*\\(', hint: 'Usa translateY(...) dentro de tus @keyframes para que suba y baje' }
+      {
+        in: 'css',
+        re: '\\.fila\\s*\\{[^}]*display\\s*:\\s*flex',
+        hint: 'Agrega display: flex; dentro de la regla .fila'
+      }
     ],
     challenges: [
-      'Cambia <code>-22px</code> por <code>-45px</code> y agrega un leve <code>rotate(6deg)</code> en el <code>50%</code>.',
-      'Anima también <code>.sombra</code> para que se haga más chica cuando el fantasma sube.'
+      'Cambia flex por inline-flex y mira si el borde del contenedor se ajusta al contenido.',
+      'Agrega un cuarto chip en el HTML: ¡se acomoda solo sin tocar el CSS!'
     ],
-    goldenRule: 'transition reacciona a ti; @keyframes + animation vive solo.',
+    goldenRule: 'display: flex siempre va en el padre, nunca en los hijos que quieres acomodar.',
     libs: [],
-    html: `<div class="escena">
-  <div class="fantasma">
-    <div class="ojos"><span></span><span></span></div>
-    <div class="cola"><i></i><i></i><i></i></div>
-  </div>
-  <div class="sombra"></div>
+    html: `<div class="fila">
+  <div class="chip a">HTML</div>
+  <div class="chip b">CSS</div>
+  <div class="chip c">FLEX</div>
 </div>`,
-    css: `.escena {
-  display: grid;
-  place-items: center;
-  gap: 26px;
+    css: `.fila {
+  padding: 16px;
+  border: 2px solid #334155;
+  border-radius: 18px;
 }
-
-.fantasma {
-  position: relative;
-  width: 110px;
-  height: 126px;
-  border-radius: 55px 55px 18px 18px;
-  background: linear-gradient(180deg, #fff 0%, #f9a8d4 100%);
-  box-shadow: 0 0 36px rgba(244, 114, 182, 0.55);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: filter 0.3s;
+.chip {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  color: #11131a;
 }
-
-.fantasma:hover {
-  filter: brightness(1.15);
-}
-
-.ojos {
-  display: flex;
-  gap: 20px;
-  margin-top: -18px;
-}
-
-.ojos span {
-  width: 15px;
-  height: 20px;
-  border-radius: 50%;
-  background: #11131a;
-  box-shadow: inset 3px 3px 0 #fff;
-}
-
-.cola {
-  position: absolute;
-  bottom: -10px;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: space-between;
-}
-
-.cola i {
-  width: 36px;
-  height: 24px;
-  border-radius: 50%;
-  background: #f9a8d4;
-}
-
-.sombra {
-  width: 84px;
-  height: 16px;
-  border-radius: 50%;
-  background: rgba(244, 114, 182, 0.25);
-  filter: blur(4px);
-}`,
+.a { background: #38bdf8; }
+.b { background: #c084fc; }
+.c { background: #f472b6; }`,
     js: ``,
     solution: {
-      css: `.escena {
-  display: grid;
-  place-items: center;
-  gap: 26px;
-}
-
-.fantasma {
-  position: relative;
-  width: 110px;
-  height: 126px;
-  border-radius: 55px 55px 18px 18px;
-  background: linear-gradient(180deg, #fff 0%, #f9a8d4 100%);
-  box-shadow: 0 0 36px rgba(244, 114, 182, 0.55);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: filter 0.3s;
-  animation: flotar 2.4s ease-in-out infinite;
-}
-
-.fantasma:hover {
-  filter: brightness(1.15);
-}
-
-.ojos {
+      css: `.fila {
   display: flex;
-  gap: 20px;
-  margin-top: -18px;
+  padding: 16px;
+  border: 2px solid #334155;
+  border-radius: 18px;
 }
-
-.ojos span {
-  width: 15px;
-  height: 20px;
-  border-radius: 50%;
-  background: #11131a;
-  box-shadow: inset 3px 3px 0 #fff;
+.chip {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  color: #11131a;
 }
-
-.cola {
-  position: absolute;
-  bottom: -10px;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: space-between;
-}
-
-.cola i {
-  width: 36px;
-  height: 24px;
-  border-radius: 50%;
-  background: #f9a8d4;
-}
-
-.sombra {
-  width: 84px;
-  height: 16px;
-  border-radius: 50%;
-  background: rgba(244, 114, 182, 0.25);
-  filter: blur(4px);
-}
-
-@keyframes flotar {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-22px); }
-}`
+.a { background: #38bdf8; }
+.b { background: #c084fc; }
+.c { background: #f472b6; }`
     }
   },
+
   {
     id: 22,
     stage: 3,
-    title: 'Latido de corazón',
-    hook: 'Un corazón real no crece y se encoge aburrido: hace "¡pum-pum... pausa!".',
+    title: 'Respirar entre piezas',
+    hook: 'Ya están en fila, pero quedaron pegados como sardinas. Sepáralos con UNA sola propiedad.',
     concept: [
-      'En <code>@keyframes</code> no estás limitado a principio y fin: puedes poner todos los porcentajes que quieras (<code>14%</code>, <code>28%</code>, <code>42%</code>, <code>70%</code>...).',
-      'Cada porcentaje es una parada exacta en el tiempo. Así creas ritmos con personalidad.'
+      'Antes había que pelearse con <code>margin</code> en cada hijo y luego quitárselo al último.',
+      'Con <code>gap</code> en el contenedor flex, creas un pasillo limpio únicamente <b>entre</b> los elementos.'
     ],
-    analogy: 'Es como una partitura musical: los porcentajes dicen exactamente en qué golpe suena el tambor y cuándo hay silencio.',
+    analogy: 'Es como poner separadores de espuma entre vasos en una caja: solo hay espacio donde dos cosas se tocan.',
     observe: [
-      'Mira el corazón ahora: solo tiene <code>0%</code> y <code>100%</code>, así que se infla lento y regresa de golpe.',
-      'Imagina el ritmo real: golpe rápido, baja un poco, segundo golpe más fuerte y descanso largo.'
+      'Los tres botones ya forman una fila gracias a display: flex.',
+      'Pero sus bordes se tocan sin ningún espacio entre sí.'
     ],
-    mission: 'Agrega paradas intermedias (como <code>14%</code>, <code>28%</code>, <code>42%</code> y <code>70%</code>) en <code>@keyframes latir</code> para lograr el doble latido con pausa.',
+    mission: 'Agrega gap: 16px; dentro de .barra para dar aire entre los botones.',
     steps: [
-      'En <code>@keyframes latir</code>, deja <code>0%</code> y <code>100%</code> en <code>scale(1)</code>.',
-      'Agrega <code>14% { transform: scale(1.25); }</code> y <code>28% { transform: scale(1); }</code> para el primer golpe.',
-      'Agrega <code>42% { transform: scale(1.32); }</code> y <code>70% { transform: scale(1); }</code> para el segundo golpe y el descanso.'
+      'Busca la regla .barra en el CSS.',
+      'Debajo de display: flex;, agrega gap: 16px;.',
+      'Comprueba que el espacio aparece solo entre botones, sin empujar los bordes exteriores.'
     ],
     checks: [
-      { in: 'css', re: '(1[0-9]|2[0-9]|3[0-9])%', hint: 'Agrega un porcentaje temprano (ej. 14% o 25%) dentro de @keyframes latir' },
-      { in: 'css', re: '(4[0-9]|5[0-9]|6[0-9]|7[0-9])%', hint: 'Agrega otro porcentaje intermedio (ej. 42% o 70%) para el segundo golpe y la pausa' }
+      {
+        in: 'css',
+        re: '\\.barra\\s*\\{[^}]*gap\\s*:\\s*\\d+\\s*(px|rem|em)',
+        hint: 'Agrega gap: 16px; dentro de .barra'
+      }
     ],
     challenges: [
-      'Baja la duración de <code>1.3s</code> a <code>0.6s</code>: ¡taquicardia instantánea!',
-      'Aumenta el <code>drop-shadow</code> justo en el <code>42%</code> para que brille con cada latido.'
+      'Prueba gap: 4px; y luego gap: 36px; para sentir cómo cambia el ritmo visual.',
+      'Quita padding de .barra para confirmar que gap nunca agrega margen afuera.'
     ],
-    goldenRule: 'Los porcentajes intermedios convierten un movimiento robótico en un ritmo vivo.',
+    goldenRule: 'Para separar hijos de un flex o grid, usa gap en el padre en lugar de margin en cada hijo.',
     libs: [],
-    html: `<div class="monitor">
-  <div class="corazon"></div>
-  <span class="bpm">72 BPM</span>
+    html: `<div class="barra">
+  <div class="pill">Inicio</div>
+  <div class="pill">Juegos</div>
+  <div class="pill">Perfil</div>
 </div>`,
-    css: `.monitor {
-  display: grid;
-  place-items: center;
-  gap: 34px;
+    css: `.barra {
+  display: flex;
+  padding: 14px;
+  background: #1b1f2e;
+  border-radius: 16px;
 }
-
-.corazon {
-  position: relative;
-  width: 84px;
-  height: 84px;
-  background: #f43f5e;
-  transform: rotate(-45deg);
-  filter: drop-shadow(0 0 24px rgba(244, 63, 94, 0.7));
-  animation: latir 1.3s ease-in-out infinite;
-}
-
-.corazon::before,
-.corazon::after {
-  content: '';
-  position: absolute;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  background: #f43f5e;
-}
-
-.corazon::before { top: -42px; left: 0; }
-.corazon::after  { top: 0; left: 42px; }
-
-.bpm {
-  font-size: 14px;
-  letter-spacing: 3px;
-  color: #fda4af;
+.pill {
+  padding: 10px 18px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #c084fc, #818cf8);
+  color: #11131a;
   font-weight: 700;
-}
-
-@keyframes latir {
-  0%   { transform: rotate(-45deg) scale(1); }
-  100% { transform: rotate(-45deg) scale(1.28); }
 }`,
     js: ``,
     solution: {
-      css: `.monitor {
-  display: grid;
-  place-items: center;
-  gap: 34px;
+      css: `.barra {
+  display: flex;
+  gap: 16px;
+  padding: 14px;
+  background: #1b1f2e;
+  border-radius: 16px;
 }
-
-.corazon {
-  position: relative;
-  width: 84px;
-  height: 84px;
-  background: #f43f5e;
-  transform: rotate(-45deg);
-  filter: drop-shadow(0 0 24px rgba(244, 63, 94, 0.7));
-  animation: latir 1.3s ease-in-out infinite;
-}
-
-.corazon::before,
-.corazon::after {
-  content: '';
-  position: absolute;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  background: #f43f5e;
-}
-
-.corazon::before { top: -42px; left: 0; }
-.corazon::after  { top: 0; left: 42px; }
-
-.bpm {
-  font-size: 14px;
-  letter-spacing: 3px;
-  color: #fda4af;
+.pill {
+  padding: 10px 18px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #c084fc, #818cf8);
+  color: #11131a;
   font-weight: 700;
-}
-
-@keyframes latir {
-  0%, 100% { transform: rotate(-45deg) scale(1); }
-  14%      { transform: rotate(-45deg) scale(1.24); }
-  28%      { transform: rotate(-45deg) scale(1); }
-  42%      { transform: rotate(-45deg) scale(1.32); }
-  70%      { transform: rotate(-45deg) scale(1); }
 }`
     }
   },
+
   {
     id: 23,
     stage: 3,
-    title: 'Ping-pong sin teletransporte',
-    hook: '¿Ves ese salto feo cuando la esfera llega al final? Arreglémoslo en dos palabras.',
+    title: 'Repartir a lo ancho',
+    hook: 'Tienes espacio de sobra a la derecha y tus botones están amontonados a la izquierda.',
     concept: [
-      '<code>animation-iteration-count</code> decide cuántas veces se repite la animación: un número (como <code>3</code>) o <code>infinite</code> para siempre.',
-      '<code>animation-direction: alternate</code> hace que en las vueltas pares se reproduzca al revés: ida y vuelta suave, sin cortar.'
+      '<code>justify-content</code> controla cómo se reparten los hijos a lo largo del <b>eje principal</b> (horizontal en una fila).',
+      'Con <code>space-between</code> mandas el primero al borde izquierdo, el último al derecho y repartes el resto.'
     ],
-    analogy: 'Sin alternate es un tren que se teletransporta a la estación inicial; con alternate es una pelota de ping-pong.',
+    analogy: 'Es como acomodar 3 cuadros en una pared ancha: juntos en una esquina, centrados o repartidos de punta a punta.',
     observe: [
-      'Observa la esfera neón: cruza la pista 3 veces, se teletransporta al inicio en cada vuelta y luego se rinde.',
-      'Fíjate en lo brusco que se ve el corte al llegar a la derecha.'
+      'La barra .menu mide 360px de ancho, pero los tres ítems están pegados a la izquierda.',
+      'Sobra un hueco vacío enorme a la derecha.'
     ],
-    mission: 'Haz que la esfera rebote de lado a lado para siempre usando <code>infinite</code> y <code>alternate</code> en <code>.esfera</code>.',
+    mission: 'Agrega justify-content: space-between; dentro de .menu para repartir los ítems de extremo a extremo.',
     steps: [
-      'En <code>.esfera</code>, cambia <code>animation-iteration-count: 3;</code> por <code>infinite</code>.',
-      'Agrega <code>animation-direction: alternate;</code> (o escríbelo todo junto en <code>animation</code>).'
+      'Localiza .menu en el CSS.',
+      'Agrega justify-content: space-between; después de display: flex;.',
+      'Mira cómo el primer y último ítem tocan los extremos del menú.'
     ],
     checks: [
-      { in: 'css', re: 'infinite', hint: 'Cambia el número de repeticiones a infinite' },
-      { in: 'css', re: 'alternate', hint: 'Agrega alternate para que regrese suavemente de derecha a izquierda' }
+      {
+        in: 'css',
+        re: '\\.menu\\s*\\{[^}]*justify-content\\s*:\\s*(space-between|space-around|space-evenly|center|flex-end)',
+        hint: 'Agrega justify-content: space-between; en .menu'
+      }
     ],
     challenges: [
-      'Prueba <code>alternate-reverse</code>: ahora arranca desde la derecha.',
-      'Cambia <code>ease-in-out</code> por <code>cubic-bezier(0.68, -0.4, 0.32, 1.4)</code> para que rebote contra los topes.'
+      'Cambia space-between por center para juntarlos todos al medio.',
+      'Prueba space-evenly para dejar exactamente el mismo aire a los lados y en el centro.'
     ],
-    goldenRule: 'infinite mantiene el motor encendido; alternate elimina el salto al volver.',
+    goldenRule: 'justify-content reparte el espacio sobrante en la dirección de la fila.',
     libs: [],
-    html: `<div class="pista">
-  <div class="esfera"></div>
-</div>`,
-    css: `.pista {
-  position: relative;
-  width: 320px;
-  height: 54px;
-  padding: 7px;
-  border-radius: 999px;
+    html: `<nav class="menu">
+  <span class="item">⚡ Logo</span>
+  <span class="item">Explorar</span>
+  <span class="item">Entrar</span>
+</nav>`,
+    css: `.menu {
+  display: flex;
+  width: 360px;
+  padding: 14px 18px;
   background: #1b1f2e;
-  border: 2px solid #313854;
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.6);
+  border: 1px solid #334155;
+  border-radius: 16px;
 }
-
-.esfera {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #fff, #f472b6 55%, #a855f7);
-  box-shadow: 0 0 22px #f472b6;
-  animation-name: cruzar;
-  animation-duration: 1.1s;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: 3;
-}
-
-@keyframes cruzar {
-  from { transform: translateX(0); }
-  to   { transform: translateX(266px); }
+.item {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #11131a;
+  font-weight: 700;
 }`,
     js: ``,
     solution: {
-      css: `.pista {
-  position: relative;
-  width: 320px;
-  height: 54px;
-  padding: 7px;
-  border-radius: 999px;
+      css: `.menu {
+  display: flex;
+  justify-content: space-between;
+  width: 360px;
+  padding: 14px 18px;
   background: #1b1f2e;
-  border: 2px solid #313854;
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.6);
+  border: 1px solid #334155;
+  border-radius: 16px;
 }
-
-.esfera {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #fff, #f472b6 55%, #a855f7);
-  box-shadow: 0 0 22px #f472b6;
-  animation-name: cruzar;
-  animation-duration: 1.1s;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
-}
-
-@keyframes cruzar {
-  from { transform: translateX(0); }
-  to   { transform: translateX(266px); }
+.item {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #11131a;
+  font-weight: 700;
 }`
     }
   },
+
   {
     id: 24,
     stage: 3,
-    title: 'Quedarse en la meta',
-    hook: 'La medalla entra triunfal... y al segundo siguiente se cae de vuelta. ¿Por qué?',
+    title: 'Alinear en vertical',
+    hook: '¿Por qué todas las tarjetas se estiraron hasta tocar el techo y el piso del contenedor?',
     concept: [
-      'Cuando una animación termina, CSS le quita los estilos del <code>@keyframes</code> y el elemento regresa a como estaba antes.',
-      'Con <code>animation-fill-mode: forwards</code> le dices: "cuando llegues al 100%, quédate ahí".'
+      'En Flexbox, <code>align-items</code> alinea los elementos en el eje cruzado (arriba, centro o abajo).',
+      'Su valor por defecto es <code>stretch</code> (estirar), por eso llenan toda la altura a menos que indiques <code>center</code>.'
     ],
-    analogy: 'Es como ponerle freno de mano al estacionarte en una subida: sin él, el auto se desliza hacia atrás.',
+    analogy: 'Imagina personas de distintas estaturas posando para una foto: align-items: center alinea sus cinturas al mismo nivel.',
     observe: [
-      'Presiona el botón "Repetir" y mira cómo la medalla sube y brilla... pero al terminar vuelve a caerse apagada.',
-      'Ese "regreso" ocurre porque falta <code>fill-mode</code>.'
+      'La caja .escena tiene 180px de alto.',
+      'Los tres bloques se estiran de arriba a abajo ocupando toda la caja.'
     ],
-    mission: 'Agrega <code>animation-fill-mode: forwards;</code> (o <code>forwards</code> en <code>animation</code>) a <code>.medalla</code> para que se quede arriba al terminar.',
+    mission: 'Agrega align-items: center; dentro de .escena para centrar los bloques verticalmente con su tamaño real.',
     steps: [
-      'Ubica la regla <code>.medalla</code> en el CSS.',
-      'Agrega <code>animation-fill-mode: forwards;</code> y pulsa "Repetir" para verla quedarse en la cima.'
+      'Busca .escena en el editor CSS.',
+      'Agrega align-items: center; debajo de gap: 14px;.',
+      'Observa cómo recuperan su tamaño propio y flotan al centro vertical.'
     ],
     checks: [
-      { in: 'css', re: 'forwards|both', hint: 'Agrega forwards (en animation-fill-mode o dentro de animation) para mantener el final' }
+      {
+        in: 'css',
+        re: '\\.escena\\s*\\{[^}]*align-items\\s*:\\s*(center|flex-start|flex-end)',
+        hint: 'Agrega align-items: center; dentro de .escena'
+      }
     ],
     challenges: [
-      'Agrega <code>animation-delay: 0.6s;</code> y cambia <code>forwards</code> por <code>both</code>: ahora también respeta el <code>0%</code> durante la espera.',
-      'Añade un giro de <code>rotate(-6deg)</code> a <code>rotate(0deg)</code> en <code>@keyframes aparecer</code>.'
+      'Cambia center por flex-end para apoyarlos en el suelo de la caja.',
+      'Prueba flex-start para pegarlos todos al techo.'
     ],
-    goldenRule: 'Sin forwards, toda animación de entrada se deshace sola al terminar.',
-    libs: [],
-    html: `<div class="wrap">
-  <div class="medalla" id="medalla">
-    <span class="icono">🏆</span>
-    <strong>¡NIVEL SUPERADO!</strong>
-  </div>
-  <button id="btn">↻ Repetir</button>
-</div>`,
-    css: `.wrap {
-  display: grid;
-  place-items: center;
-  gap: 28px;
-}
-
-.medalla {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px 28px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #ec4899, #8b5cf6);
-  box-shadow: 0 14px 36px rgba(236, 72, 153, 0.45);
-  font-size: 18px;
-  opacity: 0.2;
-  transform: translateY(36px) scale(0.85);
-  animation: aparecer 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.icono { font-size: 28px; }
-
-button {
-  padding: 10px 20px;
-  border: 1px solid #3f4663;
-  border-radius: 999px;
-  background: #1b1f2e;
-  color: #e8e8f0;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-button:hover { background: #262c42; }
-
-@keyframes aparecer {
-  from { opacity: 0; transform: translateY(40px) scale(0.8); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
-}`,
-    js: `const m = document.getElementById('medalla');
-document.getElementById('btn').onclick = () => {
-  m.style.animation = 'none';
-  m.offsetHeight;
-  m.style.animation = '';
-};`,
-    solution: {
-      css: `.wrap {
-  display: grid;
-  place-items: center;
-  gap: 28px;
-}
-
-.medalla {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px 28px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #ec4899, #8b5cf6);
-  box-shadow: 0 14px 36px rgba(236, 72, 153, 0.45);
-  font-size: 18px;
-  opacity: 0.2;
-  transform: translateY(36px) scale(0.85);
-  animation: aparecer 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.icono { font-size: 28px; }
-
-button {
-  padding: 10px 20px;
-  border: 1px solid #3f4663;
-  border-radius: 999px;
-  background: #1b1f2e;
-  color: #e8e8f0;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-button:hover { background: #262c42; }
-
-@keyframes aparecer {
-  from { opacity: 0; transform: translateY(40px) scale(0.8); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
-}`
-    }
-  },
-  {
-    id: 25,
-    stage: 3,
-    title: 'Loader de 3 puntos',
-    hook: 'Tres bolitas saltando a la vez aburren. Desfásalas una décima de segundo y nace la magia.',
-    concept: [
-      'Con <code>animation-delay</code> haces que cada elemento arranque un poquito después del anterior, creando un efecto ola.',
-      'Truco pro: un delay <b>negativo</b> (ej. <code>-0.3s</code>) arranca la animación ya empezada, sin que el usuario espere al principio.'
-    ],
-    analogy: 'Es como la ola en un estadio: todos hacen el mismo salto, pero cada fila espera una fracción de segundo.',
-    observe: [
-      'Mira los 3 puntos neón: suben y bajan al mismo tiempo como soldados.',
-      'Fíjate que cada punto ya tiene su clase: <code>.p1</code>, <code>.p2</code> y <code>.p3</code>.'
-    ],
-    mission: 'Agrega <code>animation-delay</code> distintos a <code>.p2</code> y <code>.p3</code> (por ejemplo <code>0.15s</code> y <code>0.3s</code>, o negativos) para convertirlos en una ola.',
-    steps: [
-      'En <code>.p2</code>, agrega <code>animation-delay: 0.15s;</code> (o <code>-0.3s</code>).',
-      'En <code>.p3</code>, agrega <code>animation-delay: 0.3s;</code> (o <code>-0.15s</code>).'
-    ],
-    checks: [
-      { in: 'css', re: 'animation-delay\\s*:', hint: 'Agrega animation-delay para desfasar los puntos' },
-      { in: 'css', re: 'animation-delay\\s*:[^;]+;[\\s\\S]*animation-delay\\s*:', hint: 'Usa animation-delay en al menos dos puntos (.p2 y .p3)' }
-    ],
-    challenges: [
-      'Prueba delays negativos: <code>-0.4s</code> en <code>.p1</code>, <code>-0.2s</code> en <code>.p2</code> y <code>0s</code> en <code>.p3</code>. ¡Arranca en movimiento al instante!',
-      'Cambia la duración a <code>0.5s</code> para un loader hiperactivo.'
-    ],
-    goldenRule: 'La misma animación con delays escalonados crea ritmo de grupo; con delays negativos arranca sin pausa inicial.',
-    libs: [],
-    html: `<div class="loader">
-  <span class="punto p1"></span>
-  <span class="punto p2"></span>
-  <span class="punto p3"></span>
-</div>`,
-    css: `.loader {
-  display: flex;
-  gap: 16px;
-  padding: 22px 34px;
-  border-radius: 999px;
-  background: #1a1e2e;
-  border: 1px solid #2d344e;
-}
-
-.punto {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  animation: saltar 0.8s ease-in-out infinite alternate;
-}
-
-.p1 {
-  background: #f472b6;
-  box-shadow: 0 0 18px #f472b6;
-}
-
-.p2 {
-  background: #a78bfa;
-  box-shadow: 0 0 18px #a78bfa;
-}
-
-.p3 {
-  background: #22d3ee;
-  box-shadow: 0 0 18px #22d3ee;
-}
-
-@keyframes saltar {
-  from { transform: translateY(0) scale(0.9); opacity: 0.55; }
-  to   { transform: translateY(-20px) scale(1.15); opacity: 1; }
-}`,
-    js: ``,
-    solution: {
-      css: `.loader {
-  display: flex;
-  gap: 16px;
-  padding: 22px 34px;
-  border-radius: 999px;
-  background: #1a1e2e;
-  border: 1px solid #2d344e;
-}
-
-.punto {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  animation: saltar 0.8s ease-in-out infinite alternate;
-}
-
-.p1 {
-  background: #f472b6;
-  box-shadow: 0 0 18px #f472b6;
-  animation-delay: -0.3s;
-}
-
-.p2 {
-  background: #a78bfa;
-  box-shadow: 0 0 18px #a78bfa;
-  animation-delay: -0.15s;
-}
-
-.p3 {
-  background: #22d3ee;
-  box-shadow: 0 0 18px #22d3ee;
-  animation-delay: 0s;
-}
-
-@keyframes saltar {
-  from { transform: translateY(0) scale(0.9); opacity: 0.55; }
-  to   { transform: translateY(-20px) scale(1.15); opacity: 1; }
-}`
-    }
-  },
-  {
-    id: 26,
-    stage: 3,
-    title: 'Máquina de escribir con steps()',
-    hook: '¿Y si en vez de suavizar el movimiento, lo cortamos en saltos exactos?',
-    concept: [
-      'Normalmente CSS suaviza todo entre 0% y 100%. Pero <code>steps(N)</code> divide la animación en <b>N saltos secos</b>, sin puntos intermedios.',
-      'Es el secreto detrás de textos tipo máquina de escribir, cursores que parpadean y sprites de videojuegos retro.'
-    ],
-    analogy: 'Es la diferencia entre una rampa suave y una escalera: con steps() bajas escalón por escalón.',
-    observe: [
-      'Mira la terminal: las letras aparecen cortadas por la mitad como si corrieran una cortina.',
-      'La frase <code>> HOLA, CIBERMUNDO</code> tiene exactamente 18 caracteres (contando espacios).'
-    ],
-    mission: 'Cambia <code>linear</code> por <code>steps(18)</code> en la animación de <code>.texto</code> para que aparezca letra por letra.',
-    steps: [
-      'En <code>.texto</code>, busca <code>escribir 2.6s linear infinite alternate</code>.',
-      'Reemplaza <code>linear</code> por <code>steps(18)</code> y mira cómo cada letra entra entera.'
-    ],
-    checks: [
-      { in: 'css', re: 'steps\\s*\\(\\s*\\d+', hint: 'Usa steps(18) (u otro número de pasos) en la animación de .texto' }
-    ],
-    challenges: [
-      'Cambia también el cursor (<code>parpadear</code>) para que use <code>steps(2)</code> en vez de <code>ease</code>.',
-      'Prueba <code>steps(4)</code> en <code>.texto</code> y mira cómo escribe por bloques de palabras.'
-    ],
-    goldenRule: 'Usa steps(N) cuando quieras saltos discretos en lugar de deslizamiento suave.',
-    libs: [],
-    html: `<div class="terminal">
-  <div class="barra"><i></i><i></i><i></i></div>
-  <div class="linea">
-    <span class="texto">&gt; HOLA, CIBERMUNDO</span>
-  </div>
-</div>`,
-    css: `.terminal {
-  width: 340px;
-  border-radius: 14px;
-  background: #0d1017;
-  border: 1px solid #2b324a;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-  overflow: hidden;
-}
-
-.barra {
-  display: flex;
-  gap: 8px;
-  padding: 12px 14px;
-  background: #171b26;
-}
-
-.barra i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #3b425e;
-}
-.barra i:first-child { background: #f43f5e; }
-.barra i:nth-child(2) { background: #fbbf24; }
-.barra i:nth-child(3) { background: #34d399; }
-
-.linea {
-  padding: 26px 20px;
-}
-
-.texto {
-  display: inline-block;
-  font-family: ui-monospace, monospace;
-  font-size: 20px;
-  font-weight: 700;
-  color: #f472b6;
-  white-space: nowrap;
-  overflow: hidden;
-  border-right: 3px solid #22d3ee;
-  width: 0;
-  animation: escribir 2.6s linear infinite alternate;
-}
-
-@keyframes escribir {
-  from { width: 0; }
-  to   { width: 18ch; }
-}`,
-    js: ``,
-    solution: {
-      css: `.terminal {
-  width: 340px;
-  border-radius: 14px;
-  background: #0d1017;
-  border: 1px solid #2b324a;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-  overflow: hidden;
-}
-
-.barra {
-  display: flex;
-  gap: 8px;
-  padding: 12px 14px;
-  background: #171b26;
-}
-
-.barra i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #3b425e;
-}
-.barra i:first-child { background: #f43f5e; }
-.barra i:nth-child(2) { background: #fbbf24; }
-.barra i:nth-child(3) { background: #34d399; }
-
-.linea {
-  padding: 26px 20px;
-}
-
-.texto {
-  display: inline-block;
-  font-family: ui-monospace, monospace;
-  font-size: 20px;
-  font-weight: 700;
-  color: #f472b6;
-  white-space: nowrap;
-  overflow: hidden;
-  border-right: 3px solid #22d3ee;
-  width: 0;
-  animation: escribir 2.6s steps(18) infinite alternate;
-}
-
-@keyframes escribir {
-  from { width: 0; }
-  to   { width: 18ch; }
-}`
-    }
-  },
-  {
-    id: 27,
-    stage: 3,
-    title: 'Dos motores en una pieza',
-    hook: '¿Y si una gema flota lento... mientras su aura cambia de color rápido?',
-    concept: [
-      'Un mismo elemento puede correr <b>varias animaciones a la vez</b>: solo sepáralas con una coma dentro de <code>animation</code>.',
-      'Regla clave: que cada animación toque propiedades distintas (por ejemplo, una <code>transform</code> y otra <code>filter</code>) para no pelearse.'
-    ],
-    analogy: 'Es como caminar y mascar chicle al mismo tiempo: cada acción lleva su propio ritmo sin estorbarse.',
-    observe: [
-      'La gema ya flota suavemente gracias a <code>@keyframes flotar</code>.',
-      'Abajo en el CSS ya existe <code>@keyframes aura</code>, pero todavía nadie la está usando.'
-    ],
-    mission: 'Combina <code>flotar</code> y <code>aura</code> en la propiedad <code>animation</code> de <code>.gema</code> separándolas con una coma.',
-    steps: [
-      'En <code>.gema</code>, busca la línea <code>animation: flotar 2.4s ease-in-out infinite alternate;</code>.',
-      'Antes del punto y coma, agrega <code>, aura 3s linear infinite</code>.'
-    ],
-    checks: [
-      { in: 'css', re: 'animation\\s*:[^;]*(flotar[^;]*,[^;]*aura|aura[^;]*,[^;]*flotar)', hint: 'Combina flotar y aura en animation separadas por coma (,)' }
-    ],
-    challenges: [
-      'Crea una tercera animación <code>@keyframes borde</code> que cambie <code>border-radius</code> y súmala con otra coma.',
-      'Pon duraciones que no sean múltiplos (ej. <code>2.3s</code> y <code>3.7s</code>) para que el movimiento nunca se sienta repetitivo.'
-    ],
-    goldenRule: 'Separa animaciones con coma y dales propiedades distintas para sumar movimientos con ritmos independientes.',
-    libs: [],
-    html: `<div class="gema"></div>`,
-    css: `.gema {
-  width: 116px;
-  height: 116px;
-  border-radius: 26px;
-  background: linear-gradient(135deg, #f472b6, #a855f7 55%, #22d3ee);
-  box-shadow: 0 0 38px rgba(244, 114, 182, 0.75);
-  animation: flotar 2.4s ease-in-out infinite alternate;
-}
-
-@keyframes flotar {
-  from { transform: translateY(14px) rotate(45deg) scale(0.95); }
-  to   { transform: translateY(-18px) rotate(45deg) scale(1.06); }
-}
-
-@keyframes aura {
-  from { filter: hue-rotate(0deg) brightness(1); }
-  to   { filter: hue-rotate(360deg) brightness(1.2); }
-}`,
-    js: ``,
-    solution: {
-      css: `.gema {
-  width: 116px;
-  height: 116px;
-  border-radius: 26px;
-  background: linear-gradient(135deg, #f472b6, #a855f7 55%, #22d3ee);
-  box-shadow: 0 0 38px rgba(244, 114, 182, 0.75);
-  animation:
-    flotar 2.4s ease-in-out infinite alternate,
-    aura 3s linear infinite;
-}
-
-@keyframes flotar {
-  from { transform: translateY(14px) rotate(45deg) scale(0.95); }
-  to   { transform: translateY(-18px) rotate(45deg) scale(1.06); }
-}
-
-@keyframes aura {
-  from { filter: hue-rotate(0deg) brightness(1); }
-  to   { filter: hue-rotate(360deg) brightness(1.2); }
-}`
-    }
-  },
-  {
-    id: 28,
-    stage: 3,
-    title: 'Congelar el tiempo con hover',
-    hook: 'Pon tu mano sobre el vinilo y detenlo justo donde va, sin reiniciar nada.',
-    concept: [
-      '<code>animation-play-state</code> es el botón de pausa de CSS: solo tiene dos valores, <code>running</code> y <code>paused</code>.',
-      'A diferencia de quitar la animación, pausarla congela el cuadro exacto y continúa desde ahí al soltar.'
-    ],
-    analogy: 'Es como presionar pausa en un video: no te devuelve al minuto 0:00, solo congela la imagen.',
-    observe: [
-      'El vinilo neón gira sin parar.',
-      'Pasa el mouse encima: brilla un poco más, pero sigue girando sin hacerte caso.'
-    ],
-    mission: 'Agrega <code>animation-play-state: paused;</code> dentro de <code>.vinilo:hover</code> para congelar el disco al pasar el mouse.',
-    steps: [
-      'Encuentra la regla <code>.vinilo:hover</code> en el CSS.',
-      'Agrega <code>animation-play-state: paused;</code> y prueba pasar y quitar el mouse sobre el disco.'
-    ],
-    checks: [
-      { in: 'css', re: ':hover[\\s\\S]*?animation-play-state\\s*:\\s*paused', hint: 'Agrega animation-play-state: paused; dentro de .vinilo:hover' }
-    ],
-    challenges: [
-      'Invierte la idea: pon <code>animation-play-state: paused;</code> en <code>.vinilo</code> y <code>running</code> en <code>:hover</code> (solo gira si lo tocas).',
-      'Cambia la duración a <code>0.8s</code> para un modo turbo difícil de atrapar.'
-    ],
-    goldenRule: 'animation-play-state: paused congela cualquier animación en su cuadro exacto.',
-    libs: [],
-    html: `<div class="toca">
-  <div class="vinilo">
-    <div class="etiqueta">DJ</div>
-  </div>
-  <p>Pasa el mouse para pausar</p>
-</div>`,
-    css: `.toca {
-  display: grid;
-  place-items: center;
-  gap: 18px;
-}
-
-.vinilo {
-  width: 170px;
-  height: 170px;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, #111 0 28%, transparent 29%),
-    repeating-radial-gradient(circle, #1d2233 0 4px, #121521 4px 8px);
-  border: 3px solid #f472b6;
-  box-shadow: 0 0 30px rgba(244, 114, 182, 0.4);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  animation: girar 3.5s linear infinite;
-}
-
-.vinilo::before {
-  content: '';
-  position: absolute;
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  border-top: 3px solid rgba(34, 211, 238, 0.8);
-  border-right: 3px solid transparent;
-}
-
-.vinilo:hover {
-  box-shadow: 0 0 44px rgba(34, 211, 238, 0.75);
-}
-
-.etiqueta {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #f472b6, #a855f7);
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  color: #11131a;
-  letter-spacing: 1px;
-}
-
-p {
-  margin: 0;
-  font-size: 13px;
-  color: #94a3b8;
-}
-
-@keyframes girar {
-  to { transform: rotate(360deg); }
-}`,
-    js: ``,
-    solution: {
-      css: `.toca {
-  display: grid;
-  place-items: center;
-  gap: 18px;
-}
-
-.vinilo {
-  width: 170px;
-  height: 170px;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, #111 0 28%, transparent 29%),
-    repeating-radial-gradient(circle, #1d2233 0 4px, #121521 4px 8px);
-  border: 3px solid #f472b6;
-  box-shadow: 0 0 30px rgba(244, 114, 182, 0.4);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  animation: girar 3.5s linear infinite;
-}
-
-.vinilo::before {
-  content: '';
-  position: absolute;
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  border-top: 3px solid rgba(34, 211, 238, 0.8);
-  border-right: 3px solid transparent;
-}
-
-.vinilo:hover {
-  box-shadow: 0 0 44px rgba(34, 211, 238, 0.75);
-  animation-play-state: paused;
-}
-
-.etiqueta {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #f472b6, #a855f7);
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  color: #11131a;
-  letter-spacing: 1px;
-}
-
-p {
-  margin: 0;
-  font-size: 13px;
-  color: #94a3b8;
-}
-
-@keyframes girar {
-  to { transform: rotate(360deg); }
-}`
-    }
-  },
-  {
-    id: 29,
-    stage: 3,
-    title: 'Ecualizador con --i y calc()',
-    hook: '¿Escribir 8 reglas de delay a mano? Jamás. Una sola fórmula lo hace por ti.',
-    concept: [
-      'En el HTML cada barra tiene su número de turno en una variable CSS: <code>style="--i:0"</code>, <code>--i:1</code>, <code>--i:2</code>...',
-      'Con <code>calc(var(--i) * 0.1s)</code> CSS multiplica el turno de cada barra automáticamente. ¡Sirve igual para 8 o para 80 elementos!'
-    ],
-    analogy: 'Es como dar boletos numerados en la fila: con una sola instrucción ("espera tu número × 1 segundo") todos saben cuándo salir.',
-    observe: [
-      'Mira las 8 barras del ecualizador: suben y bajan todas juntas como un muro plano.',
-      'Revisa el HTML: cada <code>&lt;span&gt;</code> ya trae su propio <code>--i</code> del 0 al 7.'
-    ],
-    mission: 'Agrega <code>animation-delay: calc(var(--i) * -0.12s);</code> (o positivo, ej. <code>0.1s</code>) dentro de <code>.barra</code> para convertir el muro en una ola musical.',
-    steps: [
-      'Ubica la regla <code>.barra</code> en el CSS.',
-      'Agrega <code>animation-delay: calc(var(--i) * -0.12s);</code> y observa cómo las 8 barras cobran ritmo.'
-    ],
-    checks: [
-      { in: 'css', re: 'animation-delay\\s*:\\s*calc\\s*\\(', hint: 'Usa animation-delay: calc(...) dentro de .barra' },
-      { in: 'css', re: 'var\\s*\\(\\s*--i\\s*\\)', hint: 'Usa var(--i) dentro de calc() para escalonar cada barra' }
-    ],
-    challenges: [
-      'Cambia <code>-0.12s</code> por <code>-0.25s</code> para una onda más abierta.',
-      'Usa <code>filter: hue-rotate(calc(var(--i) * 24deg));</code> en <code>.barra</code> para crear un arcoíris automático.'
-    ],
-    goldenRule: 'Una variable --i + calc() reemplaza decenas de reglas repetitivas.',
-    libs: [],
-    html: `<div class="eq">
-  <span class="barra" style="--i:0"></span>
-  <span class="barra" style="--i:1"></span>
-  <span class="barra" style="--i:2"></span>
-  <span class="barra" style="--i:3"></span>
-  <span class="barra" style="--i:4"></span>
-  <span class="barra" style="--i:5"></span>
-  <span class="barra" style="--i:6"></span>
-  <span class="barra" style="--i:7"></span>
-</div>`,
-    css: `.eq {
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-  height: 150px;
-  padding: 24px 28px;
-  border-radius: 20px;
-  background: #171b28;
-  border: 1px solid #2b324a;
-}
-
-.barra {
-  width: 18px;
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(to top, #f472b6, #a78bfa, #22d3ee);
-  box-shadow: 0 0 14px rgba(244, 114, 182, 0.45);
-  transform-origin: bottom;
-  animation: pulso 0.9s ease-in-out infinite alternate;
-}
-
-@keyframes pulso {
-  from { transform: scaleY(0.18); opacity: 0.6; }
-  to   { transform: scaleY(1); opacity: 1; }
-}`,
-    js: ``,
-    solution: {
-      css: `.eq {
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-  height: 150px;
-  padding: 24px 28px;
-  border-radius: 20px;
-  background: #171b28;
-  border: 1px solid #2b324a;
-}
-
-.barra {
-  width: 18px;
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(to top, #f472b6, #a78bfa, #22d3ee);
-  box-shadow: 0 0 14px rgba(244, 114, 182, 0.45);
-  transform-origin: bottom;
-  animation: pulso 0.9s ease-in-out infinite alternate;
-  animation-delay: calc(var(--i) * -0.12s);
-}
-
-@keyframes pulso {
-  from { transform: scaleY(0.18); opacity: 0.6; }
-  to   { transform: scaleY(1); opacity: 1; }
-}`
-    }
-  },
-  {
-    id: 30,
-    stage: 3,
-    title: 'JEFE: Escena espacial viva',
-    hook: 'Hora de juntar todo el motor autónomo: cohete, estrellas escalonadas y botón de pausa.',
-    concept: [
-      'En una escena real cada elemento tiene su propio ritmo: el planeta flota lento, la llama parpadea rápido y las estrellas titilan desfasadas con <code>--i</code>.',
-      'Y con <code>.escena:hover *</code> puedes congelar todo el universo de golpe.'
-    ],
-    analogy: 'Eres el director de un diorama vivo: cada pieza tiene su cuerda, y tu mouse es el interruptor maestro.',
-    observe: [
-      'Mira la ventana espacial: el planeta ya orbita y la llama del cohete ya parpadea.',
-      'Pero el cohete está inmóvil, las estrellas parpadean todas igual y pasar el mouse no congela la escena.'
-    ],
-    mission: 'Completa la escena: 1) anima <code>.cohete</code> para que flote, 2) desfasa <code>.estrella</code> con <code>calc(var(--i) * ...)</code> y 3) pausa todo en <code>.escena:hover *</code> con <code>animation-play-state: paused</code>.',
-    steps: [
-      'En <code>.cohete</code>, agrega <code>animation: navegar 2.2s ease-in-out infinite alternate;</code> (ya tienes <code>@keyframes navegar</code> listo abajo).',
-      'En <code>.estrella</code>, agrega <code>animation-delay: calc(var(--i) * -0.4s);</code>.',
-      'Agrega la regla <code>.escena:hover * { animation-play-state: paused; }</code>.'
-    ],
-    checks: [
-      { in: 'css', re: '\\.cohete[\\s\\S]*?animation\\s*:', hint: 'Aplica animation a .cohete para que flote por el espacio' },
-      { in: 'css', re: 'calc\\s*\\([^)]*var\\s*\\(\\s*--i\\s*\\)', hint: 'Usa calc(var(--i) * ...) en .estrella para desfasar su parpadeo' },
-      { in: 'css', re: 'animation-play-state\\s*:\\s*paused', hint: 'Pausa la escena al pasar el mouse con animation-play-state: paused' }
-    ],
-    challenges: [
-      'Agrega una estrella fugaz que cruce la ventana cada 4 segundos usando un nuevo <code>@keyframes</code>.',
-      'Haz que la llama use <code>steps(3)</code> para un fuego estilo pixel-art.'
-    ],
-    goldenRule: 'Una gran escena animada es solo varias piezas simples con ritmos distintos trabajando juntas.',
+    goldenRule: 'justify-content mueve a lo ancho; align-items alinea arriba, al centro o abajo.',
     libs: [],
     html: `<div class="escena">
-  <span class="estrella" style="--i:0; top:18%; left:16%"></span>
-  <span class="estrella" style="--i:1; top:28%; left:76%"></span>
-  <span class="estrella" style="--i:2; top:68%; left:22%"></span>
-  <span class="estrella" style="--i:3; top:78%; left:78%"></span>
-  <span class="estrella" style="--i:4; top:14%; left:54%"></span>
-  <span class="estrella" style="--i:5; top:52%; left:86%"></span>
-
-  <div class="planeta"></div>
-
-  <div class="cohete">
-    <div class="cuerpo"><span class="ventana"></span></div>
-    <div class="llama"></div>
-  </div>
+  <div class="bloque">Corto</div>
+  <div class="bloque alto">Más alto</div>
+  <div class="bloque">Corto</div>
 </div>`,
     css: `.escena {
-  position: relative;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 25%, #1e1b4b, #0b0e18 72%);
-  border: 3px solid #313958;
-  box-shadow: 0 0 50px rgba(244, 114, 182, 0.25);
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  width: 340px;
+  height: 180px;
+  border: 2px dashed #475569;
+  border-radius: 18px;
 }
-
-.estrella {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 10px #fff;
-  animation: titilar 1.8s ease-in-out infinite alternate;
+.bloque {
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #c084fc;
+  color: #11131a;
+  font-weight: 700;
 }
-
-.planeta {
-  position: absolute;
-  top: 44px;
-  right: 48px;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #22d3ee, #6366f1);
-  box-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
-  animation: orbitar 4s ease-in-out infinite alternate;
-}
-
-.planeta::after {
-  content: '';
-  position: absolute;
-  inset: 14px -14px;
-  border: 3px solid rgba(244, 114, 182, 0.75);
-  border-radius: 50%;
-  transform: rotate(-22deg);
-}
-
-.cohete {
-  position: relative;
-  display: grid;
-  place-items: center;
-}
-
-.cuerpo {
-  width: 54px;
-  height: 92px;
-  border-radius: 50% 50% 18px 18px;
-  background: linear-gradient(180deg, #f472b6 0 24%, #f8fafc 24% 100%);
-  box-shadow: 0 0 24px rgba(244, 114, 182, 0.45);
-  display: grid;
-  place-items: center;
-}
-
-.ventana {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #22d3ee;
-  border: 4px solid #334155;
-  margin-top: 8px;
-}
-
-.llama {
-  width: 24px;
-  height: 36px;
-  margin-top: -4px;
-  border-radius: 0 0 50% 50%;
-  background: linear-gradient(180deg, #fde047, #fb923c, #f43f5e);
-  filter: blur(1px);
-  transform-origin: top;
-  animation: fuego 0.22s ease-in-out infinite alternate;
-}
-
-@keyframes titilar {
-  from { opacity: 0.2; transform: scale(0.6); }
-  to   { opacity: 1; transform: scale(1.3); }
-}
-
-@keyframes orbitar {
-  from { transform: translateY(-6px); }
-  to   { transform: translateY(10px); }
-}
-
-@keyframes navegar {
-  from { transform: translateY(12px) rotate(-4deg); }
-  to   { transform: translateY(-16px) rotate(4deg); }
-}
-
-@keyframes fuego {
-  from { transform: scaleY(0.75) scaleX(0.9); }
-  to   { transform: scaleY(1.2) scaleX(1.05); }
-}`,
+.alto { padding: 34px 18px; background: #22d3ee; }`,
     js: ``,
     solution: {
       css: `.escena {
-  position: relative;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 25%, #1e1b4b, #0b0e18 72%);
-  border: 3px solid #313958;
-  box-shadow: 0 0 50px rgba(244, 114, 182, 0.25);
-  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  width: 340px;
+  height: 180px;
+  border: 2px dashed #475569;
+  border-radius: 18px;
+}
+.bloque {
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #c084fc;
+  color: #11131a;
+  font-weight: 700;
+}
+.alto { padding: 34px 18px; background: #22d3ee; }`
+    }
+  },
+
+  {
+    id: 25,
+    stage: 3,
+    title: 'Apilar o girar la fila',
+    hook: 'Flexbox no solo sirve para filas: con una línea giras toda la lista en torre vertical.',
+    concept: [
+      '<code>flex-direction</code> decide hacia dónde apunta el tren de elementos: en fila (<code>row</code>) o en columna (<code>column</code>).',
+      'Al usar <code>column</code> mantienes el superpoder de <code>gap</code> y centrado sin perder orden.'
+    ],
+    analogy: 'Es como girar una estantería 90 grados: lo que iba de izquierda a derecha ahora baja de arriba hacia abajo.',
+    observe: [
+      'Las tres tarjetas de pasos aparecen una al lado de la otra en horizontal.',
+      'En pantallas pequeñas o listas de pasos se lee mejor en vertical.'
+    ],
+    mission: 'Agrega flex-direction: column; dentro de .pila para apilar las tarjetas una debajo de otra.',
+    steps: [
+      'Abre la regla .pila en el CSS.',
+      'Escribe flex-direction: column; debajo de display: flex;.',
+      'Observa cómo la fila gira en una columna ordenada con gap intacto.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.pila\\s*\\{[^}]*flex-direction\\s*:\\s*column',
+        hint: 'Agrega flex-direction: column; dentro de .pila'
+      }
+    ],
+    challenges: [
+      'Prueba column-reverse: ¡el paso 3 sube arriba del todo!',
+      'Agrega align-items: center; en .pila para centrar la columna.'
+    ],
+    goldenRule: 'flex-direction: column convierte una fila flex en una pila vertical sin perder gap ni alineación.',
+    libs: [],
+    html: `<div class="pila">
+  <div class="paso">1. Elegir color</div>
+  <div class="paso">2. Dar forma</div>
+  <div class="paso">3. ¡Animar!</div>
+</div>`,
+    css: `.pila {
+  display: flex;
+  gap: 12px;
+  width: 240px;
+  padding: 16px;
+  background: #1b1f2e;
+  border-radius: 18px;
+}
+.paso {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  color: #11131a;
+  font-weight: 700;
+}`,
+    js: ``,
+    solution: {
+      css: `.pila {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 240px;
+  padding: 16px;
+  background: #1b1f2e;
+  border-radius: 18px;
+}
+.paso {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  color: #11131a;
+  font-weight: 700;
+}`
+    }
+  },
+
+  {
+    id: 26,
+    stage: 3,
+    title: 'Tu primera cuadrícula',
+    hook: 'Flexbox domina una dirección; Grid domina filas Y columnas al mismo tiempo.',
+    concept: [
+      'Con <code>display: grid;</code> activas una rejilla de dos dimensiones dentro del padre.',
+      'Luego defines cuántas columnas quieres con <code>grid-template-columns: 1fr 1fr;</code> (dos columnas de igual fracción).'
+    ],
+    analogy: '1fr significa "una fracción del espacio disponible": poner 1fr 1fr es partir un pastel en dos mitades exactas.',
+    observe: [
+      'Las cuatro celdas A, B, C y D están amontonadas en una sola columna.',
+      'Ni siquiera el gap funciona todavía porque el contenedor no es grid.'
+    ],
+    mission: 'Agrega display: grid; y grid-template-columns: 1fr 1fr; dentro de .malla para formar una cuadrícula 2x2.',
+    steps: [
+      'Ubica .malla en el CSS.',
+      'Agrega display: grid; arriba de gap: 12px;.',
+      'Debajo escribe grid-template-columns: 1fr 1fr;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.malla\\s*\\{[^}]*display\\s*:\\s*grid',
+        hint: 'Agrega display: grid; dentro de .malla'
+      },
+      {
+        in: 'css',
+        re: '\\.malla\\s*\\{[^}]*grid-template-columns\\s*:\\s*[^;]+',
+        hint: 'Define las columnas con grid-template-columns: 1fr 1fr;'
+      }
+    ],
+    challenges: [
+      'Cambia 1fr 1fr por 1fr 2fr: la segunda columna ahora mide el doble.',
+      'Prueba repeat(4, 1fr) para poner las cuatro tarjetas en una sola fila.'
+    ],
+    goldenRule: 'display: grid + grid-template-columns arma tableros y galerías en dos líneas.',
+    libs: [],
+    html: `<div class="malla">
+  <div class="celda">A</div>
+  <div class="celda">B</div>
+  <div class="celda">C</div>
+  <div class="celda">D</div>
+</div>`,
+    css: `.malla {
+  gap: 12px;
+  width: 260px;
+  padding: 16px;
+  background: #1b1f2e;
+  border-radius: 18px;
+}
+.celda {
+  padding: 22px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f472b6, #c084fc);
+  color: #11131a;
+  font-weight: 800;
+  text-align: center;
+}`,
+    js: ``,
+    solution: {
+      css: `.malla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 260px;
+  padding: 16px;
+  background: #1b1f2e;
+  border-radius: 18px;
+}
+.celda {
+  padding: 22px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f472b6, #c084fc);
+  color: #11131a;
+  font-weight: 800;
+  text-align: center;
+}`
+    }
+  },
+
+  {
+    id: 27,
+    stage: 3,
+    title: 'El truco de 2 líneas',
+    hook: 'Centrar algo en horizontal y vertical solía ser un dolor de cabeza en CSS. Hoy toma 2 líneas.',
+    concept: [
+      'Cuando activas <code>display: grid;</code> en una caja, puedes usar <code>place-items: center;</code>.',
+      'Ese atajo centra el contenido en los dos ejes (horizontal y vertical) de un solo golpe.'
+    ],
+    analogy: 'Es como colocar una mira láser en el centro exacto de una diana y soltar ahí el objeto.',
+    observe: [
+      'El núcleo brillante está atrapado en la esquina superior izquierda de .marco.',
+      'Queremos que flote justo en el centro de la caja punteada.'
+    ],
+    mission: 'Agrega display: grid; y place-items: center; dentro de .marco para centrar el núcleo.',
+    steps: [
+      'Encuentra .marco en el editor CSS.',
+      'Agrega display: grid; y en la línea siguiente place-items: center;.',
+      'Mira cómo el rayo queda clavado en el centro exacto.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.marco\\s*\\{[^}]*display\\s*:\\s*grid',
+        hint: 'Agrega display: grid; dentro de .marco'
+      },
+      {
+        in: 'css',
+        re: '\\.marco\\s*\\{[^}]*place-items\\s*:\\s*center',
+        hint: 'Agrega place-items: center; dentro de .marco'
+      }
+    ],
+    challenges: [
+      'Cambia center por end para mandar el núcleo a la esquina inferior derecha.',
+      'Prueba start center (arriba al centro) o end start (abajo a la izquierda).'
+    ],
+    goldenRule: 'display: grid; place-items: center; es el hechizo más rápido para centrar cualquier cosa.',
+    libs: [],
+    html: `<div class="marco">
+  <div class="nucleo">⚡</div>
+</div>`,
+    css: `.marco {
+  width: 240px;
+  height: 190px;
+  border: 2px dashed #c084fc;
+  border-radius: 22px;
+}
+.nucleo {
+  width: 72px;
+  height: 72px;
   display: grid;
   place-items: center;
-  cursor: pointer;
-}
-
-.escena:hover * {
-  animation-play-state: paused;
-}
-
-.estrella {
-  position: absolute;
-  width: 6px;
-  height: 6px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 10px #fff;
-  animation: titilar 1.8s ease-in-out infinite alternate;
-  animation-delay: calc(var(--i) * -0.4s);
-}
-
-.planeta {
-  position: absolute;
-  top: 44px;
-  right: 48px;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #22d3ee, #6366f1);
-  box-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
-  animation: orbitar 4s ease-in-out infinite alternate;
-}
-
-.planeta::after {
-  content: '';
-  position: absolute;
-  inset: 14px -14px;
-  border: 3px solid rgba(244, 114, 182, 0.75);
-  border-radius: 50%;
-  transform: rotate(-22deg);
-}
-
-.cohete {
-  position: relative;
+  background: linear-gradient(135deg, #22d3ee, #c084fc);
+  font-size: 30px;
+}`,
+    js: ``,
+    solution: {
+      css: `.marco {
   display: grid;
   place-items: center;
-  animation: navegar 2.2s ease-in-out infinite alternate;
+  width: 240px;
+  height: 190px;
+  border: 2px dashed #c084fc;
+  border-radius: 22px;
 }
-
-.cuerpo {
-  width: 54px;
-  height: 92px;
-  border-radius: 50% 50% 18px 18px;
-  background: linear-gradient(180deg, #f472b6 0 24%, #f8fafc 24% 100%);
-  box-shadow: 0 0 24px rgba(244, 114, 182, 0.45);
+.nucleo {
+  width: 72px;
+  height: 72px;
   display: grid;
   place-items: center;
-}
-
-.ventana {
-  width: 22px;
-  height: 22px;
   border-radius: 50%;
-  background: #22d3ee;
-  border: 4px solid #334155;
-  margin-top: 8px;
-}
+  background: linear-gradient(135deg, #22d3ee, #c084fc);
+  font-size: 30px;
+}`
+    }
+  },
 
-.llama {
-  width: 24px;
-  height: 36px;
-  margin-top: -4px;
-  border-radius: 0 0 50% 50%;
-  background: linear-gradient(180deg, #fde047, #fb923c, #f43f5e);
-  filter: blur(1px);
-  transform-origin: top;
-  animation: fuego 0.22s ease-in-out infinite alternate;
+  {
+    id: 28,
+    stage: 3,
+    title: 'Profundidad real',
+    hook: 'Esta tarjeta se ve plana y pegada al fondo. Hazla levitar con luz y sombra.',
+    concept: [
+      '<code>box-shadow</code> proyecta una sombra (o un brillo neón en fondos oscuros) detrás de cualquier caja.',
+      'Sus números significan: <code>desplazamiento-X  desplazamiento-Y  difuminado  color</code>.'
+    ],
+    analogy: 'Si levantas una hoja sobre la mesa y le apuntas con una linterna de color, la distancia se nota por la sombra debajo.',
+    observe: [
+      'La tarjeta .carta parece pegada al fondo #11131a.',
+      'Falta sensación de altura y energía.'
+    ],
+    mission: 'Agrega box-shadow: 0 18px 40px rgba(192, 132, 252, 0.45); dentro de .carta.',
+    steps: [
+      'Ubica .carta en el editor CSS.',
+      'Añade box-shadow: 0 18px 40px rgba(192, 132, 252, 0.45); antes de cerrar la llave.',
+      'Mira cómo la tarjeta se despega del fondo con un aura violeta.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.carta\\s*\\{[^}]*box-shadow\\s*:\\s*[^;]+',
+        hint: 'Agrega box-shadow dentro de .carta'
+      }
+    ],
+    challenges: [
+      'Pon 0 0 35px #22d3ee: al centrar X e Y en 0 obtienes un brillo neón parejo.',
+      'Agrega inset al inicio de box-shadow para meter la sombra hacia adentro.'
+    ],
+    goldenRule: 'En interfaces oscuras, box-shadow con colores semitransparentes crea brillos neón y profundidad real.',
+    libs: [],
+    html: `<div class="carta">
+  <h3>MODO TURBO</h3>
+  <p>Energía al 100%</p>
+</div>`,
+    css: `.carta {
+  width: 230px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #1b1f2e;
+  border: 1px solid #c084fc;
+  text-align: center;
 }
-
-@keyframes titilar {
-  from { opacity: 0.2; transform: scale(0.6); }
-  to   { opacity: 1; transform: scale(1.3); }
+.carta h3 { margin: 0 0 8px; color: #f472b6; }
+.carta p { margin: 0; color: #cbd5e1; }`,
+    js: ``,
+    solution: {
+      css: `.carta {
+  width: 230px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #1b1f2e;
+  border: 1px solid #c084fc;
+  box-shadow: 0 18px 40px rgba(192, 132, 252, 0.45);
+  text-align: center;
 }
+.carta h3 { margin: 0 0 8px; color: #f472b6; }
+.carta p { margin: 0; color: #cbd5e1; }`
+    }
+  },
 
-@keyframes orbitar {
-  from { transform: translateY(-6px); }
-  to   { transform: translateY(10px); }
+  {
+    id: 29,
+    stage: 3,
+    title: 'Cristal translúcido',
+    hook: 'Convierte este bloque sólido en vidrio esmerilado que deje ver y borre lo que tiene detrás.',
+    concept: [
+      '<code>rgba(r, g, b, alpha)</code> pinta un fondo con transparencia (alpha de 0 a 1), mientras <code>opacity</code> vuelve semitransparente toda la caja.',
+      'Con <code>backdrop-filter: blur(10px);</code> difuminas exactamente lo que queda detrás del panel: el famoso efecto cristal.'
+    ],
+    analogy: 'Es como mirar unas luces de neón a través de la puerta de una ducha con vidrio esmerilado.',
+    observe: [
+      'Detrás hay franjas de colores vivos en .fondo, pero .cristal tiene un gris sólido que las tapa por completo.',
+      'Necesita transparencia en el fondo y desenfoque detrás.'
+    ],
+    mission: 'Cambia el background de .cristal a rgba(17, 19, 26, 0.45) y agrega backdrop-filter: blur(10px); y opacity: 0.95;.',
+    steps: [
+      'En .cristal, reemplaza #1b1f2e por rgba(17, 19, 26, 0.45).',
+      'Agrega debajo backdrop-filter: blur(10px);.',
+      'Añade opacity: 0.95; y observa el efecto vidrio.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.cristal\\s*\\{[^}]*rgba\\(',
+        hint: 'Usa un fondo semitransparente con rgba(...) en .cristal'
+      },
+      {
+        in: 'css',
+        re: '\\.cristal\\s*\\{[^}]*backdrop-filter\\s*:\\s*blur\\(',
+        hint: 'Agrega backdrop-filter: blur(10px); en .cristal'
+      },
+      {
+        in: 'css',
+        re: '\\.cristal\\s*\\{[^}]*opacity\\s*:',
+        hint: 'Agrega opacity: 0.95; en .cristal'
+      }
+    ],
+    challenges: [
+      'Sube blur(10px) a blur(24px) y baja el alpha a 0.25.',
+      'Baja opacity a 0.3 y nota la diferencia: opacity también atenúa el texto, rgba() solo el fondo.'
+    ],
+    goldenRule: 'rgba() hace transparente solo el fondo; backdrop-filter: blur() difumina lo que está detrás.',
+    libs: [],
+    html: `<div class="fondo">
+  <div class="cristal">GLASS UI</div>
+</div>`,
+    css: `.fondo {
+  padding: 28px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ec4899 30%, #38bdf8 70%);
 }
-
-@keyframes navegar {
-  from { transform: translateY(12px) rotate(-4deg); }
-  to   { transform: translateY(-16px) rotate(4deg); }
+.cristal {
+  padding: 24px 36px;
+  border-radius: 16px;
+  background: #1b1f2e;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-weight: 800;
+  letter-spacing: 2px;
+}`,
+    js: ``,
+    solution: {
+      css: `.fondo {
+  padding: 28px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ec4899 30%, #38bdf8 70%);
 }
+.cristal {
+  padding: 24px 36px;
+  border-radius: 16px;
+  background: rgba(17, 19, 26, 0.45);
+  backdrop-filter: blur(10px);
+  opacity: 0.95;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-weight: 800;
+  letter-spacing: 2px;
+}`
+    }
+  },
 
-@keyframes fuego {
-  from { transform: scaleY(0.75) scaleX(0.9); }
-  to   { transform: scaleY(1.2) scaleX(1.05); }
+  {
+    id: 30,
+    stage: 3,
+    title: 'JEFE: Panel de nave espacial',
+    hook: '¡Misión final de la etapa! El tablero de la Nave Orión está desarmado. Ordénalo con Flex y Grid.',
+    concept: [
+      'Un panel profesional combina <b>Flexbox</b> para barras superiores (título a la izquierda, estado a la derecha) y <b>Grid</b> para tarjetas de datos.',
+      'Rematamos con <code>gap</code> y <code>box-shadow</code> para que el tablero brille como cabina futurista.'
+    ],
+    analogy: 'Flex es la barra de instrumentos superior; Grid es la matriz de botones cuadrados debajo.',
+    observe: [
+      'El encabezado .top tiene el nombre y el estado pegados a la izquierda.',
+      'Los cuatro módulos .mod están apilados en una sola columna sin separación.'
+    ],
+    mission: 'Convierte .top en fila Flex repartida (display: flex; justify-content: space-between; align-items: center;) y .paneles en cuadrícula 2x2 con gap: 12px;.',
+    steps: [
+      'En .top agrega display: flex; justify-content: space-between; align-items: center;.',
+      'En .paneles agrega display: grid; grid-template-columns: 1fr 1fr; gap: 12px;.',
+      'Comprueba cómo todo el tablero encaja con precisión.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.top\\s*\\{[^}]*display\\s*:\\s*flex',
+        hint: 'Agrega display: flex; en .top'
+      },
+      {
+        in: 'css',
+        re: '\\.top\\s*\\{[^}]*justify-content\\s*:\\s*space-between',
+        hint: 'Agrega justify-content: space-between; en .top'
+      },
+      {
+        in: 'css',
+        re: '\\.paneles\\s*\\{[^}]*display\\s*:\\s*grid[^}]*grid-template-columns\\s*:|\\.paneles\\s*\\{[^}]*grid-template-columns\\s*:[^}]*display\\s*:\\s*grid',
+        hint: 'Agrega display: grid; y grid-template-columns: 1fr 1fr; en .paneles'
+      }
+    ],
+    challenges: [
+      'Cambia grid-template-columns a 1fr 1fr 1fr 1fr y ensancha .nave a 480px.',
+      'Añade backdrop-filter: blur(8px) y sombra neón verde a .estado.'
+    ],
+    goldenRule: 'Flex para barras en una línea; Grid para tableros en dos dimensiones.',
+    libs: [],
+    html: `<div class="nave">
+  <div class="top">
+    <span>🚀 ORIÓN-9</span>
+    <span class="estado">ONLINE</span>
+  </div>
+  <div class="paneles">
+    <div class="mod">⚡ Motor 98%</div>
+    <div class="mod">🛡️ Escudo 84%</div>
+    <div class="mod">🛰️ Radar OK</div>
+    <div class="mod">🔋 Núcleo 100%</div>
+  </div>
+</div>`,
+    css: `.nave {
+  width: 310px; padding: 18px; border-radius: 20px;
+  background: #191d2b; border: 1px solid #334155;
+  box-shadow: 0 20px 45px rgba(56, 189, 248, 0.25);
+}
+.top { margin-bottom: 14px; font-weight: 800; }
+.estado {
+  padding: 4px 10px; border-radius: 99px; font-size: 12px;
+  background: #22c55e; color: #052e16;
+}
+.paneles { margin-top: 8px; }
+.mod {
+  padding: 14px; border-radius: 12px; font-weight: 600;
+  background: #252b3d; border: 1px solid #475569;
+}`,
+    js: ``,
+    solution: {
+      css: `.nave {
+  width: 310px; padding: 18px; border-radius: 20px;
+  background: #191d2b; border: 1px solid #334155;
+  box-shadow: 0 20px 45px rgba(56, 189, 248, 0.25);
+}
+.top {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 14px; font-weight: 800;
+}
+.estado {
+  padding: 4px 10px; border-radius: 99px; font-size: 12px;
+  background: #22c55e; color: #052e16;
+}
+.paneles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mod {
+  padding: 14px; border-radius: 12px; font-weight: 600;
+  background: #252b3d; border: 1px solid #475569;
 }`
     }
   }
