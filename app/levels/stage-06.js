@@ -182,5 +182,51 @@ LAB.addLevels([
     "solution": {
       "js": "const cancha = document.querySelector('.cancha');\nconst pelota = document.querySelector('.pelota');\n\nconst suelo = 330 - 44 - 8;\nconst gravedad = 0.55;\nconst rebote = 0.78;\n\nlet x = 198, y = 40;\nlet vy = 0;\n\ncancha.addEventListener('click', (e) => {\n  const r = cancha.getBoundingClientRect();\n  x = Math.max(0, Math.min(396, e.clientX - r.left - 22));\n  y = Math.max(0, Math.min(suelo, e.clientY - r.top - 22));\n  vy = 0;\n});\n\nfunction loop() {\n  vy += gravedad;\n  y += vy;\n\n  if (y >= suelo) {\n    y = suelo;\n    vy *= -rebote;\n    if (Math.abs(vy) < 0.8) vy = 0;\n  }\n\n  pelota.style.transform = `translate(${x}px, ${y}px)`;\n  requestAnimationFrame(loop);\n}\nloop();"
     }
+  },
+  {
+    "id": 55,
+    "stage": 6,
+    "title": "La fórmula mágica: lerp (suavizado)",
+    "hook": "¿Cuál es la fórmula de UNA línea que usan todas las webs premiadas para que el cursor se sienta de lujo?",
+    "concept": [
+      "<b>Lerp</b> (interpolación lineal) significa: \"en cada frame, acércate un 10% a tu objetivo\".",
+      "La fórmula es: <code>x += (mouseX - x) * 0.1</code>. Como cada paso es una fracción de lo que falta, arranca rápido y frena como mantequilla."
+    ],
+    "analogy": "Si siempre caminas la mitad de la distancia que te falta hacia una puerta, al principio avanzas rápido y al llegar frenas súper suave.",
+    "observe": [
+      "Mueve el mouse por la pantalla: el punto naranja y el aro grande se mueven pegados, rígidos y sin gracia.",
+      "Mira en JS las líneas <code>x = mouseX</code> y <code>y = mouseY</code>: eso es teletransportación directa."
+    ],
+    "mission": "Cambia <code>x = mouseX</code> y <code>y = mouseY</code> por la fórmula <b>lerp</b>: <code>x += (mouseX - x) * 0.1</code> y <code>y += (mouseY - y) * 0.1</code>.",
+    "steps": [
+      "En <code>loop()</code>, reemplaza <code>x = mouseX;</code> por <code>x += (mouseX - x) * 0.1;</code>.",
+      "Reemplaza <code>y = mouseY;</code> por <code>y += (mouseY - y) * 0.1;</code>.",
+      "Mueve el mouse en círculos rápidos y siente cómo te persigue el aro."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "\\(\\s*mouseX\\s*-\\s*x\\s*\\)\\s*\\*",
+        "hint": "Usa la fórmula lerp para X: x += (mouseX - x) * 0.1"
+      },
+      {
+        "in": "js",
+        "re": "\\(\\s*mouseY\\s*-\\s*y\\s*\\)\\s*\\*",
+        "hint": "Usa la fórmula lerp para Y: y += (mouseY - y) * 0.1"
+      }
+    ],
+    "challenges": [
+      "Cambia <code>0.1</code> por <code>0.03</code> (súper perezoso) y luego por <code>0.3</code> (muy nervioso).",
+      "Agrega un segundo aro con factor <code>0.05</code> para crear una cola de cometa.",
+      "Haz que el aro crezca al hacer clic (<code>mousedown</code> / <code>mouseup</code>)."
+    ],
+    "goldenRule": "actual += (objetivo - actual) * 0.1 convierte cualquier movimiento brusco en seda.",
+    "libs": [],
+    "html": "<div class=\"escena\">\n  <p>Mueve el mouse por toda la pantalla ✨</p>\n  <div class=\"punto\"></div>\n  <div class=\"aro\"></div>\n</div>",
+    "css": "body {\n  overflow: hidden;\n  cursor: none;\n}\n.escena {\n  position: fixed;\n  inset: 0;\n  display: grid;\n  place-items: center;\n  background: radial-gradient(circle, #181e2e, #0b0e17 75%);\n}\n.escena p {\n  color: #64748b;\n  font-weight: 600;\n  user-select: none;\n}\n.punto, .aro {\n  position: fixed;\n  top: 0;\n  left: 0;\n  border-radius: 50%;\n  pointer-events: none;\n}\n.punto {\n  width: 10px;\n  height: 10px;\n  margin: -5px 0 0 -5px;\n  background: #fb923c;\n  box-shadow: 0 0 12px #fb923c;\n}\n.aro {\n  width: 48px;\n  height: 48px;\n  margin: -24px 0 0 -24px;\n  border: 2.5px solid #fb923c;\n  box-shadow: 0 0 24px rgba(251, 146, 60, 0.45);\n}",
+    "js": "const punto = document.querySelector('.punto');\nconst aro = document.querySelector('.aro');\n\nlet mouseX = window.innerWidth / 2;\nlet mouseY = window.innerHeight / 2;\nlet x = mouseX, y = mouseY;\n\nwindow.addEventListener('mousemove', (e) => {\n  mouseX = e.clientX;\n  mouseY = e.clientY;\n  punto.style.transform = `translate(${mouseX}px, ${mouseY}px)`;\n});\n\nfunction loop() {\n  // Reemplaza estas dos líneas por la fórmula lerp\n  x = mouseX;\n  y = mouseY;\n\n  aro.style.transform = `translate(${x}px, ${y}px)`;\n  requestAnimationFrame(loop);\n}\nloop();",
+    "solution": {
+      "js": "const punto = document.querySelector('.punto');\nconst aro = document.querySelector('.aro');\n\nlet mouseX = window.innerWidth / 2;\nlet mouseY = window.innerHeight / 2;\nlet x = mouseX, y = mouseY;\n\nwindow.addEventListener('mousemove', (e) => {\n  mouseX = e.clientX;\n  mouseY = e.clientY;\n  punto.style.transform = `translate(${mouseX}px, ${mouseY}px)`;\n});\n\nfunction loop() {\n  x += (mouseX - x) * 0.1;\n  y += (mouseY - y) * 0.1;\n\n  aro.style.transform = `translate(${x}px, ${y}px)`;\n  requestAnimationFrame(loop);\n}\nloop();"
+    }
   }
 ]);
