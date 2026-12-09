@@ -1,8 +1,8 @@
 (() => {
   'use strict';
 
+  const STORAGE_KEY_V3 = 'lab_animaciones_v3';
   const STORAGE_KEY_V2 = 'lab_animaciones_v2';
-  const STORAGE_KEY_V1 = 'lab_animaciones_v1';
   const VENDOR_PATHS = {
     anime: 'vendor/anime.umd.min.js',
     gsap: 'vendor/gsap/gsap.min.js',
@@ -20,13 +20,21 @@
     ScrambleTextPlugin: 'vendor/gsap/ScrambleTextPlugin.min.js',
   };
 
+  // Remapeo de IDs de v2 (100 niveles) -> v3 (200 niveles) para conservar progreso
+  const V2_TO_V3_STAGE_OFFSET = { 1: 40, 2: 40, 3: 40, 4: 40, 5: 60, 6: 60, 7: 60, 8: 80, 9: 80, 10: 80 };
+  function remapV2Id(oldId) {
+    const oldStage = Math.ceil(oldId / 10);
+    return oldId + (V2_TO_V3_STAGE_OFFSET[oldStage] || 0);
+  }
+
   const RANKS = [
     { minStars: 0,   label: '🌱 Novato' },
-    { minStars: 15,  label: '⚡ Aprendiz de Píxeles' },
-    { minStars: 45,  label: '🧱 Constructor' },
-    { minStars: 90,  label: '🎨 Mago del Movimiento' },
-    { minStars: 165, label: '🎬 Director de Escena' },
-    { minStars: 250, label: '👑 Leyenda' },
+    { minStars: 30,  label: '⚡ Aprendiz de Píxeles' },
+    { minStars: 90,  label: '🧱 Constructor' },
+    { minStars: 180, label: '🎨 Mago del Movimiento' },
+    { minStars: 300, label: '🎬 Director de Escena' },
+    { minStars: 450, label: '💎 Maestro Pro' },
+    { minStars: 540, label: '👑 Leyenda' },
   ];
 
   const WIN_QUOTES = [
@@ -34,16 +42,16 @@
     'Mientras el 99% copia y pega, tú ya entiendes cada línea que mueve la pantalla.',
     'Tu cerebro acaba de ganar dopamina limpia: crear algo de la nada.',
     'Recuerda cerrar tu sprint cuando completes los 20 minutos. Mañana sigues con hambre.',
-    'HTML da el cuerpo, CSS da la forma y la vida. Lo estás dominando.',
+    'HTML da el cuerpo, CSS da la forma y JS da el cerebro. Lo estás dominando.',
   ];
 
   // ---------- Estado persistente ----------
   const defaultState = () => ({
     done: [],
-    stars: {},          // { [levelId]: 1|2|3 }
-    unlockedSpells: [], // [levelId, ...]
-    roundCode: {},      // { [levelId]: { r2: {html,css,js}, r3: {html,css,js} } }
-    r2DoneSteps: {},    // { [levelId]: count }
+    stars: {},
+    unlockedSpells: [],
+    roundCode: {},
+    r2DoneSteps: {},
     challenges: {},
     arenaProjects: [],
     xp: 0,
@@ -52,6 +60,7 @@
     lastLevel: 1,
     openStage: 1,
     opts: {
+      ghostAuto: true,
       voice: true,
       voiceRate: 1.04,
       voiceName: '',
@@ -65,9 +74,9 @@
   function loadState() {
     try {
       const d = defaultState();
-      const rawV2 = localStorage.getItem(STORAGE_KEY_V2);
-      if (rawV2) {
-        const parsed = JSON.parse(rawV2);
+      const rawV3 = localStorage.getItem(STORAGE_KEY_V3);
+      if (rawV3) {
+        const parsed = JSON.parse(rawV3);
         return {
           ...d,
           ...parsed,
@@ -76,20 +85,31 @@
           unlockedSpells: Array.isArray(parsed.unlockedSpells) ? parsed.unlockedSpells : [],
           stars: parsed.stars && typeof parsed.stars === 'object' ? parsed.stars : {},
           roundCode: parsed.roundCode && typeof parsed.roundCode === 'object' ? parsed.roundCode : {},
-          r2DoneSteps: parsed.r2DoneSteps && typeof parsed.r2DoneSteps === 'object' ? parsed.r2DoneSteps : {},
           challenges: parsed.challenges && typeof parsed.challenges === 'object' ? parsed.challenges : {},
           arenaProjects: Array.isArray(parsed.arenaProjects) ? parsed.arenaProjects : [],
         };
       }
-      // Migrar v1 si existe
-      const rawV1 = localStorage.getItem(STORAGE_KEY_V1);
-      if (rawV1) {
-        const v1 = JSON.parse(rawV1);
-        const migrated = { ...d, xp: v1.xp || 0, streak: v1.streak || 0, lastDay: v1.lastDay || null, lastLevel: v1.lastLevel || 1 };
-        if (Array.isArray(v1.done)) {
-          migrated.done = [...v1.done];
-          migrated.unlockedSpells = [...v1.done];
-          v1.done.forEach(id => { migrated.stars[id] = 2; });
+      const rawV2 = localStorage.getItem(STORAGE_KEY_V2);
+      if (rawV2) {
+        const v2 = JSON.parse(rawV2);
+        const migrated = {
+          ...d,
+          xp: v2.xp || 0,
+          streak: v2.streak || 0,
+          lastDay: v2.lastDay || null,
+          arenaProjects: Array.isArray(v2.arenaProjects) ? v2.arenaProjects : [],
+          opts: { ...d.opts, ...(v2.opts || {}) },
+        };
+        if (Array.isArray(v2.done)) {
+          migrated.done = v2.done.map(remapV2Id);
+        }
+        if (Array.isArray(v2.unlockedSpells)) {
+          migrated.unlockedSpells = v2.unlockedSpells.map(remapV2Id);
+        }
+        if (v2.stars && typeof v2.stars === 'object') {
+          for (const [k, v] of Object.entries(v2.stars)) {
+            migrated.stars[remapV2Id(Number(k))] = v;
+          }
         }
         return migrated;
       }
@@ -101,7 +121,7 @@
 
   let state = loadState();
   const save = () => {
-    try { localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(state)); } catch {}
+    try { localStorage.setItem(STORAGE_KEY_V3, JSON.stringify(state)); } catch {}
   };
 
   // ---------- Audio (Web Audio API 100% offline) ----------
@@ -137,10 +157,11 @@
   const byId = id => document.getElementById(id);
 
   LAB.levels.sort((a, b) => a.id - b.id);
+  const TOTAL_LEVELS = LAB.levels.length || 200;
+  const MAX_STARS = TOTAL_LEVELS * 3;
   const getLevel = id => LAB.levels.find(l => l.id === id);
   const getStage = id => LAB.stages.find(s => s.id === id);
 
-  // Construir catalogo de Grimorio
   const grimorioCatalog = LAB.buildGrimorio(LAB.stages, LAB.levels);
 
   function totalStars() {
@@ -153,9 +174,9 @@
   }
 
   function highestUnlocked() {
-    if (state.opts.unlock) return 100;
+    if (state.opts.unlock) return TOTAL_LEVELS;
     const maxDone = state.done.length ? Math.max(...state.done) : 0;
-    return Math.min(100, maxDone + 1);
+    return Math.min(TOTAL_LEVELS, maxDone + 1);
   }
   function isUnlocked(id) {
     return state.opts.unlock || id <= highestUnlocked() || state.done.includes(id);
@@ -216,11 +237,13 @@
     const stars = totalStars();
     byId('statXP').textContent = state.xp;
     byId('statStars').textContent = stars;
+    byId('statStarsMax').textContent = `/${MAX_STARS} ⭐`;
     byId('statStreak').textContent = state.streak;
     byId('rankBadge').textContent = rankForStars(stars);
-    byId('statDoneMini').textContent = `${state.done.length}/100`;
-    byId('sideSpellCount').textContent = `${state.unlockedSpells.length}/100`;
-    byId('progressBar').style.width = `${(state.done.length / Math.max(1, LAB.levels.length)) * 100}%`;
+    byId('statDoneMini').textContent = `${state.done.length}/${TOTAL_LEVELS}`;
+    byId('sideSpellCount').textContent = `${state.unlockedSpells.length}/${TOTAL_LEVELS}`;
+    byId('mapTitle').textContent = `Tu mapa de ${TOTAL_LEVELS} niveles`;
+    byId('progressBar').style.width = `${(state.done.length / Math.max(1, TOTAL_LEVELS)) * 100}%`;
   }
 
   function renderSidebar() {
@@ -282,9 +305,10 @@
     const nextId = nextPendingLevel();
     const nextLv = getLevel(nextId);
     const btn = byId('continueBtn');
-    btn.textContent = state.done.length ? `▶ Seguir en nivel ${nextId}` : '▶ Empezar misión de hoy (Nivel 1)';
+    btn.textContent = state.done.length ? `▶ Seguir en nivel ${nextId}` : '▶ Empezar desde cero (Nivel 1)';
     btn.onclick = () => openLevel(nextId);
-    byId('continueHint').textContent = nextLv ? `${nextLv.title} · 3 rondas prácticas` : '';
+    const tier = LAB.ghost.getDifficulty(nextId);
+    byId('continueHint').textContent = nextLv ? `${nextLv.title} · ${tier.badge}` : '';
 
     const grid = byId('stageGrid');
     grid.innerHTML = '';
@@ -324,25 +348,72 @@
     renderSidebar();
   }
 
-  // ---------- Estado del nivel actual & 3 Rondas ----------
+  // ---------- Estado del nivel actual & Calco Fantasma ----------
   let cm = null;
   let activeLang = 'html';
   let currentLevel = null;
   let currentPlan = null;
-  let currentRound = 1; // 1 = Descubrir, 2 = Construir desde cero, 3 = Sin Red
+  let currentRound = 1;
   let r2StepIdx = 0;
   let r2UsedHint = false;
   let r3UsedHint = false;
   let r2Finished = false;
   let r3Finished = false;
+  let ghostEnabled = true;
+  let ghostManualOverride = null; // null = auto por dificultad
   let combo = 1;
   let workingCode = { html: '', css: '', js: '' };
   let suppressChange = false;
   let runDebounce = null;
   let lastProbe = { domCount: 0, hasVisible: false, hasMotion: false, errCount: 0 };
-  let showGhost = false;
+  let showGhostPreview = false;
 
   const CM_MODES = { html: 'htmlmixed', css: 'css', js: 'javascript' };
+
+  function syncGhostOverlay() {
+    const diffBadge = byId('ghostDiffBadge');
+    const pctEl = byId('ghostPct');
+    const toggleBtn = byId('codeGhostBtn');
+
+    if (!currentLevel || currentRound !== 2) {
+      diffBadge.classList.add('hidden');
+      pctEl.classList.add('hidden');
+      toggleBtn.classList.add('hidden');
+      LAB.ghost.setTarget({ rawText: '', lang: activeLang, mode: 'master', enabled: false });
+      return;
+    }
+
+    const tier = LAB.ghost.getDifficulty(currentLevel.id);
+    const sol = LAB.steps.levelSolution(currentLevel);
+    const rawText = sol[activeLang] || '';
+
+    // En modo maestro, solo se activa si el usuario pulsa manualmente 👻 Calco (mostrando guía comentada)
+    const effectiveMode = (tier.mode === 'master' && ghostManualOverride === true) ? 'comments' : tier.mode;
+    const isOn = ghostManualOverride !== null
+      ? ghostManualOverride
+      : (state.opts.ghostAuto !== false && tier.mode !== 'master');
+
+    ghostEnabled = isOn;
+
+    diffBadge.className = `ghost-diff-badge ${tier.cls}`;
+    diffBadge.textContent = tier.badge;
+    diffBadge.classList.remove('hidden');
+
+    toggleBtn.classList.remove('hidden');
+    toggleBtn.classList.toggle('active', isOn);
+    pctEl.classList.toggle('hidden', !isOn || !rawText.trim() || effectiveMode === 'comments');
+
+    byId('calcoInfoBadge').className = `ghost-diff-badge ${tier.cls}`;
+    byId('calcoInfoBadge').textContent = tier.badge;
+    byId('calcoInfoDesc').textContent = tier.desc;
+
+    LAB.ghost.setTarget({
+      rawText,
+      lang: activeLang,
+      mode: effectiveMode,
+      enabled: isOn && Boolean(rawText.trim()),
+    });
+  }
 
   function initEditor() {
     cm = CodeMirror(byId('editorHost'), {
@@ -361,6 +432,11 @@
         'Ctrl-Enter': () => runPreview(true),
         'Cmd-Enter': () => runPreview(true),
       },
+    });
+    LAB.ghost.attach(cm, ({ active, pct }) => {
+      const pctEl = byId('ghostPct');
+      if (!pctEl) return;
+      if (active) pctEl.textContent = `${pct}%`;
     });
     cm.on('change', () => {
       if (suppressChange || !currentLevel) return;
@@ -389,7 +465,8 @@
     cm.setValue(workingCode[lang] || '');
     cm.clearHistory();
     suppressChange = false;
-    setTimeout(() => cm.refresh(), 10);
+    syncGhostOverlay();
+    setTimeout(() => { cm.refresh(); LAB.ghost.render(); }, 10);
   }
 
   function bumpCombo(up) {
@@ -414,7 +491,7 @@
     const safeCss = (code.css || '').replace(/<\/style>/gi, '<\\/style>');
 
     const xrayBlock = opts.xray ? `
-      :where(div,section,article,button,a,span,p,h1,h2,h3,svg,canvas):not([data-lab-styled]){
+      :where(div,section,article,header,footer,main,nav,ul,li,button,a,span,p,h1,h2,h3,svg,canvas):not([data-lab-styled]){
         outline: 1.5px dashed rgba(34,211,238,.55);
         outline-offset: 2px;
       }
@@ -472,7 +549,6 @@ ${code.html || ''}
   window.addEventListener('load', () => setTimeout(probe, 60));
   ['mouseover','click','keydown'].forEach(ev => window.addEventListener(ev, () => setTimeout(probe, 120), true));
 
-  // Puente interactivo para Ronda 1
   let paused = false;
   let simHover = false;
   let hoverRulesInjected = false;
@@ -489,7 +565,9 @@ ${code.html || ''}
     const d = e.data;
     if (!d || d.type !== 'lab-r1-ctrl') return;
     const ov = document.getElementById('lab-r1-override');
-    if (d.id === 'dur') {
+    if (d.id === 'zoom') {
+      ov.textContent = 'body { zoom: ' + (Number(d.value) || 1) + '; }';
+    } else if (d.id === 'dur') {
       ov.textContent = '* { transition-duration: ' + d.value + 's !important; }';
     } else if (d.id === 'ease') {
       ov.textContent = '* { transition-timing-function: ' + d.value + ' !important; }';
@@ -534,7 +612,7 @@ ${safeJs}
     }
     const xray = currentRound !== 1 && byId('xrayToggle').checked;
     byId('frame').srcdoc = buildSrcdoc(currentLevel, workingCode, { xray });
-    if (showGhost && currentRound !== 1) {
+    if (showGhostPreview && currentRound !== 1) {
       const sol = LAB.steps.levelSolution(currentLevel);
       byId('ghostFrame').srcdoc = buildSrcdoc(currentLevel, sol, { ghost: true });
     }
@@ -574,7 +652,7 @@ ${safeJs}
     }
   }
 
-  // ---------- Ronda 1: Controles interactivos ----------
+  // ---------- Ronda 1 ----------
   function renderRound1() {
     const r1 = currentPlan.round1;
     byId('lvHook').textContent = currentLevel.hook;
@@ -626,7 +704,7 @@ ${safeJs}
     });
   }
 
-  // ---------- Ronda 2: Construccion paso a paso desde vacio ----------
+  // ---------- Ronda 2 ----------
   function renderRound2Step() {
     const steps = currentPlan.round2;
     const total = steps.length;
@@ -663,7 +741,6 @@ ${safeJs}
     const step = steps[r2StepIdx];
     if (!step.test(workingCode)) return;
 
-    // Paso completado!
     r2StepIdx++;
     if (!r2UsedHint) {
       bumpCombo(true);
@@ -723,7 +800,7 @@ ${safeJs}
     });
   }
 
-  // ---------- Ronda 3: Sin Red ----------
+  // ---------- Ronda 3 ----------
   function renderRound3() {
     byId('r3Goal').innerHTML = currentPlan.round3.goal;
     byId('r3HintText').innerHTML = currentPlan.round3.hint || '';
@@ -821,12 +898,12 @@ ${safeJs}
     byId('paneR3').classList.toggle('active', roundNum === 3);
 
     if (roundNum === 1) {
-      showGhost = false;
+      showGhostPreview = false;
       byId('ghostFrame').classList.add('hidden');
       byId('ghostBadge').classList.add('hidden');
       byId('ghostToggleBtn').classList.remove('active');
       workingCode = LAB.steps.levelSolution(currentLevel);
-      setCodeTab(currentLevel.js?.trim() ? 'js' : 'css');
+      setCodeTab(currentLevel.js?.trim() ? 'js' : (currentLevel.css?.trim() ? 'css' : 'html'));
       renderRound1();
       mentorSay(currentPlan.round1.prompt, currentPlan.round1.voiceLine, speak);
     } else if (roundNum === 2) {
@@ -834,7 +911,6 @@ ${safeJs}
       workingCode = savedR2
         ? { html: savedR2.html || '', css: savedR2.css || '', js: savedR2.js || '' }
         : { html: '', css: '', js: '' };
-      // Calcular hasta qué paso ya cumple el código guardado
       r2StepIdx = 0;
       while (r2StepIdx < currentPlan.round2.length && currentPlan.round2[r2StepIdx].test(workingCode)) {
         r2StepIdx++;
@@ -843,10 +919,12 @@ ${safeJs}
       const activeStep = currentPlan.round2[Math.min(r2StepIdx, currentPlan.round2.length - 1)];
       setCodeTab(activeStep.tab);
       renderRound2Step();
+      const tier = LAB.ghost.getDifficulty(currentLevel.id);
       if (r2Finished) {
         mentorSay('¡Ya completaste la Ronda 2! Puedes ir a Ronda 3 Sin Red por la tercera estrella.', 'Ya completaste la ronda dos. Puedes ir a la ronda tres sin red por la tercera estrella.', speak);
       } else {
-        mentorSay(activeStep.instruction, activeStep.voiceLine, speak);
+        const prefix = r2StepIdx === 0 && tier.mode !== 'master' ? `${tier.desc} ` : '';
+        mentorSay(prefix + activeStep.instruction, prefix + activeStep.voiceLine, speak);
       }
     } else {
       const savedR3 = state.roundCode[currentLevel.id]?.r3;
@@ -856,9 +934,10 @@ ${safeJs}
       r3Finished = false;
       setCodeTab('html');
       renderRound3();
-      mentorSay('Lienzo 100% en blanco. Crea toda la animación tú solo. Puedes consultar tu Grimorio gratis.', currentPlan.round3.voiceLine, speak);
+      mentorSay('Lienzo 100% en blanco y sin calco. Crea toda la escena tú solo. Puedes abrir tu Grimorio gratis.', currentPlan.round3.voiceLine, speak);
     }
 
+    syncGhostOverlay();
     updateBossBar(currentPlan.isBoss ? 100 : 0, false);
     runPreview(true);
   }
@@ -912,7 +991,6 @@ ${safeJs}
     };
     actions.appendChild(nextBtn);
 
-    // Confetti
     const burst = byId('burst');
     burst.innerHTML = '';
     const colors = ['#22d3ee', '#a78bfa', '#f472b6', '#34d399', '#fbbf24', '#fb923c'];
@@ -945,6 +1023,7 @@ ${safeJs}
     r3UsedHint = false;
     r2Finished = false;
     r3Finished = false;
+    ghostManualOverride = null;
     combo = 1;
     bumpCombo(false);
 
@@ -955,7 +1034,7 @@ ${safeJs}
     const st = getStage(lv.stage);
     document.documentElement.style.setProperty('--stage', st ? st.color : '#22d3ee');
 
-    byId('lvStage').textContent = `Etapa ${lv.stage} · Nv.${lv.id}/100`;
+    byId('lvStage').textContent = `Etapa ${lv.stage} · Nv.${lv.id}/${TOTAL_LEVELS}`;
     byId('lvMode').textContent = currentPlan.modeLabel;
     byId('lvTitle').textContent = lv.title;
     byId('xrayToggle').checked = state.opts.xray !== false;
@@ -1052,7 +1131,7 @@ ${safeJs}
         sprintPhaseShown = true;
         sfxPhase();
         if (currentRound === 1) setRound(2, true);
-        toast('🧱 ¡Hora de construir desde cero!');
+        toast('🧱 ¡Hora de escribir desde cero!');
       }
       if (sprintElapsed >= total) {
         sprintRunning = false;
@@ -1108,6 +1187,16 @@ ${safeJs}
       if (state.opts.voice) LAB.voice.repeat();
     };
     byId('mentorRepeatBtn').onclick = () => LAB.voice.repeat();
+
+    byId('codeGhostBtn').onclick = () => {
+      ghostManualOverride = !ghostEnabled;
+      const tier = currentLevel ? LAB.ghost.getDifficulty(currentLevel.id) : null;
+      if (tier?.mode === 'master' && ghostManualOverride) {
+        bumpCombo(false);
+        toast('Guía comentada activada en Modo Maestro.');
+      }
+      syncGhostOverlay();
+    };
 
     $$('#roundStepper button[data-round]').forEach(b => {
       b.onclick = () => setRound(Number(b.dataset.round), true);
@@ -1171,11 +1260,11 @@ ${safeJs}
         toast('En Ronda 1 ya estás viendo la meta original.');
         return;
       }
-      showGhost = !showGhost;
-      byId('ghostToggleBtn').classList.toggle('active', showGhost);
-      byId('ghostFrame').classList.toggle('hidden', !showGhost);
-      byId('ghostBadge').classList.toggle('hidden', !showGhost);
-      if (showGhost && currentLevel) {
+      showGhostPreview = !showGhostPreview;
+      byId('ghostToggleBtn').classList.toggle('active', showGhostPreview);
+      byId('ghostFrame').classList.toggle('hidden', !showGhostPreview);
+      byId('ghostBadge').classList.toggle('hidden', !showGhostPreview);
+      if (showGhostPreview && currentLevel) {
         const sol = LAB.steps.levelSolution(currentLevel);
         byId('ghostFrame').srcdoc = buildSrcdoc(currentLevel, sol, { ghost: true });
       }
@@ -1197,6 +1286,7 @@ ${safeJs}
     // Ajustes
     byId('openSettings').onclick = () => {
       populateVoiceList();
+      byId('optGhost').checked = state.opts.ghostAuto !== false;
       byId('optVoice').checked = state.opts.voice !== false;
       byId('optVoiceRate').value = String(state.opts.voiceRate || 1.04);
       byId('optXray').checked = state.opts.xray !== false;
@@ -1204,6 +1294,12 @@ ${safeJs}
       byId('optSound').checked = state.opts.sound !== false;
       byId('optSprint').value = String(state.opts.sprintMin || 20);
       byId('settingsModal').classList.remove('hidden');
+    };
+    byId('optGhost').onchange = e => {
+      state.opts.ghostAuto = e.target.checked;
+      ghostManualOverride = null;
+      save();
+      syncGhostOverlay();
     };
     byId('optVoice').onchange = e => {
       state.opts.voice = e.target.checked;
@@ -1267,7 +1363,7 @@ ${safeJs}
     };
     byId('resetAll').onclick = () => {
       if (!confirm('¿Seguro que quieres borrar todo tu progreso, estrellas y hechizos?')) return;
-      localStorage.removeItem(STORAGE_KEY_V2);
+      localStorage.removeItem(STORAGE_KEY_V3);
       state = defaultState();
       byId('settingsModal').classList.add('hidden');
       showView('home');
