@@ -2,6 +2,16 @@
 
 Todos los cambios importantes de **Lab Animaciones** se documentan aquí. El proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
+## [3.1.0] - 2026-12-09
+
+### Corregido
+- **Anti-victoria prematura en Calco Fantasma:** ya no se puede completar un nivel escribiendo solo 1 o 2 líneas ni con etiquetas/llaves sin cerrar; exige completar todas las pestañas requeridas (`HTML` → `CSS` → `JS`) y el umbral real del calco.
+- **Errores de ejecución y cambio brusco de pestaña:** los errores en tiempo de ejecución dentro del `iframe` bloquean la victoria y se muestran en la barra de estado del editor; al terminar una pestaña se resalta el botón `➡ Ir a CSS/JS` sin quitarte el cursor mientras tecleas.
+
+### Agregado
+- **Ventana educativa post-ejercicio (`LAB.explainer`):** al completar cada nivel se muestran tarjetas en palabras simples explicando **qué hace** cada etiqueta, propiedad o función que escribiste y **para qué sirve**, con botón de voz `🔊 Escuchar explicación`.
+- **Validador estricto (`LAB.validator`) y suite de regresión (`tools/validate-v3-fix.js`)** probados sobre los 200 niveles.
+
 ## [3.0.0] - 2026-12-08
 
 ### Agregado
