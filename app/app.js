@@ -433,12 +433,14 @@
       lineNumbers: true,
       tabSize: 2,
       indentUnit: 2,
+      indentWithTabs: false,
       lineWrapping: true,
       autoCloseBrackets: true,
       autoCloseTags: true,
       matchBrackets: true,
       styleActiveLine: true,
       extraKeys: {
+        'Tab': cmInst => cmInst.replaceSelection('  ', 'end'),
         'Ctrl-Enter': () => runPreview(true),
         'Cmd-Enter': () => runPreview(true),
       },
@@ -795,8 +797,10 @@ ${safeJs}
   function showScanErrorCard(err) {
     const card = byId('scanErrorCard');
     if (!card || !err) return;
-    byId('scanErrTitle').textContent = `❌ ${err.title}`;
-    byId('scanErrLoc').textContent = `${err.lang.toUpperCase()} · Línea ${err.line + 1}`;
+    const isClean = err.category === 'clean';
+    card.classList.toggle('clean-err', isClean);
+    byId('scanErrTitle').textContent = isClean ? `✨ ${err.title}` : `❌ ${err.title}`;
+    byId('scanErrLoc').textContent = `${err.lang.toUpperCase()} · Línea ${err.line + 1}${isClean ? ' · Regla de Industria' : ''}`;
     byId('scanErrCode').textContent = err.codeLine || '';
     byId('scanErrWhat').textContent = err.what || '';
     byId('scanErrFix').textContent = `👉 Cómo corregirlo: ${err.fix || ''}`;
@@ -1010,15 +1014,24 @@ ${safeJs}
     const req = currentPlan.round3.probeRequirements;
     const sol = LAB.steps.levelSolution(currentLevel);
     const syn = LAB.validator.checkSyntax(workingCode, sol);
+    const cleanHtml = LAB.validator.checkCleanCode('html', workingCode.html || '', sol.html || '');
+    const cleanCss = LAB.validator.checkCleanCode('css', workingCode.css || '', sol.css || '');
+    const cleanJs = LAB.validator.checkCleanCode('js', workingCode.js || '', sol.js || '');
+    const cleanOk = cleanHtml.ok && cleanCss.ok && cleanJs.ok;
     const domOk = !req.requireDom || lastProbe.domCount > 0;
     const visOk = !req.requireDom || lastProbe.hasVisible;
-    const checksOk = syn.ok && currentPlan.round3.checks.every(ch => LAB.steps.testRegex(workingCode, ch));
-    const errOk = lastProbe.errCount === 0 && syn.ok;
+    const checksOk = syn.ok && cleanOk && currentPlan.round3.checks.every(ch => LAB.steps.testRegex(workingCode, ch));
+    const errOk = lastProbe.errCount === 0 && syn.ok && cleanOk;
 
     setProbeState('probeDom', domOk);
     setProbeState('probeVis', visOk);
     setProbeState('probeChecks', checksOk);
     setProbeState('probeErr', errOk);
+    const errSpan = byId('probeErr')?.querySelector('span:last-child');
+    if (errSpan) {
+      const badClean = !cleanHtml.ok ? cleanHtml : !cleanCss.ok ? cleanCss : !cleanJs.ok ? cleanJs : null;
+      errSpan.textContent = badClean ? `Código limpio: ${badClean.title}` : 'Sin errores de ejecución ni código limpio';
+    }
 
     if (domOk && visOk && checksOk && errOk && !r3Finished) {
       byId('scanBtn')?.classList.add('scan-ready');
