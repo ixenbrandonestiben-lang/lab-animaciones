@@ -317,5 +317,55 @@ LAB.addLevels([
     "solution": {
       "js": "const canvas = document.getElementById('lienzo');\nconst ctx = canvas.getContext('2d');\nconst mouse = { x: -999, y: -999 };\n\ncanvas.addEventListener('mousemove', (e) => {\n  const r = canvas.getBoundingClientRect();\n  mouse.x = (e.clientX - r.left) * (canvas.width / r.width);\n  mouse.y = (e.clientY - r.top) * (canvas.height / r.height);\n});\ncanvas.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });\n\nconst puntos = Array.from({ length: 90 }, () => ({\n  x: Math.random() * canvas.width,\n  y: Math.random() * canvas.height,\n  vx: (Math.random() - 0.5) * 1.6,\n  vy: (Math.random() - 0.5) * 1.6,\n  r: 3 + Math.random() * 3\n}));\n\nfunction animar() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n  for (const p of puntos) {\n    const dx = p.x - mouse.x;\n    const dy = p.y - mouse.y;\n    const dist = Math.hypot(dx, dy);\n    if (dist < 90 && dist > 0) {\n      const fuerza = (90 - dist) / 90;\n      p.vx += (dx / dist) * fuerza * 1.6;\n      p.vy += (dy / dist) * fuerza * 1.6;\n    }\n\n    p.x += p.vx;\n    p.y += p.vy;\n    p.vx *= 0.97;\n    p.vy *= 0.97;\n    if (Math.abs(p.vx) < 0.4) p.vx += (Math.random() - 0.5) * 0.2;\n    if (Math.abs(p.vy) < 0.4) p.vy += (Math.random() - 0.5) * 0.2;\n\n    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;\n    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;\n\n    ctx.fillStyle = '#38bdf8';\n    ctx.beginPath();\n    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);\n    ctx.fill();\n  }\n\n  if (mouse.x > 0) {\n    ctx.strokeStyle = 'rgba(248, 113, 113, 0.55)';\n    ctx.lineWidth = 2;\n    ctx.beginPath();\n    ctx.arc(mouse.x, mouse.y, 90, 0, Math.PI * 2);\n    ctx.stroke();\n  }\n\n  requestAnimationFrame(animar);\n}\n\nanimar();"
     }
+  },
+  {
+    "id": 68,
+    "stage": 7,
+    "title": "Red de estrellas conectadas",
+    "hook": "¿Has visto esos fondos futuristas con puntos que tejen telarañas al acercarse? Se hacen en 10 líneas.",
+    "concept": [
+      "Comparamos cada estrella <code>i</code> con las siguientes <code>j = i + 1</code> usando un doble bucle.",
+      "Si la distancia entre ellas es menor a <code>100</code>, trazamos una línea con <code>moveTo</code>, <code>lineTo</code> y <code>stroke</code>."
+    ],
+    "analogy": "Es como amigos en una fiesta: cuando dos se acercan lo suficiente, se saludan con un hilo de luz que se borra al alejarse.",
+    "observe": [
+      "Hay 42 estrellas flotando suavemente por el cielo oscuro.",
+      "Cuando dos pasan muy cerca, todavía no se conectan entre sí."
+    ],
+    "mission": "Conecta los pares de estrellas cercanas (<code>dist &lt; 100</code>) dibujando líneas con <code>ctx.moveTo</code>, <code>ctx.lineTo</code> y <code>ctx.stroke</code>.",
+    "steps": [
+      "Después de mover los puntos, recorre pares con <code>for (let i = 0; i &lt; estrellas.length; i++)</code> y dentro <code>for (let j = i + 1; j &lt; estrellas.length; j++)</code>.",
+      "Mide <code>const dist = Math.hypot(a.x - b.x, a.y - b.y)</code>.",
+      "Si <code>dist &lt; 100</code>, dibuja: <code>ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "moveTo\\s*\\(",
+        "hint": "Empieza cada línea en la primera estrella con ctx.moveTo(a.x, a.y)"
+      },
+      {
+        "in": "js",
+        "re": "lineTo\\s*\\(",
+        "hint": "Lleva la línea hasta la segunda estrella con ctx.lineTo(b.x, b.y)"
+      },
+      {
+        "in": "js",
+        "re": "stroke\\s*\\(",
+        "hint": "Pinta el trazo llamando a ctx.stroke()"
+      }
+    ],
+    "challenges": [
+      "Haz que la opacidad de la línea dependa de la distancia: <code>1 - dist / 100</code> para que aparezca suave.",
+      "Aumenta la distancia máxima a 140 y mira cómo se forma una red densa."
+    ],
+    "goldenRule": "Un doble bucle con j = i + 1 compara todos los pares una sola vez sin repetir trabajo.",
+    "libs": [],
+    "html": "<canvas id=\"lienzo\" width=\"520\" height=\"350\"></canvas>",
+    "css": "canvas {\n  background: radial-gradient(circle at 50% 50%, #151b2e, #090b12);\n  border: 1px solid #2b324a;\n  border-radius: 16px;\n  max-width: 100%;\n}",
+    "js": "const canvas = document.getElementById('lienzo');\nconst ctx = canvas.getContext('2d');\n\nconst estrellas = Array.from({ length: 42 }, () => ({\n  x: Math.random() * canvas.width,\n  y: Math.random() * canvas.height,\n  vx: (Math.random() - 0.5) * 1.4,\n  vy: (Math.random() - 0.5) * 1.4\n}));\n\nfunction animar() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n  for (const e of estrellas) {\n    e.x += e.vx;\n    e.y += e.vy;\n    if (e.x < 0 || e.x > canvas.width) e.vx *= -1;\n    if (e.y < 0 || e.y > canvas.height) e.vy *= -1;\n  }\n\n  // TU TURNO: doble bucle para unir estrellas a menos de 100 px con moveTo, lineTo y stroke\n\n  for (const e of estrellas) {\n    ctx.fillStyle = '#f8fafc';\n    ctx.beginPath();\n    ctx.arc(e.x, e.y, 2.8, 0, Math.PI * 2);\n    ctx.fill();\n  }\n\n  requestAnimationFrame(animar);\n}\n\nanimar();",
+    "solution": {
+      "js": "const canvas = document.getElementById('lienzo');\nconst ctx = canvas.getContext('2d');\n\nconst estrellas = Array.from({ length: 42 }, () => ({\n  x: Math.random() * canvas.width,\n  y: Math.random() * canvas.height,\n  vx: (Math.random() - 0.5) * 1.4,\n  vy: (Math.random() - 0.5) * 1.4\n}));\n\nfunction animar() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n  for (const e of estrellas) {\n    e.x += e.vx;\n    e.y += e.vy;\n    if (e.x < 0 || e.x > canvas.width) e.vx *= -1;\n    if (e.y < 0 || e.y > canvas.height) e.vy *= -1;\n  }\n\n  for (let i = 0; i < estrellas.length; i++) {\n    for (let j = i + 1; j < estrellas.length; j++) {\n      const a = estrellas[i];\n      const b = estrellas[j];\n      const dist = Math.hypot(a.x - b.x, a.y - b.y);\n      if (dist < 100) {\n        ctx.strokeStyle = `rgba(248, 113, 113, ${(1 - dist / 100) * 0.8})`;\n        ctx.lineWidth = 1.2;\n        ctx.beginPath();\n        ctx.moveTo(a.x, a.y);\n        ctx.lineTo(b.x, b.y);\n        ctx.stroke();\n      }\n    }\n  }\n\n  for (const e of estrellas) {\n    ctx.fillStyle = '#f8fafc';\n    ctx.beginPath();\n    ctx.arc(e.x, e.y, 2.8, 0, Math.PI * 2);\n    ctx.fill();\n  }\n\n  requestAnimationFrame(animar);\n}\n\nanimar();"
+    }
   }
 ]);
