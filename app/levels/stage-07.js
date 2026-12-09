@@ -534,5 +534,180 @@ h2 {
   font-weight: 700;
 }`
     }
+  },
+
+  {
+    id: 66,
+    stage: 7,
+    title: 'Degradados en diagonal con linear-gradient()',
+    vocab: { term: 'Linear Gradient', category: 'Fondos CSS' },
+    hook: 'Un solo color plano se queda corto. ¿Mezclamos dos y tres colores en diagonal como un póster profesional?',
+    concept: [
+      '<code>linear-gradient(ángulo, color1, color2)</code> crea una transición suave en línea recta entre dos o más colores.',
+      'El ángulo <code>135deg</code> traza la mezcla en diagonal, desde la esquina superior izquierda hacia abajo a la derecha, y puedes añadir tantas paradas de color como quieras.'
+    ],
+    analogy: 'Es como pintar el cielo del atardecer: arriba empieza violeta, en medio pasa por rosa y abajo termina en naranja sin cortes bruscos.',
+    observe: [
+      'Tienes dos tarjetas grises esperando su mezcla: una de 2 colores y otra de 3 colores.',
+      'Nota que los degradados se escriben en la propiedad background.'
+    ],
+    mission: 'Aplica linear-gradient con ángulo 135deg de 2 paradas a .grad-dos y de 3 paradas a .grad-tres.',
+    steps: [
+      'En .grad-dos reemplaza background-color: #1e293b; por background: linear-gradient(135deg, #38bdf8, #6366f1);.',
+      'En .grad-tres reemplaza background-color: #1e293b; por background: linear-gradient(135deg, #f472b6, #a855f7, #22d3ee);.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.grad-dos\\s*\\{[^}]*background\\s*:\\s*linear-gradient\\s*\\(\\s*135deg\\s*,[^,]+,[^)]+\\)',
+        hint: 'En .grad-dos usa background: linear-gradient(135deg, #38bdf8, #6366f1);'
+      },
+      {
+        in: 'css',
+        re: '\\.grad-tres\\s*\\{[^}]*background\\s*:\\s*linear-gradient\\s*\\(\\s*135deg\\s*,[^,]+,[^,]+,[^)]+\\)',
+        hint: 'En .grad-tres usa linear-gradient con 135deg y 3 colores separados por comas'
+      }
+    ],
+    challenges: [
+      'Cambia 135deg por 90deg para hacer un degradado horizontal de izquierda a derecha.',
+      'Agrega un cuarto color al final de .grad-tres para crear un arcoíris eléctrico.'
+    ],
+    goldenRule: 'linear-gradient(135deg, c1, c2, ...) mezcla colores en línea recta usando la propiedad background.',
+    libs: [],
+    html: `<div class="galeria">
+  <div class="carta grad-dos">2 Paradas · 135deg</div>
+  <div class="carta grad-tres">3 Paradas · 135deg</div>
+</div>`,
+    css: `.galeria {
+  width: 300px;
+  display: grid;
+  gap: 16px;
+}
+
+.carta {
+  padding: 28px 20px;
+  border-radius: 16px;
+  color: #ffffff;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.grad-dos {
+  background-color: #1e293b;
+}
+
+.grad-tres {
+  background-color: #1e293b;
+}`,
+    js: ``,
+    solution: {
+      css: `.galeria {
+  width: 300px;
+  display: grid;
+  gap: 16px;
+}
+
+.carta {
+  padding: 28px 20px;
+  border-radius: 16px;
+  color: #ffffff;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.grad-dos {
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+}
+
+.grad-tres {
+  background: linear-gradient(135deg, #f472b6, #a855f7, #22d3ee);
+}`
+    }
+  },
+
+  {
+    id: 67,
+    stage: 7,
+    title: 'Halos de luz con radial-gradient()',
+    vocab: { term: 'Radial Gradient', category: 'Fondos CSS' },
+    hook: 'En lugar de una línea recta, ¿qué tal si encendemos un foco de luz que nace desde el centro de la tarjeta?',
+    concept: [
+      '<code>radial-gradient()</code> irradia colores en forma de círculo u óvalo desde un punto central hacia afuera.',
+      'Si pones un color brillante con transparencia en el centro y el color oscuro de fondo alrededor (por ejemplo al <code>70%</code>), creas un halo ambiental elegante.'
+    ],
+    analogy: 'Es como apuntar una linterna hacia el centro de una pared oscura: brilla fuerte en medio y se difumina en los bordes.',
+    observe: [
+      'La tarjeta .tarjeta-foco se ve plana porque solo tiene background: #0f172a;.',
+      'Cuando cambies a radial-gradient, aparecerá una atmósfera luminosa detrás del texto.'
+    ],
+    mission: 'Reemplaza el fondo plano de .tarjeta-foco por un radial-gradient() que cree un foco de luz central.',
+    steps: [
+      'Ve a .tarjeta-foco en CSS.',
+      'Reemplaza background: #0f172a; por background: radial-gradient(circle at center, rgba(56, 189, 248, 0.35), #0f172a 70%);.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.tarjeta-foco\\s*\\{[^}]*background\\s*:\\s*radial-gradient\\s*\\([^)]+,[^)]+\\)',
+        hint: 'Usa background: radial-gradient(...) dentro de .tarjeta-foco'
+      }
+    ],
+    challenges: [
+      'Cambia circle at center por circle at top right para mover el foco de luz a una esquina.',
+      'Prueba usar rgba(244, 114, 182, 0.38) en el centro para un halo rosa neón.'
+    ],
+    goldenRule: 'radial-gradient() expande la luz desde un centro hacia los bordes, ideal para halos y atmósferas.',
+    libs: [],
+    html: `<div class="tarjeta-foco">
+  <h3>Núcleo Activo</h3>
+  <p>Un foco radial dirige la mirada del usuario directo al centro del componente.</p>
+</div>`,
+    css: `.tarjeta-foco {
+  width: 310px;
+  padding: 30px 24px;
+  border-radius: 18px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  text-align: center;
+}
+
+.tarjeta-foco h3 {
+  margin: 0 0 10px 0;
+  color: #f8fafc;
+  font-size: 20px;
+}
+
+.tarjeta-foco p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.5;
+}`,
+    js: ``,
+    solution: {
+      css: `.tarjeta-foco {
+  width: 310px;
+  padding: 30px 24px;
+  border-radius: 18px;
+  border: 1px solid #334155;
+  background: radial-gradient(circle at center, rgba(56, 189, 248, 0.35), #0f172a 70%);
+  text-align: center;
+}
+
+.tarjeta-foco h3 {
+  margin: 0 0 10px 0;
+  color: #f8fafc;
+  font-size: 20px;
+}
+
+.tarjeta-foco p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.5;
+}`
+    }
   }
 ]);
