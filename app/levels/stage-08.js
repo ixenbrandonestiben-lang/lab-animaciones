@@ -316,5 +316,57 @@ LAB.addLevels([
     "solution": {
       "js": "function reproducir() {\n  anime.createTimeline({\n    defaults: { ease: 'outBack', duration: 600 }\n  })\n    .add('.medalla', { scale: [0, 1], rotate: [-180, 0] })\n    .add('.texto', { opacity: [0, 1], y: [20, 0], ease: 'outQuad' }, '-=250')\n    .add('.progreso', { scaleX: [0, 1], ease: 'outExpo' }, '-=200');\n}\n\nreproducir();\ndocument.getElementById('btn').addEventListener('click', reproducir);"
     }
+  },
+  {
+    "id": 78,
+    "stage": 8,
+    "title": "Control remoto del tiempo",
+    "hook": "¿Y si pudieras pausar, reproducir y rebobinar una animación con el dedo como si fuera un video?",
+    "concept": [
+      "Cada animación que creas con <code>anime.animate</code> devuelve un objeto controlador con métodos <code>.play()</code>, <code>.pause()</code> y <code>.seek(milisegundos)</code>.",
+      "Con un slider HTML (<code>&lt;input type=\"range\"&gt;</code>) multiplicas su porcentaje por <code>anim.duration</code> y viajas a cualquier instante exacto."
+    ],
+    "analogy": "Es exactamente la barra de tiempo de YouTube: arrastras el punto y la escena salta al milisegundo que elijas.",
+    "observe": [
+      "El cohete cruza de planeta en planeta en bucle.",
+      "Abajo tienes botones de Play, Pausa y una barra deslizante, pero todavía no hacen nada."
+    ],
+    "mission": "Conecta los botones a <code>anim.play()</code> y <code>anim.pause()</code>, y el evento <code>input</code> del slider a <code>anim.seek(...)</code>.",
+    "steps": [
+      "Al hacer click en <code>#play</code>, llama a <code>anim.play()</code>.",
+      "Al hacer click en <code>#pause</code>, llama a <code>anim.pause()</code>.",
+      "En el evento <code>input</code> de <code>#slider</code>, llama a <code>anim.pause()</code> y <code>anim.seek(anim.duration * (slider.value / 100))</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "\\.play\\s*\\(",
+        "hint": "Conecta el botón Play usando anim.play()"
+      },
+      {
+        "in": "js",
+        "re": "\\.pause\\s*\\(",
+        "hint": "Conecta el botón Pausa usando anim.pause()"
+      },
+      {
+        "in": "js",
+        "re": "\\.seek\\s*\\(",
+        "hint": "Usa anim.seek(...) dentro del evento input del slider"
+      }
+    ],
+    "challenges": [
+      "Agrega un botón <b>Reversa</b> que llame a <code>anim.reverse()</code>.",
+      "Cambia <code>anim.playbackRate = 2</code> para poner la animación en cámara rápida."
+    ],
+    "goldenRule": "Guardar el resultado de anime.animate te da control total del tiempo: play, pause y seek.",
+    "libs": [
+      "anime"
+    ],
+    "html": "<div class=\"panel\">\n  <div class=\"espacio\">\n    <span class=\"planeta\">🪐</span>\n    <div class=\"cohete\">🛸</div>\n    <span class=\"planeta\">🌍</span>\n  </div>\n  <input id=\"slider\" type=\"range\" min=\"0\" max=\"100\" value=\"0\" />\n  <div class=\"controles\">\n    <button id=\"play\">▶ Play</button>\n    <button id=\"pause\">⏸ Pausa</button>\n  </div>\n</div>",
+    "css": ".panel { display: grid; gap: 18px; width: 380px; }\n.espacio {\n  position: relative;\n  height: 110px;\n  border-radius: 18px;\n  background: radial-gradient(circle at 50% 50%, #192138, #0c101b);\n  border: 1px solid #2b3554;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 0 22px;\n  overflow: hidden;\n}\n.planeta { font-size: 32px; }\n.cohete {\n  position: absolute;\n  left: 56px;\n  font-size: 34px;\n  filter: drop-shadow(0 0 12px #60a5fa);\n}\ninput[type=\"range\"] { width: 100%; accent-color: #60a5fa; cursor: pointer; }\n.controles { display: flex; gap: 10px; justify-content: center; }\nbutton {\n  background: #1e293b;\n  color: #e2e8f0;\n  border: 1px solid #3b82f688;\n  padding: 8px 18px;\n  border-radius: 10px;\n  font-weight: 600;\n  cursor: pointer;\n}\nbutton:hover { background: #2563eb; }",
+    "js": "const slider = document.getElementById('slider');\nconst btnPlay = document.getElementById('play');\nconst btnPause = document.getElementById('pause');\n\nconst anim = anime.animate('.cohete', {\n  x: [0, 230],\n  y: [0, -28, 0],\n  rotate: [-15, 15, -15],\n  duration: 2400,\n  ease: 'inOutSine',\n  loop: true,\n  alternate: true,\n  onUpdate: (self) => {\n    slider.value = Math.round(self.progress * 100);\n  }\n});\n\n// TU TURNO: conecta btnPlay, btnPause y slider para controlar el tiempo de anim\n",
+    "solution": {
+      "js": "const slider = document.getElementById('slider');\nconst btnPlay = document.getElementById('play');\nconst btnPause = document.getElementById('pause');\n\nconst anim = anime.animate('.cohete', {\n  x: [0, 230],\n  y: [0, -28, 0],\n  rotate: [-15, 15, -15],\n  duration: 2400,\n  ease: 'inOutSine',\n  loop: true,\n  alternate: true,\n  onUpdate: (self) => {\n    slider.value = Math.round(self.progress * 100);\n  }\n});\n\nbtnPlay.addEventListener('click', () => anim.play());\nbtnPause.addEventListener('click', () => anim.pause());\nslider.addEventListener('input', () => {\n  anim.pause();\n  anim.seek(anim.duration * (slider.value / 100));\n});"
+    }
   }
 ]);
