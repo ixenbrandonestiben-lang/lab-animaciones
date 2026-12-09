@@ -1,6 +1,6 @@
 # Lab Animaciones ⚡
 
-> **100 niveles prácticos. Sprints de 20 minutos. 100% sin internet.**
+> **200 niveles prácticos desde cero absoluto. Calco Fantasma. 100% sin internet.**
 
 **Lab Animaciones** es una aplicación de escritorio diseñada para aprender animación web **mirando y rompiendo código**, pensada para mentes que aprenden haciendo y se aburren con la teoría larga antes de los 30 minutos.
 
@@ -16,20 +16,15 @@
 2. **15 min · 🔨 ROMPER:** cambias números, rompes la física y resuelves la misión en el editor integrado.
 3. **🏆 GANAR EL DÍA:** el verificador en vivo confirma tu misión, suma XP y guarda tu racha local.
 
-## 🗺️ Mapa de las 10 etapas (100 niveles)
+## 🗺️ Mapa de las 20 etapas (200 niveles)
 
 | Etapa | Nombre | Tecnología | Niveles |
 | :---: | :--- | :--- | :---: |
-| 1 | El Engaño Visual | CSS Transiciones | 1 – 10 |
-| 2 | Doblar el Espacio | CSS Transform y 3D | 11 – 20 |
-| 3 | El Motor Autónomo | CSS `@keyframes` | 21 – 30 |
-| 4 | El Dibujo Vivo | SVG + CSS + SMIL | 31 – 40 |
-| 5 | El Cerebro y los Reflejos | JavaScript + CSS | 41 – 50 |
-| 6 | Física Real | JavaScript puro (`rAF`, `lerp`) | 51 – 60 |
-| 7 | El Lienzo Mágico | Canvas 2D y partículas | 61 – 70 |
-| 8 | El Atajo | `anime.js` v5 (offline) | 71 – 80 |
-| 9 | El Director de Orquesta | `GSAP` 3.15 (offline) | 81 – 90 |
-| 10 | Nivel Leyenda | `GSAP` Pro + Scroll Story | 91 – 100 |
+| 1–4 | Fundamentos desde cero | HTML, CSS, Flex/Grid, Capas y `:hover` | 1 – 40 |
+| 5–8 | Animación CSS y Vector | Transiciones, 3D, `@keyframes`, SVG | 41 – 80 |
+| 9–13 | JavaScript, Física y Canvas | JS cero, DOM, JS+CSS, Física, Canvas | 81 – 130 |
+| 14–15 | Producción y Juegos 2D | Micro-interacciones y Juegos 2D | 131 – 150 |
+| 16–20 | Librerías y Maestría | `anime.js`, `GSAP` Pro, Agencia y Proyectos | 151 – 200 |
 
 ## 📁 Estructura del proyecto
 

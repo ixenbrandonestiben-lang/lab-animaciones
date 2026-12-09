@@ -2,6 +2,21 @@
 
 Todos los cambios importantes de **Lab Animaciones** se documentan aquí. El proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
+## [3.0.0] - 2026-12-08
+
+### Agregado
+- **200 niveles en 20 etapas (desde cero absoluto):**
+  - Etapas 1–4: HTML desde cero, CSS básico, Flexbox/Grid, capas y estados.
+  - Etapas 9–10: JavaScript desde cero y manipulación del DOM/Eventos.
+  - Etapas 14–15: Micro-interacciones UI de producción y Fábrica de Juegos 2D.
+  - Etapas 19–20: Efectos de agencia con GSAP avanzado y 10 proyectos reales hasta el Nivel 200.
+- **Calco Fantasma en vivo dentro del editor:** las pistas aparecen como código translúcido de fondo que **no se borra** mientras escribes encima, con 4 niveles de dificultad progresiva:
+  - Nv 1–40: Calco Completo
+  - Nv 41–100: Calco Parcial (`___`)
+  - Nv 101–160: Guía Comentada
+  - Nv 161–200: Modo Maestro
+- **Grimorio ampliado a 200 hechizos** y rango máximo de **600 estrellas**.
+
 ## [2.0.0] - 2026-12-08
 
 ### Agregado
