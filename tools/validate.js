@@ -29,6 +29,7 @@ for (const file of files) {
     total++;
     const err = m => { console.log(`✗ ${path.basename(file)} nivel ${L.id}: ${m}`); errors++; };
     for (const k of REQ) if (L[k] === undefined) err(`falta "${k}"`);
+    if (L.id <= 100 && (!L.vocab || !L.vocab.term)) err('nivel 1-100 sin vocab.term');
     if (ids.has(L.id)) err('id duplicado'); ids.add(L.id);
     if (!Array.isArray(L.concept) || !Array.isArray(L.observe) || !Array.isArray(L.challenges) || !Array.isArray(L.checks)) err('concept/observe/challenges/checks deben ser arrays');
     if (!L.checks?.length) { err('sin checks'); continue; }
