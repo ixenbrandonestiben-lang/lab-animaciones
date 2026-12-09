@@ -1,417 +1,397 @@
-// Etapa 10 · Nivel Leyenda (GSAP Pro + Proyectos) — niveles 91 a 100
+// Etapa 10 · Dominar la Pantalla (JS · DOM y Eventos) — niveles 91-100
 LAB.addLevels([
   {
     id: 91,
     stage: 10,
-    title: 'Despertar al hacer scroll',
-    hook: '¿Por qué animar una tarjeta que el usuario todavía no ve? Haz que cobre vida justo al aparecer.',
+    title: 'Encontrar algo en la página: document.querySelector',
+    hook: 'Antes de mover o pintar algo en pantalla, JavaScript tiene que encontrar dónde vive.',
     concept: [
-      '<b>ScrollTrigger</b> es el plugin de GSAP que dispara animaciones cuando un elemento entra en pantalla.',
-      'Primero lo registras con <code>gsap.registerPlugin(ScrollTrigger)</code> y luego agregas <code>scrollTrigger: { trigger, start }</code> a tu animación.'
+      'El navegador convierte tu HTML en un árbol de piezas vivas llamado <b>DOM</b>.',
+      'Con <code>document.querySelector(\'.clase\')</code> buscas cualquier elemento igual que en CSS y lo guardas en una variable para controlarlo.'
     ],
-    analogy: 'Es una luz con sensor de movimiento en un pasillo: solo se enciende cuando llegas a ese tramo.',
+    analogy: 'Es como pedirle a un dron buscador: "tráeme la caja que tiene la etiqueta <code>.objetivo</code>".',
     observe: [
-      'Haz scroll hacia abajo en la vista previa: la flecha de arriba rebota, pero las 3 tarjetas de abajo ya están quietas.',
-      'Con <code>ScrollTrigger</code>, cada tarjeta saltará en escena justo al acercarte.'
+      'En el radar flotan tres naves: un cohete, un ovni y un satélite.',
+      'El código intenta fijar la mira láser en el ovni (<code>.objetivo</code>), pero está apuntando a <code>.vacio</code>.'
     ],
-    mission: 'Anima cada <code>.tarjeta</code> con <code>scrollTrigger: { trigger: card, start: \'top 85%\' }</code> para que aparezcan al bajar.',
+    mission: 'Cambia el selector dentro de <code>document.querySelector(...)</code> por <code>\'.objetivo\'</code> para fijar la mira láser en el ovni.',
     steps: [
-      'Recorre las tarjetas con <code>gsap.utils.toArray(\'.tarjeta\').forEach(card => { ... })</code>.',
-      'Dentro, usa <code>gsap.from(card, { y: 40, opacity: 0, duration: 0.7, scrollTrigger: { trigger: card, start: \'top 85%\' } })</code>.',
-      'Haz scroll arriba y abajo para comprobar el disparo.'
+      'Ubica la línea <code>const objetivo = document.querySelector(\'.vacio\');</code>.',
+      'Reemplaza <code>\'.vacio\'</code> por <code>\'.objetivo\'</code>.',
+      'Mira cómo se enciende la mira roja alrededor del ovni.'
     ],
     checks: [
-      { in: 'js', re: 'registerPlugin\\s*\\([^)]*ScrollTrigger', hint: 'Registra el plugin con gsap.registerPlugin(ScrollTrigger)' },
-      { in: 'js', re: 'scrollTrigger\\s*:\\s*\\{', hint: 'Agrega un objeto scrollTrigger: { ... } a la animación' },
-      { in: 'js', re: 'start\\s*:', hint: 'Define cuándo arranca con start: "top 85%"' }
+      { in: 'js', re: 'document\\.querySelector\\s*\\(\\s*[\'"`]\\.objetivo[\'"`]\\s*\\)', hint: 'Usa document.querySelector(".objetivo") para seleccionar el ovni' }
     ],
     challenges: [
-      'Agrega toggleActions: "play none none reverse" para que se oculten al volver a subir.',
-      'Cambia start a "top 65%" para disparar más tarde, cuando la tarjeta ya esté bien dentro.',
-      'Agrega markers: true temporalmente para ver las líneas guía de ScrollTrigger.'
+      'Cambia <code>\'.objetivo\'</code> por <code>\'.cohete\'</code> o <code>\'.satelite\'</code> para mover la mira a otra nave.',
+      'Prueba qué pasa si escribes un selector sin punto, como <code>\'objetivo\'</code>: deja de encontrarlo porque falta el punto de clase.'
     ],
-    goldenRule: 'ScrollTrigger conecta cualquier animación de GSAP con la posición real del scroll.',
-    libs: ['gsap', 'ScrollTrigger'],
-    html: `<section class="intro">
-  <span class="tag">ETAPA 10 · NIVEL LEYENDA</span>
-  <h2>Desliza hacia abajo</h2>
-  <div class="flecha">↓</div>
-</section>
-<section class="lista">
-  <article class="tarjeta"><span>01</span><h3>Sensor de entrada</h3><p>Despierta justo cuando el ojo llega.</p></article>
-  <article class="tarjeta"><span>02</span><h3>Cero cálculos</h3><p>GSAP mide el scroll y la pantalla por ti.</p></article>
-  <article class="tarjeta"><span>03</span><h3>Suave a 60 fps</h3><p>Sin eventos scroll pesados a mano.</p></article>
-</section>`,
-    css: `body { display: block; padding: 24px; }
-.intro {
-  height: 380px; display: grid; place-items: center; align-content: center; gap: 10px;
-  text-align: center;
+    goldenRule: 'document.querySelector() usa las mismas reglas que los selectores de CSS (.clase, #id, etiqueta).',
+    libs: [],
+    html: `<div class="radar">
+  <div class="nave cohete">🚀</div>
+  <div class="nave objetivo">🛸</div>
+  <div class="nave satelite">🛰️</div>
+</div>`,
+    css: `.radar {
+  display: flex;
+  gap: 24px;
+  padding: 28px 32px;
+  border-radius: 24px;
+  background: radial-gradient(circle, #182338, #0f1523);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
 }
-.tag {
-  font-size: 11px; font-weight: 800; letter-spacing: .16em;
-  color: #e879f9; background: #e879f922; padding: 5px 12px; border-radius: 999px;
+.nave {
+  width: 82px;
+  height: 82px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.35s ease;
 }
-.intro h2 { margin: 0; font-size: 28px; }
-.flecha { font-size: 28px; color: #e879f9; }
-.lista { display: grid; gap: 28px; max-width: 440px; margin: 0 auto 140px; }
-.tarjeta {
-  padding: 22px; border-radius: 20px;
-  background: linear-gradient(145deg, #1b2036, #14182a);
-  border: 1px solid #353f66;
-}
-.tarjeta span { font-size: 12px; font-weight: 800; color: #e879f9; }
-.tarjeta h3 { margin: 6px 0 4px; font-size: 20px; }
-.tarjeta p { margin: 0; font-size: 13px; color: #94a3b8; }`,
-    js: `gsap.registerPlugin(ScrollTrigger);
+.nave.fijado {
+  border-color: #f43f5e;
+  background: rgba(244, 63, 94, 0.16);
+  box-shadow: 0 0 28px rgba(244, 63, 94, 0.6);
+  transform: scale(1.14);
+}`,
+    js: `// Selector equivocado: apunta al ovni (.objetivo) usando el selector correcto
+const objetivo = document.querySelector('.vacio');
 
-gsap.to('.flecha', { y: 10, duration: 0.7, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-
-// Anima cada .tarjeta con ScrollTrigger al entrar en pantalla`,
+if (objetivo) {
+  objetivo.classList.add('fijado');
+}`,
     solution: {
-      js: `gsap.registerPlugin(ScrollTrigger);
+      js: `const objetivo = document.querySelector('.objetivo');
 
-gsap.to('.flecha', { y: 10, duration: 0.7, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-
-gsap.utils.toArray('.tarjeta').forEach((card) => {
-  gsap.from(card, {
-    y: 44,
-    opacity: 0,
-    duration: 0.7,
-    ease: 'power3.out',
-    scrollTrigger: {
-      trigger: card,
-      start: 'top 85%'
-    }
-  });
-});`
+if (objetivo) {
+  objetivo.classList.add('fijado');
+}`
     }
   },
 
   {
     id: 92,
     stage: 10,
-    title: 'El dedo controla el tiempo',
-    hook: '¿Y si la animación no corriera con el reloj, sino con la rueda de tu mouse?',
+    title: 'Cambiar texto desde JS: textContent',
+    hook: '¿Cómo actualizas un marcador, un título o un aviso sin recargar la página?',
     concept: [
-      '<code>scrub: true</code> ata el progreso de la animación directamente al scroll: si bajas lento, avanza lento; si subes, retrocede.',
-      'Si pones un número como <code>scrub: 1</code>, GSAP le añade 1 segundo de inercia sedosa para que se sienta como mantequilla.'
+      'Una vez que encuentras un elemento con <code>querySelector</code>, puedes leer o cambiar su texto con la propiedad <code>.textContent</code>.',
+      'Solo escribe <code>elemento.textContent = \'Nuevo texto\';</code> y la pantalla cambia al instante.'
     ],
-    analogy: 'Es arrastrar la barra de tiempo de un video con el dedo: tú decides la velocidad y la dirección.',
+    analogy: 'Es como borrar con plumón el pizarrón de una tienda y escribir el mensaje nuevo en el mismo letrero.',
     observe: [
-      'Baja por la página: el cubo neón arranca solo a velocidad fija y ya no te hace caso aunque subas.',
-      'Le falta <code>scrub</code> para obedecer tu scroll.'
+      'El cartel neón dice <code>"DESCONECTADO"</code> y abajo dice <code>"Esperando señal..."</code>.',
+      'Arriba en JS ya están guardadas las dos piezas: <code>cartel</code> y <code>subtitulo</code>.'
     ],
-    mission: 'Agrega <code>scrub: 1</code> (o <code>scrub: true</code>) dentro de <code>scrollTrigger</code> en la animación de <code>.satelite</code>.',
+    mission: 'Cambia el texto de ambos elementos usando <code>cartel.textContent = ...</code> y <code>subtitulo.textContent = ...</code>.',
     steps: [
-      'Busca el bloque <code>scrollTrigger: { ... }</code> en la pestaña JS.',
-      'Añade la línea <code>scrub: 1</code>.',
-      'Baja y sube despacio: mira cómo el satélite y la barra obedecen tu ritmo exacto.'
+      'Escribe <code>cartel.textContent = \'SISTEMA EN LÍNEA\';</code>.',
+      'Debajo escribe <code>subtitulo.textContent = \'Energía al 100%\';</code>.',
+      'Observa cómo el letrero cambia de mensaje en vivo.'
     ],
     checks: [
-      { in: 'js', re: 'scrub\\s*:\\s*(true|\\d*\\.?\\d+)', hint: 'Agrega scrub: 1 o scrub: true dentro de scrollTrigger' }
+      { in: 'js', re: 'cartel\\.textContent\\s*=', hint: 'Asigna un nuevo texto con cartel.textContent = "..."' },
+      { in: 'js', re: 'subtitulo\\.textContent\\s*=', hint: 'Cambia también el subtítulo con subtitulo.textContent = "..."' }
     ],
     challenges: [
-      'Compara scrub: true (instantáneo) contra scrub: 1.5 (súper suave y elástico).',
-      'Agrega scale: 1.4 al satélite para que crezca mientras gira.',
-      'Anima también .barra con scaleX: 1 y scrub: true para una barra de progreso real.'
+      'Usa un template string con backticks para meter una variable dentro de <code>subtitulo.textContent</code>.',
+      'Agrega emojis dentro del texto para darle más vida al letrero.'
     ],
-    goldenRule: 'scrub convierte el scroll del usuario en el volante directo de tu animación.',
-    libs: ['gsap', 'ScrollTrigger'],
-    html: `<div class="barra"></div>
-<section class="bloque">
-  <h2>Baja despacio ↓</h2>
-  <p>El satélite aún ignora tu velocidad de scroll.</p>
-</section>
-<section class="pista">
-  <div class="satelite">🛰️</div>
-</section>
-<section class="bloque">
-  <h2>¡Meta alcanzada!</h2>
-  <p>Prueba subir y bajar varias veces.</p>
-</section>`,
-    css: `body { display: block; }
-.barra {
-  position: fixed; top: 0; left: 0; right: 0; height: 4px;
-  background: linear-gradient(90deg, #22d3ee, #e879f9);
-  transform-origin: left center; transform: scaleX(0.15); z-index: 10;
+    goldenRule: 'Para cambiar solo texto seguro dentro de un elemento, usa siempre .textContent.',
+    libs: [],
+    html: `<div class="letrero">
+  <div class="cartel">DESCONECTADO</div>
+  <div class="subtitulo">Esperando señal...</div>
+</div>`,
+    css: `.letrero {
+  width: 390px;
+  padding: 28px 24px;
+  border-radius: 20px;
+  text-align: center;
+  background: #141826;
+  border: 2px solid #fbbf24;
+  box-shadow: 0 0 36px rgba(251, 191, 36, 0.2);
 }
-.bloque {
-  height: 320px; display: grid; place-items: center; align-content: center;
-  text-align: center; padding: 24px;
+.cartel {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #fbbf24;
+  margin-bottom: 8px;
 }
-.bloque h2 { margin: 0 0 6px; font-size: 26px; }
-.bloque p { margin: 0; color: #94a3b8; font-size: 14px; }
-.pista {
-  height: 460px; display: flex; align-items: center; padding: 0 40px;
-  background: radial-gradient(circle at center, #1c223c, #11131a);
-  border-block: 1px solid #2a3354;
-}
-.satelite {
-  width: 82px; height: 82px; border-radius: 22px;
-  display: grid; place-items: center; font-size: 38px;
-  background: linear-gradient(135deg, #e879f9, #38bdf8);
-  box-shadow: 0 0 32px rgba(232,121,249,.5);
+.subtitulo {
+  font-size: 15px;
+  color: #94a3b8;
+  font-weight: 600;
 }`,
-    js: `gsap.registerPlugin(ScrollTrigger);
+    js: `const cartel = document.querySelector('.cartel');
+const subtitulo = document.querySelector('.subtitulo');
 
-gsap.to('.satelite', {
-  x: 340,
-  rotation: 360,
-  ease: 'none',
-  scrollTrigger: {
-    trigger: '.pista',
-    start: 'top 75%',
-    end: 'bottom 25%'
-    // Agrega scrub aquí
-  }
-});`,
+// Cambia el texto de ambos elementos aquí abajo:
+`,
     solution: {
-      js: `gsap.registerPlugin(ScrollTrigger);
+      js: `const cartel = document.querySelector('.cartel');
+const subtitulo = document.querySelector('.subtitulo');
 
-gsap.to('.satelite', {
-  x: 340,
-  rotation: 360,
-  ease: 'none',
-  scrollTrigger: {
-    trigger: '.pista',
-    start: 'top 75%',
-    end: 'bottom 25%',
-    scrub: 1
-  }
-});`
+cartel.textContent = 'SISTEMA EN LÍNEA';
+subtitulo.textContent = 'Todos los motores listos';`
     }
   },
 
   {
     id: 93,
     stage: 10,
-    title: 'Escenario congelado',
-    hook: '¿Cómo hacen las webs de Apple para congelar un producto en pantalla mientras todo cambia a tu alrededor?',
+    title: 'Pintar desde JS: elemento.style',
+    hook: '¿Puedes cambiar colores, tamaños o brillos desde JavaScript cuando algo ocurre?',
     concept: [
-      '<code>pin: true</code> clava una sección en su sitio mientras el usuario sigue haciendo scroll durante la distancia que tú definas (por ejemplo <code>end: "+=500"</code>).',
-      'Cuando termina la animación de la timeline, la sección se suelta y la página sigue bajando con normalidad.'
+      'Todo elemento tiene una propiedad <code>.style</code> para cambiar su CSS directo desde JavaScript.',
+      'Ojo al detalle: en JS no se usan guiones. Las palabras de dos partes se juntan en <b>camelCase</b>: <code>box-shadow</code> se escribe <code>boxShadow</code> y <code>border-color</code> se escribe <code>borderColor</code>.'
     ],
-    analogy: 'Es como clavar un lienzo en un caballete: pintas toda la escena en el mismo lugar y solo cuando acabas pasas a la siguiente sala.',
+    analogy: 'Es como tener un control remoto de luces LED conectado directo al elemento HTML.',
     observe: [
-      'Baja despacio: el portal morado se transforma, pero se escapa por arriba de la pantalla antes de que puedas verlo completo.',
-      'Necesita <code>pin: true</code> para quedarse fijo frente a ti.'
+      'El cristal central es gris oscuro y tiene una transición CSS suave ya lista.',
+      'Si modificas sus estilos desde JS, el cristal cobrará vida con una animación.'
     ],
-    mission: 'Agrega <code>pin: true</code> dentro de <code>scrollTrigger</code> para clavar <code>.escenario</code> mientras ocurre toda la transformación.',
+    mission: 'Cambia al menos dos estilos de <code>cristal</code> usando <code>cristal.style.background</code> y otra propiedad como <code>cristal.style.boxShadow</code> o <code>cristal.style.transform</code>.',
     steps: [
-      'Localiza <code>scrollTrigger: { ... }</code> en la timeline de la pestaña JS.',
-      'Agrega <code>pin: true</code> debajo de <code>scrub: 1</code>.',
-      'Haz scroll hacia abajo y mira cómo la escena queda clavada hasta completar el giro y el zoom.'
+      'Escribe <code>cristal.style.background = \'linear-gradient(135deg, #22d3ee, #818cf8)\';</code>.',
+      'Agrega un resplandor con <code>cristal.style.boxShadow = \'0 0 50px rgba(34, 211, 238, 0.75)\';</code>.',
+      'Prueba agregar <code>cristal.style.transform = \'rotate(45deg) scale(1.1)\';</code>.'
     ],
     checks: [
-      { in: 'js', re: 'pin\\s*:\\s*true', hint: 'Agrega pin: true dentro de scrollTrigger' }
+      { in: 'js', re: 'cristal\\.style\\.[a-zA-Z]+\\s*=', hint: 'Cambia una propiedad CSS con cristal.style.background = "..."' },
+      { in: 'js', re: 'cristal\\.style\\.(boxShadow|borderColor|transform|width|height)\\s*=', hint: 'Cambia una segunda propiedad como boxShadow, borderColor o transform' }
     ],
     challenges: [
-      'Cambia end a "+=900" para alargar la historia y hacerla más cinematográfica.',
-      'Agrega un paso extra en la timeline que cambie el borde del portal a "#22d3ee".',
-      'Anima .etiqueta para que aparezca con scale: 1 justo al final de la timeline.'
+      'Prueba cambiar <code>cristal.style.borderRadius = \'50%\'</code> para convertir el diamante en una esfera.',
+      'Cambia los colores a tonos fuego (<code>#fb7185</code> y <code>#fbbf24</code>).'
     ],
-    goldenRule: 'pin: true + scrub: 1 + timeline es la fórmula secreta del storytelling de scroll.',
-    libs: ['gsap', 'ScrollTrigger'],
-    html: `<section class="tapa">
-  <h2>Baja para fijar el escenario ↓</h2>
-</section>
-<section class="escenario">
-  <div class="portal">
-    <div class="nucleo">🌀</div>
-  </div>
-  <h3 class="etiqueta">PORTAL ABIERTO</h3>
-</section>
-<section class="tapa">
-  <h2>¡Escena liberada!</h2>
-</section>`,
-    css: `body { display: block; }
-.tapa {
-  height: 300px; display: grid; place-items: center; text-align: center;
-  color: #94a3b8;
+    goldenRule: 'En elemento.style, cambia los guiones de CSS por mayúscula (box-shadow -> boxShadow).',
+    libs: [],
+    html: `<div class="altar">
+  <div class="cristal">💎</div>
+</div>`,
+    css: `.altar {
+  padding: 36px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
-.escenario {
-  height: 460px; display: grid; place-items: center; align-content: center; gap: 20px;
-  background: radial-gradient(circle, #24193d, #11131a 72%);
-  border-block: 1px solid #3c2a63;
-}
-.portal {
-  width: 130px; height: 130px; border-radius: 32px;
-  display: grid; place-items: center; font-size: 54px;
-  background: linear-gradient(135deg, #e879f9, #6366f1);
-  box-shadow: 0 0 42px rgba(232,121,249,.55);
-}
-.etiqueta {
-  margin: 0; font-size: 22px; letter-spacing: .2em; color: #e879f9; opacity: 0;
+.cristal {
+  width: 120px;
+  height: 120px;
+  border-radius: 26px;
+  display: grid;
+  place-items: center;
+  font-size: 46px;
+  background: #272c3f;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+  transition: all 0.5s ease;
 }`,
-    js: `gsap.registerPlugin(ScrollTrigger);
+    js: `const cristal = document.querySelector('.cristal');
 
-const tl = gsap.timeline({
-  scrollTrigger: {
-    trigger: '.escenario',
-    start: 'top top',
-    end: '+=550',
-    scrub: 1
-    // Fija esta sección en pantalla aquí
-  }
-});
-
-tl.to('.portal', { rotation: 360, scale: 1.5, borderRadius: '50%' })
-  .to('.etiqueta', { opacity: 1, y: -6 });`,
+// Pinta el cristal y dale brillo o rotación usando cristal.style:
+`,
     solution: {
-      js: `gsap.registerPlugin(ScrollTrigger);
+      js: `const cristal = document.querySelector('.cristal');
 
-const tl = gsap.timeline({
-  scrollTrigger: {
-    trigger: '.escenario',
-    start: 'top top',
-    end: '+=550',
-    scrub: 1,
-    pin: true
-  }
-});
-
-tl.to('.portal', { rotation: 360, scale: 1.5, borderRadius: '50%' })
-  .to('.etiqueta', { opacity: 1, y: -6 });`
+cristal.style.background = 'linear-gradient(135deg, #22d3ee, #818cf8)';
+cristal.style.boxShadow = '0 0 50px rgba(34, 211, 238, 0.75)';
+cristal.style.transform = 'rotate(45deg) scale(1.1)';`
     }
   },
 
   {
     id: 94,
     stage: 10,
-    title: 'Romper palabras en chispas',
-    hook: '¿Alguna vez viste un titular donde cada letra salta como si tuviera vida propia? No necesitas escribir 20 spans a mano.',
+    title: 'Tu primer clic vivo: addEventListener(\'click\', ...)',
+    hook: 'Hasta ahora tu código corría una vez al abrir la página. ¿Cómo haces que espere a que el usuario haga clic?',
     concept: [
-      '<b>SplitText</b> parte cualquier texto en letras (<code>chars</code>), palabras (<code>words</code>) o líneas (<code>lines</code>) automáticamente.',
-      'Solo llamas a <code>const split = SplitText.create(".titulo", { type: "chars" })</code> y luego animas <code>split.chars</code> con <code>stagger</code>.'
+      'Un <b>evento</b> es un aviso que lanza el navegador cuando el usuario hace algo (clic, mover el mouse, escribir).',
+      'Con <code>boton.addEventListener(\'click\', () => { ... })</code> le dices a JS: "quédate atento y ejecuta estas llaves cada vez que hagan clic aquí".'
     ],
-    analogy: 'Es como desarmar un collar de perlas en un segundo para poder lanzar cada perla por separado.',
+    analogy: 'Es como instalar un timbre en una puerta: no suena todo el día, solo cuando alguien presiona el botón.',
     observe: [
-      'Ahora mismo el titular aparece entero como una sola foto plana.',
-      'Pulsa "Repetir" y nota lo diferente que será cuando cada letra entre por su cuenta.'
+      'Ves un botón brillante "⚡ Cargar Energía" y un contador en <code>0</code>.',
+      'Si haces clic ahora, todavía no pasa nada porque falta conectar el detector de clic.'
     ],
-    mission: 'Divide <code>.titulo</code> con <code>SplitText.create(\'.titulo\', { type: \'chars\' })</code> y anima <code>split.chars</code> con <code>stagger</code>.',
+    mission: 'Conecta <code>boton</code> con <code>addEventListener(\'click\', ...)</code> para sumar 1 a <code>toques</code> y actualizar <code>contador.textContent</code> en cada clic.',
     steps: [
-      'Registra el plugin arriba con <code>gsap.registerPlugin(SplitText)</code>.',
-      'Crea <code>const split = SplitText.create(\'.titulo\', { type: \'chars\' });</code>.',
-      'Anima <code>split.chars</code> con <code>gsap.from(split.chars, { y: 40, opacity: 0, stagger: 0.04, ease: \'back.out(1.8)\' })</code>.'
+      'Escribe <code>boton.addEventListener(\'click\', () => { ... });</code>.',
+      'Dentro de las llaves, suma 1 usando <code>toques++;</code>.',
+      'Muestra el nuevo número con <code>contador.textContent = toques;</code>.'
     ],
     checks: [
-      { in: 'js', re: 'registerPlugin\\s*\\([^)]*SplitText', hint: 'Registra SplitText con gsap.registerPlugin(SplitText)' },
-      { in: 'js', re: '(SplitText\\.create|new\\s+SplitText)\\s*\\(', hint: 'Usa SplitText.create() o new SplitText() sobre .titulo' },
-      { in: 'js', re: '\\.chars', hint: 'Anima las letras usando split.chars' }
+      { in: 'js', re: 'boton\\.addEventListener\\s*\\(\\s*[\'"`]click[\'"`]', hint: 'Conecta el evento con boton.addEventListener("click", () => { ... })' },
+      { in: 'js', re: 'contador\\.textContent\\s*=', hint: 'Actualiza el texto en pantalla con contador.textContent = toques' }
     ],
     challenges: [
-      'Agrega rotationX: -90 en gsap.from(split.chars, ...) para un giro 3D letra por letra.',
-      'Cambia stagger a { each: 0.04, from: "random" } para una entrada estilo hacker.',
-      'Prueba type: "words" y anima split.words para un efecto más sobrio y editorial.'
+      'Haz que la barra <code>.barra</code> crezca en cada clic usando <code>document.querySelector(\'.barra\').style.width = (toques * 10) + \'%\';</code>.',
+      'Agrega un <code>if (toques >= 10)</code> para cambiar el texto del botón a <code>"🔥 ¡MÁXIMO!"</code>.'
     ],
-    goldenRule: 'SplitText convierte cualquier frase plana en decenas de piezas animables en dos líneas.',
-    libs: ['gsap', 'SplitText'],
-    html: `<div class="escena">
-  <span class="sub">TIPOGRAFÍA CINÉTICA</span>
-  <h1 class="titulo">NIVEL LEYENDA</h1>
-  <button id="replay">↻ Repetir letras</button>
+    goldenRule: 'addEventListener("evento", () => { ... }) deja tu código en guardia esperando la acción del usuario.',
+    libs: [],
+    html: `<div class="cargador">
+  <div class="etiqueta">ENERGÍA ACUMULADA</div>
+  <div class="contador">0</div>
+  <div class="pista"><div class="barra"></div></div>
+  <button class="boton">⚡ Cargar Energía</button>
 </div>`,
-    css: `.escena { display: grid; gap: 18px; place-items: center; text-align: center; }
-.sub { font-size: 11px; letter-spacing: .24em; color: #e879f9; font-weight: 800; }
-.titulo {
-  margin: 0; font-size: 46px; font-weight: 900; letter-spacing: .04em;
-  color: #f8fafc; text-shadow: 0 0 28px rgba(232,121,249,.4);
+    css: `.cargador {
+  width: 310px;
+  padding: 26px;
+  border-radius: 22px;
+  text-align: center;
+  background: #151927;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
 }
-button {
-  padding: 10px 22px; border: 0; border-radius: 999px; cursor: pointer;
-  font-weight: 700; background: #e879f9; color: #16091f;
+.etiqueta {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #fbbf24;
+  font-weight: 800;
+}
+.contador {
+  font-size: 64px;
+  font-weight: 900;
+  color: #f8fafc;
+  margin: 8px 0;
+}
+.pista {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.barra {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #fbbf24, #22d3ee);
+  transition: width 0.2s ease;
+}
+.boton {
+  width: 100%;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 14px;
+  background: #fbbf24;
+  color: #11131a;
+  font-weight: 900;
+  font-size: 15px;
+  cursor: pointer;
+}
+.boton:active {
+  transform: scale(0.96);
 }`,
-    js: `gsap.registerPlugin(SplitText);
+    js: `const boton = document.querySelector('.boton');
+const contador = document.querySelector('.contador');
+const barra = document.querySelector('.barra');
+let toques = 0;
 
-function animar() {
-  // Ahora anima todo el bloque junto. Cámbialo para usar SplitText y animar .chars
-  gsap.fromTo('.titulo', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 });
-}
-
-animar();
-document.getElementById('replay').addEventListener('click', animar);`,
+// Escucha el clic del botón para sumar 1 a toques y mostrarlo en pantalla:
+`,
     solution: {
-      js: `gsap.registerPlugin(SplitText);
+      js: `const boton = document.querySelector('.boton');
+const contador = document.querySelector('.contador');
+const barra = document.querySelector('.barra');
+let toques = 0;
 
-const split = SplitText.create('.titulo', { type: 'chars' });
-
-function animar() {
-  gsap.fromTo(split.chars,
-    { y: 42, opacity: 0, scale: 0.7 },
-    { y: 0, opacity: 1, scale: 1, duration: 0.6, stagger: 0.04, ease: 'back.out(1.8)' }
-  );
-}
-
-animar();
-document.getElementById('replay').addEventListener('click', animar);`
+boton.addEventListener('click', () => {
+  toques++;
+  contador.textContent = toques;
+  barra.style.width = Math.min(toques * 10, 100) + '%';
+});`
     }
   },
 
   {
     id: 95,
     stage: 10,
-    title: 'Agarrar y lanzar con peso',
-    hook: 'Arrastrar algo que se frena en seco se siente de plástico. ¿Puedes darle física de mesa de air hockey?',
+    title: 'Detectar entrada y salida del mouse: mouseenter y mouseleave',
+    hook: '¿Quieres que un personaje despierte al acercar el cursor y vuelva a dormir cuando te vas?',
     concept: [
-      '<b>Draggable</b> permite agarrar y mover cualquier elemento con mouse o dedo dentro de unos límites (<code>bounds</code>).',
-      'Si sumas <b>InertiaPlugin</b> y activas <code>inertia: true</code>, al soltar el objeto sigue deslizándose con su propia velocidad y rebota suave en las paredes.'
+      'No todo es hacer clic: el evento <code>mouseenter</code> se dispara justo cuando el puntero entra en una caja.',
+      'Su pareja <code>mouseleave</code> se dispara cuando el puntero sale de ella, perfecto para restaurar el estado original.'
     ],
-    analogy: 'Sin inercia es empujar un ladrillo sobre lija; con inercia es lanzar un disco sobre hielo.',
+    analogy: 'Es como la puerta automática de una tienda: se abre cuando pisas el tapete (<code>mouseenter</code>) y se cierra cuando te alejas (<code>mouseleave</code>).',
     observe: [
-      'Agarra el disco brillante y lánzalo fuerte: en cuanto sueltas el clic, se clava en seco.',
-      'Con <code>InertiaPlugin</code>, el lanzamiento cobrará peso real.'
+      'El guardián está dormido (<code>😴</code>) dentro de la cápsula.',
+      'Pasa el mouse por encima: todavía no reacciona porque no escucha el movimiento.'
     ],
-    mission: 'Registra <code>InertiaPlugin</code> junto a <code>Draggable</code> y añade <code>inertia: true</code> dentro de <code>Draggable.create()</code>.',
+    mission: 'Agrega dos detectores a <code>sensor</code>: uno para <code>\'mouseenter\'</code> (que despierte al guardián con <code>\'👀\'</code> y cambie el estado) y otro para <code>\'mouseleave\'</code> (que lo regrese a dormir).',
     steps: [
-      'Actualiza el registro a <code>gsap.registerPlugin(Draggable, InertiaPlugin);</code>.',
-      'Agrega <code>inertia: true</code> en el objeto de opciones de <code>Draggable.create()</code>.',
-      'Lanza el disco contra los bordes de la mesa para sentir la física.'
+      'Escribe <code>sensor.addEventListener(\'mouseenter\', () => { icono.textContent = \'👀\'; estado.textContent = \'¡TE ESTOY VIENDO!\'; });</code>.',
+      'Debajo escribe <code>sensor.addEventListener(\'mouseleave\', () => { icono.textContent = \'😴\'; estado.textContent = \'Durmiendo...\'; });</code>.',
+      'Pasa y saca el mouse sobre la cápsula varias veces.'
     ],
     checks: [
-      { in: 'js', re: 'InertiaPlugin', hint: 'Registra InertiaPlugin con gsap.registerPlugin(Draggable, InertiaPlugin)' },
-      { in: 'js', re: 'inertia\\s*:\\s*true', hint: 'Activa inertia: true dentro de Draggable.create()' }
+      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]mouseenter[\'"`]', hint: 'Escucha la entrada del puntero con addEventListener("mouseenter", ...)' },
+      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]mouseleave[\'"`]', hint: 'Escucha la salida del puntero con addEventListener("mouseleave", ...)' }
     ],
     challenges: [
-      'Agrega edgeResistance: 0.85 para que las paredes se sientan más elásticas al chocar.',
-      'Agrega type: "rotation" en un segundo experimento para crear una ruleta giratoria con inercia.',
-      'Añade onDragStart() que agrande el disco a scale: 1.12 y onDragEnd() que lo devuelva a 1.'
+      'Cambia también <code>sensor.style.borderColor = \'#22d3ee\'</code> al entrar y <code>\'rgba(255,255,255,0.14)\'</code> al salir.',
+      'Haz que el icono crezca con <code>icono.style.transform = \'scale(1.25)\'</code> cuando lo observas.'
     ],
-    goldenRule: 'Draggable te da el agarre; InertiaPlugin te da el tacto de objeto real.',
-    libs: ['gsap', 'Draggable', 'InertiaPlugin'],
-    html: `<div class="mesa">
-  <span class="ayuda">Agarra y lanza el disco</span>
-  <div class="disco">🛸</div>
+    goldenRule: 'mouseenter activa al llegar el puntero; mouseleave limpia o restaura al salir.',
+    libs: [],
+    html: `<div class="sensor">
+  <div class="icono">😴</div>
+  <div class="estado">Durmiendo...</div>
 </div>`,
-    css: `.mesa {
-  position: relative; width: 480px; height: 320px; border-radius: 26px;
-  display: grid; place-items: center; overflow: hidden;
-  background: radial-gradient(circle at center, #1c2440, #0f1322);
-  border: 2px solid #35416b; box-shadow: inset 0 0 40px rgba(34,211,238,.12);
+    css: `.sensor {
+  width: 260px;
+  padding: 34px 24px;
+  border-radius: 26px;
+  text-align: center;
+  background: #161a28;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
-.ayuda {
-  position: absolute; bottom: 14px; font-size: 12px; color: #64748b;
-  pointer-events: none; user-select: none;
+.icono {
+  font-size: 62px;
+  margin-bottom: 12px;
+  transition: transform 0.3s ease;
 }
-.disco {
-  width: 78px; height: 78px; border-radius: 50%; cursor: grab;
-  display: grid; place-items: center; font-size: 34px; user-select: none;
-  background: linear-gradient(135deg, #e879f9, #22d3ee);
-  box-shadow: 0 0 30px rgba(34,211,238,.55);
-}
-.disco:active { cursor: grabbing; }`,
-    js: `gsap.registerPlugin(Draggable);
+.estado {
+  font-size: 16px;
+  font-weight: 800;
+  color: #cbd5e1;
+}`,
+    js: `const sensor = document.querySelector('.sensor');
+const icono = document.querySelector('.icono');
+const estado = document.querySelector('.estado');
 
-Draggable.create('.disco', {
-  bounds: '.mesa'
-  // Activa el deslizamiento con peso aquí (y registra el plugin de inercia arriba)
-});`,
+// Conecta aquí la entrada y salida del mouse sobre sensor:
+`,
     solution: {
-      js: `gsap.registerPlugin(Draggable, InertiaPlugin);
+      js: `const sensor = document.querySelector('.sensor');
+const icono = document.querySelector('.icono');
+const estado = document.querySelector('.estado');
 
-Draggable.create('.disco', {
-  bounds: '.mesa',
-  inertia: true
+sensor.addEventListener('mouseenter', () => {
+  icono.textContent = '👀';
+  icono.style.transform = 'scale(1.25)';
+  estado.textContent = '¡TE ESTOY VIENDO!';
+  sensor.style.borderColor = '#22d3ee';
+  sensor.style.boxShadow = '0 0 36px rgba(34, 211, 238, 0.35)';
+});
+
+sensor.addEventListener('mouseleave', () => {
+  icono.textContent = '😴';
+  icono.style.transform = 'scale(1)';
+  estado.textContent = 'Durmiendo...';
+  sensor.style.borderColor = 'rgba(255, 255, 255, 0.14)';
+  sensor.style.boxShadow = 'none';
 });`
     }
   },
@@ -419,160 +399,188 @@ Draggable.create('.disco', {
   {
     id: 96,
     stage: 10,
-    title: 'Teletransportación suave',
-    hook: 'Cambiar el orden de una cuadrícula CSS suele provocar un salto feo. ¿Cómo lo vuelve fluido Flip?',
+    title: 'Leer lo que escribe el usuario: evento input y .value',
+    hook: '¿Cómo logra un formulario actualizar tu tarjeta en vivo con cada tecla que presionas?',
     concept: [
-      '<b>Flip</b> hace un truco de tres pasos: toma una "foto" de dónde estaba cada caja (<code>Flip.getState</code>), tú cambias el HTML o las clases CSS, y luego <code>Flip.from(state)</code> anima el viaje desde las posiciones viejas hasta las nuevas.',
-      'Sirve para reordenar tarjetas, filtrar galerías o pasar un elemento de una cuadrícula a una lista sin calcular un solo pixel.'
+      'Un campo de texto (<code>&lt;input&gt;</code>) no guarda lo que escribes en <code>textContent</code>, sino en su propiedad <code>.value</code>.',
+      'El evento <code>\'input\'</code> se dispara al instante cada vez que escribes o borras una sola letra.'
     ],
-    analogy: 'Es como fotografiar las piezas de ajedrez, moverlas en el tablero y pedirle a GSAP que grabe cómo volaron hasta su nueva casilla.',
+    analogy: 'El <code>&lt;input&gt;</code> es un micrófono en vivo: el evento <code>input</code> avisa cuando hablas y <code>.value</code> tiene las palabras exactas.',
     observe: [
-      'Pulsa "Mezclar tarjetas": las 6 cartas cambian de orden de golpe, teletransportándose.',
-      'Con <code>Flip.getState()</code> y <code>Flip.from()</code> se deslizarán cruzándose con estilo.'
+      'Tienes una caja para escribir arriba y una credencial espacial abajo.',
+      'Si escribes tu nombre en la caja ahora, la credencial todavía no cambia.'
     ],
-    mission: 'Antes de mezclar el DOM, guarda el estado con <code>const state = Flip.getState(\'.carta\')</code> y después anima el cambio con <code>Flip.from(state, { ... })</code>.',
+    mission: 'Escucha el evento <code>\'input\'</code> en <code>entrada</code> y copia <code>entrada.value</code> dentro de <code>vista.textContent</code>.',
     steps: [
-      'Al inicio de <code>mezclar()</code>, guarda <code>const state = Flip.getState(\'.carta\');</code>.',
-      'Deja el bucle que reordena las cartas en el contenedor.',
-      'Al final de <code>mezclar()</code>, llama a <code>Flip.from(state, { duration: 0.65, ease: \'power2.inOut\', stagger: 0.04 });</code>.'
+      'Escribe <code>entrada.addEventListener(\'input\', () => { ... });</code>.',
+      'Dentro, asigna <code>vista.textContent = entrada.value || \'Tu nombre aquí\';</code>.',
+      'Escribe cualquier nombre en la caja y mira cómo aparece al instante.'
     ],
     checks: [
-      { in: 'js', re: 'Flip\\.getState\\s*\\(', hint: 'Captura las posiciones iniciales con Flip.getState(".carta")' },
-      { in: 'js', re: 'Flip\\.from\\s*\\(', hint: 'Anima hacia el nuevo layout con Flip.from(state, { ... })' }
+      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]input[\'"`]', hint: 'Escucha cada tecla en la caja con entrada.addEventListener("input", ...)' },
+      { in: 'js', re: 'entrada\\.value', hint: 'Lee lo que escribió la persona usando entrada.value' }
     ],
     challenges: [
-      'Agrega absolute: true en Flip.from() y mira cómo cambia cuando las tarjetas cambian de tamaño.',
-      'Añade un segundo botón que alterne una clase .lista en .grid (1 columna vs 3 columnas) usando el mismo Flip.',
-      'Cambia ease a "back.out(1.2)" para que cada carta rebote al caer en su nuevo hueco.'
+      'Muestra un saludo completo usando un template string: <code>\`Hola, \${entrada.value}\`</code>.',
+      'Cambia el color del borde de la credencial a verde si <code>entrada.value.length >= 4</code>.'
     ],
-    goldenRule: 'Foto antes (getState) → cambia el DOM/CSS → anima el salto (Flip.from).',
-    libs: ['gsap', 'Flip'],
-    html: `<div class="wrap">
-  <div class="grid">
-    <div class="carta c1">01</div>
-    <div class="carta c2">02</div>
-    <div class="carta c3">03</div>
-    <div class="carta c4">04</div>
-    <div class="carta c5">05</div>
-    <div class="carta c6">06</div>
+    goldenRule: 'Los inputs usan .value (no .textContent) y avisan cada cambio con el evento "input".',
+    libs: [],
+    html: `<div class="contenedor">
+  <input class="entrada" type="text" placeholder="Escribe tu nombre clave..." maxlength="18" />
+  <div class="pase">
+    <div class="sello">PASE ESTELAR</div>
+    <div class="vista">Tu nombre aquí</div>
   </div>
-  <button id="mix">🔀 Mezclar tarjetas</button>
 </div>`,
-    css: `.wrap { display: grid; gap: 22px; place-items: center; }
-.grid { display: grid; grid-template-columns: repeat(3, 108px); gap: 14px; }
-.carta {
-  height: 92px; border-radius: 18px; display: grid; place-items: center;
-  font-size: 26px; font-weight: 900; color: #0b1020;
-  box-shadow: 0 12px 24px rgba(0,0,0,.35);
+    css: `.contenedor {
+  width: 340px;
+  display: grid;
+  gap: 16px;
 }
-.c1 { background: #22d3ee; } .c2 { background: #a78bfa; } .c3 { background: #f472b6; }
-.c4 { background: #34d399; } .c5 { background: #fbbf24; } .c6 { background: #fb923c; }
-button {
-  padding: 10px 22px; border: 0; border-radius: 999px; cursor: pointer;
-  font-weight: 700; background: #e8e8f0; color: #11131a;
+.entrada {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 2px solid rgba(56, 189, 248, 0.35);
+  background: #161b29;
+  color: #f8fafc;
+  font-size: 15px;
+  outline: none;
+}
+.entrada:focus {
+  border-color: #38bdf8;
+}
+.pase {
+  padding: 24px;
+  border-radius: 20px;
+  text-align: center;
+  background: linear-gradient(155deg, #1d253a, #121624);
+  border: 2px solid #fbbf24;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45);
+}
+.sello {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: #fbbf24;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.vista {
+  font-size: 26px;
+  font-weight: 900;
+  color: #38bdf8;
+  min-height: 34px;
 }`,
-    js: `gsap.registerPlugin(Flip);
-const grid = document.querySelector('.grid');
+    js: `const entrada = document.querySelector('.entrada');
+const vista = document.querySelector('.vista');
 
-function mezclar() {
-  // 1. Toma la foto de posiciones antes de mover el DOM
-
-  const cartas = gsap.utils.toArray('.carta');
-  gsap.utils.shuffle(cartas).forEach((c) => grid.appendChild(c));
-
-  // 2. Anima el viaje desde la foto anterior
-}
-
-document.getElementById('mix').addEventListener('click', mezclar);`,
+// Escucha cada letra escrita y muestra el texto dentro de vista:
+`,
     solution: {
-      js: `gsap.registerPlugin(Flip);
-const grid = document.querySelector('.grid');
+      js: `const entrada = document.querySelector('.entrada');
+const vista = document.querySelector('.vista');
 
-function mezclar() {
-  const state = Flip.getState('.carta');
-
-  const cartas = gsap.utils.toArray('.carta');
-  gsap.utils.shuffle(cartas).forEach((c) => grid.appendChild(c));
-
-  Flip.from(state, {
-    duration: 0.65,
-    ease: 'power2.inOut',
-    stagger: 0.04
-  });
-}
-
-document.getElementById('mix').addEventListener('click', mezclar);`
+entrada.addEventListener('input', () => {
+  vista.textContent = entrada.value || 'Tu nombre aquí';
+});`
     }
   },
 
   {
     id: 97,
     stage: 10,
-    title: 'Volar sobre rieles invisibles',
-    hook: 'Mover algo en línea recta es fácil. ¿Y hacer que un avión siga una montaña rusa girando en cada curva?',
+    title: 'Fabricar HTML nuevo desde JS: createElement + appendChild',
+    hook: '¿Cómo nacen mensajes nuevos en un chat o estrellas en un juego si no estaban en el HTML inicial?',
     concept: [
-      '<b>MotionPathPlugin</b> obliga a cualquier elemento HTML o SVG a viajar pegado a un <code>&lt;path&gt;</code> SVG.',
-      'Con <code>align: "#ruta"</code> lo coloca sobre la línea y con <code>autoRotate: true</code> inclina su nariz automáticamente en cada curva.'
+      'JavaScript puede fabricar etiquetas HTML nuevas desde la nada con <code>document.createElement(\'div\')</code>.',
+      'Al principio esa etiqueta flota en la memoria; para que aparezca en pantalla debes meterla dentro de un padre usando <code>cielo.appendChild(nueva)</code>.'
     ],
-    analogy: 'Es poner un carrito de montaña rusa sobre las vías: tú solo dibujas la vía y él se inclina solo.',
+    analogy: '<code>createElement</code> es moldear una galleta en la mesa; <code>appendChild</code> es meterla en la charola del horno para que se vea.',
     observe: [
-      'Hay una pista curva brillante dibujada en SVG, pero la nave ignora la curva y cruza en línea recta.',
-      'Con <code>motionPath</code> seguirá el circuito exacto.'
+      'El cielo ya tiene una estrella inicial y un botón "✨ Lanzar Estrella".',
+      'Al hacer clic todavía no nacen nuevas estrellas porque falta fabricarlas.'
     ],
-    mission: 'Reemplaza el movimiento recto por <code>motionPath: { path: \'#ruta\', align: \'#ruta\', alignOrigin: [0.5, 0.5], autoRotate: true }</code>.',
+    mission: 'Dentro del clic del botón, fabrica un <code>&lt;div&gt;</code> nuevo con <code>document.createElement(\'div\')</code>, ponle <code>className = \'estrella\'</code> y texto <code>\'⭐\'</code>, y mételo en pantalla con <code>cielo.appendChild(...)</code>.',
     steps: [
-      'Registra el plugin con <code>gsap.registerPlugin(MotionPathPlugin);</code>.',
-      'Dentro de <code>gsap.to(\'.nave\', { ... })</code>, quita <code>x: 360</code>.',
-      'Agrega <code>motionPath: { path: \'#ruta\', align: \'#ruta\', alignOrigin: [0.5, 0.5], autoRotate: true }</code>.'
+      'Dentro del <code>addEventListener</code>, crea <code>const estrella = document.createElement(\'div\');</code>.',
+      'Dale forma: <code>estrella.className = \'estrella\';</code> y <code>estrella.textContent = \'⭐\';</code>.',
+      'Insértala al final de la caja con <code>cielo.appendChild(estrella);</code>.'
     ],
     checks: [
-      { in: 'js', re: 'motionPath\\s*:\\s*\\{', hint: 'Usa la propiedad motionPath: { ... } en gsap.to()' },
-      { in: 'js', re: 'autoRotate\\s*:\\s*true', hint: 'Activa autoRotate: true para que la nave gire con la curva' }
+      { in: 'js', re: 'document\\.createElement\\s*\\(', hint: 'Fabrica el nuevo elemento usando document.createElement("div")' },
+      { in: 'js', re: 'cielo\\.appendChild\\s*\\(', hint: 'Agrega el elemento creado a la pantalla con cielo.appendChild(...)' }
     ],
     challenges: [
-      'Prueba start: 0.15, end: 0.85 dentro de motionPath para volar solo en el tramo central.',
-      'Agrega yoyo: true para que la nave haga ida y vuelta por la pista.',
-      'Cambia autoRotate: true por autoRotate: 90 si quieres girar la orientación base.'
+      'Cambia el emoji por un array aleatorio entre <code>[\'⭐\', \'✨\', \'🌟\', \'💫\']</code>.',
+      'Haz que cada nueva estrella sea un botón clickable.'
     ],
-    goldenRule: 'MotionPathPlugin convierte cualquier trazo SVG en una autopista para tus elementos.',
-    libs: ['gsap', 'MotionPathPlugin'],
-    html: `<div class="escena">
-  <svg viewBox="0 0 460 260" width="460" height="260">
-    <path id="ruta" d="M 40,200 C 110,30 220,30 230,130 C 240,230 360,230 420,60"
-      fill="none" stroke="#334155" stroke-width="4" stroke-dasharray="8 8" />
-  </svg>
-  <div class="nave">➤</div>
+    goldenRule: 'Siempre son 2 pasos para crear HTML: 1) createElement para fabricarlo, 2) appendChild para pegarlo en pantalla.',
+    libs: [],
+    html: `<div class="maquina">
+  <div class="cielo">
+    <div class="estrella">⭐</div>
+  </div>
+  <button class="btn">✨ Lanzar Estrella</button>
 </div>`,
-    css: `.escena { position: relative; width: 460px; height: 260px; }
-svg { display: block; overflow: visible; }
-.nave {
-  position: absolute; top: 0; left: 0;
-  width: 44px; height: 44px; border-radius: 50%;
-  display: grid; place-items: center; font-size: 22px;
-  background: linear-gradient(135deg, #22d3ee, #e879f9);
-  color: #0b1020; box-shadow: 0 0 24px rgba(34,211,238,.65);
+    css: `.maquina {
+  width: 360px;
+  display: grid;
+  gap: 16px;
+}
+.cielo {
+  min-height: 150px;
+  padding: 16px;
+  border-radius: 20px;
+  background: radial-gradient(circle at top, #1b243b, #0f1422);
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 10px;
+}
+.estrella {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  animation: pop 0.3s ease;
+}
+@keyframes pop {
+  from { transform: scale(0.3); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.btn {
+  padding: 13px;
+  border: 0;
+  border-radius: 14px;
+  background: #fbbf24;
+  color: #11131a;
+  font-weight: 900;
+  font-size: 15px;
+  cursor: pointer;
 }`,
-    js: `gsap.registerPlugin(MotionPathPlugin);
+    js: `const btn = document.querySelector('.btn');
+const cielo = document.querySelector('.cielo');
 
-gsap.to('.nave', {
-  x: 360,
-  duration: 3.2,
-  repeat: -1,
-  ease: 'power1.inOut'
+btn.addEventListener('click', () => {
+  // 1. Fabrica un nuevo div desde JS
+  // 2. Ponle className = 'estrella' y textContent = '⭐'
+  // 3. Mételo dentro de cielo
 });`,
     solution: {
-      js: `gsap.registerPlugin(MotionPathPlugin);
+      js: `const btn = document.querySelector('.btn');
+const cielo = document.querySelector('.cielo');
 
-gsap.to('.nave', {
-  duration: 3.2,
-  repeat: -1,
-  ease: 'power1.inOut',
-  motionPath: {
-    path: '#ruta',
-    align: '#ruta',
-    alignOrigin: [0.5, 0.5],
-    autoRotate: true
-  }
+btn.addEventListener('click', () => {
+  const estrella = document.createElement('div');
+  estrella.className = 'estrella';
+  estrella.textContent = '⭐';
+  cielo.appendChild(estrella);
 });`
     }
   },
@@ -580,162 +588,194 @@ gsap.to('.nave', {
   {
     id: 98,
     stage: 10,
-    title: 'Dibujar y mutar vectores',
-    hook: 'Antes calculabas stroke-dasharray a mano y rezabas para que coincidieran los puntos. GSAP borra ese dolor.',
+    title: 'Destruir elementos: .remove()',
+    hook: 'Si ya sabes crear cosas en pantalla, también necesitas saber cómo hacerlas desaparecer.',
     concept: [
-      '<b>DrawSVGPlugin</b> dibuja cualquier línea SVG con una sola propiedad: <code>drawSVG: 0</code> (o <code>"0% 100%"</code>), sin medir longitudes.',
-      '<b>MorphSVGPlugin</b> transforma un <code>&lt;path&gt;</code> en otro completamente distinto (<code>morphSVG: "#estrella"</code>), aunque tengan distinta cantidad de puntos.'
+      'Para borrar un elemento del HTML por completo, solo llamas a su método <code>elemento.remove()</code>.',
+      'Aquí también usamos <code>document.querySelectorAll(\'.burbuja\')</code> para encontrar <b>todas</b> las burbujas de golpe y darles clic a cada una con <code>forEach</code>.'
     ],
-    analogy: 'DrawSVG es un lápiz fantasma que traza el contorno; MorphSVG es plastilina digital que cambia de figura sin cortes.',
+    analogy: 'Es como reventar una pompa de jabón con el dedo: en cuanto la tocas, deja de existir en el aire.',
     observe: [
-      'El anillo exterior ya se dibuja solo gracias a <code>DrawSVGPlugin</code>.',
-      'El rayo del centro sigue quieto: pulsa "Mutar figura" cuando conectes <code>MorphSVGPlugin</code>.'
+      'Hay 6 burbujas flotando en el tablero y el marcador dice <code>"Quedan: 6"</code>.',
+      'Al hacer clic en una burbuja aún no se revienta.'
     ],
-    mission: 'Registra <code>MorphSVGPlugin</code> y usa <code>morphSVG: \'#estrella\'</code> para transformar <code>#forma</code> en una estrella.',
+    mission: 'Dentro del evento clic de cada burbuja, bórrala con <code>burbuja.remove()</code> y actualiza <code>restantes.textContent</code> con cuántas quedan.',
     steps: [
-      'Registra ambos plugins: <code>gsap.registerPlugin(DrawSVGPlugin, MorphSVGPlugin);</code>.',
-      'Dentro de <code>mutar()</code>, anima <code>#forma</code> con <code>gsap.to(\'#forma\', { morphSVG: \'#estrella\', duration: 0.9, ease: \'elastic.out(1, 0.5)\' })</code>.',
-      'Pulsa el botón para alternar entre rayo y estrella.'
+      'Dentro del <code>addEventListener</code>, escribe <code>burbuja.remove();</code>.',
+      'Cuenta las que quedan con <code>const quedan = document.querySelectorAll(\'.burbuja\').length;</code>.',
+      'Actualiza el marcador: <code>restantes.textContent = \`Quedan: \${quedan}\`;</code>.'
     ],
     checks: [
-      { in: 'js', re: 'MorphSVGPlugin', hint: 'Registra MorphSVGPlugin con gsap.registerPlugin(DrawSVGPlugin, MorphSVGPlugin)' },
-      { in: 'js', re: 'morphSVG\\s*:', hint: 'Usa la propiedad morphSVG: "#estrella" en gsap.to()' }
+      { in: 'js', re: 'burbuja\\.remove\\s*\\(\\s*\\)', hint: 'Elimina la burbuja tocada llamando a burbuja.remove()' },
+      { in: 'js', re: 'restantes\\.textContent\\s*=', hint: 'Actualiza el texto de restantes con el número de burbujas que quedan' }
     ],
     challenges: [
-      'Cambia drawSVG: 0 por drawSVG: "50% 50%" para que el anillo se dibuje abriéndose desde arriba.',
-      'Anima también fill: "#fbbf24" durante el morph para que la estrella brille en dorado.',
-      'Prueba morphSVG: { shape: "#estrella", type: "rotational" } para una mutación más orgánica.'
+      'Cuando <code>quedan === 0</code>, cambia el mensaje a <code>"🎉 ¡Tablero limpio!"</code>.',
+      'Agrega más <code>&lt;div class="burbuja"&gt;🫧&lt;/div&gt;</code> en el HTML para tener más objetivos.'
     ],
-    goldenRule: 'DrawSVG traza cualquier línea en una línea de código; MorphSVG derrite cualquier forma en otra.',
-    libs: ['gsap', 'DrawSVGPlugin', 'MorphSVGPlugin'],
-    html: `<div class="escena">
-  <svg viewBox="0 0 200 200" width="210" height="210">
-    <circle id="marco" cx="100" cy="100" r="84" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linecap="round" />
-    <path id="forma" fill="#e879f9" d="M112 36 L62 108 L98 108 L86 164 L138 92 L102 92 Z" />
-    <path id="estrella" visibility="hidden" d="M100 34 L119 76 L165 81 L130 112 L140 158 L100 134 L60 158 L70 112 L35 81 L81 76 Z" />
-  </svg>
-  <button id="toggle">✨ Mutar figura</button>
+    goldenRule: 'elemento.remove() saca ese elemento de la página al instante.',
+    libs: [],
+    html: `<div class="tablero">
+  <div class="restantes">Quedan: 6</div>
+  <div class="grupo">
+    <div class="burbuja">🫧</div>
+    <div class="burbuja">🫧</div>
+    <div class="burbuja">🫧</div>
+    <div class="burbuja">🫧</div>
+    <div class="burbuja">🫧</div>
+    <div class="burbuja">🫧</div>
+  </div>
 </div>`,
-    css: `.escena { display: grid; gap: 18px; place-items: center; }
-svg { filter: drop-shadow(0 0 22px rgba(232,121,249,.35)); }
-button {
-  padding: 10px 22px; border: 0; border-radius: 999px; cursor: pointer;
-  font-weight: 700; background: #e879f9; color: #16091f;
+    css: `.tablero {
+  width: 340px;
+  padding: 24px;
+  border-radius: 22px;
+  text-align: center;
+  background: #151927;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+.restantes {
+  font-size: 16px;
+  font-weight: 800;
+  color: #38bdf8;
+  margin-bottom: 18px;
+}
+.grupo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.burbuja {
+  height: 76px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+  cursor: pointer;
+  background: radial-gradient(circle at 30% 30%, rgba(56, 189, 248, 0.35), rgba(99, 102, 241, 0.15));
+  border: 2px solid rgba(56, 189, 248, 0.55);
+  transition: transform 0.15s ease;
+}
+.burbuja:hover {
+  transform: scale(1.08);
 }`,
-    js: `gsap.registerPlugin(DrawSVGPlugin);
+    js: `const burbujas = document.querySelectorAll('.burbuja');
+const restantes = document.querySelector('.restantes');
 
-// El anillo se dibuja solo con DrawSVG
-gsap.from('#marco', { drawSVG: 0, duration: 1.2, ease: 'power2.inOut' });
-
-let esEstrella = false;
-const rayoOriginal = document.querySelector('#forma').getAttribute('d');
-
-function mutar() {
-  esEstrella = !esEstrella;
-  // Registra el plugin de morfosis arriba y transforma #forma en #estrella aquí
-  gsap.to('#forma', {
-    fill: esEstrella ? '#fbbf24' : '#e879f9',
-    duration: 0.8
+burbujas.forEach((burbuja) => {
+  burbuja.addEventListener('click', () => {
+    // Haz desaparecer esta burbuja y actualiza el texto del contador:
   });
-}
-
-document.getElementById('toggle').addEventListener('click', mutar);`,
+});`,
     solution: {
-      js: `gsap.registerPlugin(DrawSVGPlugin, MorphSVGPlugin);
+      js: `const burbujas = document.querySelectorAll('.burbuja');
+const restantes = document.querySelector('.restantes');
 
-gsap.from('#marco', { drawSVG: 0, duration: 1.2, ease: 'power2.inOut' });
-
-let esEstrella = false;
-const rayoOriginal = document.querySelector('#forma').getAttribute('d');
-
-function mutar() {
-  esEstrella = !esEstrella;
-  gsap.to('#forma', {
-    morphSVG: esEstrella ? '#estrella' : rayoOriginal,
-    fill: esEstrella ? '#fbbf24' : '#e879f9',
-    duration: 0.9,
-    ease: 'elastic.out(1, 0.55)'
+burbujas.forEach((burbuja) => {
+  burbuja.addEventListener('click', () => {
+    burbuja.remove();
+    const quedan = document.querySelectorAll('.burbuja').length;
+    restantes.textContent = quedan === 0 ? '🎉 ¡Tablero limpio!' : \`Quedan: \${quedan}\`;
   });
-}
-
-document.getElementById('toggle').addEventListener('click', mutar);`
+});`
     }
   },
 
   {
     id: 99,
     stage: 10,
-    title: 'Animar con respeto y 60 fps',
-    hook: 'Una animación que marea a personas sensibles o traba celulares baratos NO es profesional.',
+    title: 'Reloj en código: setTimeout y setInterval',
+    hook: '¿Cómo cuentas los segundos en un juego o muestras una alerta 3 segundos después?',
     concept: [
-      'Regla de rendimiento: anima siempre <code>x</code>, <code>y</code>, <code>scale</code> y <code>opacity</code> (corren en la tarjeta gráfica). Evita animar <code>left</code> o <code>top</code> porque obligan al navegador a recalcular toda la página en cada cuadro.',
-      'Regla de accesibilidad: usa <code>gsap.matchMedia()</code> con <code>(prefers-reduced-motion: no-preference)</code> para respetar a quien desactivó animaciones en su sistema.'
+      '<code>setTimeout(() => { ... }, 3000)</code> espera 3000 milisegundos (3 segundos) y ejecuta tu código <b>una sola vez</b>.',
+      '<code>setInterval(() => { ... }, 1000)</code> repite tu código <b>cada segundo</b> sin parar, como el segundero de un reloj.'
     ],
-    analogy: 'Es como poner rampa junto a las escaleras y usar neumáticos buenos: todos llegan cómodos y sin tirones.',
+    analogy: '<code>setTimeout</code> es la alarma del horno (suena una vez al terminar); <code>setInterval</code> es el tic-tac constante de un reloj de pared.',
     observe: [
-      'El disco se mueve usando <code>left</code> (propiedad lenta) y sin consultar las preferencias de movimiento del usuario.',
-      'Al cambiar <code>left</code> por <code>x</code> y envolverlo en <code>gsap.matchMedia()</code>, el código pasa a nivel producción.'
+      'Ves un cronómetro en <code>0 s</code> y el botón "▶ Iniciar".',
+      'Al darle clic hoy solo cambia el estado a "Corriendo...", pero el reloj sigue quieto.'
     ],
-    mission: 'Envuelve la animación en <code>gsap.matchMedia()</code> comprobando <code>prefers-reduced-motion</code> y cambia <code>left</code> por <code>x</code>.',
+    mission: 'Dentro del clic del botón, inicia un <code>setInterval</code> cada <code>1000</code> ms para sumar segundos y actualizar <code>reloj.textContent</code>, y programa un <code>setTimeout</code> a los <code>3000</code> ms para cambiar <code>estado.textContent</code> a <code>"⚡ ¡Turbo listo!"</code>.',
     steps: [
-      'Crea <code>const mm = gsap.matchMedia();</code>.',
-      'Agrega <code>mm.add(\'(prefers-reduced-motion: no-preference)\', () => { ... });</code>.',
-      'Dentro, reemplaza <code>left: 240</code> por <code>x: 240</code> (sin dejar ningún <code>left:</code> en JS).'
+      'Dentro del clic, escribe <code>setInterval(() => { segundos++; reloj.textContent = segundos + \' s\'; }, 1000);</code>.',
+      'Justo debajo agrega <code>setTimeout(() => { estado.textContent = \'⚡ ¡Turbo listo!\'; }, 3000);</code>.',
+      'Haz clic en "▶ Iniciar" y mira el reloj avanzar cada segundo.'
     ],
     checks: [
-      { in: 'js', re: 'gsap\\.matchMedia\\s*\\(', hint: 'Usa gsap.matchMedia() para respetar las preferencias del usuario' },
-      { in: 'js', re: 'prefers-reduced-motion', hint: 'Comprueba la media query prefers-reduced-motion' },
-      { in: 'js', re: '\\bleft\\s*:', not: true, hint: 'Reemplaza left: por x: para animar con transform en GPU' }
+      { in: 'js', re: 'setInterval\\s*\\(', hint: 'Usa setInterval(() => { ... }, 1000) para contar cada segundo' },
+      { in: 'js', re: 'setTimeout\\s*\\(', hint: 'Usa setTimeout(() => { ... }, 3000) para lanzar el aviso una vez' }
     ],
     challenges: [
-      'Agrega una rama mm.add("(prefers-reduced-motion: reduce)", ...) que solo haga un fade suave de opacity.',
-      'Combina pantallas grandes y movimiento: "(min-width: 500px) and (prefers-reduced-motion: no-preference)".',
-      'Comprueba en el badge cómo el código queda limpio y listo para cualquier proyecto real.'
+      'Cambia <code>1000</code> por <code>100</code> para ver décimas de segundo a toda velocidad.',
+      'Guarda el intervalo en <code>const relojId = setInterval(...)</code> y detenlo con <code>clearInterval(relojId)</code> cuando llegue a 10.'
     ],
-    goldenRule: 'Anima transform y opacity para 60 fps, y respeta prefers-reduced-motion con gsap.matchMedia().',
-    libs: ['gsap'],
-    html: `<div class="panel">
-  <div class="pista">
-    <div class="capsula">⚡ 60 FPS</div>
-  </div>
-  <p class="nota">GPU (x / opacity) + respeto al usuario = nivel pro</p>
+    goldenRule: '1000 ms = 1 segundo. setTimeout corre una vez; setInterval se repite en bucle.',
+    libs: [],
+    html: `<div class="crono">
+  <div class="estado">En espera</div>
+  <div class="reloj">0 s</div>
+  <button class="btn">▶ Iniciar</button>
 </div>`,
-    css: `.panel { display: grid; gap: 18px; place-items: center; }
-.pista {
-  position: relative; width: 420px; height: 96px; padding: 14px;
-  border-radius: 20px; background: #161b2e; border: 1px solid #2f3b61;
-  display: flex; align-items: center;
+    css: `.crono {
+  width: 290px;
+  padding: 28px;
+  border-radius: 24px;
+  text-align: center;
+  background: #151927;
+  border: 2px solid rgba(251, 191, 36, 0.4);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
 }
-.capsula {
-  position: relative; padding: 14px 22px; border-radius: 14px;
-  font-weight: 800; font-size: 15px; color: #09131c;
-  background: linear-gradient(135deg, #34d399, #22d3ee);
-  box-shadow: 0 0 24px rgba(52,211,153,.45);
+.estado {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #38bdf8;
+  text-transform: uppercase;
 }
-.nota { margin: 0; font-size: 13px; color: #94a3b8; }`,
-    js: `// Mejora esto: evita mover la posición horizontal con diseño lento y respeta reduced-motion
-gsap.to('.capsula', {
-  left: 240,
-  duration: 1.4,
-  ease: 'sine.inOut',
-  repeat: -1,
-  yoyo: true
+.reloj {
+  font-size: 58px;
+  font-weight: 900;
+  color: #f8fafc;
+  margin: 12px 0 18px;
+}
+.btn {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 14px;
+  background: #fbbf24;
+  color: #11131a;
+  font-weight: 900;
+  font-size: 15px;
+  cursor: pointer;
+}`,
+    js: `const btn = document.querySelector('.btn');
+const reloj = document.querySelector('.reloj');
+const estado = document.querySelector('.estado');
+let segundos = 0;
+
+btn.addEventListener('click', () => {
+  estado.textContent = 'Corriendo...';
+  // 1. Repite cada 1000 ms para sumar 1 segundo y actualizar el reloj
+  // 2. Espera 3000 ms una sola vez para avisar "¡Turbo listo!"
 });`,
     solution: {
-      js: `const mm = gsap.matchMedia();
+      js: `const btn = document.querySelector('.btn');
+const reloj = document.querySelector('.reloj');
+const estado = document.querySelector('.estado');
+let segundos = 0;
 
-mm.add('(prefers-reduced-motion: no-preference)', () => {
-  gsap.to('.capsula', {
-    x: 240,
-    duration: 1.4,
-    ease: 'sine.inOut',
-    repeat: -1,
-    yoyo: true
-  });
-});
+btn.addEventListener('click', () => {
+  estado.textContent = 'Corriendo...';
 
-mm.add('(prefers-reduced-motion: reduce)', () => {
-  gsap.from('.capsula', { opacity: 0.4, duration: 0.6 });
+  setInterval(() => {
+    segundos++;
+    reloj.textContent = segundos + ' s';
+  }, 1000);
+
+  setTimeout(() => {
+    estado.textContent = '⚡ ¡Turbo listo!';
+  }, 3000);
 });`
     }
   },
@@ -743,152 +783,158 @@ mm.add('(prefers-reduced-motion: reduce)', () => {
   {
     id: 100,
     stage: 10,
-    title: 'JEFE: Scroll story final',
-    hook: 'Nivel 100 de 100. Todo lo que aprendiste converge en una sola experiencia interactiva. ¡Haz historia!',
+    title: 'JEFE: Atrapa el objetivo',
+    hook: '¡Proyecto final de etapa! Construye un mini-juego jugable con marcador, reloj y objetivo saltarín.',
     concept: [
-      'Una <b>scroll story</b> profesional une tres actos: un titular de apertura con <code>SplitText</code>, un acto central fijado en pantalla con <code>ScrollTrigger</code> (<code>pin: true</code> + <code>scrub</code>), y un cierre que premia al visitante al llegar al fondo.',
-      'Cuando completes este jefe habrás dominado desde tu primera transición CSS hasta el stack real de los estudios web.'
+      'Aquí combinas todo el poder del DOM: <code>querySelector</code>, <code>textContent</code>, <code>.style</code>, eventos <code>click</code> y <code>setInterval</code>.',
+      'Con <code>Math.random()</code> puedes inventar posiciones al azar para que el objetivo salte por toda la arena cada vez que lo atrapas.'
     ],
-    analogy: 'No es una página web: es un cortometraje interactivo donde el espectador avanza la historia con su dedo.',
+    analogy: 'Es una feria de tiro al blanco digital: el reloj corre, tú haces clic en el blanco y este brinca a otro rincón.',
     observe: [
-      'El acto 3 del fondo ya reacciona al scroll y las estrellas flotan, pero el titular inicial entra plano y el acto central no se fija al bajar.',
-      'Activa <code>SplitText</code> en el hero y <code>pin: true</code> + <code>scrub: 1</code> en el acto central para desbloquear la obra maestra.'
+      'Tienes una arena espacial con marcador, temporizador de 15 segundos, botón "▶ Jugar" y un blanco <code>🎯</code>.',
+      'Todavía ninguno de los botones tiene eventos conectados.'
     ],
-    mission: 'Divide <code>.hero-titulo</code> con <code>SplitText</code> (animando sus <code>.chars</code>) y agrega <code>pin: true</code> y <code>scrub: 1</code> al <code>ScrollTrigger</code> de <code>.acto-pin</code>.',
+    mission: 'Conecta el clic en <code>btnJugar</code> para arrancar un <code>setInterval</code> de cuenta regresiva y conecta el clic en <code>objetivo</code> para sumar puntos y moverlo cambiando <code>objetivo.style.left</code> y <code>objetivo.style.top</code>.',
     steps: [
-      'Usa <code>const split = SplitText.create(\'.hero-titulo\', { type: \'chars\' });</code> y anima <code>split.chars</code> con <code>stagger</code>.',
-      'En la timeline <code>historia</code> de <code>.acto-pin</code>, agrega <code>scrub: 1</code> y <code>pin: true</code>.',
-      'Recorre tu scroll story de principio a fin y celebra tu nivel 100.'
+      'En <code>objetivo.addEventListener(\'click\', ...)</code>, si <code>jugando</code> es verdadero, suma 1 a <code>puntos</code>, actualiza <code>marcador.textContent</code> y mueve <code>objetivo.style.left</code> y <code>objetivo.style.top</code> con porcentajes aleatorios.',
+      'En <code>btnJugar.addEventListener(\'click\', ...)</code>, reinicia <code>puntos = 0</code>, <code>tiempo = 15</code>, pon <code>jugando = true</code> y arranca <code>setInterval</code> cada <code>1000</code> ms.',
+      'Cuando <code>tiempo &lt;= 0</code>, detén el reloj con <code>clearInterval</code> y pon <code>jugando = false</code>.'
     ],
     checks: [
-      { in: 'js', re: '(SplitText\\.create|new\\s+SplitText)\\s*\\(', hint: 'Usa SplitText.create() o new SplitText() sobre .hero-titulo' },
-      { in: 'js', re: 'pin\\s*:\\s*true', hint: 'Agrega pin: true en el scrollTrigger de .acto-pin' },
-      { in: 'js', re: 'scrub\\s*:\\s*(true|\\d*\\.?\\d+)', hint: 'Agrega scrub: 1 (o scrub: true) en el scrollTrigger de .acto-pin' }
+      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]click[\'"`]', hint: 'Agrega addEventListener("click", ...) al objetivo y al botón de jugar' },
+      { in: 'js', re: 'setInterval\\s*\\(', hint: 'Usa setInterval para descontar los segundos del temporizador' },
+      { in: 'js', re: '\\.style\\.(left|top)\\s*=', hint: 'Mueve el objetivo cambiando objetivo.style.left y objetivo.style.top' }
     ],
     challenges: [
-      'Envuelve las animaciones fuertes dentro de gsap.matchMedia() con prefers-reduced-motion.',
-      'Añade un tercer paso en la timeline historia que cambie el color de fondo de .acto-pin.',
-      'Personaliza el mensaje final con tu propio nombre: ¡te ganaste el título de leyenda!'
+      'Haz que el objetivo se encoja poco a poco conforme suben tus puntos usando <code>objetivo.style.transform</code>.',
+      'Guarda tu récord máximo en una variable <code>mejor</code> y muéstralo cuando termine el tiempo.'
     ],
-    goldenRule: 'La mejor animación no presume técnica: guía la mirada, cuenta una historia y se siente viva.',
-    libs: ['gsap', 'ScrollTrigger', 'SplitText'],
-    html: `<section class="hero">
-  <span class="kicker">LAB ANIMACIONES · 100 / 100</span>
-  <h1 class="hero-titulo">NIVEL LEYENDA</h1>
-  <p class="lead">Baja para vivir tu scroll story</p>
-  <div class="flecha">↓</div>
-</section>
-
-<section class="acto-pin">
-  <div class="orbe">✨</div>
-  <h2 class="frase f1">De una caja CSS...</h2>
-  <h2 class="frase f2">...a dirigir escenas completas.</h2>
-</section>
-
-<section class="final">
-  <div class="trofeo">🏆</div>
-  <h2>¡ENTRENAMIENTO COMPLETADO!</h2>
-  <p>Ya tienes el ojo y las herramientas de un animador web pro.</p>
-</section>`,
-    css: `body { display: block; }
-section { padding: 28px; text-align: center; }
-.hero {
-  height: 440px; display: grid; place-items: center; align-content: center; gap: 12px;
-  background: radial-gradient(circle at 50% 20%, #2a1948, #11131a 72%);
+    goldenRule: 'Un juego completo nace de 4 piezas: estado (variables), eventos (clics), reloj (tiempo) y pantalla (DOM).',
+    libs: [],
+    html: `<div class="juego">
+  <div class="hud">
+    <div class="dato">Puntos: <span class="marcador">0</span></div>
+    <div class="dato">Tiempo: <span class="tiempo">15</span>s</div>
+    <button class="jugar">▶ Jugar</button>
+  </div>
+  <div class="arena">
+    <div class="objetivo">🎯</div>
+  </div>
+</div>`,
+    css: `.juego {
+  width: 460px;
+  display: grid;
+  gap: 14px;
 }
-.kicker {
-  font-size: 11px; font-weight: 800; letter-spacing: .2em;
-  color: #e879f9; background: #e879f922; padding: 6px 14px; border-radius: 999px;
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #161b2a;
+  border: 1px solid rgba(251, 191, 36, 0.35);
 }
-.hero-titulo { margin: 0; font-size: 42px; font-weight: 900; letter-spacing: .04em; }
-.lead { margin: 0; color: #94a3b8; font-size: 14px; }
-.flecha { font-size: 26px; color: #22d3ee; }
-
-.acto-pin {
-  position: relative; height: 460px;
-  display: grid; place-items: center; align-content: center; gap: 18px;
-  background: radial-gradient(circle, #182344, #0f121d 75%);
-  border-block: 1px solid #2e3b66;
+.dato {
+  font-size: 15px;
+  font-weight: 800;
+  color: #cbd5e1;
 }
-.orbe {
-  width: 110px; height: 110px; border-radius: 28px;
-  display: grid; place-items: center; font-size: 46px;
-  background: linear-gradient(135deg, #22d3ee, #e879f9);
-  box-shadow: 0 0 40px rgba(232,121,249,.55);
+.marcador { color: #38bdf8; }
+.tiempo { color: #fbbf24; }
+.jugar {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #fbbf24;
+  color: #11131a;
+  font-weight: 900;
+  cursor: pointer;
 }
-.frase { margin: 0; font-size: 24px; }
-.f2 { color: #86efac; opacity: 0; }
-
-.final {
-  height: 420px; display: grid; place-items: center; align-content: center; gap: 10px;
-  background: radial-gradient(circle at 50% 60%, #1d2f2b, #11131a 72%);
+.arena {
+  position: relative;
+  height: 270px;
+  border-radius: 20px;
+  background: radial-gradient(circle at center, #1b2236, #0f1320);
+  border: 2px solid rgba(56, 189, 248, 0.3);
+  overflow: hidden;
 }
-.trofeo { font-size: 64px; filter: drop-shadow(0 0 28px #fbbf2488); }
-.final h2 { margin: 0; font-size: 26px; color: #fbbf24; }
-.final p { margin: 0; color: #cbd5e1; max-width: 360px; font-size: 14px; }`,
-    js: `gsap.registerPlugin(ScrollTrigger, SplitText);
+.objetivo {
+  position: absolute;
+  left: 44%;
+  top: 40%;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  cursor: pointer;
+  user-select: none;
+  background: rgba(244, 63, 94, 0.2);
+  border: 2px solid #f43f5e;
+  box-shadow: 0 0 24px rgba(244, 63, 94, 0.55);
+  transition: left 0.18s ease, top 0.18s ease, transform 0.12s ease;
+}
+.objetivo:active {
+  transform: scale(0.85);
+}`,
+    js: `const btnJugar = document.querySelector('.jugar');
+const objetivo = document.querySelector('.objetivo');
+const marcador = document.querySelector('.marcador');
+const relojEl = document.querySelector('.tiempo');
 
-gsap.to('.flecha', { y: 10, duration: 0.7, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+let puntos = 0;
+let tiempo = 15;
+let jugando = false;
+let relojId = null;
 
-// 1. Divide .hero-titulo letra por letra y anima cada letra
-
-// 2. Haz que esta historia obedezca al scroll y quede fija en pantalla
-const historia = gsap.timeline({
-  scrollTrigger: {
-    trigger: '.acto-pin',
-    start: 'top top',
-    end: '+=650'
-  }
-});
-historia
-  .to('.orbe', { rotation: 360, scale: 1.45, borderRadius: '50%' })
-  .to('.f1', { opacity: 0, y: -16 }, '<')
-  .to('.f2', { opacity: 1, y: -10 });
-
-// Acto 3: premio final al llegar abajo
-gsap.from('.trofeo', {
-  scale: 0.3,
-  rotation: -20,
-  opacity: 0,
-  duration: 0.9,
-  ease: 'elastic.out(1, 0.5)',
-  scrollTrigger: { trigger: '.final', start: 'top 75%' }
-});`,
+// Conecta el botón Jugar (con un reloj cada segundo) y el objetivo (sumar puntos y moverse al azar):
+`,
     solution: {
-      js: `gsap.registerPlugin(ScrollTrigger, SplitText);
+      js: `const btnJugar = document.querySelector('.jugar');
+const objetivo = document.querySelector('.objetivo');
+const marcador = document.querySelector('.marcador');
+const relojEl = document.querySelector('.tiempo');
 
-gsap.to('.flecha', { y: 10, duration: 0.7, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+let puntos = 0;
+let tiempo = 15;
+let jugando = false;
+let relojId = null;
 
-const split = SplitText.create('.hero-titulo', { type: 'chars' });
-gsap.from(split.chars, {
-  y: 44,
-  opacity: 0,
-  duration: 0.65,
-  stagger: 0.04,
-  ease: 'back.out(1.8)'
+function moverObjetivo() {
+  const x = Math.floor(Math.random() * 82) + 4;
+  const y = Math.floor(Math.random() * 76) + 4;
+  objetivo.style.left = x + '%';
+  objetivo.style.top = y + '%';
+}
+
+objetivo.addEventListener('click', () => {
+  if (!jugando) return;
+  puntos++;
+  marcador.textContent = puntos;
+  moverObjetivo();
 });
 
-const historia = gsap.timeline({
-  scrollTrigger: {
-    trigger: '.acto-pin',
-    start: 'top top',
-    end: '+=650',
-    scrub: 1,
-    pin: true
-  }
-});
-historia
-  .to('.orbe', { rotation: 360, scale: 1.45, borderRadius: '50%' })
-  .to('.f1', { opacity: 0, y: -16 }, '<')
-  .to('.f2', { opacity: 1, y: -10 });
+btnJugar.addEventListener('click', () => {
+  clearInterval(relojId);
+  puntos = 0;
+  tiempo = 15;
+  jugando = true;
+  marcador.textContent = puntos;
+  relojEl.textContent = tiempo;
+  btnJugar.textContent = 'En juego...';
+  moverObjetivo();
 
-gsap.from('.trofeo', {
-  scale: 0.3,
-  rotation: -20,
-  opacity: 0,
-  duration: 0.9,
-  ease: 'elastic.out(1, 0.5)',
-  scrollTrigger: { trigger: '.final', start: 'top 75%' }
+  relojId = setInterval(() => {
+    tiempo--;
+    relojEl.textContent = tiempo;
+    if (tiempo <= 0) {
+      clearInterval(relojId);
+      jugando = false;
+      btnJugar.textContent = \`▶ Jugar (\${puntos} pts)\`;
+    }
+  }, 1000);
 });`
     }
   }
