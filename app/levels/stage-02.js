@@ -161,5 +161,119 @@ mark {
   <p>La <mark>clave secreta</mark> está oculta en el segundo mapa.</p>
 </div>`
     }
+  },
+
+  {
+    id: 14,
+    stage: 2,
+    vocab: { term: 'Texto Secundario (Small)', category: 'HTML Contenido' },
+    title: 'La letra pequeña: small',
+    hook: 'Todo pase VIP tiene condiciones al pie. ¿Qué etiqueta existe justo para esa letra secundaria?',
+    concept: [
+      'La etiqueta <code>&lt;small&gt;</code> representa anotaciones secundarias, avisos legales, fechas o créditos al pie.',
+      'Su nombre lo dice todo: achica visualmente el texto para que no compita con el mensaje principal.'
+    ],
+    analogy: 'Es la letra pequeña al final de un boleto o contrato: está ahí para informar sin robar protagonismo.',
+    observe: [
+      'El pase VIP muestra el título y el beneficio, pero le falta su nota aclaratoria debajo.',
+      'En CSS ya ajustamos el color gris suave para cualquier <small>.'
+    ],
+    mission: 'Agrega una nota secundaria al final del div usando <small>...</small>.',
+    steps: [
+      'Debajo del <p>, abre una línea nueva con 2 espacios de sangría.',
+      'Escribe <small>* Válido solo en la Vía Láctea.</small>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<small[^>]*>\\s*[^<\\s][^<]*</small>',
+        hint: 'Agrega una nota secundaria con <small>...</small>'
+      }
+    ],
+    challenges: [
+      'Agrega la fecha de vencimiento del pase dentro del mismo <small>.',
+      'Prueba poner <small> dentro de un <p> para crear un subtítulo discreto.'
+    ],
+    goldenRule: 'Usa <small> para créditos, notas al pie y aclaraciones secundarias.',
+    libs: [],
+    html: `<div class="pase">
+  <h2>Pase Galáctico VIP</h2>
+  <p>Acceso ilimitado a todas las naves.</p>
+</div>`,
+    css: `.pase {
+  padding: 20px 24px;
+  background: #1b2234;
+  border: 1px solid #38bdf8;
+  border-radius: 14px;
+}
+h2 {
+  color: #38bdf8;
+  margin: 0 0 6px;
+}
+small {
+  color: #94a3b8;
+  display: block;
+}`,
+    js: ``,
+    solution: {
+      html: `<div class="pase">
+  <h2>Pase Galáctico VIP</h2>
+  <p>Acceso ilimitado a todas las naves.</p>
+  <small>* Válido solo en la Vía Láctea.</small>
+</div>`
+    }
+  },
+
+  {
+    id: 15,
+    stage: 2,
+    vocab: { term: 'Inline Span', category: 'HTML Contenido' },
+    title: 'Pinta una sola palabra: span',
+    hook: 'Quieres iluminar UNA sola palabra dentro de un título sin que salte a otra línea ni cambie su significado. ¿Qué usas?',
+    concept: [
+      '<code>&lt;span&gt;</code> es el primo en línea de <code>&lt;div&gt;</code>: envuelve palabras sueltas sin romper el renglón.',
+      'Suele llevar un atributo <code>class="..."</code> para pintarle color, brillo o animaciones a esa palabra exacta.'
+    ],
+    analogy: 'Si <div> es una caja grande que ocupa toda la fila, <span> es una funda transparente para una sola palabra.',
+    observe: [
+      'El título "Modo Neón Activado" es todo blanco.',
+      'CSS ya tiene la clase .neon con brillo cian y subrayado luminoso.'
+    ],
+    mission: 'Envuelve la palabra Neón con <span class="neon">Neón</span> dentro del <h1>.',
+    steps: [
+      'Busca la palabra Neón dentro del <h1 class="titulo">.',
+      'Enciérrala así: <span class="neon">Neón</span>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<span[^>]*class=["\'][^"\']*\\bneon\\b[^"\']*["\'][^>]*>\\s*[^<\\s][^<]*</span>',
+        hint: 'Usa <span class="neon">Neón</span> dentro del <h1>'
+      }
+    ],
+    challenges: [
+      'Cambia el color de .neon en CSS por #f472b6 para un neón rosa.',
+      'Envuelve también la palabra Activado en otro <span class="neon">.'
+    ],
+    goldenRule: 'Usa <span> cuando necesites aplicar estilo o animación a una palabra sin romper la línea.',
+    libs: [],
+    html: `<h1 class="titulo">
+  Modo Neón Activado
+</h1>`,
+    css: `.titulo {
+  font-size: 36px;
+  text-align: center;
+}
+.neon {
+  color: #22d3ee;
+  text-shadow: 0 0 18px #22d3ee;
+  border-bottom: 3px solid #22d3ee;
+}`,
+    js: ``,
+    solution: {
+      html: `<h1 class="titulo">
+  Modo <span class="neon">Neón</span> Activado
+</h1>`
+    }
   }
 ]);
