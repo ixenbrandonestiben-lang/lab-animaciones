@@ -390,5 +390,69 @@ pre {
 vida = vida + 25;</code></pre>
 </div>`
     }
+  },
+
+  {
+    id: 18,
+    stage: 2,
+    vocab: { term: 'Blockquote', category: 'HTML Contenido' },
+    title: 'Citas con estilo: blockquote y cite',
+    hook: 'Cuando citas las palabras de otra persona, un div genérico no cuenta la historia. HTML tiene etiquetas propias para eso.',
+    concept: [
+      '<code>&lt;blockquote&gt;</code> envuelve una cita destacada en bloque para separarla del resto del texto.',
+      '<code>&lt;cite&gt;</code> indica el nombre de la obra o autor de quien proviene la frase.'
+    ],
+    analogy: 'Es el recuadro elegante de revista con barra lateral que destaca la frase célebre de una entrevista.',
+    observe: [
+      'La frase está dentro de un <div class="tarjeta-cita"> sin estilo alguno.',
+      'En CSS ya diseñamos <blockquote> con barra lateral azul y <cite> en tono suave.'
+    ],
+    mission: 'Reemplaza <div class="tarjeta-cita"> por <blockquote> y agrega al autor dentro de <cite>...</cite>.',
+    steps: [
+      'Cambia la apertura y el cierre de <div class="tarjeta-cita"> por <blockquote> y </blockquote>.',
+      'Debajo del <p>, agrega <cite>John Johnson</cite> con 2 espacios de sangría.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<blockquote[^>]*>[\\s\\S]*</blockquote>',
+        hint: 'Usa la etiqueta <blockquote>...</blockquote> para envolver la cita'
+      },
+      {
+        in: 'html',
+        re: '<cite[^>]*>\\s*[^<\\s][^<]*</cite>',
+        hint: 'Agrega el nombre del autor dentro de <cite>...</cite>'
+      }
+    ],
+    challenges: [
+      'Cambia la cita por tu frase favorita de programación o cine.',
+      'Envuelve una palabra clave de la cita con <strong> o <mark>.'
+    ],
+    goldenRule: 'Usa <blockquote> para citas destacadas y <cite> para dar crédito a su fuente.',
+    libs: [],
+    html: `<div class="tarjeta-cita">
+  <p>Primero resuelve el problema, luego escribe el código.</p>
+</div>`,
+    css: `blockquote {
+  margin: 0;
+  padding: 18px 22px;
+  background: #1e2436;
+  border-left: 4px solid #38bdf8;
+  border-radius: 0 12px 12px 0;
+  font-size: 18px;
+}
+cite {
+  display: block;
+  margin-top: 10px;
+  color: #94a3b8;
+  font-size: 14px;
+}`,
+    js: ``,
+    solution: {
+      html: `<blockquote>
+  <p>Primero resuelve el problema, luego escribe el código.</p>
+  <cite>John Johnson</cite>
+</blockquote>`
+    }
   }
 ]);
