@@ -640,5 +640,85 @@ button {
   <button type="submit">Publicar</button>
 </form>`
     }
+  },
+
+  {
+    id: 39,
+    stage: 4,
+    title: 'Menú desplegable y grupo de campos',
+    vocab: { term: 'Select Dropdown', category: 'Formularios HTML' },
+    hook: 'Cuando hay diez países o roles posibles, una lista desplegable ahorra espacio y ordena el formulario.',
+    concept: [
+      '<code>&lt;select&gt;</code> crea un menú desplegable y cada alternativa interior es un <code>&lt;option value="..."&gt;</code>.',
+      '<code>&lt;fieldset&gt;</code> agrupa campos relacionados dentro de un marco, y <code>&lt;legend&gt;</code> le pone título a ese marco.'
+    ],
+    analogy: '<code>&lt;fieldset&gt;</code> y <code>&lt;legend&gt;</code> son una sección con letrero; <code>&lt;select&gt;</code> es un cajón con opciones plegables.',
+    observe: [
+      'Ves un formulario con una etiqueta "Tu rol", pero sin marco de grupo ni selector.',
+      'En CSS ya estilamos el borde del fieldset y el color del legend.'
+    ],
+    mission: 'Envuelve el contenido en <fieldset> con <legend>Perfil</legend> y agrega un <select id="rol"> con al menos 2 <option>.',
+    steps: [
+      'Dentro de <form>, envuelve todo en <fieldset> y agrega <legend>Perfil</legend> arriba.',
+      'Debajo del <label>, agrega <select id="rol"> con dos o tres <option value="...">...</option>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<fieldset[^>]*>[\\s\\S]*<legend[^>]*>\\s*[^<\\s][^<]*</legend>[\\s\\S]*</fieldset>',
+        hint: 'Envuelve los campos en <fieldset> con un <legend> adentro'
+      },
+      {
+        in: 'html',
+        re: '<select[^>]*>[\\s\\S]*<option[^>]*>[\\s\\S]*<option[^>]*>[\\s\\S]*</select>',
+        hint: 'Agrega un <select> con al menos dos etiquetas <option>'
+      }
+    ],
+    challenges: [
+      'Agrega una tercera opción dentro del <select>.',
+      'Prueba abrir el menú desplegable y elegir con las flechas del teclado.'
+    ],
+    goldenRule: 'Agrupa secciones con <code>&lt;fieldset&gt;/&lt;legend&gt;</code> y ofrece listas compactas con <code>&lt;select&gt;/&lt;option&gt;</code>.',
+    libs: [],
+    html: `<form class="caja-form">
+  <label for="rol">Tu rol</label>
+</form>`,
+    css: `.caja-form {
+  width: 280px;
+}
+fieldset {
+  padding: 18px;
+  border-radius: 14px;
+  border: 2px solid #334155;
+  background: #1a1f2e;
+  display: grid;
+  gap: 10px;
+}
+legend {
+  padding: 0 8px;
+  color: #38bdf8;
+  font-weight: 800;
+}
+select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid #475569;
+  background: #0f172a;
+  color: #f8fafc;
+}`,
+    js: ``,
+    solution: {
+      html: `<form class="caja-form">
+  <fieldset>
+    <legend>Perfil</legend>
+    <label for="rol">Tu rol</label>
+    <select id="rol">
+      <option value="diseno">Diseño</option>
+      <option value="codigo">Código</option>
+      <option value="producto">Producto</option>
+    </select>
+  </fieldset>
+</form>`
+    }
   }
 ]);
