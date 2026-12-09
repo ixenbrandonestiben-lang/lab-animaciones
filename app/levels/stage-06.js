@@ -523,5 +523,252 @@ LAB.addLevels([
   color: #cbd5e1;
 }`
     }
+  },
+
+  {
+    id: 56,
+    stage: 6,
+    title: 'Tracking fino: letter-spacing',
+    vocab: { term: 'Tracking / Letter Spacing', category: 'Tipografía CSS' },
+    hook: 'Las etiquetas en mayúscula se ven apretadas y el título gigante se siente algo suelto. ¿Calibramos el espacio entre letras?',
+    concept: [
+      '<code>letter-spacing</code> (llamado <i>tracking</i> en diseño) ajusta la separación horizontal entre cada letra usando <code>em</code>.',
+      'Las etiquetas pequeñas en mayúsculas respiran con valores positivos (<code>0.14em</code>); los títulos enormes se ven más sólidos con un toque negativo (<code>-0.02em</code>).'
+    ],
+    analogy: 'Es acomodar sillas en una fila: si son pequeñas y van en mayúsculas conviene separarlas; si son sillones gigantes, juntarlos un poquito los une visualmente.',
+    observe: [
+      'Arriba ves una etiqueta eyebrow ("EDICIÓN DE ESTUDIO") y debajo un titular grande ("Tipografía Viva").',
+      'Ambos están con su espaciado por defecto (0).'
+    ],
+    mission: 'Agrega letter-spacing: 0.14em; a .eyebrow y letter-spacing: -0.02em; a .display.',
+    steps: [
+      'En .eyebrow, agrega letter-spacing: 0.14em;.',
+      'En .display, agrega letter-spacing: -0.02em;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.eyebrow\\s*\\{[^}]*letter-spacing\\s*:\\s*0?\\.\\d+em',
+        hint: 'Abre el tracking de .eyebrow con letter-spacing: 0.14em;'
+      },
+      {
+        in: 'css',
+        re: '\\.display\\s*\\{[^}]*letter-spacing\\s*:\\s*-0?\\.\\d+em',
+        hint: 'Ajusta el tracking de .display con letter-spacing: -0.02em;'
+      }
+    ],
+    challenges: [
+      'Sube .eyebrow a 0.22em y mira ese aire editorial de revista.',
+      'Prueba -0.04em en .display para un estilo de póster compacto.'
+    ],
+    goldenRule: 'Abre el letter-spacing (+0.14em) en etiquetas pequeñas; ciérralo (-0.02em) en títulos enormes.',
+    libs: [],
+    html: `<section class="poster">
+  <span class="eyebrow">EDICIÓN DE ESTUDIO</span>
+  <h1 class="display">Tipografía Viva</h1>
+  <p class="detalle">Ajustes milimétricos que separan un boceto de una pieza profesional.</p>
+</section>`,
+    css: `.poster {
+  width: 460px;
+  padding: 28px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #162238, #141724);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+
+.display {
+  margin: 0 0 10px;
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.08;
+  color: #f8fafc;
+}
+
+.detalle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}`,
+    js: ``,
+    solution: {
+      css: `.poster {
+  width: 460px;
+  padding: 28px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #162238, #141724);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+
+.display {
+  margin: 0 0 10px;
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+}
+
+.detalle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}`
+    }
+  },
+
+  {
+    id: 57,
+    stage: 6,
+    title: 'Alineación con intención: text-align',
+    vocab: { term: 'Text Alignment', category: 'Tipografía CSS' },
+    hook: 'Centrar párrafos largos cansa la vista, pero centrar un título corto o alinear una firma a la derecha crea equilibrio visual.',
+    concept: [
+      '<code>text-align</code> alinea el texto dentro de su bloque: <code>left</code> (izquierda), <code>center</code> (centro) o <code>right</code> (derecha).',
+      'Regla práctica: títulos cortos lucen bien en <code>center</code>, párrafos de lectura van en <code>left</code> y firmas o cifras en <code>right</code>.'
+    ],
+    analogy: 'Es como una carta formal: el encabezado va centrado arriba, el mensaje alineado a la izquierda para leer rápido, y tu firma abajo a la derecha.',
+    observe: [
+      'En el diploma, la cabecera, el texto y la firma están todos pegados a la izquierda.',
+      'Mantendremos .resumen a la izquierda y alinearemos la cabecera y la firma según su rol.'
+    ],
+    mission: 'Aplica text-align: center; a .cabecera-centro y text-align: right; a .firma.',
+    steps: [
+      'En .cabecera-centro, cambia left por center.',
+      'En .firma, cambia left por right.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.cabecera-centro\\s*\\{[^}]*text-align\\s*:\\s*center',
+        hint: 'Centra .cabecera-centro con text-align: center;'
+      },
+      {
+        in: 'css',
+        re: '\\.firma\\s*\\{[^}]*text-align\\s*:\\s*right',
+        hint: 'Alinea .firma a la derecha con text-align: right;'
+      }
+    ],
+    challenges: [
+      'Prueba centrar también .resumen y nota por qué es más difícil leer varias líneas centradas.',
+      'Cambia la firma por tu propio nombre y ciudad.'
+    ],
+    goldenRule: 'Centra títulos cortos, alinea a la izquierda párrafos reales y usa la derecha para firmas o totales.',
+    libs: [],
+    html: `<article class="diploma">
+  <header class="cabecera-centro">
+    <span class="sello">CERTIFICADO</span>
+    <h1>Maestría en Tipografía</h1>
+  </header>
+  <p class="resumen">Por dominar el ritmo, la escala, el contraste de pesos y la lectura cómoda en interfaces web modernas sin depender de librerías externas.</p>
+  <p class="firma">— Dirección Académica, 2026</p>
+</article>`,
+    css: `.diploma {
+  width: 470px;
+  padding: 26px;
+  border-radius: 18px;
+  background: #171c28;
+  border: 1px solid rgba(250, 204, 21, 0.4);
+}
+
+.cabecera-centro {
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.sello {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #facc15;
+  margin-bottom: 6px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+  color: #f8fafc;
+}
+
+.resumen {
+  margin: 0 0 18px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.firma {
+  margin: 0;
+  text-align: left;
+  font-size: 13px;
+  font-style: italic;
+  color: #fde68a;
+}`,
+    js: ``,
+    solution: {
+      css: `.diploma {
+  width: 470px;
+  padding: 26px;
+  border-radius: 18px;
+  background: #171c28;
+  border: 1px solid rgba(250, 204, 21, 0.4);
+}
+
+.cabecera-centro {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.sello {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #facc15;
+  margin-bottom: 6px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+  color: #f8fafc;
+}
+
+.resumen {
+  margin: 0 0 18px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.firma {
+  margin: 0;
+  text-align: right;
+  font-size: 13px;
+  font-style: italic;
+  color: #fde68a;
+}`
+    }
   }
 ]);
