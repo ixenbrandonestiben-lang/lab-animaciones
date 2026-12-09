@@ -310,5 +310,45 @@ LAB.addLevels([
     "solution": {
       "css": ".btn {\n  border: 0;\n  padding: 18px 46px;\n  border-radius: 18px;\n  font-size: 20px;\n  font-weight: 800;\n  letter-spacing: 1.5px;\n  color: #08121a;\n  background: linear-gradient(180deg, #67e8f9, #22d3ee);\n  box-shadow: 0 8px 0 #0e7490, 0 14px 28px rgba(34, 211, 238, 0.35);\n  cursor: pointer;\n  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;\n}\n\n.btn:hover {\n  filter: brightness(1.08);\n  transform: translateY(-2px);\n  box-shadow: 0 10px 0 #0e7490, 0 18px 34px rgba(34, 211, 238, 0.5);\n}\n\n.btn:active {\n  transform: translateY(6px);\n  box-shadow: 0 2px 0 #0e7490, 0 4px 12px rgba(34, 211, 238, 0.3);\n}\n\n.btn:focus-visible {\n  outline: 3px solid #facc15;\n  outline-offset: 5px;\n}"
     }
+  },
+  {
+    "id": 8,
+    "stage": 1,
+    "title": "El padre manda",
+    "hook": "¿Puedes tocar una tarjeta en la esquina y hacer que el cohete de adentro despegue solo?",
+    "concept": [
+      "Con el selector <code>.card:hover .cohete</code>, el hover ocurre en el <b>padre</b> (<code>.card</code>), pero el que se mueve es el <b>hijo</b> (<code>.cohete</code>).",
+      "Así puedes coordinar varios elementos dentro de una tarjeta con un solo gesto del mouse."
+    ],
+    "analogy": "Es como abrir la puerta de una tienda: tú empujas la puerta (el padre), pero la campanita de arriba es la que suena (el hijo).",
+    "observe": [
+      "Pasa el mouse sobre la tarjeta: el borde se ilumina y sube ligeramente.",
+      "El cohete y la flecha todavía están congelados esperando órdenes del padre."
+    ],
+    "mission": "Crea la regla .card:hover .cohete y muévelo con transform (por ejemplo translateY(-14px) rotate(-12deg) scale(1.2)).",
+    "steps": [
+      "Al final del CSS escribe .card:hover .cohete { ... }.",
+      "Dentro, agrega transform: translateY(-14px) rotate(-12deg) scale(1.2);.",
+      "Pasa el mouse por cualquier rincón de la tarjeta y mira despegar el cohete."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "\\.card:hover\\s+\\.cohete\\s*\\{[^}]*transform\\s*:",
+        "hint": "Escribe .card:hover .cohete con una propiedad transform dentro"
+      }
+    ],
+    "challenges": [
+      "Agrega también .card:hover .flecha { transform: translateX(8px); } para que la flecha te invite a entrar.",
+      "Pon un transition-delay: 0.08s; en .flecha para que reaccione justo después del cohete."
+    ],
+    "goldenRule": "Escucha el :hover en el contenedor padre y anima a sus hijos: evitarás saltos incómodos cuando el objeto se mueve lejos del cursor.",
+    "libs": [],
+    "html": "<div class=\"card\">\n  <div class=\"cohete\">🚀</div>\n  <div>\n    <h3>Misión Órbita</h3>\n    <p>Pasa el mouse por la tarjeta</p>\n  </div>\n  <span class=\"flecha\">→</span>\n</div>",
+    "css": ".card {\n  width: 340px;\n  padding: 22px 24px;\n  border-radius: 22px;\n  background: linear-gradient(145deg, #1b2132, #141824);\n  border: 1px solid #2c3550;\n  display: flex;\n  align-items: center;\n  gap: 18px;\n  cursor: pointer;\n  transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.35s ease;\n}\n\n.card:hover {\n  transform: translateY(-6px);\n  border-color: #22d3ee;\n  box-shadow: 0 18px 40px rgba(34, 211, 238, 0.2);\n}\n\n.cohete {\n  width: 56px;\n  height: 56px;\n  border-radius: 16px;\n  background: rgba(34, 211, 238, 0.14);\n  display: grid;\n  place-items: center;\n  font-size: 28px;\n  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n\nh3 { margin: 0 0 4px; font-size: 18px; }\np  { margin: 0; font-size: 13px; color: #94a3b8; }\n\n.flecha {\n  margin-left: auto;\n  font-size: 22px;\n  color: #22d3ee;\n  transition: transform 0.3s ease;\n}\n\n/* 👇 Haz que .card:hover mueva a .cohete */",
+    "js": "",
+    "solution": {
+      "css": ".card {\n  width: 340px;\n  padding: 22px 24px;\n  border-radius: 22px;\n  background: linear-gradient(145deg, #1b2132, #141824);\n  border: 1px solid #2c3550;\n  display: flex;\n  align-items: center;\n  gap: 18px;\n  cursor: pointer;\n  transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.35s ease;\n}\n\n.card:hover {\n  transform: translateY(-6px);\n  border-color: #22d3ee;\n  box-shadow: 0 18px 40px rgba(34, 211, 238, 0.2);\n}\n\n.cohete {\n  width: 56px;\n  height: 56px;\n  border-radius: 16px;\n  background: rgba(34, 211, 238, 0.14);\n  display: grid;\n  place-items: center;\n  font-size: 28px;\n  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n\nh3 { margin: 0 0 4px; font-size: 18px; }\np  { margin: 0; font-size: 13px; color: #94a3b8; }\n\n.flecha {\n  margin-left: auto;\n  font-size: 22px;\n  color: #22d3ee;\n  transition: transform 0.3s ease;\n}\n\n.card:hover .cohete {\n  transform: translateY(-14px) rotate(-12deg) scale(1.2);\n}\n\n.card:hover .flecha {\n  transform: translateX(8px);\n}"
+    }
   }
 ]);
