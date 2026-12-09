@@ -387,5 +387,58 @@ LAB.addLevels([
     "solution": {
       "js": "const tl = gsap.timeline();\ntl.to('.izq', { xPercent: -100, duration: 0.9, ease: 'power2.inOut' })\n  .to('.der', { xPercent: 100, duration: 0.9, ease: 'power2.inOut' }, '<')\n  .from('.tesoro', { scale: 0.3, rotation: -35, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, '-=0.35');\n\ndocument.getElementById('btnPlay').addEventListener('click', () => tl.play());\ndocument.getElementById('btnPause').addEventListener('click', () => tl.pause());\ndocument.getElementById('btnRev').addEventListener('click', () => tl.reverse());"
     }
+  },
+  {
+    "id": 89,
+    "stage": 9,
+    "title": "El imán de 60 fps",
+    "hook": "¿Qué pasa si creas un gsap.to() nuevo en cada pixel que mueves el mouse? Que el navegador suda. Hay un truco pro.",
+    "concept": [
+      "<code>gsap.quickTo(elemento, propiedad, opciones)</code> prepara una animación ultra rápida que puedes actualizar 60 veces por segundo sin desperdiciar memoria.",
+      "Es la herramienta exacta para cursores personalizados, luces magnéticas y elementos que persiguen al puntero."
+    ],
+    "analogy": "En vez de contratar un taxi nuevo cada metro que caminas, llevas un chofer listo que solo ajusta el volante.",
+    "observe": [
+      "Mueve el mouse por el recuadro: el punto central te sigue al instante, pero se ve rígido.",
+      "El halo brillante está congelado en la esquina esperando a que lo conectes con <code>quickTo</code>."
+    ],
+    "mission": "Crea <code>xTo</code> y <code>yTo</code> con <code>gsap.quickTo('.halo', 'x', ...)</code> y <code>gsap.quickTo('.halo', 'y', ...)</code>, y llámalos al mover el puntero.",
+    "steps": [
+      "Define <code>const xTo = gsap.quickTo('.halo', 'x', { duration: 0.45, ease: 'power3' });</code>.",
+      "Define <code>const yTo = gsap.quickTo('.halo', 'y', { duration: 0.45, ease: 'power3' });</code>.",
+      "Dentro del evento <code>pointermove</code>, llama a <code>xTo(x)</code> y <code>yTo(y)</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "gsap\\.quickTo\\s*\\(",
+        "hint": "Crea funciones rápidas con gsap.quickTo()"
+      },
+      {
+        "in": "js",
+        "re": "quickTo\\s*\\([^)]*['\"]x['\"]",
+        "hint": "Crea un quickTo para la propiedad \"x\""
+      },
+      {
+        "in": "js",
+        "re": "quickTo\\s*\\([^)]*['\"]y['\"]",
+        "hint": "Crea un quickTo para la propiedad \"y\""
+      }
+    ],
+    "challenges": [
+      "Sube duration a 1.0 para que el halo sea más perezoso y soñador.",
+      "Baja duration a 0.12 para un seguimiento tipo mira láser.",
+      "Agrega un click en .arena que haga pulsar .halo con gsap.fromTo(\".halo\", { scale: 1.6 }, { scale: 1, duration: 0.4 })."
+    ],
+    "goldenRule": "Para eventos que disparan sin parar (como mousemove), usa siempre gsap.quickTo().",
+    "libs": [
+      "gsap"
+    ],
+    "html": "<div class=\"arena\">\n  <span class=\"pista\">Mueve el mouse aquí adentro</span>\n  <div class=\"halo\"></div>\n  <div class=\"punto\"></div>\n</div>",
+    "css": ".arena {\n  position: relative; width: 480px; height: 320px; border-radius: 24px;\n  overflow: hidden; cursor: none; display: grid; place-items: center;\n  background: radial-gradient(circle at 50% 0%, #1d2642, #111524);\n  border: 1px solid #2e3a5c;\n}\n.pista { color: #64748b; font-size: 14px; pointer-events: none; user-select: none; }\n.halo, .punto {\n  position: absolute; top: 0; left: 0; pointer-events: none;\n  border-radius: 50%; transform: translate(-50%, -50%);\n}\n.halo {\n  width: 72px; height: 72px;\n  border: 2px solid #86efac; background: rgba(134,239,172,.14);\n  box-shadow: 0 0 32px rgba(134,239,172,.45);\n}\n.punto {\n  width: 12px; height: 12px; background: #22d3ee;\n  box-shadow: 0 0 14px #22d3ee;\n}",
+    "js": "const arena = document.querySelector('.arena');\ngsap.set(['.halo', '.punto'], { xPercent: -50, yPercent: -50, x: 240, y: 160 });\n\n// Crea aquí xTo y yTo para mover .halo suavemente en X e Y\n\narena.addEventListener('pointermove', (e) => {\n  const rect = arena.getBoundingClientRect();\n  const x = e.clientX - rect.left;\n  const y = e.clientY - rect.top;\n  gsap.set('.punto', { x, y });\n  // Llama a xTo(x) y yTo(y) aquí\n});",
+    "solution": {
+      "js": "const arena = document.querySelector('.arena');\ngsap.set(['.halo', '.punto'], { xPercent: -50, yPercent: -50, x: 240, y: 160 });\n\nconst xTo = gsap.quickTo('.halo', 'x', { duration: 0.45, ease: 'power3' });\nconst yTo = gsap.quickTo('.halo', 'y', { duration: 0.45, ease: 'power3' });\n\narena.addEventListener('pointermove', (e) => {\n  const rect = arena.getBoundingClientRect();\n  const x = e.clientX - rect.left;\n  const y = e.clientY - rect.top;\n  gsap.set('.punto', { x, y });\n  xTo(x);\n  yTo(y);\n});"
+    }
   }
 ]);
