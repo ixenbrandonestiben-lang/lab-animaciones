@@ -1,317 +1,357 @@
-// Etapa 1 · Tu Primer Código (HTML · Cero absoluto) — niveles 1-10
+// Etapa 1 · Etiquetas Base y Títulos (Mundo 1: Cimientos HTML Semántico) — niveles 1-10
 LAB.addLevels([
   {
     id: 1,
     stage: 1,
-    title: 'Tu primera palabra en pantalla',
+    vocab: { term: 'Heading H1', category: 'HTML Semántico' },
+    title: 'Tu primer título gigante',
     hook: 'Esa frase blanca se ve tímida. ¿La convertimos en un título gigante con una sola etiqueta?',
     concept: [
-      'En HTML, las etiquetas son como cajas con superpoderes que envuelven tu texto para decirle al navegador qué es.',
-      'La etiqueta <code>&lt;h1&gt;</code> significa "título principal": abre con <code>&lt;h1&gt;</code> y cierra con <code>&lt;/h1&gt;</code>.'
+      'En HTML, las etiquetas son como cajas con superpoderes que envuelven tu texto para decirle al navegador qué papel cumple.',
+      'La etiqueta <code>&lt;h1&gt;</code> marca el título principal de la página: abre con <code>&lt;h1&gt;</code> y cierra con <code>&lt;/h1&gt;</code>.'
     ],
     analogy: 'Es como escribir en un cuaderno y subrayar el título con marcador neón para que todos lo vean primero.',
     observe: [
-      'Mira la vista previa: "Jugador Uno" aparece como texto normal y pequeño.',
-      'En la pestaña CSS ya hay un estilo esperando a cualquier <h1> que aparezca.'
+      'Mira la vista previa: "Estudio Arcade" se ve como texto normal y pequeño.',
+      'En la pestaña CSS ya hay un estilo brillante esperando a cualquier <h1> que escribas.'
     ],
-    mission: 'Envuelve el texto Jugador Uno entre <h1> y </h1> para convertirlo en un título principal.',
+    mission: 'Envuelve el texto Estudio Arcade entre <h1> y </h1> para convertirlo en un título principal.',
     steps: [
       'Ve a la pestaña HTML.',
-      'Escribe <h1> justo antes de Jugador Uno.',
-      'Escribe </h1> justo después de Jugador Uno.'
+      'Escribe <h1> justo antes de Estudio Arcade.',
+      'Escribe </h1> justo después de Estudio Arcade.'
     ],
     checks: [
       {
         in: 'html',
         re: '<h1[^>]*>\\s*[^<\\s][^<]*</h1>',
-        hint: 'Envuelve tu texto con <h1>Jugador Uno</h1>'
+        hint: 'Envuelve tu texto con <h1>Estudio Arcade</h1>'
       }
     ],
     challenges: [
-      'Cambia Jugador Uno por tu propio apodo o nombre de héroe.',
-      'Prueba agregar un emoji dentro del <h1>, como ⚡ o 🚀.'
+      'Cambia Estudio Arcade por el nombre de tu propio estudio o juego.',
+      'Prueba agregar un emoji dentro del <h1>, como 🚀 o ⚡.'
     ],
-    goldenRule: 'Casi toda etiqueta que abres (<h1...>) se cierra con una barra inclinada (</h1>).',
+    goldenRule: 'Casi toda etiqueta que abres (<h1>) se cierra con una barra inclinada (</h1>).',
     libs: [],
-    html: `Jugador Uno`,
+    html: `Estudio Arcade`,
     css: `h1 {
-  color: #38bdf8;
+  margin: 0;
   font-size: 46px;
-  text-shadow: 0 0 24px rgba(56, 189, 248, 0.5);
+  color: #38bdf8;
+  text-shadow: 0 0 24px rgba(56, 189, 248, 0.55);
+  letter-spacing: -0.02em;
 }`,
     js: ``,
     solution: {
-      html: `<h1>Jugador Uno</h1>`
+      html: `<h1>Estudio Arcade</h1>`
     }
   },
 
   {
     id: 2,
     stage: 1,
-    title: 'Un párrafo debajo del título',
-    hook: 'Ya tienes un título enorme, pero está solo en el espacio. ¿Le damos una historia debajo?',
+    vocab: { term: 'Jerarquía de Títulos', category: 'HTML Semántico' },
+    title: 'Subtítulos con orden',
+    hook: 'Ya tienes un título enorme, pero ¿cómo organizas las secciones que van debajo sin que todo compita al mismo tamaño?',
     concept: [
-      'Después de un título casi siempre viene texto normal: para eso existe <code>&lt;p&gt;</code> (de <i>paragraph</i>, párrafo).',
-      'Cada etiqueta va en su propia línea para que tu código se lea limpio y ordenado.'
+      'HTML tiene una escalera de títulos: después del <code>&lt;h1&gt;</code> vienen <code>&lt;h2&gt;</code> (subtítulo) y <code>&lt;h3&gt;</code> (subtítulo menor).',
+      'Respetar la jerarquía ayuda a tus lectores y a los buscadores a entender qué tema manda sobre cuál.'
     ],
-    analogy: 'Si <h1> es el titular gigante de un periódico, <p> es la nota que explica de qué trata.',
+    analogy: 'Si <h1> es el nombre del libro, <h2> es el título del capítulo y <h3> es el nombre de cada escena.',
     observe: [
-      'En la vista previa solo ves el título azul brillante "Misión Espacial".',
-      'Fíjate en CSS: ya dejamos preparado el color suave de <p> para cuando lo escribas.'
+      'En la vista previa solo aparece el <h1> "Torneo Galáctico".',
+      'En CSS ya dejamos colores listos para <h2> (azul) y <h3> (violeta).'
     ],
-    mission: 'Agrega una etiqueta <p> debajo del <h1> con un texto corto adentro.',
+    mission: 'Agrega un subtítulo <h2> y un sub-subtítulo <h3> debajo del <h1>.',
     steps: [
-      'Coloca el cursor al final de la línea del <h1> y presiona Enter.',
-      'Escribe <p>Despegue en 3, 2, 1...</p> en la línea nueva.'
+      'En una línea nueva debajo del <h1>, agrega <h2>Ronda Final</h2>.',
+      'En la siguiente línea, agrega <h3>Sector Orión</h3>.'
     ],
     checks: [
       {
         in: 'html',
-        re: '<h1[^>]*>[^<]+</h1>',
-        hint: 'Conserva tu título <h1> en la primera línea'
+        re: '<h1[^>]*>\\s*[^<\\s][^<]*</h1>',
+        hint: 'Conserva el título principal <h1> arriba'
       },
       {
         in: 'html',
-        re: '<p[^>]*>\\s*[^<\\s][^<]*</p>',
-        hint: 'Agrega un párrafo debajo con <p>tu texto</p>'
+        re: '<h2[^>]*>\\s*[^<\\s][^<]*</h2>',
+        hint: 'Agrega un subtítulo con <h2>...</h2>'
+      },
+      {
+        in: 'html',
+        re: '<h3[^>]*>\\s*[^<\\s][^<]*</h3>',
+        hint: 'Agrega un <h3> debajo del <h2>'
       }
     ],
     challenges: [
-      'Cambia el texto del párrafo por la frase de tu juego favorito.',
-      'Agrega un segundo <p> debajo para ver cómo se apilan uno tras otro.'
+      'Inventa el nombre de tu propio torneo y cambia los tres niveles de título.',
+      'Agrega otro <h3> debajo para simular dos subsecciones del mismo capítulo.'
     ],
-    goldenRule: 'Usa <h1> para el título principal y <p> para cada bloque de texto normal.',
+    goldenRule: 'Sigue el orden natural de los títulos: primero <h1>, luego <h2> y después <h3>.',
     libs: [],
-    html: `<h1>Misión Espacial</h1>`,
-    css: `body { place-content: center; text-align: center; }
-h1 { color: #38bdf8; margin: 0 0 10px; }
-p { color: #a5b4fc; font-size: 18px; margin: 0; }`,
+    html: `<h1>Torneo Galáctico</h1>`,
+    css: `body {
+  place-content: center;
+  text-align: center;
+}
+h2 {
+  color: #38bdf8;
+  margin: 0 0 6px;
+}
+h3 {
+  color: #a78bfa;
+  margin: 0;
+}`,
     js: ``,
     solution: {
-      html: `<h1>Misión Espacial</h1>
-<p>Despegue en 3, 2, 1...</p>`
+      html: `<h1>Torneo Galáctico</h1>
+<h2>Ronda Final</h2>
+<h3>Sector Orión</h3>`
     }
   },
 
   {
     id: 3,
     stage: 1,
-    title: 'Tu primera caja invisible',
-    hook: 'En la web, casi todo lo que ves (tarjetas, botones, menús) vive dentro de cajas llamadas div.',
+    vocab: { term: 'Escala H1-H6', category: 'HTML Semántico' },
+    title: 'Los seis niveles de título',
+    hook: 'La escalera de títulos no termina en h3: existen hasta seis peldaños para detalles cada vez más específicos.',
     concept: [
-      '<code>&lt;div&gt;</code> es una caja genérica para agrupar cosas. Por sí sola es invisible, pero con CSS cobra vida.',
-      'Sirve para encerrar un bloque completo y moverlo o pintarlo todo junto.'
+      'HTML ofrece seis niveles de encabezado: del <code>&lt;h1&gt;</code> (el más grande e importante) hasta <code>&lt;h6&gt;</code> (el más pequeño).',
+      'Las etiquetas <code>&lt;h4&gt;</code>, <code>&lt;h5&gt;</code> y <code>&lt;h6&gt;</code> sirven para fichas técnicas, apartados profundos o notas de sección.'
     ],
-    analogy: 'Es como una caja de cartón transparente: no hace nada sola, pero te permite guardar y decorar lo que hay adentro.',
+    analogy: 'Es como el zoom de un mapa: h1 muestra el país, h3 la ciudad y h6 el número de la puerta.',
     observe: [
-      'Ahora solo se ve el título "Mi Inventario" flotando en la pantalla.',
-      'En CSS ya pintamos el <div> con fondo oscuro y borde neón para que lo veas aparecer al instante.'
+      'Solo ves el título <h3> "Misión Lunar".',
+      'CSS ya tiene preparados tres colores distintos para <h4>, <h5> y <h6>.'
     ],
-    mission: 'Escribe una caja <div> debajo del <h1> con el texto de un objeto adentro.',
+    mission: 'Completa la escalera agregando un <h4>, un <h5> y un <h6> debajo del <h3>.',
     steps: [
-      'En una línea nueva debajo del <h1>, abre la etiqueta <div>.',
-      'Escribe un texto como Escudo de energía y cierra con </div>.'
+      'Debajo de <h3>Misión Lunar</h3>, escribe un <h4> con una fase.',
+      'Agrega un <h5> debajo y termina con un <h6>.'
     ],
     checks: [
       {
         in: 'html',
-        re: '<div[^>]*>\\s*[^<\\s][^<]*</div>',
-        hint: 'Agrega una caja <div>Escudo de energía</div> debajo del título'
+        re: '<h4[^>]*>\\s*[^<\\s][^<]*</h4>',
+        hint: 'Agrega una etiqueta <h4>...</h4>'
+      },
+      {
+        in: 'html',
+        re: '<h5[^>]*>\\s*[^<\\s][^<]*</h5>',
+        hint: 'Agrega una etiqueta <h5>...</h5>'
+      },
+      {
+        in: 'html',
+        re: '<h6[^>]*>\\s*[^<\\s][^<]*</h6>',
+        hint: 'Agrega una etiqueta <h6>...</h6>'
       }
     ],
     challenges: [
-      'Agrega otra caja <div> debajo con otro objeto de inventario.',
-      'Cambia el texto a algo divertido como Poción de café.'
+      'Compara el tamaño visual de <h4>, <h5> y <h6> en la vista previa.',
+      'Cambia los textos para describir los detalles de una nave espacial.'
     ],
-    goldenRule: 'El <div> es el ladrillo básico de la web: una caja lista para recibir estilo.',
+    goldenRule: 'HTML tiene exactamente 6 niveles de encabezado: del más grande <h1> al más fino <h6>.',
     libs: [],
-    html: `<h1>Mi Inventario</h1>`,
-    css: `body { place-content: center; text-align: center; }
-h1 { color: #38bdf8; margin: 0 0 14px; font-size: 24px; }
-div {
-  width: 240px;
-  padding: 20px;
-  border-radius: 16px;
-  background: #1e293b;
-  border: 2px solid #38bdf8;
-  color: #e2e8f0;
+    html: `<h3>Misión Lunar</h3>`,
+    css: `body {
+  place-content: center;
+  text-align: center;
+}
+h4 {
+  color: #34d399;
+}
+h5 {
+  color: #fbbf24;
+}
+h6 {
+  color: #f472b6;
 }`,
     js: ``,
     solution: {
-      html: `<h1>Mi Inventario</h1>
-<div>Escudo de energía</div>`
+      html: `<h3>Misión Lunar</h3>
+<h4>Fase de Aterrizaje</h4>
+<h5>Módulo de Carga</h5>
+<h6>Peso: 420 kg</h6>`
     }
   },
 
   {
     id: 4,
     stage: 1,
-    title: 'Meter cosas dentro de la caja',
-    hook: 'La caja está vacía arriba y el texto anda suelto abajo. ¿Cómo metemos el texto adentro?',
+    vocab: { term: 'Paragraph y Line Break', category: 'HTML Semántico' },
+    title: 'Párrafos y saltos de línea',
+    hook: 'Si presionas Enter dentro de un párrafo en HTML, el navegador ignora tu salto. ¿Cómo lo obligas a bajar de renglón?',
     concept: [
-      'En HTML puedes meter etiquetas dentro de otras etiquetas: a eso se le llama <b>anidamiento</b>.',
-      'La caja de afuera es el "padre" y lo que pones entre <code>&lt;div&gt;</code> y <code>&lt;/div&gt;</code> son sus "hijos".'
+      '<code>&lt;p&gt;</code> envuelve un bloque de texto completo (un párrafo).',
+      '<code>&lt;br&gt;</code> (de <i>break</i>) fuerza un salto de línea dentro del mismo párrafo y no lleva etiqueta de cierre.'
     ],
-    analogy: 'Es como una lonchera: primero abres la tapa (<div>), metes el sándwich y el jugo (<h1> y <p>), y al final cierras la tapa (</div>).',
+    analogy: 'Un <p> es como cambiar de página en tu cuaderno; <br> es simplemente bajar al siguiente renglón.',
     observe: [
-      'Mira la vista previa: la caja azul brillante está vacía arriba.',
-      'El título "Espada Láser" y "Daño +50" quedaron tirados afuera, debajo de la caja.'
+      'Solo aparece el título "Bitácora del Capitán".',
+      'Cuando escribas tu <p> con un <br> en medio, verás dos renglones juntos y bien espaciados.'
     ],
-    mission: 'Mueve el <h1> y el <p> para que queden adentro, entre <div> y </div>.',
+    mission: 'Agrega un párrafo <p> con dos frases separadas por <br> en medio.',
     steps: [
-      'Deja <div> solo en la primera línea.',
-      'Coloca <h1>Espada Láser</h1> y <p>Daño +50</p> debajo.',
-      'Pon la etiqueta de cierre </div> al final de todo.'
+      'Debajo del <h2>, abre un <p> y escribe la primera frase.',
+      'Escribe <br> justo después de la primera frase.',
+      'Escribe la segunda frase y cierra con </p>.'
     ],
     checks: [
       {
         in: 'html',
-        re: '<div[^>]*>[\\s\\S]*<h1[^>]*>[^<]+</h1>[\\s\\S]*<p[^>]*>[^<]+</p>[\\s\\S]*</div>',
-        hint: 'Coloca tanto <h1> como <p> dentro de <div>...</div>'
+        re: '<p[^>]*>[\\s\\S]*\\S[\\s\\S]*<br\\s*/?>[\\s\\S]*\\S[\\s\\S]*</p>',
+        hint: 'Escribe un <p> con texto antes y después de <br>'
       }
     ],
     challenges: [
-      'Agrega dos espacios al inicio de <h1> y <p> para que se note a simple vista que están adentro.',
-      'Añade un segundo <p> adentro con el precio: 120 monedas.'
+      'Agrega un segundo <br> para escribir un poema corto de tres líneas.',
+      'Prueba crear dos <p> distintos para notar la diferencia entre salto y párrafo.'
     ],
-    goldenRule: 'La última etiqueta que abres por dentro es la primera que cierras antes de salir del padre.',
+    goldenRule: 'Usa <p> para separar ideas completas y <br> solo para bajar de renglón dentro del mismo bloque.',
     libs: [],
-    html: `<div></div>
-<h1>Espada Láser</h1>
-<p>Daño +50</p>`,
-    css: `body { place-content: center; text-align: center; }
-div {
-  width: 260px;
-  min-height: 80px;
-  padding: 22px;
-  border-radius: 18px;
-  background: #181c2a;
-  border: 2px solid #38bdf8;
-  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.25);
+    html: `<h2>Bitácora del Capitán</h2>`,
+    css: `body {
+  place-content: center;
+  text-align: center;
 }
-h1 { color: #38bdf8; margin: 0 0 8px; font-size: 24px; }
-p { color: #cbd5e1; margin: 0; }`,
+h2 {
+  color: #38bdf8;
+  margin: 0 0 10px;
+}
+p {
+  color: #cbd5e1;
+  line-height: 1.7;
+  margin: 0;
+}`,
     js: ``,
     solution: {
-      html: `<div>
-  <h1>Espada Láser</h1>
-  <p>Daño +50</p>
-</div>`
+      html: `<h2>Bitácora del Capitán</h2>
+<p>
+  Día 14: motores al máximo.<br>
+  Próxima parada: Marte.
+</p>`
     }
   },
 
   {
     id: 5,
     stage: 1,
-    title: 'Ponerle nombre a tu caja',
-    hook: 'Tienes un estilo rojo de alerta listo en CSS, pero tu <div> no sabe que le pertenece. ¡Bautízalo!',
+    vocab: { term: 'Horizontal Rule', category: 'HTML Semántico' },
+    title: 'La línea divisoria',
+    hook: 'Tienes dos escenas pegadas una tras otra. ¿Cómo trazas una frontera luminosa entre ellas con una sola etiqueta?',
     concept: [
-      'Si tienes muchas cajas <code>&lt;div&gt;</code>, necesitas darles un nombre para distinguirlas.',
-      'Para eso existe el atributo <code>class="nombre"</code> dentro de la etiqueta de apertura.'
+      'La etiqueta <code>&lt;hr&gt;</code> (de <i>horizontal rule</i>) dibuja una línea divisoria que indica cambio de tema o escena.',
+      'Al igual que <code>&lt;br&gt;</code>, es una etiqueta vacía: se escribe sola y no necesita <code>&lt;/hr&gt;</code>.'
     ],
-    analogy: 'Es como ponerle una etiqueta con su nombre a cada mochila para saber cuál es la tuya.',
+    analogy: 'Es como el telón o la línea separadora entre dos capítulos distintos de una historia.',
     observe: [
-      'El texto "Alerta Roja" ya aparece centrado, pero sin fondo ni marco brillante.',
-      'En CSS existe una regla llamada .alerta que está esperando conectarse con tu HTML.'
+      'Mira la vista previa: el Acto I y el Acto II están juntos sin separación visual.',
+      'En CSS ya diseñamos un degradado azul-violeta esperando a tu etiqueta <hr>.'
     ],
-    mission: 'Agrega class="alerta" dentro de la etiqueta <div de apertura.',
+    mission: 'Inserta una etiqueta <hr> entre el párrafo del Acto I y el título del Acto II.',
     steps: [
-      'Ubica <div en la primera línea del HTML.',
-      'Antes de cerrar el >, deja un espacio y escribe class="alerta".'
+      'Ubica la línea entre </p> y <h2>Acto II: La Fuga</h2>.',
+      'Escribe <hr> en esa línea.'
     ],
     checks: [
       {
         in: 'html',
-        re: '<div[^>]*\\bclass\\s*=\\s*["\']alerta["\']',
-        hint: 'Escribe <div class="alerta"> en la etiqueta de apertura'
+        re: '<hr\\s*/?>',
+        hint: 'Agrega una etiqueta <hr> entre los dos actos'
       }
     ],
     challenges: [
-      'Cambia el texto a "Batería al 5%" para que combine con la alerta roja.',
-      'En CSS, prueba cambiar #fb7185 por #facc15 para volverla alerta amarilla.'
+      'Cambia los colores del background en el CSS de hr por tonos neón verdes o rosas.',
+      'Prueba cambiar el width de hr a 120px para crear un separador minimalista.'
     ],
-    goldenRule: 'En HTML se escribe class="alerta" y en CSS se conecta con un punto: .alerta.',
+    goldenRule: 'Usa <hr> cuando quieras marcar un cambio claro de tema o escena en tu página.',
     libs: [],
-    html: `<div>
-  <h1>Alerta Roja</h1>
-  <p>Escudos al 15%</p>
-</div>`,
-    css: `.alerta {
-  width: 260px;
-  padding: 22px;
-  border-radius: 18px;
-  background: #2a121b;
-  border: 2px solid #fb7185;
-  box-shadow: 0 0 30px rgba(251, 113, 133, 0.3);
-  text-align: center;
+    html: `<h2>Acto I: El Despertar</h2>
+<p>La ciudad dormía bajo luces de neón.</p>
+<h2>Acto II: La Fuga</h2>
+<p>Sonó la alarma en todo el sector.</p>`,
+    css: `body {
+  place-content: center;
 }
-h1 { color: #fda4af; margin: 0 0 8px; font-size: 24px; }
-p { color: #fecdd3; margin: 0; }`,
+h2 {
+  color: #f472b6;
+}
+hr {
+  width: 260px;
+  border: 0;
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #38bdf8, #a78bfa);
+  margin: 14px auto;
+}`,
     js: ``,
     solution: {
-      html: `<div class="alerta">
-  <h1>Alerta Roja</h1>
-  <p>Escudos al 15%</p>
-</div>`
+      html: `<h2>Acto I: El Despertar</h2>
+<p>La ciudad dormía bajo luces de neón.</p>
+<hr>
+<h2>Acto II: La Fuga</h2>
+<p>Sonó la alarma en todo el sector.</p>`
     }
   },
 
   {
     id: 6,
     stage: 1,
-    title: 'Tu primer botón clickable',
-    hook: 'Esta nave dice "Listo para encender", pero no hay nada que presionar. ¡Crea el botón de despegue!',
+    vocab: { term: 'Container Div', category: 'Estructura HTML' },
+    title: 'La caja invisible que agrupa',
+    hook: 'Un título y un párrafo sueltos flotan sin hogar. ¿Qué pasa si los metes juntos dentro de una caja?',
     concept: [
-      'La etiqueta <code>&lt;button&gt;</code> crea un botón real que el usuario puede presionar con clic o teclado.',
-      'Todo texto que pongas entre <code>&lt;button&gt;</code> y <code>&lt;/button&gt;</code> aparece encima del botón.'
+      '<code>&lt;div&gt;</code> es un contenedor genérico (de <i>division</i>) que agrupa varias etiquetas en un solo bloque.',
+      'Por sí sola es invisible, pero permite que CSS la pinte como una tarjeta, botón gigante o panel.'
     ],
-    analogy: 'Un <div> es un cartel informativo; un <button> es el interruptor físico que invita a apretarlo.',
+    analogy: 'Es como una caja organizadora transparente: juntas varias cosas adentro para moverlas o decorarlas de golpe.',
     observe: [
-      'La tarjeta azul muestra el título y el subtítulo, pero le falta la acción.',
-      'Cuando agregues <button>, tomará al instante el diseño cyan brillante que preparamos en CSS.'
+      'El título y el párrafo flotan sobre el fondo oscuro.',
+      'En CSS ya le dimos fondo, borde neón y sombra a cualquier <div>.'
     ],
-    mission: 'Agrega un <button>Despegar</button> debajo del párrafo, dentro de .panel.',
+    mission: 'Envuelve el <h2> y el <p> dentro de una etiqueta <div>...</div> con 2 espacios de sangría.',
     steps: [
-      'Haz espacio en una línea nueva después de </p>.',
-      'Escribe <button>Despegar</button> antes de cerrar el </div>.'
+      'Escribe <div> en la primera línea antes del <h2>.',
+      'Indenta el <h2> y el <p> con 2 espacios cada uno.',
+      'Cierra con </div> al final.'
     ],
     checks: [
       {
         in: 'html',
-        re: '<button[^>]*>\\s*[^<\\s][^<]*</button>',
-        hint: 'Agrega un botón con <button>Despegar</button>'
+        re: '<div[^>]*>[\\s\\S]*<h2[^>]*>[\\s\\S]*<p[^>]*>[\\s\\S]*</div>',
+        hint: 'Envuelve el <h2> y el <p> dentro de <div>...</div>'
       }
     ],
     challenges: [
-      'Cambia el texto del botón a "🚀 ¡Acelerar!".',
-      'Agrega otro <button> al lado que diga "Cancelar".'
+      'Agrega un <hr> dentro del <div> entre el título y la descripción.',
+      'Cambia el color del border en CSS para transformar la tarjeta.'
     ],
-    goldenRule: 'Siempre usa <button> para acciones que se presionan, no un <div> disfrazado.',
+    goldenRule: 'Usa <div> para agrupar elementos relacionados y darles forma como una sola pieza.',
     libs: [],
-    html: `<div class="panel">
-  <h1>Motor Turbo</h1>
-  <p>Listo para encender</p>
-</div>`,
-    css: `.panel {
-  width: 260px;
-  padding: 22px;
-  border-radius: 18px;
-  background: #181c2a;
-  border: 2px solid #38bdf8;
-  text-align: center;
+    html: `<h2>Llave Maestra</h2>
+<p>Abre cualquier puerta nivel 3.</p>`,
+    css: `body {
+  place-content: center;
 }
-h1 { color: #e2e8f0; margin: 0 0 6px; font-size: 22px; }
-p { color: #94a3b8; margin: 0 0 14px; }
-button {
-  padding: 10px 22px; border: 0; border-radius: 10px;
-  background: #38bdf8; color: #08121a; font-weight: 700; cursor: pointer;
+div {
+  padding: 20px 24px;
+  background: #1e2436;
+  border: 2px solid #38bdf8;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.2);
+}
+h2 {
+  color: #38bdf8;
+  margin: 0 0 6px;
 }`,
     js: ``,
     solution: {
-      html: `<div class="panel">
-  <h1>Motor Turbo</h1>
-  <p>Listo para encender</p>
-  <button>Despegar</button>
+      html: `<div>
+  <h2>Llave Maestra</h2>
+  <p>Abre cualquier puerta nivel 3.</p>
 </div>`
     }
   },
@@ -319,61 +359,59 @@ button {
   {
     id: 7,
     stage: 1,
-    title: 'Etiquetas de texto con poder',
-    hook: '¿Cómo pintas solo UNA palabra dentro de una frase sin romper el renglón?',
+    vocab: { term: 'Atributo Class', category: 'Selectores HTML' },
+    title: 'Ponle un apodo con class',
+    hook: 'Si tienes diez cajas div en tu web, ¿cómo le dices a CSS que pinte de rojo solo las alertas?',
     concept: [
-      'A diferencia de <code>&lt;div&gt;</code> o <code>&lt;p&gt;</code>, las etiquetas en línea no saltan de renglón.',
-      '<code>&lt;strong&gt;</code> resalta algo muy importante (por defecto en negrita) y <code>&lt;span&gt;</code> envuelve un trocito de texto para decorarlo.'
+      'El atributo <code>class="..."</code> le da un apodo reutilizable a cualquier etiqueta HTML.',
+      'En CSS, ese apodo se escribe con un punto adelante (por ejemplo <code>.tarjeta-alerta</code>) para aplicar estilos solo a quienes lo lleven.'
     ],
-    analogy: 'Es como pasar un marcador amarillo solo por encima de una palabra clave dentro de un libro.',
+    analogy: 'Es como la camiseta de un equipo: todos los elementos que lleven la misma class reciben el mismo uniforme.',
     observe: [
-      'La frase "Recompensa: 500 monedas de oro." se ve toda del mismo gris.',
-      'En CSS, strong tiene color dorado y span tiene forma de plaquita azul.'
+      'La caja se ve sin fondo ni color aunque el CSS ya tiene reglas para .tarjeta-alerta.',
+      'Fíjate cómo en la etiqueta de apertura puedes escribir atributos como class="...".'
     ],
-    mission: 'Envuelve el número 500 con <strong>500</strong> y la palabra oro con <span>oro</span>.',
+    mission: 'Agrega class="tarjeta-alerta" a la etiqueta <div> para encender la alerta roja.',
     steps: [
-      'En la línea del <p>, rodea 500 con <strong> y </strong>.',
-      'En esa misma línea, rodea oro con <span> y </span>.'
+      'Haz clic dentro de la etiqueta de apertura <div>.',
+      'Escríbela así: <div class="tarjeta-alerta">.'
     ],
     checks: [
       {
         in: 'html',
-        re: '<strong[^>]*>\\s*[^<\\s][^<]*</strong>',
-        hint: 'Envuelve una parte importante del texto con <strong>...</strong>'
-      },
-      {
-        in: 'html',
-        re: '<span[^>]*>\\s*[^<\\s][^<]*</span>',
-        hint: 'Envuelve otra palabra del texto con <span>...</span>'
+        re: '<div[^>]*class=["\'][^"\']*\\btarjeta-alerta\\b[^"\']*["\'][^>]*>',
+        hint: 'Agrega class="tarjeta-alerta" a la etiqueta <div>'
       }
     ],
     challenges: [
-      'Prueba envolver "monedas de" también con otro <span>.',
-      'Cambia el color de strong en CSS de #facc15 a #4ade80.'
+      'Duplica todo el <div class="tarjeta-alerta">...</div> debajo y comprueba que el estilo se reutiliza.',
+      'Cambia el mensaje a una alerta de batería baja.'
     ],
-    goldenRule: 'Usa <strong> para dar fuerza e importancia, y <span> para dar estilo a un pedacito de línea.',
+    goldenRule: 'Usa class="..." para dar un apodo reutilizable que conecte tu HTML con CSS.',
     libs: [],
-    html: `<div class="ficha">
-  <h1>Misión Nocturna</h1>
-  <p>Recompensa: 500 monedas de oro.</p>
+    html: `<div>
+  <h2>Alerta de Escudo</h2>
+  <p>Energía al 15%</p>
 </div>`,
-    css: `.ficha {
-  width: 280px;
-  padding: 22px;
-  border-radius: 18px;
-  background: #181c2a;
-  border: 2px solid #38bdf8;
-  text-align: center;
+    css: `.tarjeta-alerta {
+  padding: 20px 24px;
+  background: #2b1624;
+  border: 2px solid #fb7185;
+  border-radius: 14px;
+  box-shadow: 0 0 28px rgba(251, 113, 133, 0.28);
 }
-h1 { color: #f8fafc; margin: 0 0 10px; font-size: 22px; }
-p { color: #cbd5e1; margin: 0; line-height: 1.5; }
-strong { color: #facc15; }
-span { background: #0c4a6e; color: #38bdf8; padding: 2px 8px; border-radius: 6px; }`,
+.tarjeta-alerta h2 {
+  color: #fb7185;
+  margin: 0 0 6px;
+}
+.tarjeta-alerta p {
+  margin: 0;
+}`,
     js: ``,
     solution: {
-      html: `<div class="ficha">
-  <h1>Misión Nocturna</h1>
-  <p>Recompensa: <strong>500</strong> monedas de <span>oro</span>.</p>
+      html: `<div class="tarjeta-alerta">
+  <h2>Alerta de Escudo</h2>
+  <p>Energía al 15%</p>
 </div>`
     }
   },
@@ -381,67 +419,58 @@ span { background: #0c4a6e; color: #38bdf8; padding: 2px 8px; border-radius: 6px
   {
     id: 8,
     stage: 1,
-    title: 'Una lista de poderes',
-    hook: 'Un héroe sin lista de habilidades no impresiona a nadie. ¡Armemos una lista con viñetas!',
+    vocab: { term: 'Atributo ID', category: 'Selectores HTML' },
+    title: 'El carnet único: id',
+    hook: 'Además de apodos de grupo, a veces necesitas señalar a un único elemento irrepetible. Ahí entra id.',
     concept: [
-      'Para hacer una lista en HTML necesitas dos etiquetas trabajando en equipo: <code>&lt;ul&gt;</code> y <code>&lt;li&gt;</code>.',
-      '<code>&lt;ul&gt;</code> es el contenedor de toda la lista, y cada punto adentro va dentro de su propio <code>&lt;li&gt;</code>.'
+      'El atributo <code>id="..."</code> asigna un identificador único a una sola etiqueta en toda la página.',
+      'En CSS se selecciona con numeral (<code>#campeon</code>) y suele tener prioridad sobre las clases.'
     ],
-    analogy: '<ul> es la hoja donde vas a anotar el súper, y cada <li> es un renglón con su bolita al inicio.',
+    analogy: 'Si class es el uniforme del equipo, id es el número único de pasaporte: nadie más en la página debe repetirlo.',
     observe: [
-      'La tarjeta "Superpoderes" muestra el título y el texto, pero está vacía debajo.',
-      'En CSS ya coloreamos las viñetas (::marker) de azul neón para que luzcan increíbles.'
+      'La ficha tiene fondo oscuro gracias a class="ficha", pero todavía no brilla en dorado.',
+      'En CSS ya existe la regla #campeon esperando ese identificador.'
     ],
-    mission: 'Agrega una lista <ul> debajo del <p> con al menos 3 poderes usando <li>.',
+    mission: 'Agrega id="campeon" a la etiqueta <div class="ficha"> para activar el marco dorado.',
     steps: [
-      'Debajo de </p>, abre la lista con <ul>.',
-      'Agrega 3 líneas con <li>Visión láser</li>, <li>Súper salto</li> y <li>Escudo de hielo</li>.',
-      'Cierra la lista con </ul> antes del </div>.'
+      'Ubica la etiqueta <div class="ficha">.',
+      'Agrega un espacio después de "ficha" y escribe id="campeon".'
     ],
     checks: [
       {
         in: 'html',
-        re: '<ul[^>]*>[\\s\\S]*<li[^>]*>',
-        hint: 'Abre una lista <ul> y coloca etiquetas <li> adentro'
-      },
-      {
-        in: 'html',
-        re: '(<li[^>]*>[^<]+</li>[\\s\\S]*){3,}',
-        hint: 'Escribe al menos 3 elementos <li>...</li> dentro de la lista'
+        re: '<div[^>]*id=["\']campeon["\'][^>]*>',
+        hint: 'Agrega id="campeon" a la etiqueta <div>'
       }
     ],
     challenges: [
-      'Cambia <ul> y </ul> por <ol> y </ol>: ¡se convierte en lista numerada 1, 2, 3!',
-      'Agrega un cuarto poder inventado por ti.'
+      'Cambia el texto "Jugador Invitado" por tu nombre y sube el rango a Leyenda.',
+      'Observa cómo una misma etiqueta puede tener class e id al mismo tiempo.'
     ],
-    goldenRule: 'Dentro de un <ul> siempre viven elementos <li>, uno por cada punto de la lista.',
+    goldenRule: 'class se puede repetir en muchos elementos; id debe ser único en toda la página.',
     libs: [],
     html: `<div class="ficha">
-  <h1>Superpoderes</h1>
-  <p>Elige tu favorito:</p>
+  <h2>Jugador Invitado</h2>
+  <p>Rango: Novato</p>
 </div>`,
     css: `.ficha {
-  width: 270px;
-  padding: 22px;
-  border-radius: 18px;
-  background: #181c2a;
-  border: 2px solid #38bdf8;
+  padding: 18px 24px;
+  background: #1b1f30;
+  border-radius: 12px;
 }
-h1 { color: #38bdf8; margin: 0 0 6px; font-size: 22px; }
-p { color: #94a3b8; margin: 0 0 12px; }
-ul { margin: 0; padding-left: 20px; }
-li { color: #e2e8f0; margin: 6px 0; }
-li::marker { color: #38bdf8; }`,
+#campeon {
+  border: 2px solid #facc15;
+  box-shadow: 0 0 30px rgba(250, 204, 21, 0.32);
+}
+#campeon h2 {
+  color: #facc15;
+  margin: 0 0 6px;
+}`,
     js: ``,
     solution: {
-      html: `<div class="ficha">
-  <h1>Superpoderes</h1>
-  <p>Elige tu favorito:</p>
-  <ul>
-    <li>Visión láser</li>
-    <li>Súper salto</li>
-    <li>Escudo de hielo</li>
-  </ul>
+      html: `<div class="ficha" id="campeon">
+  <h2>Jugador Invitado</h2>
+  <p>Rango: Novato</p>
 </div>`
     }
   },
@@ -449,141 +478,155 @@ li::marker { color: #38bdf8; }`,
   {
     id: 9,
     stage: 1,
-    title: 'Varias cajas con clases distintas',
-    hook: 'Las tres cajas usan la misma forma, pero están aburridas en gris. ¿Cómo las pintamos distinto sin repetir código?',
+    vocab: { term: 'Anidación Limpia', category: 'Código Limpio' },
+    title: 'Código ordenado y comentado',
+    hook: 'El navegador entiende HTML desordenado, pero tu yo del futuro odiará leer un bloque aplastado sin sangría ni notas.',
     concept: [
-      'Una misma etiqueta puede tener <b>varias clases</b> separadas por un espacio dentro de <code>class="..."</code>.',
-      'Así reutilizas una clase base (<code>caja</code>) para el tamaño y agregas otra (<code>azul</code>, <code>rosa</code>, <code>oro</code>) solo para el color.'
+      'La <b>anidación limpia</b> significa empujar con <b>2 espacios</b> cada etiqueta hija que vive dentro de un padre.',
+      'Los comentarios <code>&lt;!-- nota --&gt;</code> sirven para dejar recordatorios invisibles en la pantalla: solo los ves en el código.'
     ],
-    analogy: 'Es como elegir la misma camiseta talla M (clase caja) en tres colores distintos (azul, rosa, oro).',
+    analogy: 'Es como ordenar carpetas con pestañas y etiquetas adhesivas: cualquiera encuentra todo en dos segundos.',
     observe: [
-      'Ves tres cajas apiladas: Agua, Fuego y Rayo, todas con borde gris.',
-      'En CSS ya existen .azul, .rosa y .oro esperando que las combines.'
+      'Mira la pestaña HTML: el <h2> y el <p> están pegados al borde izquierdo igual que el <div>.',
+      'Cuando agregues el comentario <!-- ... --> no aparecerá en la vista previa, pero ordenará tu archivo.'
     ],
-    mission: 'Agrega una clase de color distinta a cada caja: azul en Agua, rosa en Fuego y oro en Rayo.',
+    mission: 'Agrega un comentario <!-- ... --> dentro del <div> e indenta con 2 espacios el <h2> y el <p>.',
     steps: [
-      'En la primera línea cambia class="caja" por class="caja azul".',
-      'En la segunda usa class="caja rosa".',
-      'En la tercera usa class="caja oro".'
+      'Agrega 2 espacios al inicio de la línea de <h2> y de <p>.',
+      'Escribe un comentario como <!-- Título de estado --> arriba del <h2>, también con 2 espacios.'
     ],
     checks: [
       {
         in: 'html',
-        re: 'class\\s*=\\s*["\'][^"\']*\\bcaja\\b[^"\']*\\bazul\\b',
-        hint: 'Combina las clases en la primera caja: class="caja azul"'
+        re: '<!--[\\s\\S]*?-->',
+        hint: 'Agrega un comentario HTML usando <!-- tu nota -->'
       },
       {
         in: 'html',
-        re: 'class\\s*=\\s*["\'][^"\']*\\bcaja\\b[^"\']*\\brosa\\b',
-        hint: 'Combina las clases en la segunda caja: class="caja rosa"'
+        re: '^  <h2[^>]*>',
+        flags: 'im',
+        hint: 'Indenta el <h2> con 2 espacios al inicio de su línea'
       },
       {
         in: 'html',
-        re: 'class\\s*=\\s*["\'][^"\']*\\bcaja\\b[^"\']*\\boro\\b',
-        hint: 'Combina las clases en la tercera caja: class="caja oro"'
+        re: '^  <p[^>]*>',
+        flags: 'im',
+        hint: 'Indenta el <p> con 2 espacios al inicio de su línea'
       }
     ],
     challenges: [
-      'Intercambia los colores entre las cajas a tu gusto.',
-      'Crea una cuarta caja con la combinación class="caja azul" y texto "Hielo".'
+      'Comprueba que el comentario desaparece en la vista previa aunque esté en el código.',
+      'Intenta comentar temporalmente el <p> envolviéndolo con <!-- y --> para ocultarlo sin borrarlo.'
     ],
-    goldenRule: 'Separa varias clases con un espacio dentro de class="..." para mezclar poderes sin repetir CSS.',
+    goldenRule: 'Indenta siempre 2 espacios por cada nivel dentro de un padre y documenta con <!-- ... -->.',
     libs: [],
-    html: `<div class="caja">Agua</div>
-<div class="caja">Fuego</div>
-<div class="caja">Rayo</div>`,
-    css: `body { place-content: center; gap: 12px; }
-.caja {
-  width: 220px;
-  padding: 14px 20px;
-  border-radius: 14px;
-  background: #1e293b;
-  border: 2px solid #475569;
-  font-weight: 700;
-  text-align: center;
+    html: `<div class="panel">
+<h2>Estado del Sistema</h2>
+<p>Todos los sensores activos.</p>
+</div>`,
+    css: `.panel {
+  padding: 20px 24px;
+  background: #182232;
+  border-left: 4px solid #34d399;
+  border-radius: 10px;
 }
-.azul { border-color: #38bdf8; color: #38bdf8; }
-.rosa { border-color: #f472b6; color: #f472b6; }
-.oro { border-color: #facc15; color: #facc15; }`,
+.panel h2 {
+  color: #34d399;
+  margin: 0 0 6px;
+}
+.panel p {
+  color: #cbd5e1;
+  margin: 0;
+}`,
     js: ``,
     solution: {
-      html: `<div class="caja azul">Agua</div>
-<div class="caja rosa">Fuego</div>
-<div class="caja oro">Rayo</div>`
+      html: `<div class="panel">
+  <!-- Título de estado -->
+  <h2>Estado del Sistema</h2>
+  <p>Todos los sensores activos.</p>
+</div>`
     }
   },
 
   {
     id: 10,
     stage: 1,
-    title: 'JEFE: Tu primera tarjeta de perfil completa en HTML puro',
-    hook: '¡Primer Jefe! Reúne todo lo que aprendiste en HTML para completar la tarjeta de perfil de Nova-07.',
+    vocab: { term: 'Profile Card HTML', category: 'Componentes UI' },
+    title: 'JEFE: Ficha de Presentación Limpia',
+    hook: 'Hora de tu primer jefe: construye desde cero una tarjeta de perfil completa usando todo lo aprendido en la Etapa 1.',
     concept: [
-      'Una tarjeta real de cualquier sitio web combina las piezas que ya dominas: una caja contenedora, título, párrafo resaltado, lista y botón.',
-      'Si anidas todo con orden dentro de <code>.perfil</code>, el diseño CSS lo acomodará como magia.'
+      'En proyectos reales, una tarjeta combina un contenedor <code>&lt;div&gt;</code> con <code>class</code> e <code>id</code>, títulos jerárquicos, un separador y texto.',
+      'Mantener una sangría de 2 espacios en cada etiqueta hija convierte tu HTML en código profesional.'
     ],
-    analogy: 'Es como armar tu credencial de agente secreto: foto/nombre arriba, rango, lista de habilidades y botón de contacto.',
+    analogy: 'Es como armar tu credencial oficial de desarrollador: estructura firme por dentro y diseño brillante por fuera.',
     observe: [
-      'La tarjeta de Nova-07 ya tiene el marco azul y el título, pero le falta casi toda la información.',
-      'En CSS ya están estilados <span>, <ul>, <li> y <button> listos para brillar.'
+      'La tarjeta <div class="tarjeta" id="perfil"> ya está lista y espera su contenido.',
+      'En CSS ya configuramos los colores de #perfil h1 y #perfil h2 para recompensarte apenas escribas.'
     ],
-    mission: 'Completa la tarjeta dentro de .perfil agregando: un <span> dentro del <p>, una lista <ul> con al menos 2 <li>, y un <button> al final.',
+    mission: 'Dentro de #perfil, agrega un <h1>, un <h2>, un <hr> y un <p>, todos indentados con 2 espacios.',
     steps: [
-      'Envuelve el rango dentro del <p> con <span>Comandante</span>.',
-      'Debajo del párrafo agrega una lista <ul> con 2 habilidades en <li>.',
-      'Antes de cerrar el </div>, agrega <button>Enviar señal</button>.'
+      'Debajo del comentario, agrega <h1> con tu nombre (con 2 espacios de sangría).',
+      'Agrega debajo un <h2> con tu especialidad.',
+      'Inserta un <hr> para dividir la cabecera de la bio.',
+      'Termina con un <p> describiendo lo que construyes.'
     ],
     checks: [
       {
         in: 'html',
-        re: '<span[^>]*>\\s*[^<\\s][^<]*</span>',
-        hint: 'Agrega una etiqueta <span> dentro de tu tarjeta para resaltar el rango'
+        re: '^  <h1[^>]*>\\s*[^<\\s][^<]*</h1>',
+        flags: 'im',
+        hint: 'Agrega un <h1> con tu nombre e indéntalo con 2 espacios'
       },
       {
         in: 'html',
-        re: '<ul[^>]*>[\\s\\S]*<li[^>]*>[^<]+</li>[\\s\\S]*<li[^>]*>[^<]+</li>[\\s\\S]*</ul>',
-        hint: 'Agrega una lista <ul> con al menos 2 habilidades <li>'
+        re: '^  <h2[^>]*>\\s*[^<\\s][^<]*</h2>',
+        flags: 'im',
+        hint: 'Agrega un <h2> con tu rol e indéntalo con 2 espacios'
       },
       {
         in: 'html',
-        re: '<button[^>]*>\\s*[^<\\s][^<]*</button>',
-        hint: 'Agrega un <button>Enviar señal</button> al final de la tarjeta'
+        re: '^  <hr\\s*/?>',
+        flags: 'im',
+        hint: 'Agrega un <hr> separador con 2 espacios de sangría'
+      },
+      {
+        in: 'html',
+        re: '^  <p[^>]*>\\s*[^<\\s][^<]*</p>',
+        flags: 'im',
+        hint: 'Agrega un <p> con tu bio e indéntalo con 2 espacios'
       }
     ],
     challenges: [
-      'Personaliza la tarjeta con tu propio nombre, rango y habilidades reales.',
-      'Agrega un <strong> dentro del <p> para destacar otra palabra.'
+      'Agrega un <br> dentro de tu <p> para dividir tu biografía en dos líneas limpias.',
+      'Cambia el color del border en .tarjeta por #38bdf8 o #f472b6.'
     ],
-    goldenRule: 'Un HTML limpio, bien anidado y con las etiquetas correctas es la mitad de cualquier buen diseño.',
+    goldenRule: 'Un buen componente HTML une semántica clara, atributos útiles y sangría impecable.',
     libs: [],
-    html: `<div class="perfil">
-  <h1>Nova-07</h1>
-  <p>Piloto espacial</p>
+    html: `<div class="tarjeta" id="perfil">
+  <!-- Construye tu ficha aquí -->
 </div>`,
-    css: `.perfil {
-  width: 280px; padding: 22px; border-radius: 20px;
-  background: #181c2a; border: 2px solid #38bdf8;
-  box-shadow: 0 12px 35px rgba(56, 189, 248, 0.2);
+    css: `.tarjeta {
+  width: 300px;
+  padding: 22px;
+  background: #1a1f2e;
+  border: 2px solid #818cf8;
+  border-radius: 16px;
+  text-align: center;
 }
-h1 { color: #f8fafc; margin: 0 0 6px; font-size: 24px; }
-p { color: #94a3b8; margin: 0 0 12px; }
-span { background: #0c4a6e; color: #38bdf8; padding: 2px 8px; border-radius: 6px; font-size: 13px; }
-ul { margin: 0 0 16px; padding-left: 18px; color: #cbd5e1; }
-li { margin: 4px 0; }
-button {
-  width: 100%; padding: 10px; border: 0; border-radius: 10px;
-  background: #38bdf8; color: #08121a; font-weight: 700; cursor: pointer;
+#perfil h1 {
+  color: #f8fafc;
+}
+#perfil h2 {
+  color: #38bdf8;
 }`,
     js: ``,
     solution: {
-      html: `<div class="perfil">
-  <h1>Nova-07</h1>
-  <p>Rango: <span>Comandante</span></p>
-  <ul>
-    <li>Vuelo supersónico</li>
-    <li>Escudo cuántico</li>
-  </ul>
-  <button>Enviar señal</button>
+      html: `<div class="tarjeta" id="perfil">
+  <!-- Ficha del creador -->
+  <h1>Nova Vega</h1>
+  <h2>Exploradora Web</h2>
+  <hr>
+  <p>Construyendo mundos con HTML limpio.</p>
 </div>`
     }
   }
