@@ -79,5 +79,95 @@ LAB.addLevels([
     "solution": {
       "css": ".pista {\n  width: 440px;\n  padding: 26px;\n  border-radius: 22px;\n  background: #181c28;\n  border: 1px solid #2b3248;\n  display: grid;\n  gap: 20px;\n  cursor: pointer;\n}\n\n.carril {\n  display: grid;\n  gap: 8px;\n}\n\n.label {\n  font-size: 13px;\n  color: #94a3b8;\n  font-weight: 600;\n}\n\n.bola {\n  width: 46px;\n  height: 46px;\n  border-radius: 50%;\n}\n\n.nerviosa {\n  background: linear-gradient(135deg, #facc15, #f97316);\n  box-shadow: 0 0 24px rgba(250, 204, 21, 0.45);\n  transition: 0.12s;\n}\n\n.perezosa {\n  background: linear-gradient(135deg, #38bdf8, #a78bfa);\n  box-shadow: 0 0 24px rgba(167, 139, 250, 0.45);\n  transition: 2s;\n}\n\n.pista:hover .bola {\n  transform: translateX(330px) scale(1.1);\n}\n\n.tip {\n  margin: 4px 0 0;\n  text-align: center;\n  font-size: 12px;\n  color: #64748b;\n}"
     }
+  },
+  {
+    "id": 3,
+    "stage": 1,
+    "title": "Personalidad del movimiento",
+    "hook": "Las tres naves tardan exactamente 1.2s en cruzar... pero pueden sentirse totalmente distintas.",
+    "concept": [
+      "La <b>curva de aceleración</b> (timing function) decide cómo reparte el tiempo una animación.",
+      "<code>linear</code> va a velocidad constante (robótico). <code>ease-in</code> arranca lento y acelera (despegue). <code>ease-out</code> arranca rápido y frena suave (aterrizaje)."
+    ],
+    "analogy": "Un ascensor viejo va en linear; un cohete despega en ease-in; un coche frenando en un semáforo hace ease-out.",
+    "observe": [
+      "Pasa el mouse sobre la pista: las 3 cápsulas salen y llegan exactamente juntas.",
+      "Nota lo artificial y plano que se ve linear cuando todo se mueve igual."
+    ],
+    "mission": "Cambia la curva de .cohete a ease-in y la de .freno a ease-out para ver cómo se adelantan y alcanzan en el camino.",
+    "steps": [
+      "En .cohete cambia linear por ease-in.",
+      "En .freno cambia linear por ease-out.",
+      "Pasa el mouse sobre la pista y observa quién sale primero y cómo llegan al final."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "\\.cohete\\s*\\{[^}]*ease-in(?!-out)",
+        "hint": "En .cohete cambia linear por ease-in"
+      },
+      {
+        "in": "css",
+        "re": "\\.freno\\s*\\{[^}]*ease-out",
+        "hint": "En .freno cambia linear por ease-out"
+      }
+    ],
+    "challenges": [
+      "Cambia .robot a ease-in-out: arranca suave, acelera en medio y frena suave.",
+      "Baja la duración de las tres a 0.5s: ¿cuál se siente más natural para un menú que aparece?"
+    ],
+    "goldenRule": "En interfaces reales casi nunca uses linear para mover cosas: ease-out hace que todo responda al instante y frene con elegancia.",
+    "libs": [],
+    "html": "<div class=\"pista\">\n  <div class=\"fila\">\n    <span class=\"tag\">linear</span>\n    <div class=\"nave robot\">🤖</div>\n  </div>\n  <div class=\"fila\">\n    <span class=\"tag\">ease-in</span>\n    <div class=\"nave cohete\">🚀</div>\n  </div>\n  <div class=\"fila\">\n    <span class=\"tag\">ease-out</span>\n    <div class=\"nave freno\">🛸</div>\n  </div>\n</div>",
+    "css": ".pista {\n  width: 460px;\n  padding: 24px;\n  border-radius: 22px;\n  background: #171b27;\n  border: 1px solid #2a3147;\n  display: grid;\n  gap: 18px;\n  cursor: pointer;\n}\n\n.fila {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n}\n\n.tag {\n  width: 72px;\n  font-size: 12px;\n  font-family: monospace;\n  color: #94a3b8;\n}\n\n.nave {\n  width: 48px;\n  height: 48px;\n  border-radius: 14px;\n  display: grid;\n  place-items: center;\n  font-size: 22px;\n}\n\n.robot {\n  background: #334155;\n  transition: transform 1.2s linear;\n}\n\n.cohete {\n  background: linear-gradient(135deg, #f43f5e, #fb923c);\n  transition: transform 1.2s linear; /* 👈 Cambia la curva de despegue */\n}\n\n.freno {\n  background: linear-gradient(135deg, #22d3ee, #34d399);\n  transition: transform 1.2s linear; /* 👈 Cambia la curva de aterrizaje */\n}\n\n.pista:hover .nave {\n  transform: translateX(280px);\n}",
+    "js": "",
+    "solution": {
+      "css": ".pista {\n  width: 460px;\n  padding: 24px;\n  border-radius: 22px;\n  background: #171b27;\n  border: 1px solid #2a3147;\n  display: grid;\n  gap: 18px;\n  cursor: pointer;\n}\n\n.fila {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n}\n\n.tag {\n  width: 72px;\n  font-size: 12px;\n  font-family: monospace;\n  color: #94a3b8;\n}\n\n.nave {\n  width: 48px;\n  height: 48px;\n  border-radius: 14px;\n  display: grid;\n  place-items: center;\n  font-size: 22px;\n}\n\n.robot {\n  background: #334155;\n  transition: transform 1.2s linear;\n}\n\n.cohete {\n  background: linear-gradient(135deg, #f43f5e, #fb923c);\n  transition: transform 1.2s ease-in;\n}\n\n.freno {\n  background: linear-gradient(135deg, #22d3ee, #34d399);\n  transition: transform 1.2s ease-out;\n}\n\n.pista:hover .nave {\n  transform: translateX(280px);\n}"
+    }
+  },
+  {
+    "id": 4,
+    "stage": 1,
+    "title": "Rompe la física",
+    "hook": "¿Y si le dices al navegador que se pase de la meta y luego regrese rebotando como gelatina?",
+    "concept": [
+      "<code>cubic-bezier(x1, y1, x2, y2)</code> te deja inventar tu propia curva de velocidad con 4 números.",
+      "El truco secreto: si <code>y1</code> es negativo (ej. <code>-0.55</code>) coge impulso hacia atrás; si <code>y2</code> pasa de <code>1</code> (ej. <code>1.55</code>) se pasa de largo y rebota."
+    ],
+    "analogy": "Es como estirar una liga antes de soltarla: primero retrocede un poquito y al llegar rebota antes de quedarse quieta.",
+    "observe": [
+      "Pasa el mouse sobre el botón BOOM: sube y crece, pero frena muy serio con ease.",
+      "Fíjate que todavía no tiene vida ni elasticidad."
+    ],
+    "mission": "Reemplaza ease en .gelatina por cubic-bezier(0.68, -0.55, 0.27, 1.55) para darle un rebote elástico.",
+    "steps": [
+      "Encuentra transition: transform 0.6s ease; dentro de .gelatina.",
+      "Sustituye ease por cubic-bezier(0.68, -0.55, 0.27, 1.55).",
+      "Pasa y quita el mouse varias veces: siente el tirón elástico."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "cubic-bezier\\s*\\([^)]+\\)",
+        "hint": "Usa la función cubic-bezier(...) dentro de transition en .gelatina"
+      },
+      {
+        "in": "css",
+        "re": "cubic-bezier\\s*\\([^)]*(?:-[0-9.]+|[1-9]\\.[0-9]+|[2-9])",
+        "hint": "Usa al menos un número fuera del rango 0 a 1 (negativo o mayor que 1, como -0.55 o 1.55)"
+      }
+    ],
+    "challenges": [
+      "Sube 1.55 a 2.1: ¡rebote de caricatura!",
+      "Prueba cubic-bezier(0.34, 1.56, 0.64, 1): sin retroceso al inicio, solo rebote al final (súper limpio para botones reales)."
+    ],
+    "goldenRule": "Un valor mayor a 1 en cubic-bezier crea el efecto \"overshoot\": pasarse un poco y volver hace que el objeto parezca vivo.",
+    "libs": [],
+    "html": "<button class=\"gelatina\">💥 BOOM</button>",
+    "css": ".gelatina {\n  border: 0;\n  padding: 22px 44px;\n  border-radius: 999px;\n  font-size: 22px;\n  font-weight: 800;\n  letter-spacing: 1px;\n  color: #fff;\n  background: linear-gradient(135deg, #ec4899, #f97316);\n  box-shadow: 0 14px 35px rgba(236, 72, 153, 0.45);\n  cursor: pointer;\n  transition: transform 0.6s ease; /* 👈 Reemplaza ease por cubic-bezier */\n}\n\n.gelatina:hover {\n  transform: translateY(-14px) scale(1.25);\n}",
+    "js": "",
+    "solution": {
+      "css": ".gelatina {\n  border: 0;\n  padding: 22px 44px;\n  border-radius: 999px;\n  font-size: 22px;\n  font-weight: 800;\n  letter-spacing: 1px;\n  color: #fff;\n  background: linear-gradient(135deg, #ec4899, #f97316);\n  box-shadow: 0 14px 35px rgba(236, 72, 153, 0.45);\n  cursor: pointer;\n  transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);\n}\n\n.gelatina:hover {\n  transform: translateY(-14px) scale(1.25);\n}"
+    }
   }
 ]);
