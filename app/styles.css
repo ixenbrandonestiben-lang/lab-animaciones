@@ -702,6 +702,9 @@ code { background: var(--bg3); border: 1px solid var(--line); padding: 1px 6px; 
   box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.85);
   animation: pop .3s cubic-bezier(.34,1.56,.64,1) both;
 }
+.scan-error-card.clean-err { border-color: var(--warn); background: #1c1812; }
+.scan-error-card.clean-err .scan-err-head strong { color: var(--warn); }
+.scan-error-card.clean-err .scan-err-head .pill { background: rgba(251, 191, 36, 0.16); color: var(--warn); }
 .scan-err-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
 .scan-err-head strong { font-size: .88rem; color: #fda4af; flex: 1; }
 .scan-err-head .pill { background: rgba(244, 63, 94, 0.2); color: #fda4af; font-size: .7rem; }
