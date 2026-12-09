@@ -297,5 +297,44 @@ LAB.addLevels([
     "solution": {
       "css": ".gema {\n  width: 116px;\n  height: 116px;\n  border-radius: 26px;\n  background: linear-gradient(135deg, #f472b6, #a855f7 55%, #22d3ee);\n  box-shadow: 0 0 38px rgba(244, 114, 182, 0.75);\n  animation:\n    flotar 2.4s ease-in-out infinite alternate,\n    aura 3s linear infinite;\n}\n\n@keyframes flotar {\n  from { transform: translateY(14px) rotate(45deg) scale(0.95); }\n  to   { transform: translateY(-18px) rotate(45deg) scale(1.06); }\n}\n\n@keyframes aura {\n  from { filter: hue-rotate(0deg) brightness(1); }\n  to   { filter: hue-rotate(360deg) brightness(1.2); }\n}"
     }
+  },
+  {
+    "id": 28,
+    "stage": 3,
+    "title": "Congelar el tiempo con hover",
+    "hook": "Pon tu mano sobre el vinilo y detenlo justo donde va, sin reiniciar nada.",
+    "concept": [
+      "<code>animation-play-state</code> es el botón de pausa de CSS: solo tiene dos valores, <code>running</code> y <code>paused</code>.",
+      "A diferencia de quitar la animación, pausarla congela el cuadro exacto y continúa desde ahí al soltar."
+    ],
+    "analogy": "Es como presionar pausa en un video: no te devuelve al minuto 0:00, solo congela la imagen.",
+    "observe": [
+      "El vinilo neón gira sin parar.",
+      "Pasa el mouse encima: brilla un poco más, pero sigue girando sin hacerte caso."
+    ],
+    "mission": "Agrega <code>animation-play-state: paused;</code> dentro de <code>.vinilo:hover</code> para congelar el disco al pasar el mouse.",
+    "steps": [
+      "Encuentra la regla <code>.vinilo:hover</code> en el CSS.",
+      "Agrega <code>animation-play-state: paused;</code> y prueba pasar y quitar el mouse sobre el disco."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": ":hover[\\s\\S]*?animation-play-state\\s*:\\s*paused",
+        "hint": "Agrega animation-play-state: paused; dentro de .vinilo:hover"
+      }
+    ],
+    "challenges": [
+      "Invierte la idea: pon <code>animation-play-state: paused;</code> en <code>.vinilo</code> y <code>running</code> en <code>:hover</code> (solo gira si lo tocas).",
+      "Cambia la duración a <code>0.8s</code> para un modo turbo difícil de atrapar."
+    ],
+    "goldenRule": "animation-play-state: paused congela cualquier animación en su cuadro exacto.",
+    "libs": [],
+    "html": "<div class=\"toca\">\n  <div class=\"vinilo\">\n    <div class=\"etiqueta\">DJ</div>\n  </div>\n  <p>Pasa el mouse para pausar</p>\n</div>",
+    "css": ".toca {\n  display: grid;\n  place-items: center;\n  gap: 18px;\n}\n\n.vinilo {\n  width: 170px;\n  height: 170px;\n  border-radius: 50%;\n  background:\n    radial-gradient(circle, #111 0 28%, transparent 29%),\n    repeating-radial-gradient(circle, #1d2233 0 4px, #121521 4px 8px);\n  border: 3px solid #f472b6;\n  box-shadow: 0 0 30px rgba(244, 114, 182, 0.4);\n  display: grid;\n  place-items: center;\n  cursor: pointer;\n  animation: girar 3.5s linear infinite;\n}\n\n.vinilo::before {\n  content: '';\n  position: absolute;\n  width: 150px;\n  height: 150px;\n  border-radius: 50%;\n  border-top: 3px solid rgba(34, 211, 238, 0.8);\n  border-right: 3px solid transparent;\n}\n\n.vinilo:hover {\n  box-shadow: 0 0 44px rgba(34, 211, 238, 0.75);\n}\n\n.etiqueta {\n  width: 58px;\n  height: 58px;\n  border-radius: 50%;\n  background: linear-gradient(135deg, #f472b6, #a855f7);\n  display: grid;\n  place-items: center;\n  font-weight: 800;\n  color: #11131a;\n  letter-spacing: 1px;\n}\n\np {\n  margin: 0;\n  font-size: 13px;\n  color: #94a3b8;\n}\n\n@keyframes girar {\n  to { transform: rotate(360deg); }\n}",
+    "js": "",
+    "solution": {
+      "css": ".toca {\n  display: grid;\n  place-items: center;\n  gap: 18px;\n}\n\n.vinilo {\n  width: 170px;\n  height: 170px;\n  border-radius: 50%;\n  background:\n    radial-gradient(circle, #111 0 28%, transparent 29%),\n    repeating-radial-gradient(circle, #1d2233 0 4px, #121521 4px 8px);\n  border: 3px solid #f472b6;\n  box-shadow: 0 0 30px rgba(244, 114, 182, 0.4);\n  display: grid;\n  place-items: center;\n  cursor: pointer;\n  animation: girar 3.5s linear infinite;\n}\n\n.vinilo::before {\n  content: '';\n  position: absolute;\n  width: 150px;\n  height: 150px;\n  border-radius: 50%;\n  border-top: 3px solid rgba(34, 211, 238, 0.8);\n  border-right: 3px solid transparent;\n}\n\n.vinilo:hover {\n  box-shadow: 0 0 44px rgba(34, 211, 238, 0.75);\n  animation-play-state: paused;\n}\n\n.etiqueta {\n  width: 58px;\n  height: 58px;\n  border-radius: 50%;\n  background: linear-gradient(135deg, #f472b6, #a855f7);\n  display: grid;\n  place-items: center;\n  font-weight: 800;\n  color: #11131a;\n  letter-spacing: 1px;\n}\n\np {\n  margin: 0;\n  font-size: 13px;\n  color: #94a3b8;\n}\n\n@keyframes girar {\n  to { transform: rotate(360deg); }\n}"
+    }
   }
 ]);
