@@ -392,5 +392,59 @@ LAB.addLevels([
     "solution": {
       "js": "gsap.registerPlugin(DrawSVGPlugin, MorphSVGPlugin);\n\ngsap.from('#marco', { drawSVG: 0, duration: 1.2, ease: 'power2.inOut' });\n\nlet esEstrella = false;\nconst rayoOriginal = document.querySelector('#forma').getAttribute('d');\n\nfunction mutar() {\n  esEstrella = !esEstrella;\n  gsap.to('#forma', {\n    morphSVG: esEstrella ? '#estrella' : rayoOriginal,\n    fill: esEstrella ? '#fbbf24' : '#e879f9',\n    duration: 0.9,\n    ease: 'elastic.out(1, 0.55)'\n  });\n}\n\ndocument.getElementById('toggle').addEventListener('click', mutar);"
     }
+  },
+  {
+    "id": 99,
+    "stage": 10,
+    "title": "Animar con respeto y 60 fps",
+    "hook": "Una animación que marea a personas sensibles o traba celulares baratos NO es profesional.",
+    "concept": [
+      "Regla de rendimiento: anima siempre <code>x</code>, <code>y</code>, <code>scale</code> y <code>opacity</code> (corren en la tarjeta gráfica). Evita animar <code>left</code> o <code>top</code> porque obligan al navegador a recalcular toda la página en cada cuadro.",
+      "Regla de accesibilidad: usa <code>gsap.matchMedia()</code> con <code>(prefers-reduced-motion: no-preference)</code> para respetar a quien desactivó animaciones en su sistema."
+    ],
+    "analogy": "Es como poner rampa junto a las escaleras y usar neumáticos buenos: todos llegan cómodos y sin tirones.",
+    "observe": [
+      "El disco se mueve usando <code>left</code> (propiedad lenta) y sin consultar las preferencias de movimiento del usuario.",
+      "Al cambiar <code>left</code> por <code>x</code> y envolverlo en <code>gsap.matchMedia()</code>, el código pasa a nivel producción."
+    ],
+    "mission": "Envuelve la animación en <code>gsap.matchMedia()</code> comprobando <code>prefers-reduced-motion</code> y cambia <code>left</code> por <code>x</code>.",
+    "steps": [
+      "Crea <code>const mm = gsap.matchMedia();</code>.",
+      "Agrega <code>mm.add('(prefers-reduced-motion: no-preference)', () => { ... });</code>.",
+      "Dentro, reemplaza <code>left: 240</code> por <code>x: 240</code> (sin dejar ningún <code>left:</code> en JS)."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "gsap\\.matchMedia\\s*\\(",
+        "hint": "Usa gsap.matchMedia() para respetar las preferencias del usuario"
+      },
+      {
+        "in": "js",
+        "re": "prefers-reduced-motion",
+        "hint": "Comprueba la media query prefers-reduced-motion"
+      },
+      {
+        "in": "js",
+        "re": "\\bleft\\s*:",
+        "not": true,
+        "hint": "Reemplaza left: por x: para animar con transform en GPU"
+      }
+    ],
+    "challenges": [
+      "Agrega una rama mm.add(\"(prefers-reduced-motion: reduce)\", ...) que solo haga un fade suave de opacity.",
+      "Combina pantallas grandes y movimiento: \"(min-width: 500px) and (prefers-reduced-motion: no-preference)\".",
+      "Comprueba en el badge cómo el código queda limpio y listo para cualquier proyecto real."
+    ],
+    "goldenRule": "Anima transform y opacity para 60 fps, y respeta prefers-reduced-motion con gsap.matchMedia().",
+    "libs": [
+      "gsap"
+    ],
+    "html": "<div class=\"panel\">\n  <div class=\"pista\">\n    <div class=\"capsula\">⚡ 60 FPS</div>\n  </div>\n  <p class=\"nota\">GPU (x / opacity) + respeto al usuario = nivel pro</p>\n</div>",
+    "css": ".panel { display: grid; gap: 18px; place-items: center; }\n.pista {\n  position: relative; width: 420px; height: 96px; padding: 14px;\n  border-radius: 20px; background: #161b2e; border: 1px solid #2f3b61;\n  display: flex; align-items: center;\n}\n.capsula {\n  position: relative; padding: 14px 22px; border-radius: 14px;\n  font-weight: 800; font-size: 15px; color: #09131c;\n  background: linear-gradient(135deg, #34d399, #22d3ee);\n  box-shadow: 0 0 24px rgba(52,211,153,.45);\n}\n.nota { margin: 0; font-size: 13px; color: #94a3b8; }",
+    "js": "// Mejora esto: evita mover la posición horizontal con diseño lento y respeta reduced-motion\ngsap.to('.capsula', {\n  left: 240,\n  duration: 1.4,\n  ease: 'sine.inOut',\n  repeat: -1,\n  yoyo: true\n});",
+    "solution": {
+      "js": "const mm = gsap.matchMedia();\n\nmm.add('(prefers-reduced-motion: no-preference)', () => {\n  gsap.to('.capsula', {\n    x: 240,\n    duration: 1.4,\n    ease: 'sine.inOut',\n    repeat: -1,\n    yoyo: true\n  });\n});\n\nmm.add('(prefers-reduced-motion: reduce)', () => {\n  gsap.from('.capsula', { opacity: 0.4, duration: 0.6 });\n});"
+    }
   }
 ]);
