@@ -233,5 +233,93 @@ LAB.addLevels([
     "solution": {
       "css": "svg {\n  background: #161a26;\n  border-radius: 20px;\n  border: 1px solid #2a314a;\n  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.25));\n}\n\n.engrane {\n  transform-box: fill-box;\n  transform-origin: center;\n  animation: girar 6s linear infinite;\n}\n\n.chico {\n  animation-direction: reverse;\n  animation-duration: 4s;\n}\n\n@keyframes girar {\n  to { transform: rotate(360deg); }\n}"
     }
+  },
+  {
+    "id": 36,
+    "stage": 4,
+    "title": "Neón líquido en SVG",
+    "hook": "Los degradados dentro de un SVG también respiran: puedes animar cada color por separado.",
+    "concept": [
+      "Un <code>&lt;linearGradient&gt;</code> en SVG se compone de paradas <code>&lt;stop&gt;</code>, y cada una tiene una propiedad CSS llamada <code>stop-color</code>.",
+      "Si animas <code>stop-color</code> con <code>@keyframes</code>, el degradado fluye como aurora boreal sin gastar casi CPU."
+    ],
+    "analogy": "Es como tener dos focos de colores apuntando a un cristal mientras alguien gira lentamente sus perillas de tono.",
+    "observe": [
+      "Mira la insignia holográfica: flota suave, pero su degradado verde-cian está congelado.",
+      "En el HTML, las dos paradas del degradado ya tienen las clases <code>.s1</code> y <code>.s2</code>."
+    ],
+    "mission": "Crea un <code>@keyframes</code> que cambie <code>stop-color</code> y aplícalo a <code>.s1</code> (y si quieres también a <code>.s2</code>) para que el degradado cobre vida.",
+    "steps": [
+      "Crea <code>@keyframes flujo1 { 0%, 100% { stop-color: #34d399; } 50% { stop-color: #a855f7; } }</code>.",
+      "Aplica <code>animation: flujo1 3s ease-in-out infinite;</code> dentro de <code>.s1</code> (y haz otro color para <code>.s2</code>)."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "stop-color\\s*:",
+        "hint": "Anima la propiedad stop-color dentro de un @keyframes"
+      },
+      {
+        "in": "css",
+        "re": "\\.s[12][\\s\\S]*?animation\\s*:",
+        "hint": "Aplica animation a .s1 (y/o .s2)"
+      }
+    ],
+    "challenges": [
+      "Agrega un tercer color al <code>50%</code> (ej. <code>#f472b6</code>) y acelera la duración a <code>1.8s</code>.",
+      "Cambia los atributos <code>x2=\"100%\" y2=\"100%\"</code> en el HTML por <code>x2=\"0%\" y2=\"100%\"</code> para un degradado vertical."
+    ],
+    "goldenRule": "En SVG, los <stop> de un degradado aceptan stop-color en CSS y se animan con @keyframes.",
+    "libs": [],
+    "html": "<svg class=\"emblema\" viewBox=\"0 0 200 200\" width=\"210\" height=\"210\">\n  <defs>\n    <linearGradient id=\"neon\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop class=\"s1\" offset=\"0%\" stop-color=\"#34d399\" />\n      <stop class=\"s2\" offset=\"100%\" stop-color=\"#22d3ee\" />\n    </linearGradient>\n  </defs>\n  <path d=\"M100 18 L172 60 L172 140 L100 182 L28 140 L28 60 Z\" fill=\"url(#neon)\" />\n  <path d=\"M100 48 L146 75 L146 125 L100 152 L54 125 L54 75 Z\" fill=\"#11131a\" opacity=\"0.55\" />\n  <circle cx=\"100\" cy=\"100\" r=\"22\" fill=\"url(#neon)\" />\n</svg>",
+    "css": ".emblema {\n  filter: drop-shadow(0 0 28px rgba(52, 211, 153, 0.45));\n  animation: flotar 3s ease-in-out infinite alternate;\n}\n\n.s1 {\n  stop-color: #34d399;\n}\n\n.s2 {\n  stop-color: #22d3ee;\n}\n\n@keyframes flotar {\n  from { transform: translateY(8px); }\n  to   { transform: translateY(-10px); }\n}",
+    "js": "",
+    "solution": {
+      "css": ".emblema {\n  filter: drop-shadow(0 0 28px rgba(52, 211, 153, 0.45));\n  animation: flotar 3s ease-in-out infinite alternate;\n}\n\n.s1 {\n  animation: flujo1 3.2s ease-in-out infinite;\n}\n\n.s2 {\n  animation: flujo2 3.2s ease-in-out infinite;\n}\n\n@keyframes flujo1 {\n  0%, 100% { stop-color: #34d399; }\n  50%      { stop-color: #f472b6; }\n}\n\n@keyframes flujo2 {\n  0%, 100% { stop-color: #22d3ee; }\n  50%      { stop-color: #fbbf24; }\n}\n\n@keyframes flotar {\n  from { transform: translateY(8px); }\n  to   { transform: translateY(-10px); }\n}"
+    }
+  },
+  {
+    "id": 37,
+    "stage": 4,
+    "title": "Anillo de progreso circular",
+    "hook": "Los anillos de salud de un smartwatch son solo un círculo SVG y una resta de primaria.",
+    "concept": [
+      "Si el círculo tiene <code>pathLength=\"100\"</code> y <code>stroke-dasharray: 100</code>, entonces para mostrar un <code>75%</code> solo ocultas lo que sobra: <code>100 - 75 = 25</code>.",
+      "Con la variable <code>--pct</code> y <code>stroke-dashoffset: calc(100 - var(--pct))</code>, el anillo se ajusta solo a cualquier porcentaje."
+    ],
+    "analogy": "Es como una pizza de 100 rebanadas: si quieres mostrar 75%, escondes 100 menos 75.",
+    "observe": [
+      "Haz clic en los botones <b>25%</b>, <b>75%</b> y <b>100%</b>: el número del centro cambia, pero el anillo verde se queda siempre lleno al 100%.",
+      "Fíjate que <code>.progreso</code> ya tiene <code>transition: stroke-dashoffset 0.7s ease;</code> lista."
+    ],
+    "mission": "Agrega <code>stroke-dashoffset: calc(100 - var(--pct));</code> dentro de <code>.progreso</code> para que el anillo obedezca a los botones.",
+    "steps": [
+      "Ubica la regla <code>.progreso</code> en el CSS.",
+      "Agrega <code>stroke-dashoffset: calc(100 - var(--pct));</code> y haz clic en 25%, 75% y 100%."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "stroke-dashoffset\\s*:\\s*calc\\s*\\(",
+        "hint": "Agrega stroke-dashoffset: calc(...) dentro de .progreso"
+      },
+      {
+        "in": "css",
+        "re": "var\\s*\\(\\s*--pct\\s*\\)",
+        "hint": "Usa var(--pct) dentro de calc(100 - var(--pct))"
+      }
+    ],
+    "challenges": [
+      "Cambia <code>transition</code> a <code>cubic-bezier(0.34, 1.56, 0.64, 1)</code> para que el anillo rebote al llegar.",
+      "Quita <code>transform: rotate(-90deg)</code> en <code>svg</code> para ver desde qué hora arranca realmente un círculo SVG (¡las 3 en punto!)."
+    ],
+    "goldenRule": "pathLength=\"100\" + stroke-dashoffset: calc(100 - var(--pct)) = anillo de progreso exacto sin fórmulas de π.",
+    "libs": [],
+    "html": "<div class=\"panel\" id=\"panel\" style=\"--pct: 75\">\n  <div class=\"ring\">\n    <svg viewBox=\"0 0 120 120\" width=\"160\" height=\"160\">\n      <circle class=\"fondo\" cx=\"60\" cy=\"60\" r=\"50\" />\n      <circle class=\"progreso\" pathLength=\"100\" cx=\"60\" cy=\"60\" r=\"50\" />\n    </svg>\n    <span class=\"valor\" id=\"val\">75%</span>\n  </div>\n  <div class=\"botones\">\n    <button data-p=\"25\">25%</button>\n    <button data-p=\"75\">75%</button>\n    <button data-p=\"100\">100%</button>\n  </div>\n</div>",
+    "css": ".panel {\n  display: grid;\n  place-items: center;\n  gap: 22px;\n}\n\n.ring {\n  position: relative;\n  display: grid;\n  place-items: center;\n}\n\nsvg {\n  transform: rotate(-90deg);\n  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.4));\n}\n\n.fondo {\n  fill: none;\n  stroke: #1f2638;\n  stroke-width: 10;\n}\n\n.progreso {\n  fill: none;\n  stroke: #34d399;\n  stroke-width: 10;\n  stroke-linecap: round;\n  stroke-dasharray: 100;\n  transition: stroke-dashoffset 0.7s ease;\n}\n\n.valor {\n  position: absolute;\n  font-size: 30px;\n  font-weight: 800;\n  color: #e8e8f0;\n}\n\n.botones {\n  display: flex;\n  gap: 10px;\n}\n\nbutton {\n  padding: 8px 16px;\n  border: 1px solid #334155;\n  border-radius: 999px;\n  background: #1a2030;\n  color: #e8e8f0;\n  font-weight: 600;\n  cursor: pointer;\n}\n\nbutton:hover { border-color: #34d399; color: #34d399; }",
+    "js": "const panel = document.getElementById('panel');\nconst val = document.getElementById('val');\ndocument.querySelectorAll('button[data-p]').forEach(btn => {\n  btn.onclick = () => {\n    const p = btn.dataset.p;\n    panel.style.setProperty('--pct', p);\n    val.textContent = p + '%';\n  };\n});",
+    "solution": {
+      "css": ".panel {\n  display: grid;\n  place-items: center;\n  gap: 22px;\n}\n\n.ring {\n  position: relative;\n  display: grid;\n  place-items: center;\n}\n\nsvg {\n  transform: rotate(-90deg);\n  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.4));\n}\n\n.fondo {\n  fill: none;\n  stroke: #1f2638;\n  stroke-width: 10;\n}\n\n.progreso {\n  fill: none;\n  stroke: #34d399;\n  stroke-width: 10;\n  stroke-linecap: round;\n  stroke-dasharray: 100;\n  stroke-dashoffset: calc(100 - var(--pct));\n  transition: stroke-dashoffset 0.7s ease;\n}\n\n.valor {\n  position: absolute;\n  font-size: 30px;\n  font-weight: 800;\n  color: #e8e8f0;\n}\n\n.botones {\n  display: flex;\n  gap: 10px;\n}\n\nbutton {\n  padding: 8px 16px;\n  border: 1px solid #334155;\n  border-radius: 999px;\n  background: #1a2030;\n  color: #e8e8f0;\n  font-weight: 600;\n  cursor: pointer;\n}\n\nbutton:hover { border-color: #34d399; color: #34d399; }"
+    }
   }
 ]);
