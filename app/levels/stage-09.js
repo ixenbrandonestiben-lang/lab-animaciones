@@ -104,5 +104,96 @@ LAB.addLevels([
     "solution": {
       "js": "function entrar() {\n  gsap.from('.titulo', { y: -24, opacity: 0, duration: 0.6, ease: 'power2.out' });\n  gsap.fromTo('.tarjeta',\n    { opacity: 0, scale: 0.5, y: 40 },\n    { opacity: 1, scale: 1, y: 0, duration: 0.9, ease: 'back.out(1.5)' }\n  );\n}\n\nentrar();\ndocument.getElementById('replay').addEventListener('click', entrar);"
     }
+  },
+  {
+    "id": 83,
+    "stage": 9,
+    "title": "Muelle, goma y rebote",
+    "hook": "Tres fichas recorren la misma distancia... ¿por qué solo una parece viva?",
+    "concept": [
+      "Un <b>ease</b> es la personalidad de la velocidad: cómo acelera y cómo frena un objeto.",
+      "GSAP incluye curvas con física increíble de serie: <code>back.out</code> (se pasa un poco y vuelve), <code>elastic.out</code> (banda elástica) y <code>bounce.out</code> (pelota que rebota)."
+    ],
+    "analogy": "Imagina cerrar tres puertas: una con tope suave, una con resorte de goma y una que rebota contra el marco.",
+    "observe": [
+      "La ficha verde (<code>back.out</code>) se pasa de la meta y regresa con actitud.",
+      "Las otras dos van planas y aburridas con <code>none</code>."
+    ],
+    "mission": "Cambia el <code>ease</code> de <code>.f2</code> a <code>elastic.out(1, 0.4)</code> y el de <code>.f3</code> a <code>bounce.out</code>.",
+    "steps": [
+      "En el segundo <code>gsap.to('.f2', ...)</code>, reemplaza <code>'none'</code> por <code>'elastic.out(1, 0.4)'</code>.",
+      "En el tercer <code>gsap.to('.f3', ...)</code>, reemplaza <code>'none'</code> por <code>'bounce.out'</code>.",
+      "Pulsa \"Correr otra vez\" para comparar las tres personalidades."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "elastic\\.",
+        "hint": "Usa un ease elastic (como elastic.out(1, 0.4)) en .f2"
+      },
+      {
+        "in": "js",
+        "re": "bounce\\.",
+        "hint": "Usa un ease bounce (como bounce.out) en .f3"
+      }
+    ],
+    "challenges": [
+      "Prueba back.out(3) en .f1: el impulso extra se vuelve caricaturesco.",
+      "Cambia elastic.out(1, 0.4) a elastic.out(1.4, 0.25) para un resorte más loco.",
+      "Cambia .out por .inOut en cualquiera y mira cómo se siente al despegar."
+    ],
+    "goldenRule": "El mismo movimiento con distinto ease cambia por completo la emoción que siente el usuario.",
+    "libs": [
+      "gsap"
+    ],
+    "html": "<div class=\"panel\">\n  <div class=\"carril\"><span>back</span><div class=\"ficha f1\"></div></div>\n  <div class=\"carril\"><span>elastic</span><div class=\"ficha f2\"></div></div>\n  <div class=\"carril\"><span>bounce</span><div class=\"ficha f3\"></div></div>\n  <button id=\"go\">▶ Correr otra vez</button>\n</div>",
+    "css": ".panel { width: 460px; display: grid; gap: 14px; }\n.carril {\n  position: relative; height: 56px; padding: 0 14px; border-radius: 14px;\n  background: #171c2d; border: 1px solid #29324d;\n  display: flex; align-items: center;\n}\n.carril span {\n  position: absolute; right: 16px; font-size: 12px; font-weight: 700;\n  color: #64748b; text-transform: uppercase; letter-spacing: .12em;\n}\n.ficha { width: 38px; height: 38px; border-radius: 12px; }\n.f1 { background: #86efac; box-shadow: 0 0 18px #86efac66; }\n.f2 { background: #38bdf8; box-shadow: 0 0 18px #38bdf866; }\n.f3 { background: #f472b6; box-shadow: 0 0 18px #f472b666; }\nbutton {\n  justify-self: center; margin-top: 6px; padding: 10px 22px; border: 0;\n  border-radius: 999px; font-weight: 700; cursor: pointer;\n  background: #e8e8f0; color: #11131a;\n}",
+    "js": "function correr() {\n  gsap.set('.ficha', { x: 0 });\n  gsap.to('.f1', { x: 320, duration: 1.4, ease: 'back.out(1.7)' });\n  gsap.to('.f2', { x: 320, duration: 1.4, ease: 'none' });\n  gsap.to('.f3', { x: 320, duration: 1.4, ease: 'none' });\n}\n\ncorrer();\ndocument.getElementById('go').addEventListener('click', correr);",
+    "solution": {
+      "js": "function correr() {\n  gsap.set('.ficha', { x: 0 });\n  gsap.to('.f1', { x: 320, duration: 1.4, ease: 'back.out(1.7)' });\n  gsap.to('.f2', { x: 320, duration: 1.4, ease: 'elastic.out(1, 0.4)' });\n  gsap.to('.f3', { x: 320, duration: 1.4, ease: 'bounce.out' });\n}\n\ncorrer();\ndocument.getElementById('go').addEventListener('click', correr);"
+    }
+  },
+  {
+    "id": 84,
+    "stage": 9,
+    "title": "La ola del estadio",
+    "hook": "¿Por qué 15 bloques saltando a la vez aburren, pero con 0.06s de retraso hipnotizan?",
+    "concept": [
+      "<code>stagger</code> escalona el arranque de varios elementos automáticamente sin escribir bucles ni delays a mano.",
+      "Puedes pasar un número simple (<code>stagger: 0.08</code>) o un objeto como <code>{ each: 0.06, from: \"center\" }</code> para que la ola nazca desde el medio."
+    ],
+    "analogy": "Es la ola en un estadio de fútbol: cada persona se levanta una fracción de segundo después de la anterior.",
+    "observe": [
+      "Las 15 fichas saltan en bloque como un ladrillo rígido.",
+      "Al añadir <code>stagger</code>, el mismo código se convierte en una coreografía."
+    ],
+    "mission": "Agrega la propiedad <code>stagger</code> dentro de <code>gsap.fromTo()</code> para que las fichas salten una tras otra.",
+    "steps": [
+      "Busca el objeto final de <code>gsap.fromTo('.cubo', ...)</code>.",
+      "Añade <code>stagger: 0.07</code> (o <code>stagger: { each: 0.06, from: 'center' }</code>).",
+      "Pulsa \"Lanzar ola\" para disfrutar el efecto dominó."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "stagger\\s*:",
+        "hint": "Agrega la propiedad stagger dentro de gsap.fromTo()"
+      }
+    ],
+    "challenges": [
+      "Usa stagger: { each: 0.06, from: \"center\", grid: [3, 5] } para una explosión radial 2D.",
+      "Prueba from: \"edges\" para que la ola cierre desde las esquinas hacia el centro.",
+      "Agrega rotation: 180 para que cada ficha gire al levantarse."
+    ],
+    "goldenRule": "Nunca hagas entrar diez elementos al mismo milisegundo: stagger convierte ruido en ritmo.",
+    "libs": [
+      "gsap"
+    ],
+    "html": "<div class=\"wrap\">\n  <div class=\"grid\">\n    <div class=\"cubo\"></div><div class=\"cubo\"></div><div class=\"cubo\"></div><div class=\"cubo\"></div><div class=\"cubo\"></div>\n    <div class=\"cubo\"></div><div class=\"cubo\"></div><div class=\"cubo\"></div><div class=\"cubo\"></div><div class=\"cubo\"></div>\n    <div class=\"cubo\"></div><div class=\"cubo\"></div><div class=\"cubo\"></div><div class=\"cubo\"></div><div class=\"cubo\"></div>\n  </div>\n  <button id=\"ola\">🌊 Lanzar ola</button>\n</div>",
+    "css": ".wrap { display: grid; gap: 24px; place-items: center; }\n.grid { display: grid; grid-template-columns: repeat(5, 52px); gap: 12px; }\n.cubo {\n  width: 52px; height: 52px; border-radius: 14px;\n  background: linear-gradient(135deg, #86efac, #38bdf8);\n  box-shadow: 0 8px 20px rgba(56,189,248,.28);\n}\nbutton {\n  padding: 10px 22px; border: 0; border-radius: 999px; cursor: pointer;\n  font-weight: 700; background: #86efac; color: #09131c;\n}",
+    "js": "function lanzar() {\n  gsap.fromTo('.cubo',\n    { scale: 0.2, opacity: 0, y: 24 },\n    { scale: 1, opacity: 1, y: 0, duration: 0.6, ease: 'back.out(1.8)' }\n  );\n}\n\nlanzar();\ndocument.getElementById('ola').addEventListener('click', lanzar);",
+    "solution": {
+      "js": "function lanzar() {\n  gsap.fromTo('.cubo',\n    { scale: 0.2, opacity: 0, y: 24 },\n    {\n      scale: 1,\n      opacity: 1,\n      y: 0,\n      duration: 0.6,\n      ease: 'back.out(1.8)',\n      stagger: { each: 0.06, from: 'center', grid: [3, 5] }\n    }\n  );\n}\n\nlanzar();\ndocument.getElementById('ola').addEventListener('click', lanzar);"
+    }
   }
 ]);
