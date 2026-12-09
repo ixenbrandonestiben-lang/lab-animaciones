@@ -85,5 +85,92 @@ LAB.addLevels([
     "solution": {
       "js": "const cohete = document.querySelector('.cohete');\nconst plataforma = document.querySelector('.plataforma');\nconst btn = document.querySelector('.btn');\n\nbtn.addEventListener('click', () => {\n  cohete.classList.add('despegar');\n  plataforma.classList.add('encendida');\n  btn.textContent = '✨ En órbita';\n});"
     }
+  },
+  {
+    "id": 43,
+    "stage": 5,
+    "title": "Ida y vuelta: classList.toggle",
+    "hook": "Haz clic en la tarjeta: se voltea una vez… ¿y por qué ya no regresa?",
+    "concept": [
+      "<code>classList.add()</code> solo pone la clase una vez. Si vuelves a hacer clic, la clase ya está ahí y no pasa nada.",
+      "<code>classList.toggle()</code> es un interruptor inteligente: si la clase no existe la pone; si ya existe, la quita."
+    ],
+    "analogy": "Como el botón de un bolígrafo: un clic saca la punta, otro clic la guarda.",
+    "observe": [
+      "Haz clic en la tarjeta dorada para revelar el código secreto.",
+      "Vuelve a hacer clic: está atascada en el reverso porque el código usa <code>add</code>."
+    ],
+    "mission": "Cambia <code>classList.add(\"volteada\")</code> por <code>classList.toggle(\"volteada\")</code> para que la tarjeta gire 180° ida y vuelta en cada clic.",
+    "steps": [
+      "Mira la línea dentro del <code>click</code> en JS.",
+      "Reemplaza <code>add</code> por <code>toggle</code>.",
+      "Haz varios clics seguidos sobre la tarjeta para comprobarlo."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "classList\\.toggle\\s*\\(\\s*['\"`]volteada['\"`]\\s*\\)",
+        "hint": "Usa tarjeta.classList.toggle(\"volteada\") en lugar de add"
+      }
+    ],
+    "challenges": [
+      "Cambia <code>rotateY(180deg)</code> en CSS por <code>rotateX(180deg)</code> para voltearla en vertical.",
+      "Agrega un contador de vueltas en el reverso cada vez que se gira.",
+      "Haz que también gire cuando presionas la tecla Espacio."
+    ],
+    "goldenRule": "Siempre que algo tenga estado abierto/cerrado o encendido/apagado, usa classList.toggle.",
+    "libs": [],
+    "html": "<div class=\"escena\">\n  <div class=\"tarjeta\">\n    <div class=\"cara frente\">\n      <span class=\"badge\">TOCA PARA VOLTEAR</span>\n      <strong>❓</strong>\n      <small>Tarjeta Secreta</small>\n    </div>\n    <div class=\"cara reverso\">\n      <span class=\"badge\">DESBLOQUEADO</span>\n      <strong>🏆</strong>\n      <small>CLAVE: LAB-43</small>\n    </div>\n  </div>\n</div>",
+    "css": ".escena {\n  perspective: 900px;\n}\n.tarjeta {\n  width: 210px;\n  height: 280px;\n  position: relative;\n  transform-style: preserve-3d;\n  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);\n  cursor: pointer;\n}\n.tarjeta.volteada {\n  transform: rotateY(180deg);\n}\n.cara {\n  position: absolute;\n  inset: 0;\n  border-radius: 22px;\n  backface-visibility: hidden;\n  display: grid;\n  place-items: center;\n  align-content: center;\n  gap: 14px;\n  padding: 20px;\n  border: 2px solid rgba(255, 255, 255, 0.14);\n  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);\n}\n.frente {\n  background: linear-gradient(145deg, #1e293b, #0f172a);\n}\n.reverso {\n  background: linear-gradient(145deg, #fbbf24, #ea580c);\n  color: #11131a;\n  transform: rotateY(180deg);\n}\n.cara strong {\n  font-size: 62px;\n}\n.badge {\n  font-size: 11px;\n  font-weight: 800;\n  letter-spacing: 0.1em;\n  padding: 4px 10px;\n  border-radius: 999px;\n  background: rgba(255, 255, 255, 0.12);\n}\n.reverso .badge {\n  background: rgba(17, 19, 26, 0.18);\n}",
+    "js": "const tarjeta = document.querySelector('.tarjeta');\n\ntarjeta.addEventListener('click', () => {\n  // Esto solo funciona una vez... cámbialo por toggle\n  tarjeta.classList.add('volteada');\n});",
+    "solution": {
+      "js": "const tarjeta = document.querySelector('.tarjeta');\n\ntarjeta.addEventListener('click', () => {\n  tarjeta.classList.toggle('volteada');\n});"
+    }
+  },
+  {
+    "id": 44,
+    "stage": 5,
+    "title": "Controla al héroe con el teclado",
+    "hook": "¿Cuántas líneas hacen falta para convertir una web en un videojuego?",
+    "concept": [
+      "Con <code>window.addEventListener(\"keydown\", e => ...)</code> tu página siente cada tecla que presionas.",
+      "<code>e.key</code> te dice exactamente cuál tecla fue: <code>\"ArrowRight\"</code>, <code>\"ArrowLeft\"</code>, <code>\"ArrowUp\"</code> o <code>\"ArrowDown\"</code>. Solo sumas o restas a <code>x</code> e <code>y</code>."
+    ],
+    "analogy": "Es el control de una consola: cada flecha manda una orden de pasos al personaje.",
+    "observe": [
+      "Mira la arena espacial: puedes hacer clic en el botón \"Paso →\" para ver cómo se mueve el robot.",
+      "Ahora presiona las flechas de tu teclado: todavía no obedecen."
+    ],
+    "mission": "Agrega <code>window.addEventListener(\"keydown\", ...)</code> para mover al personaje con las flechas (<code>ArrowRight</code>, <code>ArrowLeft</code>, <code>ArrowUp</code>, <code>ArrowDown</code>) llamando a <code>dibujar()</code>.",
+    "steps": [
+      "Haz clic dentro de la vista previa antes de probar el teclado (para darle foco).",
+      "Escucha <code>keydown</code> en <code>window</code>.",
+      "Si <code>e.key === \"ArrowRight\"</code> suma <code>paso</code> a <code>x</code> (y lo mismo para las demás flechas), luego llama a <code>dibujar()</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "addEventListener\\s*\\(\\s*['\"`]keydown['\"`]",
+        "hint": "Escucha el teclado con window.addEventListener(\"keydown\", ...)"
+      },
+      {
+        "in": "js",
+        "re": "Arrow(Right|Left|Up|Down)",
+        "hint": "Comprueba e.key con las flechas (ej. \"ArrowRight\", \"ArrowUp\")"
+      }
+    ],
+    "challenges": [
+      "Agrega límites con <code>Math.max</code> y <code>Math.min</code> para que el robot no se salga de la arena.",
+      "Haz que la tecla <code>\" \"</code> (Espacio) le dé un salto con <code>scale(1.4)</code>.",
+      "Voltea al robot horizontalmente (<code>scaleX(-1)</code>) cuando camina hacia la izquierda."
+    ],
+    "goldenRule": "Guarda la posición en variables (x, y) y actualiza el transform cada vez que cambien.",
+    "libs": [],
+    "html": "<div class=\"arena\" tabindex=\"0\">\n  <div class=\"hud\">Haz clic aquí y usa las flechas ⬆️⬇️⬅️➡️</div>\n  <div class=\"heroe\">🤖</div>\n  <button class=\"demo-btn\">Paso →</button>\n</div>",
+    "css": ".arena {\n  width: 460px;\n  height: 320px;\n  border-radius: 20px;\n  position: relative;\n  overflow: hidden;\n  outline: none;\n  background:\n    linear-gradient(rgba(251, 191, 36, 0.07) 1px, transparent 1px) 0 0 / 32px 32px,\n    linear-gradient(90deg, rgba(251, 191, 36, 0.07) 1px, transparent 1px) 0 0 / 32px 32px,\n    #0b0e17;\n  border: 2px solid #2a3148;\n  display: grid;\n  place-items: center;\n}\n.arena:focus {\n  border-color: #fbbf24;\n  box-shadow: 0 0 24px rgba(251, 191, 36, 0.2);\n}\n.hud {\n  position: absolute;\n  top: 12px;\n  font-size: 12px;\n  color: #94a3b8;\n  background: rgba(15, 23, 42, 0.8);\n  padding: 5px 12px;\n  border-radius: 999px;\n}\n.heroe {\n  font-size: 46px;\n  filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.6));\n  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);\n}\n.demo-btn {\n  position: absolute;\n  bottom: 12px;\n  right: 12px;\n  padding: 7px 14px;\n  border: 0;\n  border-radius: 10px;\n  background: #fbbf24;\n  color: #11131a;\n  font-weight: 800;\n  cursor: pointer;\n}",
+    "js": "const arena = document.querySelector('.arena');\nconst heroe = document.querySelector('.heroe');\nconst demoBtn = document.querySelector('.demo-btn');\n\nlet x = 0;\nlet y = 0;\nconst paso = 32;\n\nfunction dibujar() {\n  heroe.style.transform = `translate(${x}px, ${y}px)`;\n}\n\narena.addEventListener('click', () => arena.focus());\ndemoBtn.addEventListener('click', () => {\n  x = x > 140 ? -140 : x + paso;\n  dibujar();\n});\n\n// Escucha aquí el teclado en window para mover al héroe con las flechas\n",
+    "solution": {
+      "js": "const arena = document.querySelector('.arena');\nconst heroe = document.querySelector('.heroe');\nconst demoBtn = document.querySelector('.demo-btn');\n\nlet x = 0;\nlet y = 0;\nconst paso = 32;\n\nfunction dibujar() {\n  x = Math.max(-190, Math.min(190, x));\n  y = Math.max(-110, Math.min(110, y));\n  heroe.style.transform = `translate(${x}px, ${y}px)`;\n}\n\narena.addEventListener('click', () => arena.focus());\ndemoBtn.addEventListener('click', () => {\n  x += paso;\n  dibujar();\n});\n\nwindow.addEventListener('keydown', (e) => {\n  if (e.key === 'ArrowRight') x += paso;\n  else if (e.key === 'ArrowLeft') x -= paso;\n  else if (e.key === 'ArrowUp') y -= paso;\n  else if (e.key === 'ArrowDown') y += paso;\n  else return;\n  e.preventDefault();\n  dibujar();\n});"
+    }
   }
 ]);
