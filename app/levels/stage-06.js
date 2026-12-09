@@ -1015,5 +1015,142 @@ h1 {
   color: #cbd5e1;
 }`
     }
+  },
+
+  {
+    id: 60,
+    stage: 6,
+    title: 'JEFE: Portada Editorial Moderna',
+    vocab: { term: 'Hero Typography', category: 'Componentes UI' },
+    hook: 'Esta portada de revista tiene el HTML perfecto y los colores listos, pero cero estilo tipográfico. ¿La conviertes en una pieza digna de portada?',
+    concept: [
+      'Una portada editorial moderna domina las 7 palancas de la etapa: <code>font-family</code>, <code>font-size</code>, <code>font-weight</code>, <code>line-height</code>, <code>letter-spacing</code>, <code>text-transform</code> y <code>text-align</code>.',
+      'Combinar una <code>serif</code> elegante en el titular con una <code>sans-serif</code> limpia en el cuerpo crea contraste de revista profesional.'
+    ],
+    analogy: 'Es dirigir la portada completa de un número especial: tú decides qué grita, qué susurra, qué respira y qué se alinea al centro.',
+    observe: [
+      'La tarjeta ya tiene fondo degradado y colores, pero todos los textos se ven planos, pequeños y alineados igual.',
+      'Usa todas las propiedades aprendidas en la etapa para transformar .portada, .eyebrow, .titular, .bajada y .cta.'
+    ],
+    mission: 'Estiliza la portada aplicando font-family, font-size, font-weight, line-height, letter-spacing, text-transform y text-align.',
+    steps: [
+      'En .portada, agrega font-family: system-ui, sans-serif; y text-align: center;.',
+      'En .eyebrow, define font-size, font-weight, letter-spacing y text-transform: uppercase;.',
+      'En .titular, aplica font-family: Georgia, serif;, font-size grande, font-weight: 800;, line-height: 1.1; y letter-spacing: -0.02em;.',
+      'En .bajada y .cta, ajusta font-size, line-height y text-transform para cerrar la composición.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '^(?=[\\s\\S]*font-family\\s*:)(?=[\\s\\S]*font-size\\s*:)(?=[\\s\\S]*font-weight\\s*:)',
+        hint: 'Define font-family, font-size y font-weight para crear escala y carácter'
+      },
+      {
+        in: 'css',
+        re: '^(?=[\\s\\S]*line-height\\s*:)(?=[\\s\\S]*letter-spacing\\s*:)',
+        hint: 'Ajusta line-height y letter-spacing para dar aire y ritmo editorial'
+      },
+      {
+        in: 'css',
+        re: '^(?=[\\s\\S]*text-transform\\s*:\\s*uppercase)(?=[\\s\\S]*text-align\\s*:\\s*(?:center|left|right))',
+        hint: 'Aplica text-transform: uppercase y text-align en la portada'
+      }
+    ],
+    challenges: [
+      'Agrega un text-shadow suave al .titular para despegarlo aún más del fondo.',
+      'Prueba alinear toda .portada a la izquierda (text-align: left;) y compara el estilo editorial.'
+    ],
+    goldenRule: 'La tipografía profesional es equilibrio entre voz (font-family), escala (font-size/weight) y aire (line-height/letter-spacing).',
+    libs: [],
+    html: `<section class="portada">
+  <span class="eyebrow">número especial · diseño web</span>
+  <h1 class="titular">El arte silencioso de las letras</h1>
+  <p class="bajada">Cómo siete propiedades CSS transforman texto común en una experiencia editorial memorable.</p>
+  <a class="cta" href="#leer">Leer artículo</a>
+</section>`,
+    css: `.portada {
+  width: 500px;
+  padding: 32px;
+  border-radius: 20px;
+  background: linear-gradient(155deg, #1b1736, #131724);
+  border: 1px solid rgba(167, 139, 250, 0.4);
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #a78bfa;
+  margin-bottom: 12px;
+}
+
+.titular {
+  margin: 0 0 14px;
+  color: #f8fafc;
+}
+
+.bajada {
+  margin: 0 0 22px;
+  color: #cbd5e1;
+}
+
+.cta {
+  display: inline-block;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: #a78bfa;
+  color: #130f26;
+  text-decoration: none;
+}`,
+    js: ``,
+    solution: {
+      css: `.portada {
+  width: 500px;
+  padding: 32px;
+  border-radius: 20px;
+  background: linear-gradient(155deg, #1b1736, #131724);
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  font-family: system-ui, sans-serif;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #a78bfa;
+  margin-bottom: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.titular {
+  margin: 0 0 14px;
+  color: #f8fafc;
+  font-family: Georgia, serif;
+  font-size: 2.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.bajada {
+  margin: 0 0 22px;
+  color: #cbd5e1;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.cta {
+  display: inline-block;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: #a78bfa;
+  color: #130f26;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}`
+    }
   }
 ]);
