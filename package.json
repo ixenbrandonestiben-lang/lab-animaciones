@@ -1,13 +1,14 @@
 {
   "name": "lab-animaciones",
-  "version": "1.0.0",
-  "description": "Entrenador offline de animaciones web (100 niveles)",
+  "version": "2.0.0",
+  "description": "Juego offline 100% practico con 100 niveles desde cero, voz, Grimorio y 3 rondas",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "validate": "node tools/validate.js",
     "icono": "node scripts/generar-icono.mjs",
-    "instalar:windows": "powershell -ExecutionPolicy Bypass -File scripts/instalar-windows.ps1"
+    "instalar:windows": "powershell -ExecutionPolicy Bypass -File scripts/instalar-windows.ps1",
+    "validate:v2": "node tools/validate-v2.js"
   },
   "keywords": [],
   "author": "ixenbrandonestiben-lang",
