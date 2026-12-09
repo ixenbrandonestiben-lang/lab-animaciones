@@ -92,5 +92,88 @@ LAB.addLevels([
     "solution": {
       "css": ".monitor {\n  display: grid;\n  place-items: center;\n  gap: 34px;\n}\n\n.corazon {\n  position: relative;\n  width: 84px;\n  height: 84px;\n  background: #f43f5e;\n  transform: rotate(-45deg);\n  filter: drop-shadow(0 0 24px rgba(244, 63, 94, 0.7));\n  animation: latir 1.3s ease-in-out infinite;\n}\n\n.corazon::before,\n.corazon::after {\n  content: '';\n  position: absolute;\n  width: 84px;\n  height: 84px;\n  border-radius: 50%;\n  background: #f43f5e;\n}\n\n.corazon::before { top: -42px; left: 0; }\n.corazon::after  { top: 0; left: 42px; }\n\n.bpm {\n  font-size: 14px;\n  letter-spacing: 3px;\n  color: #fda4af;\n  font-weight: 700;\n}\n\n@keyframes latir {\n  0%, 100% { transform: rotate(-45deg) scale(1); }\n  14%      { transform: rotate(-45deg) scale(1.24); }\n  28%      { transform: rotate(-45deg) scale(1); }\n  42%      { transform: rotate(-45deg) scale(1.32); }\n  70%      { transform: rotate(-45deg) scale(1); }\n}"
     }
+  },
+  {
+    "id": 23,
+    "stage": 3,
+    "title": "Ping-pong sin teletransporte",
+    "hook": "¿Ves ese salto feo cuando la esfera llega al final? Arreglémoslo en dos palabras.",
+    "concept": [
+      "<code>animation-iteration-count</code> decide cuántas veces se repite la animación: un número (como <code>3</code>) o <code>infinite</code> para siempre.",
+      "<code>animation-direction: alternate</code> hace que en las vueltas pares se reproduzca al revés: ida y vuelta suave, sin cortar."
+    ],
+    "analogy": "Sin alternate es un tren que se teletransporta a la estación inicial; con alternate es una pelota de ping-pong.",
+    "observe": [
+      "Observa la esfera neón: cruza la pista 3 veces, se teletransporta al inicio en cada vuelta y luego se rinde.",
+      "Fíjate en lo brusco que se ve el corte al llegar a la derecha."
+    ],
+    "mission": "Haz que la esfera rebote de lado a lado para siempre usando <code>infinite</code> y <code>alternate</code> en <code>.esfera</code>.",
+    "steps": [
+      "En <code>.esfera</code>, cambia <code>animation-iteration-count: 3;</code> por <code>infinite</code>.",
+      "Agrega <code>animation-direction: alternate;</code> (o escríbelo todo junto en <code>animation</code>)."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "infinite",
+        "hint": "Cambia el número de repeticiones a infinite"
+      },
+      {
+        "in": "css",
+        "re": "alternate",
+        "hint": "Agrega alternate para que regrese suavemente de derecha a izquierda"
+      }
+    ],
+    "challenges": [
+      "Prueba <code>alternate-reverse</code>: ahora arranca desde la derecha.",
+      "Cambia <code>ease-in-out</code> por <code>cubic-bezier(0.68, -0.4, 0.32, 1.4)</code> para que rebote contra los topes."
+    ],
+    "goldenRule": "infinite mantiene el motor encendido; alternate elimina el salto al volver.",
+    "libs": [],
+    "html": "<div class=\"pista\">\n  <div class=\"esfera\"></div>\n</div>",
+    "css": ".pista {\n  position: relative;\n  width: 320px;\n  height: 54px;\n  padding: 7px;\n  border-radius: 999px;\n  background: #1b1f2e;\n  border: 2px solid #313854;\n  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.6);\n}\n\n.esfera {\n  width: 36px;\n  height: 36px;\n  border-radius: 50%;\n  background: radial-gradient(circle at 30% 30%, #fff, #f472b6 55%, #a855f7);\n  box-shadow: 0 0 22px #f472b6;\n  animation-name: cruzar;\n  animation-duration: 1.1s;\n  animation-timing-function: ease-in-out;\n  animation-iteration-count: 3;\n}\n\n@keyframes cruzar {\n  from { transform: translateX(0); }\n  to   { transform: translateX(266px); }\n}",
+    "js": "",
+    "solution": {
+      "css": ".pista {\n  position: relative;\n  width: 320px;\n  height: 54px;\n  padding: 7px;\n  border-radius: 999px;\n  background: #1b1f2e;\n  border: 2px solid #313854;\n  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.6);\n}\n\n.esfera {\n  width: 36px;\n  height: 36px;\n  border-radius: 50%;\n  background: radial-gradient(circle at 30% 30%, #fff, #f472b6 55%, #a855f7);\n  box-shadow: 0 0 22px #f472b6;\n  animation-name: cruzar;\n  animation-duration: 1.1s;\n  animation-timing-function: ease-in-out;\n  animation-iteration-count: infinite;\n  animation-direction: alternate;\n}\n\n@keyframes cruzar {\n  from { transform: translateX(0); }\n  to   { transform: translateX(266px); }\n}"
+    }
+  },
+  {
+    "id": 24,
+    "stage": 3,
+    "title": "Quedarse en la meta",
+    "hook": "La medalla entra triunfal... y al segundo siguiente se cae de vuelta. ¿Por qué?",
+    "concept": [
+      "Cuando una animación termina, CSS le quita los estilos del <code>@keyframes</code> y el elemento regresa a como estaba antes.",
+      "Con <code>animation-fill-mode: forwards</code> le dices: \"cuando llegues al 100%, quédate ahí\"."
+    ],
+    "analogy": "Es como ponerle freno de mano al estacionarte en una subida: sin él, el auto se desliza hacia atrás.",
+    "observe": [
+      "Presiona el botón \"Repetir\" y mira cómo la medalla sube y brilla... pero al terminar vuelve a caerse apagada.",
+      "Ese \"regreso\" ocurre porque falta <code>fill-mode</code>."
+    ],
+    "mission": "Agrega <code>animation-fill-mode: forwards;</code> (o <code>forwards</code> en <code>animation</code>) a <code>.medalla</code> para que se quede arriba al terminar.",
+    "steps": [
+      "Ubica la regla <code>.medalla</code> en el CSS.",
+      "Agrega <code>animation-fill-mode: forwards;</code> y pulsa \"Repetir\" para verla quedarse en la cima."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "forwards|both",
+        "hint": "Agrega forwards (en animation-fill-mode o dentro de animation) para mantener el final"
+      }
+    ],
+    "challenges": [
+      "Agrega <code>animation-delay: 0.6s;</code> y cambia <code>forwards</code> por <code>both</code>: ahora también respeta el <code>0%</code> durante la espera.",
+      "Añade un giro de <code>rotate(-6deg)</code> a <code>rotate(0deg)</code> en <code>@keyframes aparecer</code>."
+    ],
+    "goldenRule": "Sin forwards, toda animación de entrada se deshace sola al terminar.",
+    "libs": [],
+    "html": "<div class=\"wrap\">\n  <div class=\"medalla\" id=\"medalla\">\n    <span class=\"icono\">🏆</span>\n    <strong>¡NIVEL SUPERADO!</strong>\n  </div>\n  <button id=\"btn\">↻ Repetir</button>\n</div>",
+    "css": ".wrap {\n  display: grid;\n  place-items: center;\n  gap: 28px;\n}\n\n.medalla {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  padding: 18px 28px;\n  border-radius: 18px;\n  background: linear-gradient(135deg, #ec4899, #8b5cf6);\n  box-shadow: 0 14px 36px rgba(236, 72, 153, 0.45);\n  font-size: 18px;\n  opacity: 0.2;\n  transform: translateY(36px) scale(0.85);\n  animation: aparecer 0.9s cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.icono { font-size: 28px; }\n\nbutton {\n  padding: 10px 20px;\n  border: 1px solid #3f4663;\n  border-radius: 999px;\n  background: #1b1f2e;\n  color: #e8e8f0;\n  font-weight: 600;\n  cursor: pointer;\n}\n\nbutton:hover { background: #262c42; }\n\n@keyframes aparecer {\n  from { opacity: 0; transform: translateY(40px) scale(0.8); }\n  to   { opacity: 1; transform: translateY(0) scale(1); }\n}",
+    "js": "const m = document.getElementById('medalla');\ndocument.getElementById('btn').onclick = () => {\n  m.style.animation = 'none';\n  m.offsetHeight;\n  m.style.animation = '';\n};",
+    "solution": {
+      "css": ".wrap {\n  display: grid;\n  place-items: center;\n  gap: 28px;\n}\n\n.medalla {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  padding: 18px 28px;\n  border-radius: 18px;\n  background: linear-gradient(135deg, #ec4899, #8b5cf6);\n  box-shadow: 0 14px 36px rgba(236, 72, 153, 0.45);\n  font-size: 18px;\n  opacity: 0.2;\n  transform: translateY(36px) scale(0.85);\n  animation: aparecer 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;\n}\n\n.icono { font-size: 28px; }\n\nbutton {\n  padding: 10px 20px;\n  border: 1px solid #3f4663;\n  border-radius: 999px;\n  background: #1b1f2e;\n  color: #e8e8f0;\n  font-weight: 600;\n  cursor: pointer;\n}\n\nbutton:hover { background: #262c42; }\n\n@keyframes aparecer {\n  from { opacity: 0; transform: translateY(40px) scale(0.8); }\n  to   { opacity: 1; transform: translateY(0) scale(1); }\n}"
+    }
   }
 ]);
