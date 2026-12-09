@@ -525,5 +525,94 @@ sub {
   <p>Antes <del>$50</del> · Hoy $19</p>
 </div>`
     }
+  },
+
+  {
+    id: 20,
+    stage: 2,
+    vocab: { term: 'Editorial Layout', category: 'Componentes UI' },
+    title: 'JEFE: Artículo Editorial Vivo',
+    hook: 'Jefe de la Etapa 2: transforma un texto plano en un artículo editorial rico combinando todas las etiquetas de énfasis.',
+    concept: [
+      'Un buen artículo web mezcla jerarquía, ritmo visual y significado: negrita semántica, cursiva, resaltado, citas, código y notas.',
+      'Cada etiqueta aporta un rol distinto para que el lector escanee la página sin esfuerzo.'
+    ],
+    analogy: 'Es como pasar un borrador gris por la mesa de un diseñador editorial: cada idea cobra su tono exacto.',
+    observe: [
+      'Tienes una tarjeta <article class="articulo"> con solo un título y un párrafo básico.',
+      'En CSS ya preparamos el bloque de cita y el color esmeralda para <strong> y <code>.'
+    ],
+    mission: 'Enriquece el artículo usando <strong>, <em>, <mark>, <code>, <blockquote> y <small> con sangría limpia.',
+    steps: [
+      'Dentro del párrafo, destaca una frase con <strong>, otra con <em> y menciona código con <code>.',
+      'Agrega un <p> con una idea clave resaltada usando <mark>...</mark>.',
+      'Agrega una cita en <blockquote>...</blockquote> y cierra con <small>...</small>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<strong[^>]*>\\s*[^<\\s][^<]*</strong>',
+        hint: 'Destaca una idea clave con <strong>...</strong>'
+      },
+      {
+        in: 'html',
+        re: '<em[^>]*>\\s*[^<\\s][^<]*</em>',
+        hint: 'Agrega énfasis en cursiva con <em>...</em>'
+      },
+      {
+        in: 'html',
+        re: '<mark[^>]*>\\s*[^<\\s][^<]*</mark>',
+        hint: 'Resalta una frase con <mark>...</mark>'
+      },
+      {
+        in: 'html',
+        re: '<code[^>]*>\\s*[^<\\s][^<]*</code>',
+        hint: 'Menciona una etiqueta o comando usando <code>...</code>'
+      },
+      {
+        in: 'html',
+        re: '<blockquote[^>]*>\\s*[^<\\s][\\s\\S]*</blockquote>',
+        hint: 'Incluye una cita destacada con <blockquote>...</blockquote>'
+      },
+      {
+        in: 'html',
+        re: '<small[^>]*>\\s*[^<\\s][^<]*</small>',
+        hint: 'Cierra el artículo con una firma en <small>...</small>'
+      }
+    ],
+    challenges: [
+      'Agrega un <cite> dentro del <blockquote> para atribuir la cita.',
+      'Inserta un <hr> antes del <small> para separar el pie editorial.'
+    ],
+    goldenRule: 'Combinar etiquetas semánticas de texto convierte un muro de palabras en una lectura viva y clara.',
+    libs: [],
+    html: `<article class="articulo">
+  <h1>El Arte del Código Limpio</h1>
+  <p>Escribir HTML ordenado hace que tu proyecto crezca sin caos.</p>
+</article>`,
+    css: `.articulo {
+  max-width: 380px;
+  padding: 18px;
+  background: #1a1f2e;
+  border-radius: 14px;
+}
+strong,
+code {
+  color: #34d399;
+}
+blockquote {
+  border-left: 3px solid #a78bfa;
+  padding-left: 10px;
+}`,
+    js: ``,
+    solution: {
+      html: `<article class="articulo">
+  <h1>El Arte del Código Limpio</h1>
+  <p>Escribir <strong>HTML ordenado</strong> hace que tu proyecto crezca <em>sin caos</em> usando etiquetas como <code>&lt;article&gt;</code>.</p>
+  <p>Recuerda siempre: <mark>el código se lee más veces de las que se escribe</mark>.</p>
+  <blockquote>La claridad vence a la complejidad.</blockquote>
+  <small>Edición 01 · Guía Frontend</small>
+</article>`
+    }
   }
 ]);
