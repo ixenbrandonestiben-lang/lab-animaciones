@@ -178,5 +178,147 @@ LAB.addLevels([
   cursor: pointer;
 }`
     }
+  },
+
+  {
+    id: 74,
+    stage: 8,
+    title: 'Separar cajas vecinas con margin',
+    vocab: { term: 'Outer Margin', category: 'Box Model' },
+    hook: 'Estos tres elementos están pegados bloque contra bloque. ¿Les damos espacio personal por fuera?',
+    concept: [
+      'Si <code>padding</code> empuja hacia adentro, <code>margin</code> empuja hacia afuera para separar una caja de sus vecinas.',
+      'Puedes usar <code>margin-bottom: 16px;</code> para separar hacia abajo, o <code>margin: 16px 0;</code> para dar espacio arriba y abajo.'
+    ],
+    analogy: 'El margin es la distancia de seguridad entre coches estacionados: no cambia el tamaño del coche, solo evita que choquen entre sí.',
+    observe: [
+      'Las tres tarjetas .item se tocan borde con borde formando un bloque pegado.',
+      'El espacio exterior es transparente: deja ver el fondo oscuro detrás.'
+    ],
+    mission: 'Agrega margin-bottom: 16px; (o margin: 16px 0;) dentro de .item para separar los elementos.',
+    steps: [
+      'Ve a la pestaña CSS y entra en .item { ... }.',
+      'Agrega la línea margin-bottom: 16px;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.item\\s*\\{[^}]*margin(?:-bottom|-top)?\\s*:\\s*[1-9]\\d*px',
+        hint: 'Agrega margin-bottom: 16px; dentro de .item'
+      }
+    ],
+    challenges: [
+      'Prueba usar margin: 16px 24px; y observa cómo también se encogen respecto a los lados.',
+      'Usa .item:last-child { margin-bottom: 0; } para quitar el margen sobrante del último elemento.'
+    ],
+    goldenRule: 'padding separa por dentro; margin separa por fuera entre cajas vecinas.',
+    libs: [],
+    html: `<div class="lista">
+  <div class="item">Elemento 1 · Sensor térmico</div>
+  <div class="item">Elemento 2 · Escudo orbital</div>
+  <div class="item">Elemento 3 · Propulsor iónico</div>
+</div>`,
+    css: `.lista {
+  width: 300px;
+}
+
+.item {
+  padding: 14px 18px;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  background-color: #1e293b;
+  color: #e2e8f0;
+  font-weight: 600;
+}`,
+    js: ``,
+    solution: {
+      css: `.lista {
+  width: 300px;
+}
+
+.item {
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  background-color: #1e293b;
+  color: #e2e8f0;
+  font-weight: 600;
+}`
+    }
+  },
+
+  {
+    id: 75,
+    stage: 8,
+    title: 'Centrado clásico con margin: 0 auto',
+    vocab: { term: 'Auto Centering', category: 'Box Model' },
+    hook: 'El bloque mide 220px dentro de una caja más ancha, pero está pegado a la izquierda. ¿Cómo lo centras sin Flexbox?',
+    concept: [
+      'Cuando una caja de bloque tiene un <code>width</code> definido menor que su contenedor, sobra espacio libre a la derecha.',
+      'Al escribir <code>margin: 0 auto;</code>, le dices al navegador: <code>0</code> arriba y abajo, y reparte automáticamente el espacio sobrante por igual a izquierda y derecha.'
+    ],
+    analogy: 'Es como colgar un cuadro de 50 cm en una pared de 1 metro calculando que quede exactamente el mismo margen vacío a ambos lados.',
+    observe: [
+      'Mira la caja punteada .contenedor: dentro vive .bloque con width: 220px; pegado a la izquierda.',
+      'Sin width definido, margin: 0 auto no tendría espacio sobrante que repartir.'
+    ],
+    mission: 'Agrega margin: 0 auto; dentro de .bloque para centrarlo horizontalmente.',
+    steps: [
+      'Abre la pestaña CSS y ubica .bloque { ... }.',
+      'Agrega la línea margin: 0 auto; dentro de .bloque.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.bloque\\s*\\{[^}]*margin\\s*:\\s*0(?:px)?\\s+auto\\b',
+        hint: 'Agrega margin: 0 auto; dentro de .bloque'
+      }
+    ],
+    challenges: [
+      'Cambia margin: 0 auto; por margin: 24px auto; para centrar y además dar aire arriba y abajo.',
+      'Prueba quitar width: 220px; temporalmente para comprobar que sin ancho fijo no se centra.'
+    ],
+    goldenRule: 'Un bloque con width fijo se centra horizontalmente en una línea con margin: 0 auto;.',
+    libs: [],
+    html: `<div class="contenedor">
+  <div class="bloque">Centrado clásico</div>
+</div>`,
+    css: `.contenedor {
+  width: 420px;
+  padding: 24px;
+  border: 2px dashed #475569;
+  border-radius: 16px;
+}
+
+.bloque {
+  width: 220px;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #6366f1;
+  color: #f8fafc;
+  font-weight: 800;
+  text-align: center;
+}`,
+    js: ``,
+    solution: {
+      css: `.contenedor {
+  width: 420px;
+  padding: 24px;
+  border: 2px dashed #475569;
+  border-radius: 16px;
+}
+
+.bloque {
+  width: 220px;
+  padding: 16px;
+  margin: 0 auto;
+  border-radius: 12px;
+  background-color: #6366f1;
+  color: #f8fafc;
+  font-weight: 800;
+  text-align: center;
+}`
+    }
   }
 ]);
