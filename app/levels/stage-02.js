@@ -198,5 +198,85 @@ LAB.addLevels([
     "solution": {
       "css": ".marco {\n  width: 150px;\n  height: 210px;\n  padding: 10px;\n  border-radius: 18px;\n  background: #0d1018;\n  border: 2px dashed #475569;\n  cursor: pointer;\n}\n\n.puerta {\n  position: relative;\n  width: 100%;\n  height: 100%;\n  border-radius: 12px;\n  background: linear-gradient(155deg, #a78bfa, #6366f1);\n  box-shadow: 0 14px 30px rgba(99, 102, 241, 0.4);\n  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);\n  transform-origin: left center;\n}\n\n.marco:hover .puerta {\n  transform: rotate(-42deg);\n}\n\n.bisagra {\n  position: absolute;\n  left: -4px;\n  top: 50%;\n  transform: translateY(-50%);\n  width: 8px;\n  height: 36px;\n  border-radius: 99px;\n  background: #facc15;\n}\n\n.manija {\n  position: absolute;\n  right: 16px;\n  top: 50%;\n  transform: translateY(-50%);\n  width: 14px;\n  height: 14px;\n  border-radius: 50%;\n  background: #fef08a;\n  box-shadow: 0 0 12px rgba(254, 240, 138, 0.8);\n}"
     }
+  },
+  {
+    "id": 16,
+    "stage": 2,
+    "title": "El orden sí altera el producto",
+    "hook": "Mismo giro, misma distancia... ¿cómo pueden dos naves terminar en lugares completamente distintos?",
+    "concept": [
+      "En <code>transform</code> puedes encadenar funciones separadas por espacio, pero <b>el orden importa muchísimo</b>.",
+      "<code>translateX(120px) rotate(45deg)</code> avanza recto y luego gira en su sitio. <code>rotate(45deg) translateX(120px)</code> gira primero y avanza en diagonal."
+    ],
+    "analogy": "No es lo mismo caminar 5 pasos al frente y voltear a la derecha, que voltear a la derecha primero y caminar 5 pasos.",
+    "observe": [
+      "Pasa el mouse sobre el radar: ambas naves (A y B) hacen exactamente el mismo recorrido horizontal.",
+      "Observa qué pasará cuando la nave B gire ANTES de avanzar."
+    ],
+    "mission": "En .radar:hover .nave-b invierte el orden para escribir primero rotate(45deg) y después translateX(120px).",
+    "steps": [
+      "Localiza .radar:hover .nave-b al final del CSS.",
+      "Cambia transform: translateX(120px) rotate(45deg); por transform: rotate(45deg) translateX(120px);.",
+      "Pasa el mouse por el radar y mira cómo la nave B sale disparada en diagonal."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "\\.nave-b[^{]*\\{[^}]*transform\\s*:\\s*rotate\\s*\\([^)]+\\)\\s+translate(?:X|Y)?\\s*\\(",
+        "hint": "En .radar:hover .nave-b escribe primero rotate(...) y después translateX(...)"
+      }
+    ],
+    "challenges": [
+      "Cambia 45deg por -45deg en .nave-b: ahora sale volando hacia arriba.",
+      "Agrega scale(1.3) al final de .nave-b para que además crezca al despegar."
+    ],
+    "goldenRule": "CSS aplica las funciones de transform en cadena: si quieres moverte en línea recta, pon translate antes de rotate.",
+    "libs": [],
+    "html": "<div class=\"radar\">\n  <div class=\"pista\">\n    <span class=\"etiq\">A · translate → rotate</span>\n    <div class=\"nave nave-a\">➤</div>\n  </div>\n  <div class=\"pista\">\n    <span class=\"etiq\">B · rotate → translate</span>\n    <div class=\"nave nave-b\">➤</div>\n  </div>\n</div>",
+    "css": ".radar {\n  width: 440px;\n  height: 260px;\n  padding: 24px 28px;\n  border-radius: 22px;\n  background: #161926;\n  border: 1px solid #2e3450;\n  display: grid;\n  align-content: space-between;\n  cursor: pointer;\n}\n\n.pista {\n  position: relative;\n  height: 80px;\n}\n\n.etiq {\n  display: block;\n  font-size: 12px;\n  font-family: monospace;\n  color: #94a3b8;\n  margin-bottom: 10px;\n}\n\n.nave {\n  width: 46px;\n  height: 46px;\n  border-radius: 12px;\n  display: grid;\n  place-items: center;\n  font-size: 20px;\n  color: #fff;\n  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.nave-a {\n  background: linear-gradient(135deg, #22d3ee, #3b82f6);\n}\n\n.nave-b {\n  background: linear-gradient(135deg, #a78bfa, #ec4899);\n}\n\n.radar:hover .nave-a {\n  transform: translateX(120px) rotate(45deg);\n}\n\n.radar:hover .nave-b {\n  transform: translateX(120px) rotate(45deg); /* 👈 Invierte el orden aquí */\n}",
+    "js": "",
+    "solution": {
+      "css": ".radar {\n  width: 440px;\n  height: 260px;\n  padding: 24px 28px;\n  border-radius: 22px;\n  background: #161926;\n  border: 1px solid #2e3450;\n  display: grid;\n  align-content: space-between;\n  cursor: pointer;\n}\n\n.pista {\n  position: relative;\n  height: 80px;\n}\n\n.etiq {\n  display: block;\n  font-size: 12px;\n  font-family: monospace;\n  color: #94a3b8;\n  margin-bottom: 10px;\n}\n\n.nave {\n  width: 46px;\n  height: 46px;\n  border-radius: 12px;\n  display: grid;\n  place-items: center;\n  font-size: 20px;\n  color: #fff;\n  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.nave-a {\n  background: linear-gradient(135deg, #22d3ee, #3b82f6);\n}\n\n.nave-b {\n  background: linear-gradient(135deg, #a78bfa, #ec4899);\n}\n\n.radar:hover .nave-a {\n  transform: translateX(120px) rotate(45deg);\n}\n\n.radar:hover .nave-b {\n  transform: rotate(45deg) translateX(120px);\n}"
+    }
+  },
+  {
+    "id": 17,
+    "stage": 2,
+    "title": "La cámara 3D",
+    "hook": "Este panel ya está girando en 3D... pero se ve aplastado como papel. Enciende la cámara con UNA línea.",
+    "concept": [
+      "<code>rotateX()</code> y <code>rotateY()</code> inclinan un elemento en el espacio 3D, pero sin <b>perspectiva</b> el navegador lo dibuja plano.",
+      "<code>perspective: 700px;</code> en el contenedor padre define a qué distancia está tu ojo: números más chicos (<code>300px</code>) exageran el 3D; más grandes (<code>1200px</code>) lo hacen sutil."
+    ],
+    "analogy": "Es acercar o alejar una cámara fotográfica: muy cerca (250px) todo se deforma dramáticamente como un lente gran angular.",
+    "observe": [
+      "Pasa el mouse sobre el panel holográfico: se aplasta raro, sin sensación real de profundidad.",
+      "Fíjate que .panel ya tiene rotateX(38deg) rotateY(-24deg) en hover; solo falta la cámara en .escena."
+    ],
+    "mission": "Agrega perspective: 700px; dentro de .escena para activar la profundidad 3D real.",
+    "steps": [
+      "Encuentra la regla .escena al principio del CSS.",
+      "Agrega perspective: 700px; dentro de .escena.",
+      "Pasa el mouse sobre el panel y mira cómo ahora sí se inclina hacia el fondo."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "\\.escena\\s*\\{[^}]*perspective\\s*:\\s*\\d+px",
+        "hint": "Agrega perspective (por ejemplo perspective: 700px;) dentro de .escena"
+      }
+    ],
+    "challenges": [
+      "Baja perspective a 250px: ¡efecto cine IMAX extremo!",
+      "Súbelo a 1600px: el 3D se vuelve mucho más elegante y discreto."
+    ],
+    "goldenRule": "Sin perspective en el padre no hay 3D real; entre 600px y 1000px es el punto dulce para interfaces.",
+    "libs": [],
+    "html": "<div class=\"escena\">\n  <div class=\"panel\">\n    <span class=\"chip\">HOLO · 3D</span>\n    <h2>Profundidad</h2>\n    <p>Pasa el mouse para inclinar</p>\n  </div>\n</div>",
+    "css": ".escena {\n  cursor: pointer;\n  /* 👇 Enciende la cámara 3D aquí */\n}\n\n.panel {\n  width: 270px;\n  height: 170px;\n  padding: 24px;\n  border-radius: 24px;\n  background: linear-gradient(135deg, #6d28d9, #a855f7 55%, #ec4899);\n  box-shadow: 0 22px 48px rgba(139, 92, 246, 0.45);\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.escena:hover .panel {\n  transform: rotateX(38deg) rotateY(-24deg);\n}\n\n.chip {\n  align-self: flex-start;\n  font-size: 11px;\n  font-weight: 800;\n  letter-spacing: 1.5px;\n  padding: 5px 10px;\n  border-radius: 99px;\n  background: rgba(255, 255, 255, 0.2);\n}\n\nh2 { margin: 0; font-size: 26px; }\np  { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.8); }",
+    "js": "",
+    "solution": {
+      "css": ".escena {\n  cursor: pointer;\n  perspective: 700px;\n}\n\n.panel {\n  width: 270px;\n  height: 170px;\n  padding: 24px;\n  border-radius: 24px;\n  background: linear-gradient(135deg, #6d28d9, #a855f7 55%, #ec4899);\n  box-shadow: 0 22px 48px rgba(139, 92, 246, 0.45);\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.escena:hover .panel {\n  transform: rotateX(38deg) rotateY(-24deg);\n}\n\n.chip {\n  align-self: flex-start;\n  font-size: 11px;\n  font-weight: 800;\n  letter-spacing: 1.5px;\n  padding: 5px 10px;\n  border-radius: 99px;\n  background: rgba(255, 255, 255, 0.2);\n}\n\nh2 { margin: 0; font-size: 26px; }\np  { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.8); }"
+    }
   }
 ]);
