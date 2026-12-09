@@ -5,10 +5,10 @@
   'use strict';
 
   const TIERS = [
-    { maxId: 40,  mode: 'full',     badge: '🟢 Calco Completo',  cls: 'tier-full',     desc: 'Copia el código fantasma que ves de fondo en el editor.' },
-    { maxId: 100, mode: 'partial',  badge: '🟡 Calco Parcial',   cls: 'tier-partial',  desc: 'Completa los huecos ___ del calco usando lo que aprendiste.' },
-    { maxId: 160, mode: 'comments', badge: '🟠 Guía Comentada',  cls: 'tier-comments', desc: 'Solo tienes comentarios guía de fondo. Escribe el código real.' },
-    { maxId: 200, mode: 'master',   badge: '🔴 Modo Maestro',    cls: 'tier-master',   desc: 'Sin calco automático. Demuestra tu dominio desde cero.' },
+    { maxId: 80,  mode: 'full',     badge: '🟢 Calco Completo',  cls: 'tier-full',     desc: 'Copia el código fantasma que ves de fondo en el editor.' },
+    { maxId: 160, mode: 'partial',  badge: '🟡 Calco Parcial',   cls: 'tier-partial',  desc: 'Completa los huecos ___ del calco usando lo que aprendiste.' },
+    { maxId: 240, mode: 'comments', badge: '🟠 Guía Comentada',  cls: 'tier-comments', desc: 'Solo tienes comentarios guía de fondo. Escribe el código real.' },
+    { maxId: 300, mode: 'master',   badge: '🔴 Modo Maestro',    cls: 'tier-master',   desc: 'Sin calco automático. Demuestra tu dominio desde cero.' },
   ];
 
   function getDifficulty(levelId) {

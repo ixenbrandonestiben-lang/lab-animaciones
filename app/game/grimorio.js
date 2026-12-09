@@ -39,7 +39,7 @@
       if (filterState === 'unlocked' && !isOpen) return false;
       if (filterState === 'locked' && isOpen) return false;
       if (q) {
-        const hay = `${sp.name} ${sp.levelTitle} ${sp.syntax} ${sp.summary}`.toLowerCase();
+        const hay = `${sp.name} ${sp.levelTitle} ${sp.syntax} ${sp.summary} ${sp.vocab?.term || ''} ${sp.vocab?.category || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -72,6 +72,7 @@
             <span class="spell-rarity">${RARITY_LABEL[sp.rarity]}</span>
           </div>
           <h4>${esc(sp.name)}</h4>
+          ${sp.vocab?.term ? `<span class="spell-vocab">🏷️ ${esc(sp.vocab.term)} · ${esc(sp.vocab.category || '')}</span>` : ''}
           <p class="spell-summary">${esc(sp.summary)}</p>
           <pre class="spell-code"><code>${esc(sp.syntax)}</code></pre>
           <div class="spell-actions">

@@ -1,6 +1,7 @@
 (() => {
   'use strict';
 
+  const STORAGE_KEY_V4 = 'lab_animaciones_v4';
   const STORAGE_KEY_V3 = 'lab_animaciones_v3';
   const STORAGE_KEY_V2 = 'lab_animaciones_v2';
   const VENDOR_PATHS = {
@@ -29,12 +30,13 @@
 
   const RANKS = [
     { minStars: 0,   label: '🌱 Novato' },
-    { minStars: 30,  label: '⚡ Aprendiz de Píxeles' },
-    { minStars: 90,  label: '🧱 Constructor' },
-    { minStars: 180, label: '🎨 Mago del Movimiento' },
-    { minStars: 300, label: '🎬 Director de Escena' },
-    { minStars: 450, label: '💎 Maestro Pro' },
-    { minStars: 540, label: '👑 Leyenda' },
+    { minStars: 45,  label: '⚡ Aprendiz de Píxeles' },
+    { minStars: 120, label: '🧱 Constructor' },
+    { minStars: 240, label: '🎨 Mago del Movimiento' },
+    { minStars: 400, label: '🎬 Director de Escena' },
+    { minStars: 580, label: '💎 Maestro Pro' },
+    { minStars: 760, label: '🚀 Arquitecto Web' },
+    { minStars: 860, label: '👑 Leyenda' },
   ];
 
   const WIN_QUOTES = [
@@ -71,12 +73,20 @@
     },
   });
 
+  function normalizeMigratedKeys(obj, mapFn) {
+    const out = {};
+    if (obj && typeof obj === 'object') {
+      for (const [k, v] of Object.entries(obj)) out[mapFn(Number(k))] = v;
+    }
+    return out;
+  }
+
   function loadState() {
     try {
       const d = defaultState();
-      const rawV3 = localStorage.getItem(STORAGE_KEY_V3);
-      if (rawV3) {
-        const parsed = JSON.parse(rawV3);
+      const rawV4 = localStorage.getItem(STORAGE_KEY_V4);
+      if (rawV4) {
+        const parsed = JSON.parse(rawV4);
         return {
           ...d,
           ...parsed,
@@ -89,29 +99,37 @@
           arenaProjects: Array.isArray(parsed.arenaProjects) ? parsed.arenaProjects : [],
         };
       }
+      const rawV3 = localStorage.getItem(STORAGE_KEY_V3);
+      if (rawV3) {
+        const v3 = JSON.parse(rawV3);
+        const shiftV3 = id => id + 100;
+        return {
+          ...d,
+          xp: v3.xp || 0,
+          streak: v3.streak || 0,
+          lastDay: v3.lastDay || null,
+          arenaProjects: Array.isArray(v3.arenaProjects) ? v3.arenaProjects : [],
+          opts: { ...d.opts, ...(v3.opts || {}) },
+          done: Array.isArray(v3.done) ? v3.done.map(shiftV3) : [],
+          unlockedSpells: Array.isArray(v3.unlockedSpells) ? v3.unlockedSpells.map(shiftV3) : [],
+          stars: normalizeMigratedKeys(v3.stars, shiftV3),
+        };
+      }
       const rawV2 = localStorage.getItem(STORAGE_KEY_V2);
       if (rawV2) {
         const v2 = JSON.parse(rawV2);
-        const migrated = {
+        const shiftV2 = id => remapV2Id(id) + 100;
+        return {
           ...d,
           xp: v2.xp || 0,
           streak: v2.streak || 0,
           lastDay: v2.lastDay || null,
           arenaProjects: Array.isArray(v2.arenaProjects) ? v2.arenaProjects : [],
           opts: { ...d.opts, ...(v2.opts || {}) },
+          done: Array.isArray(v2.done) ? v2.done.map(shiftV2) : [],
+          unlockedSpells: Array.isArray(v2.unlockedSpells) ? v2.unlockedSpells.map(shiftV2) : [],
+          stars: normalizeMigratedKeys(v2.stars, shiftV2),
         };
-        if (Array.isArray(v2.done)) {
-          migrated.done = v2.done.map(remapV2Id);
-        }
-        if (Array.isArray(v2.unlockedSpells)) {
-          migrated.unlockedSpells = v2.unlockedSpells.map(remapV2Id);
-        }
-        if (v2.stars && typeof v2.stars === 'object') {
-          for (const [k, v] of Object.entries(v2.stars)) {
-            migrated.stars[remapV2Id(Number(k))] = v;
-          }
-        }
-        return migrated;
       }
       return d;
     } catch {
@@ -121,7 +139,7 @@
 
   let state = loadState();
   const save = () => {
-    try { localStorage.setItem(STORAGE_KEY_V3, JSON.stringify(state)); } catch {}
+    try { localStorage.setItem(STORAGE_KEY_V4, JSON.stringify(state)); } catch {}
   };
 
   // ---------- Audio (Web Audio API 100% offline) ----------
@@ -152,6 +170,7 @@
   const sfxEnd = () => beep([[587, 0, 0.18], [523, 0.18, 0.18], [659, 0.36, 0.35]]);
   const sfxScanTick = () => beep([[680, 0, 0.045, 'sine', 0.05]]);
   const sfxScanError = () => beep([[240, 0, 0.14, 'sawtooth', 0.11], [180, 0.11, 0.22, 'sawtooth', 0.11]]);
+  const sfxWorldUnlock = () => beep([[440, 0, 0.14], [554, 0.09, 0.14], [659, 0.18, 0.16], [880, 0.28, 0.22], [1108, 0.4, 0.4]]);
 
   // ---------- Helpers DOM ----------
   const $ = (s, r = document) => r.querySelector(s);
@@ -159,10 +178,19 @@
   const byId = id => document.getElementById(id);
 
   LAB.levels.sort((a, b) => a.id - b.id);
-  const TOTAL_LEVELS = LAB.levels.length || 200;
+  const TOTAL_LEVELS = LAB.levels.length || 300;
   const MAX_STARS = TOTAL_LEVELS * 3;
   const getLevel = id => LAB.levels.find(l => l.id === id);
   const getStage = id => LAB.stages.find(s => s.id === id);
+  const getWorld = id => (LAB.worlds || []).find(w => w.id === id);
+  const worldForStage = stId => {
+    const st = getStage(stId);
+    return (st && getWorld(st.world)) || (LAB.worlds || [])[0] || { id: 1, name: 'Blueprint HTML', themeName: 'Amanecer Digital', color: '#38bdf8' };
+  };
+  const worldForLevel = lvId => {
+    const lv = getLevel(lvId);
+    return lv ? worldForStage(lv.stage) : ((LAB.worlds || [])[0] || { id: 1, name: 'Blueprint HTML', themeName: 'Amanecer Digital', color: '#38bdf8' });
+  };
 
   const grimorioCatalog = LAB.buildGrimorio(LAB.stages, LAB.levels);
 
@@ -186,6 +214,56 @@
   function nextPendingLevel() {
     for (const l of LAB.levels) if (!state.done.includes(l.id)) return l.id;
     return LAB.levels[LAB.levels.length - 1]?.id || 1;
+  }
+
+  // ---------- Mundos progresivos y tema animado ----------
+  let activeHomeWorld = worldForLevel(nextPendingLevel()).id || 1;
+
+  function isWorldUnlocked(worldId) {
+    if (state.opts.unlock) return true;
+    const w = getWorld(worldId);
+    if (!w || w.id === 1 || !w.unlockReq) return true;
+    if (state.done.includes(w.unlockReq)) return true;
+    const [minId, maxId] = w.levelRange || [1, 1];
+    return highestUnlocked() >= minId || state.done.some(id => id >= minId && id <= maxId);
+  }
+
+  function applyWorldTheme(worldId) {
+    const w = getWorld(worldId) || getWorld(1);
+    const id = w ? w.id : 1;
+    document.body.dataset.world = String(id);
+    const chip = byId('worldThemeChip');
+    if (chip && w) {
+      chip.textContent = `🎨 Escenario: ${w.themeName}`;
+    }
+  }
+
+  function checkWorldUnlock(completedLevelId) {
+    return (LAB.worlds || []).find(w => w.unlockReq === completedLevelId) || null;
+  }
+
+  function showWorldUnlockModal(world) {
+    const modal = byId('worldUnlockModal');
+    if (!modal || !world) return;
+    sfxWorldUnlock();
+    applyWorldTheme(world.id);
+    activeHomeWorld = world.id;
+    byId('wuIcon').textContent = world.icon;
+    byId('wuTitle').textContent = `Mundo ${world.id}: ${world.name}`;
+    byId('wuSubtitle').textContent = `${world.subtitle} · Escenario ${world.themeName}`;
+    byId('wuDesc').textContent = world.desc;
+    const targetLv = world.levelRange ? world.levelRange[0] : (currentLevel ? currentLevel.id + 1 : 1);
+    byId('wuGoBtn').onclick = () => {
+      modal.classList.add('hidden');
+      openLevel(targetLv);
+    };
+    byId('wuStayBtn').onclick = () => {
+      modal.classList.add('hidden');
+      renderSidebar();
+      if (!byId('home').classList.contains('hidden')) renderHome();
+    };
+    modal.classList.remove('hidden');
+    LAB.voice.speak(`¡Felicidades! Desbloqueaste el Mundo ${world.id}: ${world.name}. El escenario evolucionó a ${world.themeName}.`, { force: true });
   }
 
   // ---------- Toast ----------
@@ -244,7 +322,7 @@
     byId('rankBadge').textContent = rankForStars(stars);
     byId('statDoneMini').textContent = `${state.done.length}/${TOTAL_LEVELS}`;
     byId('sideSpellCount').textContent = `${state.unlockedSpells.length}/${TOTAL_LEVELS}`;
-    byId('mapTitle').textContent = `Tu mapa de ${TOTAL_LEVELS} niveles`;
+    byId('mapTitle').textContent = `Tu mapa de ${(LAB.worlds || []).length || 5} Mundos · ${TOTAL_LEVELS} niveles`;
     byId('progressBar').style.width = `${(state.done.length / Math.max(1, TOTAL_LEVELS)) * 100}%`;
   }
 
@@ -252,50 +330,62 @@
     renderStats();
     const list = byId('stageList');
     list.innerHTML = '';
-    for (const st of LAB.stages) {
-      const stLevels = LAB.levels.filter(l => l.stage === st.id);
-      const doneCount = stLevels.filter(l => state.done.includes(l.id)).length;
-      const stageUnlocked = stLevels.some(l => isUnlocked(l.id));
-      const item = document.createElement('div');
-      item.className = 'stage-item' + (state.openStage === st.id ? ' open' : '') + (stageUnlocked ? '' : ' locked');
-      item.style.setProperty('--c', st.color);
+    const worlds = (LAB.worlds && LAB.worlds.length) ? LAB.worlds : [{ id: 1, name: 'Blueprint HTML', icon: '📐', color: '#38bdf8', stages: LAB.stages.map(s => s.id) }];
 
-      const head = document.createElement('button');
-      head.className = 'stage-head';
-      head.innerHTML = `
-        <span class="stage-num">${st.id}</span>
-        <span class="stage-meta"><strong>${st.name}</strong><small>${st.tag}</small></span>
-        <span class="stage-count">${doneCount}/${stLevels.length}</span>
-      `;
-      head.addEventListener('click', () => {
-        state.openStage = state.openStage === st.id ? 0 : st.id;
-        save();
-        renderSidebar();
-      });
-      item.appendChild(head);
+    for (const w of worlds) {
+      const wOpen = isWorldUnlocked(w.id);
+      const div = document.createElement('div');
+      div.className = 'world-divider' + (wOpen ? '' : ' locked');
+      div.style.setProperty('--wc', w.color);
+      div.innerHTML = `<span>${w.icon} Mundo ${w.id} · ${w.name}</span><span>${wOpen ? '✓' : '🔒'}</span>`;
+      list.appendChild(div);
 
-      const dots = document.createElement('div');
-      dots.className = 'level-dots';
-      for (const lv of stLevels) {
-        const unlocked = isUnlocked(lv.id);
-        const done = state.done.includes(lv.id);
-        const stCount = state.stars[lv.id] || 0;
-        const isCurrent = currentLevel && currentLevel.id === lv.id && !byId('level').classList.contains('hidden');
-        const b = document.createElement('button');
-        b.className = 'dot' + (done ? ' done' : '') + (isCurrent ? ' current' : '') + (unlocked ? '' : ' locked') + (lv.id % 10 === 0 ? ' boss' : '');
-        b.innerHTML = `<span>${lv.id}</span>${stCount ? `<small>${'★'.repeat(stCount)}</small>` : ''}`;
-        b.title = `${lv.id}. ${lv.title}` + (unlocked ? '' : ' (bloqueado)');
-        b.addEventListener('click', () => {
-          if (!unlocked) {
-            toast('Completa el nivel anterior o activa "Modo libre" en Ajustes.');
-            return;
-          }
-          openLevel(lv.id);
+      const wStages = LAB.stages.filter(st => st.world === w.id || (!st.world && w.id === 1));
+      for (const st of wStages) {
+        const stLevels = LAB.levels.filter(l => l.stage === st.id);
+        const doneCount = stLevels.filter(l => state.done.includes(l.id)).length;
+        const stageUnlocked = stLevels.some(l => isUnlocked(l.id));
+        const item = document.createElement('div');
+        item.className = 'stage-item' + (state.openStage === st.id ? ' open' : '') + (stageUnlocked ? '' : ' locked');
+        item.style.setProperty('--c', st.color);
+
+        const head = document.createElement('button');
+        head.className = 'stage-head';
+        head.innerHTML = `
+          <span class="stage-num">${st.id}</span>
+          <span class="stage-meta"><strong>${st.name}</strong><small>${st.tag}</small></span>
+          <span class="stage-count">${doneCount}/${stLevels.length}</span>
+        `;
+        head.addEventListener('click', () => {
+          state.openStage = state.openStage === st.id ? 0 : st.id;
+          save();
+          renderSidebar();
         });
-        dots.appendChild(b);
+        item.appendChild(head);
+
+        const dots = document.createElement('div');
+        dots.className = 'level-dots';
+        for (const lv of stLevels) {
+          const unlocked = isUnlocked(lv.id);
+          const done = state.done.includes(lv.id);
+          const stCount = state.stars[lv.id] || 0;
+          const isCurrent = currentLevel && currentLevel.id === lv.id && !byId('level').classList.contains('hidden');
+          const b = document.createElement('button');
+          b.className = 'dot' + (done ? ' done' : '') + (isCurrent ? ' current' : '') + (unlocked ? '' : ' locked') + (lv.id % 10 === 0 ? ' boss' : '');
+          b.innerHTML = `<span>${lv.id}</span>${stCount ? `<small>${'★'.repeat(stCount)}</small>` : ''}`;
+          b.title = `${lv.id}. ${lv.title}` + (unlocked ? '' : ' (bloqueado)');
+          b.addEventListener('click', () => {
+            if (!unlocked) {
+              toast('Completa el nivel anterior o activa "Modo libre" en Ajustes.');
+              return;
+            }
+            openLevel(lv.id);
+          });
+          dots.appendChild(b);
+        }
+        item.appendChild(dots);
+        list.appendChild(item);
       }
-      item.appendChild(dots);
-      list.appendChild(item);
     }
   }
 
@@ -312,9 +402,62 @@
     const tier = LAB.ghost.getDifficulty(nextId);
     byId('continueHint').textContent = nextLv ? `${nextLv.title} · ${tier.badge}` : '';
 
+    const worlds = LAB.worlds || [];
+    if (!getWorld(activeHomeWorld) || (!isWorldUnlocked(activeHomeWorld) && !state.opts.unlock)) {
+      activeHomeWorld = worldForLevel(nextId).id || 1;
+    }
+    const curWorld = getWorld(activeHomeWorld) || worlds[0];
+    if (curWorld) applyWorldTheme(curWorld.id);
+
+    const tabsEl = byId('worldTabs');
+    if (tabsEl) {
+      tabsEl.innerHTML = '';
+      for (const w of worlds) {
+        const wUnlocked = isWorldUnlocked(w.id);
+        const wLevels = LAB.levels.filter(l => w.stages.includes(l.stage));
+        const wDone = wLevels.filter(l => state.done.includes(l.id)).length;
+        const tb = document.createElement('button');
+        tb.className = 'world-tab' + (w.id === activeHomeWorld ? ' active' : '') + (wUnlocked ? '' : ' locked');
+        tb.style.setProperty('--wc', w.color);
+        tb.innerHTML = `
+          <span class="wt-icon">${w.icon}</span>
+          <span class="wt-meta">
+            <strong>Mundo ${w.id}: ${w.name}</strong>
+            <small>Nv. ${w.levelRange[0]}–${w.levelRange[1]}</small>
+          </span>
+          <span class="wt-state">${wUnlocked ? `${wDone}/${wLevels.length}` : `🔒 Nv.${w.unlockReq}`}</span>
+        `;
+        tb.addEventListener('click', () => {
+          if (!wUnlocked) {
+            toast(`Completa el JEFE nivel ${w.unlockReq} para desbloquear ${w.name} (o activa Modo Libre en Ajustes).`);
+            return;
+          }
+          activeHomeWorld = w.id;
+          applyWorldTheme(w.id);
+          renderHome();
+        });
+        tabsEl.appendChild(tb);
+      }
+    }
+
+    const bannerEl = byId('worldBanner');
+    if (bannerEl && curWorld) {
+      const wLevels = LAB.levels.filter(l => curWorld.stages.includes(l.stage));
+      const wDone = wLevels.filter(l => state.done.includes(l.id)).length;
+      bannerEl.style.setProperty('--wc', curWorld.color);
+      bannerEl.innerHTML = `
+        <div>
+          <h3>${curWorld.icon} ${curWorld.name} · ${curWorld.subtitle}</h3>
+          <p>${curWorld.desc}</p>
+        </div>
+        <span class="wb-stat">${wDone} / ${wLevels.length} niveles · Tema ${curWorld.themeName}</span>
+      `;
+    }
+
     const grid = byId('stageGrid');
     grid.innerHTML = '';
-    for (const st of LAB.stages) {
+    const visibleStages = curWorld ? LAB.stages.filter(st => curWorld.stages.includes(st.id)) : LAB.stages;
+    for (const st of visibleStages) {
       const stLevels = LAB.levels.filter(l => l.stage === st.id);
       const doneCount = stLevels.filter(l => state.done.includes(l.id)).length;
       const unlocked = stLevels.some(l => isUnlocked(l.id));
@@ -433,12 +576,14 @@
       lineNumbers: true,
       tabSize: 2,
       indentUnit: 2,
+      indentWithTabs: false,
       lineWrapping: true,
       autoCloseBrackets: true,
       autoCloseTags: true,
       matchBrackets: true,
       styleActiveLine: true,
       extraKeys: {
+        'Tab': cmInst => cmInst.replaceSelection('  ', 'end'),
         'Ctrl-Enter': () => runPreview(true),
         'Cmd-Enter': () => runPreview(true),
       },
@@ -795,8 +940,10 @@ ${safeJs}
   function showScanErrorCard(err) {
     const card = byId('scanErrorCard');
     if (!card || !err) return;
-    byId('scanErrTitle').textContent = `❌ ${err.title}`;
-    byId('scanErrLoc').textContent = `${err.lang.toUpperCase()} · Línea ${err.line + 1}`;
+    const isClean = err.category === 'clean';
+    card.classList.toggle('clean-err', isClean);
+    byId('scanErrTitle').textContent = isClean ? `✨ ${err.title}` : `❌ ${err.title}`;
+    byId('scanErrLoc').textContent = `${err.lang.toUpperCase()} · Línea ${err.line + 1}${isClean ? ' · Regla de Industria' : ''}`;
     byId('scanErrCode').textContent = err.codeLine || '';
     byId('scanErrWhat').textContent = err.what || '';
     byId('scanErrFix').textContent = `👉 Cómo corregirlo: ${err.fix || ''}`;
@@ -865,7 +1012,8 @@ ${safeJs}
           const earnedStars = r3UsedHint ? 2 : 3;
           const prevStars = state.stars[currentLevel.id] || 0;
           state.stars[currentLevel.id] = Math.max(prevStars, earnedStars);
-          if (!state.done.includes(currentLevel.id)) state.done.push(currentLevel.id);
+          const isFirstWin = !state.done.includes(currentLevel.id);
+          if (isFirstWin) state.done.push(currentLevel.id);
           if (!state.unlockedSpells.includes(currentLevel.id)) state.unlockedSpells.push(currentLevel.id);
           const xpGain = (currentLevel.id % 10 === 0 ? 250 : 150) + combo * 15;
           state.xp += xpGain;
@@ -873,7 +1021,8 @@ ${safeJs}
           save();
           renderSidebar();
           runPreview(false);
-          showWinModal({ stars: earnedStars, xpGain, spell: null, fromRound: 3 });
+          const unlockedWorld = isFirstWin ? checkWorldUnlock(currentLevel.id) : null;
+          showWinModal({ stars: earnedStars, xpGain, spell: null, fromRound: 3, unlockedWorld });
           return;
         }
         if (!autoFinish) toast('✅ Revisión limpia: sin errores.');
@@ -946,11 +1095,13 @@ ${safeJs}
     const spell = LAB.grimorio.getSpell(currentLevel.id);
     if (spellUnlocked && spell) LAB.grimorio.showUnlockBanner(spell);
 
+    const unlockedWorld = isFirstWin ? checkWorldUnlock(currentLevel.id) : null;
     showWinModal({
       stars: earnedStars,
       xpGain,
       spell: spellUnlocked ? spell : null,
       fromRound: 2,
+      unlockedWorld,
     });
   }
 
@@ -1010,15 +1161,24 @@ ${safeJs}
     const req = currentPlan.round3.probeRequirements;
     const sol = LAB.steps.levelSolution(currentLevel);
     const syn = LAB.validator.checkSyntax(workingCode, sol);
+    const cleanHtml = LAB.validator.checkCleanCode('html', workingCode.html || '', sol.html || '');
+    const cleanCss = LAB.validator.checkCleanCode('css', workingCode.css || '', sol.css || '');
+    const cleanJs = LAB.validator.checkCleanCode('js', workingCode.js || '', sol.js || '');
+    const cleanOk = cleanHtml.ok && cleanCss.ok && cleanJs.ok;
     const domOk = !req.requireDom || lastProbe.domCount > 0;
     const visOk = !req.requireDom || lastProbe.hasVisible;
-    const checksOk = syn.ok && currentPlan.round3.checks.every(ch => LAB.steps.testRegex(workingCode, ch));
-    const errOk = lastProbe.errCount === 0 && syn.ok;
+    const checksOk = syn.ok && cleanOk && currentPlan.round3.checks.every(ch => LAB.steps.testRegex(workingCode, ch));
+    const errOk = lastProbe.errCount === 0 && syn.ok && cleanOk;
 
     setProbeState('probeDom', domOk);
     setProbeState('probeVis', visOk);
     setProbeState('probeChecks', checksOk);
     setProbeState('probeErr', errOk);
+    const errSpan = byId('probeErr')?.querySelector('span:last-child');
+    if (errSpan) {
+      const badClean = !cleanHtml.ok ? cleanHtml : !cleanCss.ok ? cleanCss : !cleanJs.ok ? cleanJs : null;
+      errSpan.textContent = badClean ? `Código limpio: ${badClean.title}` : 'Sin errores de ejecución ni código limpio';
+    }
 
     if (domOk && visOk && checksOk && errOk && !r3Finished) {
       byId('scanBtn')?.classList.add('scan-ready');
@@ -1102,7 +1262,7 @@ ${safeJs}
   }
 
   // ---------- Modal de Victoria + Ventana Explicativa ----------
-  function showWinModal({ stars, xpGain, spell, fromRound }) {
+  function showWinModal({ stars, xpGain, spell, fromRound, unlockedWorld = null }) {
     sfxWin();
     const isBoss = currentPlan.isBoss;
     byId('winStars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
@@ -1122,6 +1282,16 @@ ${safeJs}
 
     // Ventana educativa: que hace cada cosa y para que sirve
     const expl = LAB.explainer.explainLevel(currentLevel, workingCode);
+    const vocabCard = byId('winVocabCard');
+    if (vocabCard) {
+      if (expl.vocab && expl.vocab.term) {
+        vocabCard.classList.remove('hidden');
+        byId('winVocabTerm').textContent = expl.vocab.term;
+        byId('winVocabCat').textContent = expl.vocab.category || '';
+      } else {
+        vocabCard.classList.add('hidden');
+      }
+    }
     const grid = byId('explainGrid');
     grid.innerHTML = expl.items.map(it => `
       <article class="explain-card">
@@ -1150,7 +1320,10 @@ ${safeJs}
     const stayBtn = document.createElement('button');
     stayBtn.className = 'ghost';
     stayBtn.textContent = 'Seguir jugando';
-    stayBtn.onclick = () => byId('winModal').classList.add('hidden');
+    stayBtn.onclick = () => {
+      byId('winModal').classList.add('hidden');
+      if (unlockedWorld) showWorldUnlockModal(unlockedWorld);
+    };
     actions.appendChild(stayBtn);
 
     if (fromRound === 2) {
@@ -1167,10 +1340,18 @@ ${safeJs}
     const nextLv = getLevel(currentLevel.id + 1);
     const nextBtn = document.createElement('button');
     nextBtn.className = 'primary';
-    nextBtn.textContent = nextLv ? `Siguiente: Nivel ${nextLv.id} →` : 'Volver al inicio';
+    nextBtn.textContent = unlockedWorld
+      ? `🌍 ¡Desbloqueaste Mundo ${unlockedWorld.id}! →`
+      : (nextLv ? `Siguiente: Nivel ${nextLv.id} →` : 'Volver al inicio');
     nextBtn.onclick = () => {
       byId('winModal').classList.add('hidden');
-      if (nextLv) openLevel(nextLv.id); else showView('home');
+      if (unlockedWorld) {
+        showWorldUnlockModal(unlockedWorld);
+      } else if (nextLv) {
+        openLevel(nextLv.id);
+      } else {
+        showView('home');
+      }
     };
     actions.appendChild(nextBtn);
 
@@ -1216,9 +1397,21 @@ ${safeJs}
 
     const st = getStage(lv.stage);
     document.documentElement.style.setProperty('--stage', st ? st.color : '#22d3ee');
+    const lvWorld = worldForStage(lv.stage);
+    if (lvWorld) {
+      activeHomeWorld = lvWorld.id;
+      applyWorldTheme(lvWorld.id);
+    }
 
     byId('lvStage').textContent = `Etapa ${lv.stage} · Nv.${lv.id}/${TOTAL_LEVELS}`;
     byId('lvMode').textContent = currentPlan.modeLabel;
+    const vocabEl = byId('lvVocab');
+    if (vocabEl) {
+      const v = LAB.vocab ? LAB.vocab.getForLevel(lv) : null;
+      vocabEl.textContent = v ? `🏷️ ${v.term}` : '';
+      vocabEl.title = v ? `Vocabulario de industria (${v.category}): ${v.term}` : '';
+      vocabEl.classList.toggle('hidden', !v);
+    }
     byId('lvTitle').textContent = lv.title;
     byId('xrayToggle').checked = state.opts.xray !== false;
 
@@ -1549,6 +1742,7 @@ ${safeJs}
     };
     byId('resetAll').onclick = () => {
       if (!confirm('¿Seguro que quieres borrar todo tu progreso, estrellas y hechizos?')) return;
+      localStorage.removeItem(STORAGE_KEY_V4);
       localStorage.removeItem(STORAGE_KEY_V3);
       state = defaultState();
       byId('settingsModal').classList.add('hidden');

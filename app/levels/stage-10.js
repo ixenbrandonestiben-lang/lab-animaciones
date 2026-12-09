@@ -1,76 +1,94 @@
-// Etapa 10 · Dominar la Pantalla (JS · DOM y Eventos) — niveles 91-100
+// Etapa 10 · Responsive y Código Limpio (Mundo 2: CSS Adaptable) — niveles 91-100
 LAB.addLevels([
   {
     id: 91,
     stage: 10,
-    title: 'Encontrar algo en la página: document.querySelector',
-    hook: 'Antes de mover o pintar algo en pantalla, JavaScript tiene que encontrar dónde vive.',
+    title: 'Unidades que respiran (% y rem)',
+    vocab: { term: 'Relative Units (rem / %)', category: 'Diseño Responsive' },
+    hook: 'Los píxeles rígidos rompen el diseño en pantallas distintas. Es hora de pasar a porcentajes y rem.',
     concept: [
-      'El navegador convierte tu HTML en un árbol de piezas vivas llamado <b>DOM</b>.',
-      'Con <code>document.querySelector(\'.clase\')</code> buscas cualquier elemento igual que en CSS y lo guardas en una variable para controlarlo.'
+      'Un porcentaje (<code>%</code>) se calcula respecto al tamaño del padre, así una caja en <code>90%</code> siempre respira.',
+      'La unidad <code>rem</code> multiplica el tamaño raíz del navegador (por defecto <code>16px</code>), respetando las preferencias de lectura del usuario.'
     ],
-    analogy: 'Es como pedirle a un dron buscador: "tráeme la caja que tiene la etiqueta <code>.objetivo</code>".',
+    analogy: 'Un tamaño en px es una talla única de camiseta; % y rem son telas elásticas que se ajustan a quien las usa.',
     observe: [
-      'En el radar flotan tres naves: un cohete, un ovni y un satélite.',
-      'El código intenta fijar la mira láser en el ovni (<code>.objetivo</code>), pero está apuntando a <code>.vacio</code>.'
+      'La tarjeta mide 480px rígidos y sus textos están atados a 24px y 16px.',
+      'Si el panel fuera más angosto, esos 480px provocarían scroll horizontal.'
     ],
-    mission: 'Cambia el selector dentro de <code>document.querySelector(...)</code> por <code>\'.objetivo\'</code> para fijar la mira láser en el ovni.',
+    mission: 'Cambia el width de .tarjeta-rel a 90%; y pasa los font-size de .titulo-rel y .texto-rel a unidades rem (1.6rem y 1rem).',
     steps: [
-      'Ubica la línea <code>const objetivo = document.querySelector(\'.vacio\');</code>.',
-      'Reemplaza <code>\'.vacio\'</code> por <code>\'.objetivo\'</code>.',
-      'Mira cómo se enciende la mira roja alrededor del ovni.'
+      'En .tarjeta-rel, reemplaza width: 480px; por width: 90%;.',
+      'En .titulo-rel, cambia font-size: 24px; a font-size: 1.6rem;.',
+      'En .texto-rel, cambia font-size: 16px; a font-size: 1rem;.'
     ],
     checks: [
-      { in: 'js', re: 'document\\.querySelector\\s*\\(\\s*[\'"`]\\.objetivo[\'"`]\\s*\\)', hint: 'Usa document.querySelector(".objetivo") para seleccionar el ovni' }
+      {
+        in: 'css',
+        re: '\\.tarjeta-rel\\s*\\{[^}]*width\\s*:\\s*\\d+%\\s*;',
+        hint: 'Cambia el width de .tarjeta-rel a porcentaje (ej. 90%)'
+      },
+      {
+        in: 'css',
+        re: '\\.titulo-rel\\s*\\{[^}]*font-size\\s*:\\s*[\\d.]+rem\\s*;',
+        hint: 'Usa unidades rem en el font-size de .titulo-rel'
+      },
+      {
+        in: 'css',
+        re: '\\.texto-rel\\s*\\{[^}]*font-size\\s*:\\s*[\\d.]+rem\\s*;',
+        hint: 'Usa unidades rem en el font-size de .texto-rel'
+      }
     ],
     challenges: [
-      'Cambia <code>\'.objetivo\'</code> por <code>\'.cohete\'</code> o <code>\'.satelite\'</code> para mover la mira a otra nave.',
-      'Prueba qué pasa si escribes un selector sin punto, como <code>\'objetivo\'</code>: deja de encontrarlo porque falta el punto de clase.'
+      'Cambia también el padding de .tarjeta-rel a 1.5rem para que todo escale en armonía.',
+      'Prueba width: 75%; y observa cómo mantiene márgenes laterales iguales.'
     ],
-    goldenRule: 'document.querySelector() usa las mismas reglas que los selectores de CSS (.clase, #id, etiqueta).',
+    goldenRule: 'Usa % para anchos fluidos y rem para tipografía y espacios escalables.',
     libs: [],
-    html: `<div class="radar">
-  <div class="nave cohete">🚀</div>
-  <div class="nave objetivo">🛸</div>
-  <div class="nave satelite">🛰️</div>
-</div>`,
-    css: `.radar {
-  display: flex;
-  gap: 24px;
-  padding: 28px 32px;
-  border-radius: 24px;
-  background: radial-gradient(circle, #182338, #0f1523);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    html: `<article class="tarjeta-rel">
+  <h2 class="titulo-rel">Tipografía escalable</h2>
+  <p class="texto-rel">Usar rem y % permite que la interfaz se adapte al usuario.</p>
+</article>`,
+    css: `.tarjeta-rel {
+  width: 480px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
 }
-.nave {
-  width: 82px;
-  height: 82px;
-  border-radius: 20px;
-  display: grid;
-  place-items: center;
-  font-size: 38px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.35s ease;
-}
-.nave.fijado {
-  border-color: #f43f5e;
-  background: rgba(244, 63, 94, 0.16);
-  box-shadow: 0 0 28px rgba(244, 63, 94, 0.6);
-  transform: scale(1.14);
-}`,
-    js: `// Selector equivocado: apunta al ovni (.objetivo) usando el selector correcto
-const objetivo = document.querySelector('.vacio');
 
-if (objetivo) {
-  objetivo.classList.add('fijado');
+.titulo-rel {
+  margin: 0 0 10px;
+  font-size: 24px;
+  color: #38bdf8;
+}
+
+.texto-rel {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #cbd5e1;
 }`,
+    js: ``,
     solution: {
-      js: `const objetivo = document.querySelector('.objetivo');
+      css: `.tarjeta-rel {
+  width: 90%;
+  padding: 24px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
 
-if (objetivo) {
-  objetivo.classList.add('fijado');
+.titulo-rel {
+  margin: 0 0 10px;
+  font-size: 1.6rem;
+  color: #38bdf8;
+}
+
+.texto-rel {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #cbd5e1;
 }`
     }
   },
@@ -78,864 +96,960 @@ if (objetivo) {
   {
     id: 92,
     stage: 10,
-    title: 'Cambiar texto desde JS: textContent',
-    hook: '¿Cómo actualizas un marcador, un título o un aviso sin recargar la página?',
+    title: 'Contenedor con tope de seguridad',
+    vocab: { term: 'Fluid Container', category: 'Diseño Responsive' },
+    hook: 'Esta caja mide 720px fijos y se sale de la pantalla. ¿Cómo la hacemos encoger en móvil sin crecer sin límite en monitor?',
     concept: [
-      'Una vez que encuentras un elemento con <code>querySelector</code>, puedes leer o cambiar su texto con la propiedad <code>.textContent</code>.',
-      'Solo escribe <code>elemento.textContent = \'Nuevo texto\';</code> y la pantalla cambia al instante.'
+      '<code>width: 100%</code> hace que un contenedor llene su pantalla disponible sin importar cuán estrecha sea.',
+      'Combinado con <code>max-width: 460px</code>, jamás se desborda en móvil y frena su crecimiento al llegar al límite.'
     ],
-    analogy: 'Es como borrar con plumón el pizarrón de una tienda y escribir el mensaje nuevo en el mismo letrero.',
+    analogy: 'Es como una banda elástica con un tope: puede encogerse todo lo que haga falta, pero no estirarse más allá del máximo.',
     observe: [
-      'El cartel neón dice <code>"DESCONECTADO"</code> y abajo dice <code>"Esperando señal..."</code>.',
-      'Arriba en JS ya están guardadas las dos piezas: <code>cartel</code> y <code>subtitulo</code>.'
+      'La caja de 720px es más ancha que la vista previa y corta sus bordes.',
+      'Necesita libertad para achicarse y un techo máximo.'
     ],
-    mission: 'Cambia el texto de ambos elementos usando <code>cartel.textContent = ...</code> y <code>subtitulo.textContent = ...</code>.',
+    mission: 'Reemplaza width: 720px; por width: 100%; y agrega max-width: 460px; en .contenedor-fluido.',
     steps: [
-      'Escribe <code>cartel.textContent = \'SISTEMA EN LÍNEA\';</code>.',
-      'Debajo escribe <code>subtitulo.textContent = \'Energía al 100%\';</code>.',
-      'Observa cómo el letrero cambia de mensaje en vivo.'
+      'Cambia width: 720px; por width: 100%;.',
+      'Justo debajo, escribe max-width: 460px;.'
     ],
     checks: [
-      { in: 'js', re: 'cartel\\.textContent\\s*=', hint: 'Asigna un nuevo texto con cartel.textContent = "..."' },
-      { in: 'js', re: 'subtitulo\\.textContent\\s*=', hint: 'Cambia también el subtítulo con subtitulo.textContent = "..."' }
+      {
+        in: 'css',
+        re: '\\.contenedor-fluido\\s*\\{[^}]*width\\s*:\\s*100%\\s*;',
+        hint: 'Usa width: 100%; en .contenedor-fluido'
+      },
+      {
+        in: 'css',
+        re: '\\.contenedor-fluido\\s*\\{[^}]*max-width\\s*:\\s*\\d+px\\s*;',
+        hint: 'Agrega max-width: 460px; en .contenedor-fluido'
+      }
     ],
     challenges: [
-      'Usa un template string con backticks para meter una variable dentro de <code>subtitulo.textContent</code>.',
-      'Agrega emojis dentro del texto para darle más vida al letrero.'
+      'Cambia max-width a 320px y luego a 520px para ver el techo en acción.',
+      'Agrega margin: 0 auto; para centrarlo aunque no esté dentro de un grid.'
     ],
-    goldenRule: 'Para cambiar solo texto seguro dentro de un elemento, usa siempre .textContent.',
+    goldenRule: 'La pareja width: 100% + max-width es el estándar universal para contenedores que nunca se desbordan.',
     libs: [],
-    html: `<div class="letrero">
-  <div class="cartel">DESCONECTADO</div>
-  <div class="subtitulo">Esperando señal...</div>
-</div>`,
-    css: `.letrero {
-  width: 390px;
-  padding: 28px 24px;
-  border-radius: 20px;
-  text-align: center;
-  background: #141826;
-  border: 2px solid #fbbf24;
-  box-shadow: 0 0 36px rgba(251, 191, 36, 0.2);
+    html: `<section class="contenedor-fluido">
+  <h2>Caja adaptable</h2>
+  <p>En móvil ocupa todo el ancho; en escritorio se frena con elegancia.</p>
+</section>`,
+    css: `.contenedor-fluido {
+  width: 720px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #38bdf8;
 }
-.cartel {
-  font-size: 26px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  color: #fbbf24;
-  margin-bottom: 8px;
+
+.contenedor-fluido h2 {
+  margin: 0 0 8px;
+  color: #f8fafc;
 }
-.subtitulo {
-  font-size: 15px;
+
+.contenedor-fluido p {
+  margin: 0;
   color: #94a3b8;
-  font-weight: 600;
+  line-height: 1.5;
 }`,
-    js: `const cartel = document.querySelector('.cartel');
-const subtitulo = document.querySelector('.subtitulo');
-
-// Cambia el texto de ambos elementos aquí abajo:
-`,
+    js: ``,
     solution: {
-      js: `const cartel = document.querySelector('.cartel');
-const subtitulo = document.querySelector('.subtitulo');
+      css: `.contenedor-fluido {
+  width: 100%;
+  max-width: 460px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #38bdf8;
+}
 
-cartel.textContent = 'SISTEMA EN LÍNEA';
-subtitulo.textContent = 'Todos los motores listos';`
+.contenedor-fluido h2 {
+  margin: 0 0 8px;
+  color: #f8fafc;
+}
+
+.contenedor-fluido p {
+  margin: 0;
+  color: #94a3b8;
+  line-height: 1.5;
+}`
     }
   },
 
   {
     id: 93,
     stage: 10,
-    title: 'Pintar desde JS: elemento.style',
-    hook: '¿Puedes cambiar colores, tamaños o brillos desde JavaScript cuando algo ocurre?',
+    title: 'Altura viva según la pantalla (vh)',
+    vocab: { term: 'Viewport Units', category: 'Diseño Responsive' },
+    hook: 'Un Hero con height fijo en píxeles se queda corto en monitores grandes y aplasta el texto en teléfonos.',
     concept: [
-      'Todo elemento tiene una propiedad <code>.style</code> para cambiar su CSS directo desde JavaScript.',
-      'Ojo al detalle: en JS no se usan guiones. Las palabras de dos partes se juntan en <b>camelCase</b>: <code>box-shadow</code> se escribe <code>boxShadow</code> y <code>border-color</code> se escribe <code>borderColor</code>.'
+      'La unidad <code>vh</code> significa <i>viewport height</i>: <code>75vh</code> equivale al 75% del alto visible de la ventana.',
+      'Si usas <code>min-height</code> en lugar de <code>height</code>, la sección siempre respira pero puede crecer si el contenido necesita más espacio.'
     ],
-    analogy: 'Es como tener un control remoto de luces LED conectado directo al elemento HTML.',
+    analogy: 'height fijo es una caja cerrada con tapa; min-height es un piso mínimo desde el cual puedes crecer hacia arriba.',
     observe: [
-      'El cristal central es gris oscuro y tiene una transición CSS suave ya lista.',
-      'Si modificas sus estilos desde JS, el cristal cobrará vida con una animación.'
+      'El bloque .hero mide apenas 180px de alto y se ve apretado.',
+      'Su contenido ya está centrado verticalmente con flex.'
     ],
-    mission: 'Cambia al menos dos estilos de <code>cristal</code> usando <code>cristal.style.background</code> y otra propiedad como <code>cristal.style.boxShadow</code> o <code>cristal.style.transform</code>.',
+    mission: 'Reemplaza height: 180px; por min-height: 75vh; dentro de .hero.',
     steps: [
-      'Escribe <code>cristal.style.background = \'linear-gradient(135deg, #22d3ee, #818cf8)\';</code>.',
-      'Agrega un resplandor con <code>cristal.style.boxShadow = \'0 0 50px rgba(34, 211, 238, 0.75)\';</code>.',
-      'Prueba agregar <code>cristal.style.transform = \'rotate(45deg) scale(1.1)\';</code>.'
+      'Borra la línea height: 180px; de .hero.',
+      'Escribe min-height: 75vh; en su lugar.'
     ],
     checks: [
-      { in: 'js', re: 'cristal\\.style\\.[a-zA-Z]+\\s*=', hint: 'Cambia una propiedad CSS con cristal.style.background = "..."' },
-      { in: 'js', re: 'cristal\\.style\\.(boxShadow|borderColor|transform|width|height)\\s*=', hint: 'Cambia una segunda propiedad como boxShadow, borderColor o transform' }
+      {
+        in: 'css',
+        re: '\\.hero\\s*\\{[^}]*min-height\\s*:\\s*75vh\\s*;',
+        hint: 'Agrega min-height: 75vh; en .hero'
+      },
+      {
+        in: 'css',
+        not: true,
+        re: '\\.hero\\s*\\{[^}]*\\bheight\\s*:\\s*\\d+px\\s*;',
+        hint: 'Quita el height fijo en px de .hero'
+      }
     ],
     challenges: [
-      'Prueba cambiar <code>cristal.style.borderRadius = \'50%\'</code> para convertir el diamante en una esfera.',
-      'Cambia los colores a tonos fuego (<code>#fb7185</code> y <code>#fbbf24</code>).'
+      'Prueba min-height: 90vh; para crear una portada de pantalla casi completa.',
+      'Agrega mucho texto dentro de <p> en HTML para comprobar que min-height nunca lo recorta.'
     ],
-    goldenRule: 'En elemento.style, cambia los guiones de CSS por mayúscula (box-shadow -> boxShadow).',
+    goldenRule: 'Prefiere min-height con vh sobre height en px para secciones principales.',
     libs: [],
-    html: `<div class="altar">
-  <div class="cristal">💎</div>
-</div>`,
-    css: `.altar {
-  padding: 36px;
-  border-radius: 28px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+    html: `<section class="hero">
+  <span class="kicker">Misión Responsive</span>
+  <h1>Alto según la pantalla</h1>
+  <p>El viewport dicta la presencia de tu portada sin cortar contenido.</p>
+</section>`,
+    css: `.hero {
+  width: 90%;
+  max-width: 480px;
+  height: 180px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #1a1e2e, #0f172a);
+  border: 1px solid #38bdf8;
 }
-.cristal {
-  width: 120px;
-  height: 120px;
-  border-radius: 26px;
-  display: grid;
-  place-items: center;
-  font-size: 46px;
-  background: #272c3f;
-  border: 2px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
-  transition: all 0.5s ease;
+
+.kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #38bdf8;
+}
+
+.hero h1 {
+  margin: 8px 0;
+  color: #f8fafc;
+}
+
+.hero p {
+  margin: 0;
+  color: #94a3b8;
+  line-height: 1.5;
 }`,
-    js: `const cristal = document.querySelector('.cristal');
-
-// Pinta el cristal y dale brillo o rotación usando cristal.style:
-`,
+    js: ``,
     solution: {
-      js: `const cristal = document.querySelector('.cristal');
+      css: `.hero {
+  width: 90%;
+  max-width: 480px;
+  min-height: 75vh;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #1a1e2e, #0f172a);
+  border: 1px solid #38bdf8;
+}
 
-cristal.style.background = 'linear-gradient(135deg, #22d3ee, #818cf8)';
-cristal.style.boxShadow = '0 0 50px rgba(34, 211, 238, 0.75)';
-cristal.style.transform = 'rotate(45deg) scale(1.1)';`
+.kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #38bdf8;
+}
+
+.hero h1 {
+  margin: 8px 0;
+  color: #f8fafc;
+}
+
+.hero p {
+  margin: 0;
+  color: #94a3b8;
+  line-height: 1.5;
+}`
     }
   },
 
   {
     id: 94,
     stage: 10,
-    title: 'Tu primer clic vivo: addEventListener(\'click\', ...)',
-    hook: 'Hasta ahora tu código corría una vez al abrir la página. ¿Cómo haces que espere a que el usuario haga clic?',
+    title: 'Tokens de diseño en :root',
+    vocab: { term: 'Design Tokens (:root)', category: 'Sistemas de Diseño' },
+    hook: 'Cambiar el color de marca en veinte lugares a mano es una pesadilla. Guarda tus valores en un solo centro de mando.',
     concept: [
-      'Un <b>evento</b> es un aviso que lanza el navegador cuando el usuario hace algo (clic, mover el mouse, escribir).',
-      'Con <code>boton.addEventListener(\'click\', () => { ... })</code> le dices a JS: "quédate atento y ejecuta estas llaves cada vez que hagan clic aquí".'
+      'El selector <code>:root</code> representa la raíz del documento y es el lugar estándar para declarar variables CSS (que empiezan con <code>--</code>).',
+      'Luego las lees en cualquier parte con <code>var(--nombre)</code>: cambias una línea arriba y se actualiza toda la web.'
     ],
-    analogy: 'Es como instalar un timbre en una puerta: no suena todo el día, solo cuando alguien presiona el botón.',
+    analogy: 'Es como guardar la receta del color principal en un frasco etiquetado: si cambias el frasco, cambia todo lo que pintas con él.',
     observe: [
-      'Ves un botón brillante "⚡ Cargar Energía" y un contador en <code>0</code>.',
-      'Si haces clic ahora, todavía no pasa nada porque falta conectar el detector de clic.'
+      'El color #38bdf8 y el espacio 24px aparecen repetidos directamente en varias reglas.',
+      'Todavía no existe un bloque :root arriba del archivo.'
     ],
-    mission: 'Conecta <code>boton</code> con <code>addEventListener(\'click\', ...)</code> para sumar 1 a <code>toques</code> y actualizar <code>contador.textContent</code> en cada clic.',
+    mission: 'Declara --primario y --espacio dentro de :root y úsalos con var(--primario) y var(--espacio) en .ficha-token y .btn-token.',
     steps: [
-      'Escribe <code>boton.addEventListener(\'click\', () => { ... });</code>.',
-      'Dentro de las llaves, suma 1 usando <code>toques++;</code>.',
-      'Muestra el nuevo número con <code>contador.textContent = toques;</code>.'
+      'Agrega :root al inicio del CSS con --primario: #38bdf8; y --espacio: 24px;.',
+      'Usa var(--espacio) en el padding de .ficha-token.',
+      'Usa var(--primario) en el borde o fondo de .ficha-token y .btn-token.'
     ],
     checks: [
-      { in: 'js', re: 'boton\\.addEventListener\\s*\\(\\s*[\'"`]click[\'"`]', hint: 'Conecta el evento con boton.addEventListener("click", () => { ... })' },
-      { in: 'js', re: 'contador\\.textContent\\s*=', hint: 'Actualiza el texto en pantalla con contador.textContent = toques' }
+      {
+        in: 'css',
+        re: ':root\\s*\\{[^}]*--primario\\s*:',
+        hint: 'Define --primario dentro de :root'
+      },
+      {
+        in: 'css',
+        re: ':root\\s*\\{[^}]*--espacio\\s*:',
+        hint: 'Define --espacio dentro de :root'
+      },
+      {
+        in: 'css',
+        re: 'var\\(\\s*--primario\\s*\\)',
+        hint: 'Usa var(--primario) en tu CSS'
+      },
+      {
+        in: 'css',
+        re: 'var\\(\\s*--espacio\\s*\\)',
+        hint: 'Usa var(--espacio) en tu CSS'
+      }
     ],
     challenges: [
-      'Haz que la barra <code>.barra</code> crezca en cada clic usando <code>document.querySelector(\'.barra\').style.width = (toques * 10) + \'%\';</code>.',
-      'Agrega un <code>if (toques >= 10)</code> para cambiar el texto del botón a <code>"🔥 ¡MÁXIMO!"</code>.'
+      'Cambia --primario a #f472b6 o #34d399 en :root y mira cómo cambia toda la tarjeta al instante.',
+      'Crea una tercera variable --radio: 16px; para los bordes.'
     ],
-    goldenRule: 'addEventListener("evento", () => { ... }) deja tu código en guardia esperando la acción del usuario.',
+    goldenRule: 'Centraliza colores y espaciados repetidos en :root para construir sistemas de diseño escalables.',
     libs: [],
-    html: `<div class="cargador">
-  <div class="etiqueta">ENERGÍA ACUMULADA</div>
-  <div class="contador">0</div>
-  <div class="pista"><div class="barra"></div></div>
-  <button class="boton">⚡ Cargar Energía</button>
+    html: `<div class="ficha-token">
+  <h2>Sistema de tema</h2>
+  <p>Cambia un token en :root y actualiza toda la tarjeta.</p>
+  <button class="btn-token">Aplicar tema</button>
 </div>`,
-    css: `.cargador {
-  width: 310px;
-  padding: 26px;
-  border-radius: 22px;
-  text-align: center;
-  background: #151927;
-  border: 1px solid rgba(251, 191, 36, 0.35);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    css: `.ficha-token {
+  width: 320px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 2px solid #38bdf8;
 }
-.etiqueta {
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  color: #fbbf24;
-  font-weight: 800;
+
+.ficha-token h2 {
+  margin: 0 0 8px;
+  color: #38bdf8;
 }
-.contador {
-  font-size: 64px;
-  font-weight: 900;
-  color: #f8fafc;
-  margin: 8px 0;
+
+.ficha-token p {
+  margin: 0 0 18px;
+  color: #cbd5e1;
+  line-height: 1.5;
 }
-.pista {
-  height: 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-  margin-bottom: 18px;
-}
-.barra {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #fbbf24, #22d3ee);
-  transition: width 0.2s ease;
-}
-.boton {
-  width: 100%;
-  padding: 13px 18px;
-  border: 0;
-  border-radius: 14px;
-  background: #fbbf24;
-  color: #11131a;
-  font-weight: 900;
-  font-size: 15px;
+
+.btn-token {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 700;
   cursor: pointer;
-}
-.boton:active {
-  transform: scale(0.96);
 }`,
-    js: `const boton = document.querySelector('.boton');
-const contador = document.querySelector('.contador');
-const barra = document.querySelector('.barra');
-let toques = 0;
-
-// Escucha el clic del botón para sumar 1 a toques y mostrarlo en pantalla:
-`,
+    js: ``,
     solution: {
-      js: `const boton = document.querySelector('.boton');
-const contador = document.querySelector('.contador');
-const barra = document.querySelector('.barra');
-let toques = 0;
+      css: `:root {
+  --primario: #38bdf8;
+  --espacio: 24px;
+}
 
-boton.addEventListener('click', () => {
-  toques++;
-  contador.textContent = toques;
-  barra.style.width = Math.min(toques * 10, 100) + '%';
-});`
+.ficha-token {
+  width: 320px;
+  padding: var(--espacio);
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 2px solid var(--primario);
+}
+
+.ficha-token h2 {
+  margin: 0 0 8px;
+  color: var(--primario);
+}
+
+.ficha-token p {
+  margin: 0 0 18px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.btn-token {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primario);
+  color: #0f172a;
+  font-weight: 700;
+  cursor: pointer;
+}`
     }
   },
 
   {
     id: 95,
     stage: 10,
-    title: 'Detectar entrada y salida del mouse: mouseenter y mouseleave',
-    hook: '¿Quieres que un personaje despierte al acercar el cursor y vuelva a dormir cuando te vas?',
+    title: 'Tipografía fluida con clamp()',
+    vocab: { term: 'Fluid Typography (clamp)', category: 'Diseño Responsive' },
+    hook: '¿Hacer que un título crezca y se encoja suavemente con el ancho de la ventana en una sola línea de CSS?',
     concept: [
-      'No todo es hacer clic: el evento <code>mouseenter</code> se dispara justo cuando el puntero entra en una caja.',
-      'Su pareja <code>mouseleave</code> se dispara cuando el puntero sale de ella, perfecto para restaurar el estado original.'
+      '<code>clamp(mínimo, ideal, máximo)</code> encierra un valor entre un piso y un techo automáticos.',
+      'Por ejemplo, <code>clamp(1.5rem, 4vw, 2.75rem)</code> crece según el ancho de pantalla (<code>4vw</code>), pero nunca baja de <code>1.5rem</code> ni supera <code>2.75rem</code>.'
     ],
-    analogy: 'Es como la puerta automática de una tienda: se abre cuando pisas el tapete (<code>mouseenter</code>) y se cierra cuando te alejas (<code>mouseleave</code>).',
+    analogy: 'Es como un termostato automático: sube y baja con el clima, pero tiene límites para no congelarse ni hervir.',
     observe: [
-      'El guardián está dormido (<code>😴</code>) dentro de la cápsula.',
-      'Pasa el mouse por encima: todavía no reacciona porque no escucha el movimiento.'
+      'El título de .portada está fijo en 24px sin importar el ancho de la ventana.',
+      'Con clamp() lograrás fluidez sin escribir ni una media query.'
     ],
-    mission: 'Agrega dos detectores a <code>sensor</code>: uno para <code>\'mouseenter\'</code> (que despierte al guardián con <code>\'👀\'</code> y cambie el estado) y otro para <code>\'mouseleave\'</code> (que lo regrese a dormir).',
+    mission: 'Cambia el font-size de .titulo-fluido a clamp(1.5rem, 4vw, 2.75rem);.',
     steps: [
-      'Escribe <code>sensor.addEventListener(\'mouseenter\', () => { icono.textContent = \'👀\'; estado.textContent = \'¡TE ESTOY VIENDO!\'; });</code>.',
-      'Debajo escribe <code>sensor.addEventListener(\'mouseleave\', () => { icono.textContent = \'😴\'; estado.textContent = \'Durmiendo...\'; });</code>.',
-      'Pasa y saca el mouse sobre la cápsula varias veces.'
+      'En .titulo-fluido, localiza font-size: 24px;.',
+      'Reemplázalo por font-size: clamp(1.5rem, 4vw, 2.75rem);.'
     ],
     checks: [
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]mouseenter[\'"`]', hint: 'Escucha la entrada del puntero con addEventListener("mouseenter", ...)' },
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]mouseleave[\'"`]', hint: 'Escucha la salida del puntero con addEventListener("mouseleave", ...)' }
+      {
+        in: 'css',
+        re: '\\.titulo-fluido\\s*\\{[^}]*font-size\\s*:\\s*clamp\\([^)]+,[^)]+,[^)]+\\)\\s*;',
+        hint: 'Usa font-size: clamp(mínimo, ideal, máximo); en .titulo-fluido'
+      }
     ],
     challenges: [
-      'Cambia también <code>sensor.style.borderColor = \'#22d3ee\'</code> al entrar y <code>\'rgba(255,255,255,0.14)\'</code> al salir.',
-      'Haz que el icono crezca con <code>icono.style.transform = \'scale(1.25)\'</code> cuando lo observas.'
+      'Prueba cambiar el ideal a 6vw para ver un escalado más agresivo.',
+      'Aplica otro clamp() más sutil al padding de .portada.'
     ],
-    goldenRule: 'mouseenter activa al llegar el puntero; mouseleave limpia o restaura al salir.',
+    goldenRule: 'clamp(mín, ideal, máx) te da tipografía adaptable en una sola propiedad.',
     libs: [],
-    html: `<div class="sensor">
-  <div class="icono">😴</div>
-  <div class="estado">Durmiendo...</div>
-</div>`,
-    css: `.sensor {
-  width: 260px;
-  padding: 34px 24px;
-  border-radius: 26px;
+    html: `<section class="portada">
+  <h1 class="titulo-fluido">Texto que respira con la ventana</h1>
+  <p>Ni diminuto en celular ni gigante en monitor.</p>
+</section>`,
+    css: `.portada {
+  width: 90%;
+  max-width: 520px;
+  padding: 28px;
+  border-radius: 18px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
   text-align: center;
-  background: #161a28;
-  border: 2px solid rgba(255, 255, 255, 0.14);
-  cursor: pointer;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
-.icono {
-  font-size: 62px;
-  margin-bottom: 12px;
-  transition: transform 0.3s ease;
+
+.titulo-fluido {
+  margin: 0 0 12px;
+  font-size: 24px;
+  line-height: 1.15;
+  color: #f8fafc;
 }
-.estado {
-  font-size: 16px;
-  font-weight: 800;
-  color: #cbd5e1;
+
+.portada p {
+  margin: 0;
+  color: #94a3b8;
 }`,
-    js: `const sensor = document.querySelector('.sensor');
-const icono = document.querySelector('.icono');
-const estado = document.querySelector('.estado');
-
-// Conecta aquí la entrada y salida del mouse sobre sensor:
-`,
+    js: ``,
     solution: {
-      js: `const sensor = document.querySelector('.sensor');
-const icono = document.querySelector('.icono');
-const estado = document.querySelector('.estado');
+      css: `.portada {
+  width: 90%;
+  max-width: 520px;
+  padding: 28px;
+  border-radius: 18px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  text-align: center;
+}
 
-sensor.addEventListener('mouseenter', () => {
-  icono.textContent = '👀';
-  icono.style.transform = 'scale(1.25)';
-  estado.textContent = '¡TE ESTOY VIENDO!';
-  sensor.style.borderColor = '#22d3ee';
-  sensor.style.boxShadow = '0 0 36px rgba(34, 211, 238, 0.35)';
-});
+.titulo-fluido {
+  margin: 0 0 12px;
+  font-size: clamp(1.5rem, 4vw, 2.75rem);
+  line-height: 1.15;
+  color: #f8fafc;
+}
 
-sensor.addEventListener('mouseleave', () => {
-  icono.textContent = '😴';
-  icono.style.transform = 'scale(1)';
-  estado.textContent = 'Durmiendo...';
-  sensor.style.borderColor = 'rgba(255, 255, 255, 0.14)';
-  sensor.style.boxShadow = 'none';
-});`
+.portada p {
+  margin: 0;
+  color: #94a3b8;
+}`
     }
   },
 
   {
     id: 96,
     stage: 10,
-    title: 'Leer lo que escribe el usuario: evento input y .value',
-    hook: '¿Cómo logra un formulario actualizar tu tarjeta en vivo con cada tecla que presionas?',
+    title: 'Proporción perfecta con aspect-ratio',
+    vocab: { term: 'Aspect Ratio', category: 'Layout CSS' },
+    hook: 'Estas tarjetas tienen un alto fijo de 60px y parecen aplastadas. Dales proporción de cine sin calcular alturas a mano.',
     concept: [
-      'Un campo de texto (<code>&lt;input&gt;</code>) no guarda lo que escribes en <code>textContent</code>, sino en su propiedad <code>.value</code>.',
-      'El evento <code>\'input\'</code> se dispara al instante cada vez que escribes o borras una sola letra.'
+      '<code>aspect-ratio</code> le dice al navegador la relación entre ancho y alto (por ejemplo <code>16 / 9</code> o <code>1 / 1</code>).',
+      'Si el ancho cambia en distintos dispositivos, el alto se recalcula automáticamente para que la forma nunca se deforme.'
     ],
-    analogy: 'El <code>&lt;input&gt;</code> es un micrófono en vivo: el evento <code>input</code> avisa cuando hablas y <code>.value</code> tiene las palabras exactas.',
+    analogy: 'Es como ampliar o reducir una fotografía manteniendo la esquina bloqueada: cambia de tamaño pero nunca se estira.',
     observe: [
-      'Tienes una caja para escribir arriba y una credencial espacial abajo.',
-      'Si escribes tu nombre en la caja ahora, la credencial todavía no cambia.'
+      'Las dos miniaturas están forzadas a height: 60px y lucen como tiras delgadas.',
+      'El contenedor ya es flexible con flex: 1 en cada miniatura.'
     ],
-    mission: 'Escucha el evento <code>\'input\'</code> en <code>entrada</code> y copia <code>entrada.value</code> dentro de <code>vista.textContent</code>.',
+    mission: 'Quita height: 60px; de .miniatura y agrega aspect-ratio: 16 / 9;.',
     steps: [
-      'Escribe <code>entrada.addEventListener(\'input\', () => { ... });</code>.',
-      'Dentro, asigna <code>vista.textContent = entrada.value || \'Tu nombre aquí\';</code>.',
-      'Escribe cualquier nombre en la caja y mira cómo aparece al instante.'
+      'Elimina la línea height: 60px; en .miniatura.',
+      'Agrega aspect-ratio: 16 / 9; en su lugar.'
     ],
     checks: [
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]input[\'"`]', hint: 'Escucha cada tecla en la caja con entrada.addEventListener("input", ...)' },
-      { in: 'js', re: 'entrada\\.value', hint: 'Lee lo que escribió la persona usando entrada.value' }
+      {
+        in: 'css',
+        re: '\\.miniatura\\s*\\{[^}]*aspect-ratio\\s*:\\s*16\\s*/\\s*9\\s*;',
+        hint: 'Agrega aspect-ratio: 16 / 9; en .miniatura'
+      },
+      {
+        in: 'css',
+        not: true,
+        re: '\\.miniatura\\s*\\{[^}]*height\\s*:\\s*\\d+px\\s*;',
+        hint: 'Elimina el height fijo en px de .miniatura'
+      }
     ],
     challenges: [
-      'Muestra un saludo completo usando un template string: <code>\`Hola, \${entrada.value}\`</code>.',
-      'Cambia el color del borde de la credencial a verde si <code>entrada.value.length >= 4</code>.'
+      'Prueba aspect-ratio: 1 / 1; para convertirlas en cuadrados perfectos.',
+      'Cambia max-width de .galeria-mini a 320px y comprueba cómo se encogen conservando el 16:9.'
     ],
-    goldenRule: 'Los inputs usan .value (no .textContent) y avisan cada cambio con el evento "input".',
+    goldenRule: 'Usa aspect-ratio para que videos, miniaturas y tarjetas mantengan su geometría en cualquier ancho.',
     libs: [],
-    html: `<div class="contenedor">
-  <input class="entrada" type="text" placeholder="Escribe tu nombre clave..." maxlength="18" />
-  <div class="pase">
-    <div class="sello">PASE ESTELAR</div>
-    <div class="vista">Tu nombre aquí</div>
-  </div>
+    html: `<div class="galeria-mini">
+  <div class="miniatura">16 : 9</div>
+  <div class="miniatura">16 : 9</div>
 </div>`,
-    css: `.contenedor {
-  width: 340px;
-  display: grid;
+    css: `.galeria-mini {
+  display: flex;
   gap: 16px;
+  width: 90%;
+  max-width: 480px;
 }
-.entrada {
-  width: 100%;
-  padding: 13px 16px;
+
+.miniatura {
+  flex: 1;
+  height: 60px;
+  display: grid;
+  place-items: center;
   border-radius: 14px;
-  border: 2px solid rgba(56, 189, 248, 0.35);
-  background: #161b29;
-  color: #f8fafc;
-  font-size: 15px;
-  outline: none;
-}
-.entrada:focus {
-  border-color: #38bdf8;
-}
-.pase {
-  padding: 24px;
-  border-radius: 20px;
-  text-align: center;
-  background: linear-gradient(155deg, #1d253a, #121624);
-  border: 2px solid #fbbf24;
-  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45);
-}
-.sello {
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  color: #fbbf24;
-  font-weight: 800;
-  margin-bottom: 8px;
-}
-.vista {
-  font-size: 26px;
-  font-weight: 900;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  border: 1px solid #38bdf8;
   color: #38bdf8;
-  min-height: 34px;
+  font-weight: 800;
 }`,
-    js: `const entrada = document.querySelector('.entrada');
-const vista = document.querySelector('.vista');
-
-// Escucha cada letra escrita y muestra el texto dentro de vista:
-`,
+    js: ``,
     solution: {
-      js: `const entrada = document.querySelector('.entrada');
-const vista = document.querySelector('.vista');
+      css: `.galeria-mini {
+  display: flex;
+  gap: 16px;
+  width: 90%;
+  max-width: 480px;
+}
 
-entrada.addEventListener('input', () => {
-  vista.textContent = entrada.value || 'Tu nombre aquí';
-});`
+.miniatura {
+  flex: 1;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  border: 1px solid #38bdf8;
+  color: #38bdf8;
+  font-weight: 800;
+}`
     }
   },
 
   {
     id: 97,
     stage: 10,
-    title: 'Fabricar HTML nuevo desde JS: createElement + appendChild',
-    hook: '¿Cómo nacen mensajes nuevos en un chat o estrellas en un juego si no estaban en el HTML inicial?',
+    title: 'Tu primera @media query',
+    vocab: { term: 'Media Query Breakpoint', category: 'Diseño Responsive' },
+    hook: 'Dos columnas lucen bien en escritorio, pero en teléfono se aprietan. Crea una regla que solo se active en pantallas chicas.',
     concept: [
-      'JavaScript puede fabricar etiquetas HTML nuevas desde la nada con <code>document.createElement(\'div\')</code>.',
-      'Al principio esa etiqueta flota en la memoria; para que aparezca en pantalla debes meterla dentro de un padre usando <code>cielo.appendChild(nueva)</code>.'
+      'Una <code>@media (max-width: 520px)</code> aplica estilos únicamente cuando la ventana mide 520px o menos.',
+      'Así puedes pasar de dos columnas a una sola y reducir el <code>padding</code> en dispositivos pequeños.'
     ],
-    analogy: '<code>createElement</code> es moldear una galleta en la mesa; <code>appendChild</code> es meterla en la charola del horno para que se vea.',
+    analogy: 'Es como un traje convertible: mientras hay espacio lleva dos carriles; cuando el camino se estrecha, se pliega en un solo carril.',
     observe: [
-      'El cielo ya tiene una estrella inicial y un botón "✨ Lanzar Estrella".',
-      'Al hacer clic todavía no nacen nuevas estrellas porque falta fabricarlas.'
+      'La rejilla tiene grid-template-columns: 1fr 1fr y padding: 24px.',
+      'Todavía no existe ninguna regla @media debajo.'
     ],
-    mission: 'Dentro del clic del botón, fabrica un <code>&lt;div&gt;</code> nuevo con <code>document.createElement(\'div\')</code>, ponle <code>className = \'estrella\'</code> y texto <code>\'⭐\'</code>, y mételo en pantalla con <code>cielo.appendChild(...)</code>.',
+    mission: 'Agrega @media (max-width: 520px) al final del CSS para cambiar .rejilla a grid-template-columns: 1fr; y padding: 12px;.',
     steps: [
-      'Dentro del <code>addEventListener</code>, crea <code>const estrella = document.createElement(\'div\');</code>.',
-      'Dale forma: <code>estrella.className = \'estrella\';</code> y <code>estrella.textContent = \'⭐\';</code>.',
-      'Insértala al final de la caja con <code>cielo.appendChild(estrella);</code>.'
+      'Al final del CSS, escribe @media (max-width: 520px) { ... }.',
+      'Dentro, coloca una regla para .rejilla con grid-template-columns: 1fr; y padding: 12px;.'
     ],
     checks: [
-      { in: 'js', re: 'document\\.createElement\\s*\\(', hint: 'Fabrica el nuevo elemento usando document.createElement("div")' },
-      { in: 'js', re: 'cielo\\.appendChild\\s*\\(', hint: 'Agrega el elemento creado a la pantalla con cielo.appendChild(...)' }
+      {
+        in: 'css',
+        re: '@media\\s*\\(\\s*max-width\\s*:\\s*520px\\s*\\)\\s*\\{[\\s\\S]*\\.rejilla\\s*\\{[^}]*grid-template-columns\\s*:\\s*1fr\\s*;',
+        hint: 'Dentro de @media (max-width: 520px), cambia .rejilla a grid-template-columns: 1fr;'
+      },
+      {
+        in: 'css',
+        re: '@media\\s*\\(\\s*max-width\\s*:\\s*520px\\s*\\)\\s*\\{[\\s\\S]*\\.rejilla\\s*\\{[^}]*padding\\s*:\\s*12px\\s*;',
+        hint: 'Reduce el padding de .rejilla a 12px dentro de @media (max-width: 520px)'
+      }
     ],
     challenges: [
-      'Cambia el emoji por un array aleatorio entre <code>[\'⭐\', \'✨\', \'🌟\', \'💫\']</code>.',
-      'Haz que cada nueva estrella sea un botón clickable.'
+      'Cambia temporalmente 520px por 900px para ver el modo de una columna en la vista previa.',
+      'Agrega gap: 10px; dentro de la media query para compactar más la vista móvil.'
     ],
-    goldenRule: 'Siempre son 2 pasos para crear HTML: 1) createElement para fabricarlo, 2) appendChild para pegarlo en pantalla.',
+    goldenRule: 'Usa @media cuando el diseño necesite cambiar de estructura, no solo de tamaño.',
     libs: [],
-    html: `<div class="maquina">
-  <div class="cielo">
-    <div class="estrella">⭐</div>
-  </div>
-  <button class="btn">✨ Lanzar Estrella</button>
-</div>`,
-    css: `.maquina {
-  width: 360px;
+    html: `<section class="rejilla">
+  <div class="modulo">Módulo A</div>
+  <div class="modulo">Módulo B</div>
+</section>`,
+    css: `.rejilla {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 16px;
+  width: 90%;
+  max-width: 520px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
 }
-.cielo {
-  min-height: 150px;
-  padding: 16px;
-  border-radius: 20px;
-  background: radial-gradient(circle at top, #1b243b, #0f1422);
-  border: 1px solid rgba(250, 204, 21, 0.3);
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: 10px;
-}
-.estrella {
-  width: 44px;
-  height: 44px;
+
+.modulo {
+  padding: 22px;
   border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 24px;
-  background: rgba(250, 204, 21, 0.14);
-  border: 1px solid rgba(250, 204, 21, 0.4);
-  animation: pop 0.3s ease;
-}
-@keyframes pop {
-  from { transform: scale(0.3); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-.btn {
-  padding: 13px;
-  border: 0;
-  border-radius: 14px;
-  background: #fbbf24;
-  color: #11131a;
-  font-weight: 900;
-  font-size: 15px;
-  cursor: pointer;
+  background: #0f172a;
+  border: 1px solid #38bdf8;
+  text-align: center;
+  font-weight: 700;
+  color: #f8fafc;
 }`,
-    js: `const btn = document.querySelector('.btn');
-const cielo = document.querySelector('.cielo');
-
-btn.addEventListener('click', () => {
-  // 1. Fabrica un nuevo div desde JS
-  // 2. Ponle className = 'estrella' y textContent = '⭐'
-  // 3. Mételo dentro de cielo
-});`,
+    js: ``,
     solution: {
-      js: `const btn = document.querySelector('.btn');
-const cielo = document.querySelector('.cielo');
+      css: `.rejilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 90%;
+  max-width: 520px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
 
-btn.addEventListener('click', () => {
-  const estrella = document.createElement('div');
-  estrella.className = 'estrella';
-  estrella.textContent = '⭐';
-  cielo.appendChild(estrella);
-});`
+.modulo {
+  padding: 22px;
+  border-radius: 12px;
+  background: #0f172a;
+  border: 1px solid #38bdf8;
+  text-align: center;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+@media (max-width: 520px) {
+  .rejilla {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+}`
     }
   },
 
   {
     id: 98,
     stage: 10,
-    title: 'Destruir elementos: .remove()',
-    hook: 'Si ya sabes crear cosas en pantalla, también necesitas saber cómo hacerlas desaparecer.',
+    title: 'Diseñar Mobile-First con min-width',
+    vocab: { term: 'Mobile-First CSS', category: 'Diseño Responsive' },
+    hook: 'Los equipos profesionales escriben primero el diseño simple de teléfono y luego lo expanden para pantallas grandes.',
     concept: [
-      'Para borrar un elemento del HTML por completo, solo llamas a su método <code>elemento.remove()</code>.',
-      'Aquí también usamos <code>document.querySelectorAll(\'.burbuja\')</code> para encontrar <b>todas</b> las burbujas de golpe y darles clic a cada una con <code>forEach</code>.'
+      'En el enfoque <b>Mobile-First</b>, tu CSS base ya funciona perfecto en móvil (una sola columna).',
+      'Después usas <code>@media (min-width: 480px)</code> para sumar columnas solo cuando haya espacio suficiente.'
     ],
-    analogy: 'Es como reventar una pompa de jabón con el dedo: en cuanto la tocas, deja de existir en el aire.',
+    analogy: 'Es como construir una casa pensando primero en una planta funcional y añadir el segundo piso solo si el terreno es grande.',
     observe: [
-      'Hay 6 burbujas flotando en el tablero y el marcador dice <code>"Quedan: 6"</code>.',
-      'Al hacer clic en una burbuja aún no se revienta.'
+      'La clase .layout-mf ya arranca limpia con grid-template-columns: 1fr.',
+      'Aunque la ventana tenga espacio de sobra, el menú y el contenido siguen apilados.'
     ],
-    mission: 'Dentro del evento clic de cada burbuja, bórrala con <code>burbuja.remove()</code> y actualiza <code>restantes.textContent</code> con cuántas quedan.',
+    mission: 'Agrega @media (min-width: 480px) al final para cambiar .layout-mf a grid-template-columns: 1fr 2fr; en pantallas medianas y grandes.',
     steps: [
-      'Dentro del <code>addEventListener</code>, escribe <code>burbuja.remove();</code>.',
-      'Cuenta las que quedan con <code>const quedan = document.querySelectorAll(\'.burbuja\').length;</code>.',
-      'Actualiza el marcador: <code>restantes.textContent = \`Quedan: \${quedan}\`;</code>.'
+      'Mantén grid-template-columns: 1fr; en la regla base .layout-mf.',
+      'Agrega @media (min-width: 480px) debajo.',
+      'Dentro, cambia .layout-mf a grid-template-columns: 1fr 2fr;.'
     ],
     checks: [
-      { in: 'js', re: 'burbuja\\.remove\\s*\\(\\s*\\)', hint: 'Elimina la burbuja tocada llamando a burbuja.remove()' },
-      { in: 'js', re: 'restantes\\.textContent\\s*=', hint: 'Actualiza el texto de restantes con el número de burbujas que quedan' }
+      {
+        in: 'css',
+        re: '\\.layout-mf\\s*\\{[^}]*grid-template-columns\\s*:\\s*1fr\\s*;',
+        hint: 'Conserva grid-template-columns: 1fr; en la regla base .layout-mf'
+      },
+      {
+        in: 'css',
+        re: '@media\\s*\\(\\s*min-width\\s*:\\s*480px\\s*\\)\\s*\\{[\\s\\S]*\\.layout-mf\\s*\\{[^}]*grid-template-columns\\s*:\\s*1fr\\s+2fr\\s*;',
+        hint: 'Agrega @media (min-width: 480px) con grid-template-columns: 1fr 2fr; en .layout-mf'
+      }
     ],
     challenges: [
-      'Cuando <code>quedan === 0</code>, cambia el mensaje a <code>"🎉 ¡Tablero limpio!"</code>.',
-      'Agrega más <code>&lt;div class="burbuja"&gt;🫧&lt;/div&gt;</code> en el HTML para tener más objetivos.'
+      'Agrega una segunda media query @media (min-width: 760px) con gap: 24px;.',
+      'Prueba cambiar 1fr 2fr a 1fr 3fr para darle más protagonismo al contenido.'
     ],
-    goldenRule: 'elemento.remove() saca ese elemento de la página al instante.',
+    goldenRule: 'Mobile-First significa empezar simple (1 columna) y agregar complejidad solo cuando crece la pantalla.',
     libs: [],
-    html: `<div class="tablero">
-  <div class="restantes">Quedan: 6</div>
-  <div class="grupo">
-    <div class="burbuja">🫧</div>
-    <div class="burbuja">🫧</div>
-    <div class="burbuja">🫧</div>
-    <div class="burbuja">🫧</div>
-    <div class="burbuja">🫧</div>
-    <div class="burbuja">🫧</div>
-  </div>
+    html: `<div class="layout-mf">
+  <aside class="panel-lateral">Menú</aside>
+  <main class="panel-contenido">Contenido principal</main>
 </div>`,
-    css: `.tablero {
-  width: 340px;
-  padding: 24px;
-  border-radius: 22px;
-  text-align: center;
-  background: #151927;
-  border: 1px solid rgba(56, 189, 248, 0.35);
+    css: `.layout-mf {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  width: 92%;
+  max-width: 540px;
 }
-.restantes {
-  font-size: 16px;
-  font-weight: 800;
+
+.panel-lateral,
+.panel-contenido {
+  padding: 20px;
+  border-radius: 14px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  font-weight: 700;
+}
+
+.panel-lateral {
+  border-color: #38bdf8;
   color: #38bdf8;
-  margin-bottom: 18px;
 }
-.grupo {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-.burbuja {
-  height: 76px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 34px;
-  cursor: pointer;
-  background: radial-gradient(circle at 30% 30%, rgba(56, 189, 248, 0.35), rgba(99, 102, 241, 0.15));
-  border: 2px solid rgba(56, 189, 248, 0.55);
-  transition: transform 0.15s ease;
-}
-.burbuja:hover {
-  transform: scale(1.08);
+
+.panel-contenido {
+  color: #f8fafc;
 }`,
-    js: `const burbujas = document.querySelectorAll('.burbuja');
-const restantes = document.querySelector('.restantes');
-
-burbujas.forEach((burbuja) => {
-  burbuja.addEventListener('click', () => {
-    // Haz desaparecer esta burbuja y actualiza el texto del contador:
-  });
-});`,
+    js: ``,
     solution: {
-      js: `const burbujas = document.querySelectorAll('.burbuja');
-const restantes = document.querySelector('.restantes');
+      css: `.layout-mf {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  width: 92%;
+  max-width: 540px;
+}
 
-burbujas.forEach((burbuja) => {
-  burbuja.addEventListener('click', () => {
-    burbuja.remove();
-    const quedan = document.querySelectorAll('.burbuja').length;
-    restantes.textContent = quedan === 0 ? '🎉 ¡Tablero limpio!' : \`Quedan: \${quedan}\`;
-  });
-});`
+.panel-lateral,
+.panel-contenido {
+  padding: 20px;
+  border-radius: 14px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  font-weight: 700;
+}
+
+.panel-lateral {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+.panel-contenido {
+  color: #f8fafc;
+}
+
+@media (min-width: 480px) {
+  .layout-mf {
+    grid-template-columns: 1fr 2fr;
+  }
+}`
     }
   },
 
   {
     id: 99,
     stage: 10,
-    title: 'Reloj en código: setTimeout y setInterval',
-    hook: '¿Cómo cuentas los segundos en un juego o muestras una alerta 3 segundos después?',
+    title: 'Escudo contra textos interminables',
+    vocab: { term: 'Overflow Guard', category: 'Layout CSS' },
+    hook: 'Una sola palabra sin espacios puede romper toda tu versión móvil. Aprende a cortarla o partirla con elegancia.',
     concept: [
-      '<code>setTimeout(() => { ... }, 3000)</code> espera 3000 milisegundos (3 segundos) y ejecuta tu código <b>una sola vez</b>.',
-      '<code>setInterval(() => { ... }, 1000)</code> repite tu código <b>cada segundo</b> sin parar, como el segundero de un reloj.'
+      '<code>overflow-x: hidden</code> evita que un contenedor cree desbordamiento horizontal.',
+      '<code>word-break: break-all</code> parte palabras largas en la línea siguiente, mientras que <code>text-overflow: ellipsis</code> (con <code>overflow: hidden</code> y <code>white-space: nowrap</code>) recorta en una sola línea con <code>...</code>.'
     ],
-    analogy: '<code>setTimeout</code> es la alarma del horno (suena una vez al terminar); <code>setInterval</code> es el tic-tac constante de un reloj de pared.',
+    analogy: 'word-break dobla un cable largo en varias vueltas; ellipsis corta la etiqueta sobrante y pone puntos suspensivos.',
     observe: [
-      'Ves un cronómetro en <code>0 s</code> y el botón "▶ Iniciar".',
-      'Al darle clic hoy solo cambia el estado a "Corriendo...", pero el reloj sigue quieto.'
+      'Ambos textos largos se salen por el borde derecho de la tarjeta de 280px.',
+      'La primera línea necesita partirse; la segunda necesita puntos suspensivos.'
     ],
-    mission: 'Dentro del clic del botón, inicia un <code>setInterval</code> cada <code>1000</code> ms para sumar segundos y actualizar <code>reloj.textContent</code>, y programa un <code>setTimeout</code> a los <code>3000</code> ms para cambiar <code>estado.textContent</code> a <code>"⚡ ¡Turbo listo!"</code>.',
+    mission: 'Protege .tarjeta-segura con overflow-x: hidden;, parte .ruta-larga con word-break: break-all; y recorta .enlace-cortado con overflow: hidden; y text-overflow: ellipsis;.',
     steps: [
-      'Dentro del clic, escribe <code>setInterval(() => { segundos++; reloj.textContent = segundos + \' s\'; }, 1000);</code>.',
-      'Justo debajo agrega <code>setTimeout(() => { estado.textContent = \'⚡ ¡Turbo listo!\'; }, 3000);</code>.',
-      'Haz clic en "▶ Iniciar" y mira el reloj avanzar cada segundo.'
+      'Agrega overflow-x: hidden; en .tarjeta-segura.',
+      'Agrega word-break: break-all; en .ruta-larga.',
+      'En .enlace-cortado, agrega overflow: hidden; y text-overflow: ellipsis;.'
     ],
     checks: [
-      { in: 'js', re: 'setInterval\\s*\\(', hint: 'Usa setInterval(() => { ... }, 1000) para contar cada segundo' },
-      { in: 'js', re: 'setTimeout\\s*\\(', hint: 'Usa setTimeout(() => { ... }, 3000) para lanzar el aviso una vez' }
+      {
+        in: 'css',
+        re: '\\.tarjeta-segura\\s*\\{[^}]*overflow-x\\s*:\\s*hidden\\s*;',
+        hint: 'Agrega overflow-x: hidden; a .tarjeta-segura'
+      },
+      {
+        in: 'css',
+        re: '\\.ruta-larga\\s*\\{[^}]*word-break\\s*:\\s*(break-all|break-word)\\s*;',
+        hint: 'Agrega word-break: break-all; en .ruta-larga'
+      },
+      {
+        in: 'css',
+        re: '\\.enlace-cortado\\s*\\{[^}]*text-overflow\\s*:\\s*ellipsis\\s*;',
+        hint: 'Agrega overflow: hidden; y text-overflow: ellipsis; en .enlace-cortado'
+      }
     ],
     challenges: [
-      'Cambia <code>1000</code> por <code>100</code> para ver décimas de segundo a toda velocidad.',
-      'Guarda el intervalo en <code>const relojId = setInterval(...)</code> y detenlo con <code>clearInterval(relojId)</code> cuando llegue a 10.'
+      'Cambia break-all por overflow-wrap: anywhere; en tu mente o pruébalo para comparar cómo corta las palabras.',
+      'Reduce el width de .tarjeta-segura a 220px para ver que nada se sale.'
     ],
-    goldenRule: '1000 ms = 1 segundo. setTimeout corre una vez; setInterval se repite en bucle.',
+    goldenRule: 'Ninguna cadena larga sin espacios debe romper tu layout: usa word-break o text-overflow: ellipsis.',
     libs: [],
-    html: `<div class="crono">
-  <div class="estado">En espera</div>
-  <div class="reloj">0 s</div>
-  <button class="btn">▶ Iniciar</button>
-</div>`,
-    css: `.crono {
-  width: 290px;
-  padding: 28px;
-  border-radius: 24px;
-  text-align: center;
-  background: #151927;
-  border: 2px solid rgba(251, 191, 36, 0.4);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    html: `<article class="tarjeta-segura">
+  <p class="ruta-larga">usuario_super_largo_sin_espacios_que_rompe_el_movil_2026_final</p>
+  <p class="enlace-cortado">Informe_mensual_de_metricas_responsive_para_produccion</p>
+</article>`,
+    css: `.tarjeta-segura {
+  width: 280px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
 }
-.estado {
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+
+.ruta-larga {
+  margin: 0 0 14px;
   color: #38bdf8;
-  text-transform: uppercase;
+  font-size: 14px;
+  line-height: 1.5;
 }
-.reloj {
-  font-size: 58px;
-  font-weight: 900;
-  color: #f8fafc;
-  margin: 12px 0 18px;
-}
-.btn {
-  width: 100%;
-  padding: 12px;
-  border: 0;
-  border-radius: 14px;
-  background: #fbbf24;
-  color: #11131a;
-  font-weight: 900;
-  font-size: 15px;
-  cursor: pointer;
+
+.enlace-cortado {
+  margin: 0;
+  white-space: nowrap;
+  color: #cbd5e1;
+  font-size: 14px;
 }`,
-    js: `const btn = document.querySelector('.btn');
-const reloj = document.querySelector('.reloj');
-const estado = document.querySelector('.estado');
-let segundos = 0;
-
-btn.addEventListener('click', () => {
-  estado.textContent = 'Corriendo...';
-  // 1. Repite cada 1000 ms para sumar 1 segundo y actualizar el reloj
-  // 2. Espera 3000 ms una sola vez para avisar "¡Turbo listo!"
-});`,
+    js: ``,
     solution: {
-      js: `const btn = document.querySelector('.btn');
-const reloj = document.querySelector('.reloj');
-const estado = document.querySelector('.estado');
-let segundos = 0;
+      css: `.tarjeta-segura {
+  width: 280px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  overflow-x: hidden;
+}
 
-btn.addEventListener('click', () => {
-  estado.textContent = 'Corriendo...';
+.ruta-larga {
+  margin: 0 0 14px;
+  color: #38bdf8;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: break-all;
+}
 
-  setInterval(() => {
-    segundos++;
-    reloj.textContent = segundos + ' s';
-  }, 1000);
-
-  setTimeout(() => {
-    estado.textContent = '⚡ ¡Turbo listo!';
-  }, 3000);
-});`
+.enlace-cortado {
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #cbd5e1;
+  font-size: 14px;
+}`
     }
   },
 
   {
     id: 100,
     stage: 10,
-    title: 'JEFE: Atrapa el objetivo',
-    hook: '¡Proyecto final de etapa! Construye un mini-juego jugable con marcador, reloj y objetivo saltarín.',
+    title: 'JEFE: Landing Responsive Limpia',
+    vocab: { term: 'Responsive Hero Landing', category: 'Arquitectura Web' },
+    hook: 'Gran final del Mundo 2: une tokens :root, contenedor fluido, clamp(), botón interactivo y @media en una portada limpia.',
     concept: [
-      'Aquí combinas todo el poder del DOM: <code>querySelector</code>, <code>textContent</code>, <code>.style</code>, eventos <code>click</code> y <code>setInterval</code>.',
-      'Con <code>Math.random()</code> puedes inventar posiciones al azar para que el objetivo salte por toda la arena cada vez que lo atrapas.'
+      'Una landing moderna no necesita cientos de líneas: basta con tokens ordenados en <code>:root</code>, un contenedor <code>.hero</code> con <code>max-width</code> y <code>padding</code>, título fluido con <code>clamp()</code> y ajustes puntuales en <code>@media</code>.',
+      'Todo limpio, legible y sin una sola unidad rígida que rompa pantallas pequeñas.'
     ],
-    analogy: 'Es una feria de tiro al blanco digital: el reloj corre, tú haces clic en el blanco y este brinca a otro rincón.',
+    analogy: 'Es como ensamblar una navaja suiza de diseño: pocas piezas, bien nombradas, que se adaptan a cualquier bolsillo.',
     observe: [
-      'Tienes una arena espacial con marcador, temporizador de 15 segundos, botón "▶ Jugar" y un blanco <code>🎯</code>.',
-      'Todavía ninguno de los botones tiene eventos conectados.'
+      'La portada actual mide 680px rígidos, su título está fijo en 32px y no tiene variables :root.',
+      'El botón todavía no tiene estilos de hover ni transición.'
     ],
-    mission: 'Conecta el clic en <code>btnJugar</code> para arrancar un <code>setInterval</code> de cuenta regresiva y conecta el clic en <code>objetivo</code> para sumar puntos y moverlo cambiando <code>objetivo.style.left</code> y <code>objetivo.style.top</code>.',
+    mission: 'Define variables en :root, convierte .hero en fluido con max-width y padding, escala .hero-titulo con clamp(), completa el button (.hero-btn) y añade @media (max-width: 520px).',
     steps: [
-      'En <code>objetivo.addEventListener(\'click\', ...)</code>, si <code>jugando</code> es verdadero, suma 1 a <code>puntos</code>, actualiza <code>marcador.textContent</code> y mueve <code>objetivo.style.left</code> y <code>objetivo.style.top</code> con porcentajes aleatorios.',
-      'En <code>btnJugar.addEventListener(\'click\', ...)</code>, reinicia <code>puntos = 0</code>, <code>tiempo = 15</code>, pon <code>jugando = true</code> y arranca <code>setInterval</code> cada <code>1000</code> ms.',
-      'Cuando <code>tiempo &lt;= 0</code>, detén el reloj con <code>clearInterval</code> y pon <code>jugando = false</code>.'
+      'Declara --primario y --superficie dentro de :root arriba del CSS.',
+      'En .hero, usa width: 100%;, max-width: 520px; y padding: 36px;.',
+      'En .hero-titulo, usa font-size: clamp(1.6rem, 4.5vw, 2.5rem);.',
+      'Completa .hero-btn y agrega @media (max-width: 520px) reduciendo el padding de .hero a 22px;.'
     ],
     checks: [
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]click[\'"`]', hint: 'Agrega addEventListener("click", ...) al objetivo y al botón de jugar' },
-      { in: 'js', re: 'setInterval\\s*\\(', hint: 'Usa setInterval para descontar los segundos del temporizador' },
-      { in: 'js', re: '\\.style\\.(left|top)\\s*=', hint: 'Mueve el objetivo cambiando objetivo.style.left y objetivo.style.top' }
+      {
+        in: 'css',
+        re: ':root\\s*\\{[^}]*--[a-z-]+\\s*:',
+        hint: 'Declara tus variables CSS en :root'
+      },
+      {
+        in: 'css',
+        re: '\\.hero\\s*\\{[^}]*max-width\\s*:',
+        hint: 'Agrega max-width en .hero para hacerlo fluido'
+      },
+      {
+        in: 'css',
+        re: '\\.hero\\s*\\{[^}]*padding\\s*:',
+        hint: 'Define padding dentro de .hero'
+      },
+      {
+        in: 'css',
+        re: '\\.hero-titulo\\s*\\{[^}]*font-size\\s*:\\s*clamp\\(',
+        hint: 'Usa clamp() en el font-size de .hero-titulo'
+      },
+      {
+        in: 'css',
+        re: 'button|\\.hero-btn\\s*\\{',
+        hint: 'Mantén estilizado el botón principal'
+      },
+      {
+        in: 'css',
+        re: '@media\\s*\\([^)]+\\)\\s*\\{',
+        hint: 'Agrega una @media query al final para ajustar la vista móvil'
+      }
     ],
     challenges: [
-      'Haz que el objetivo se encoja poco a poco conforme suben tus puntos usando <code>objetivo.style.transform</code>.',
-      'Guarda tu récord máximo en una variable <code>mejor</code> y muéstralo cuando termine el tiempo.'
+      'Cambia --primario en :root para probar un tema esmeralda (#34d399) o coral (#fb7185).',
+      'Agrega .hero-btn:focus-visible con outline para dejar el proyecto 100% accesible.'
     ],
-    goldenRule: 'Un juego completo nace de 4 piezas: estado (variables), eventos (clics), reloj (tiempo) y pantalla (DOM).',
+    goldenRule: 'CSS limpio es código predecible: tokens en :root, contenedores fluidos, tipografía con clamp y breakpoints claros.',
     libs: [],
-    html: `<div class="juego">
-  <div class="hud">
-    <div class="dato">Puntos: <span class="marcador">0</span></div>
-    <div class="dato">Tiempo: <span class="tiempo">15</span>s</div>
-    <button class="jugar">▶ Jugar</button>
-  </div>
-  <div class="arena">
-    <div class="objetivo">🎯</div>
-  </div>
-</div>`,
-    css: `.juego {
-  width: 460px;
-  display: grid;
-  gap: 14px;
+    html: `<section class="hero">
+  <span class="insignia">Versión 4.0</span>
+  <h1 class="hero-titulo">Diseña interfaces que respiran</h1>
+  <p class="hero-sub">Tokens en :root, tipografía con clamp y diseño móvil primero.</p>
+  <button class="hero-btn">Empezar proyecto</button>
+</section>`,
+    css: `.hero {
+  width: 680px;
+  padding: 36px;
+  border-radius: 20px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  text-align: center;
 }
-.hud {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-  border-radius: 16px;
-  background: #161b2a;
-  border: 1px solid rgba(251, 191, 36, 0.35);
+
+.insignia {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  font-size: 12px;
+  font-weight: 700;
 }
-.dato {
+
+.hero-titulo {
+  margin: 14px 0 10px;
+  font-size: 32px;
+  line-height: 1.15;
+  color: #f8fafc;
+}
+
+.hero-sub {
+  margin: 0 0 24px;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.hero-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  background: #38bdf8;
+  color: #0f172a;
   font-size: 15px;
   font-weight: 800;
-  color: #cbd5e1;
-}
-.marcador { color: #38bdf8; }
-.tiempo { color: #fbbf24; }
-.jugar {
-  padding: 8px 16px;
-  border: 0;
-  border-radius: 10px;
-  background: #fbbf24;
-  color: #11131a;
-  font-weight: 900;
   cursor: pointer;
-}
-.arena {
-  position: relative;
-  height: 270px;
-  border-radius: 20px;
-  background: radial-gradient(circle at center, #1b2236, #0f1320);
-  border: 2px solid rgba(56, 189, 248, 0.3);
-  overflow: hidden;
-}
-.objetivo {
-  position: absolute;
-  left: 44%;
-  top: 40%;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 30px;
-  cursor: pointer;
-  user-select: none;
-  background: rgba(244, 63, 94, 0.2);
-  border: 2px solid #f43f5e;
-  box-shadow: 0 0 24px rgba(244, 63, 94, 0.55);
-  transition: left 0.18s ease, top 0.18s ease, transform 0.12s ease;
-}
-.objetivo:active {
-  transform: scale(0.85);
 }`,
-    js: `const btnJugar = document.querySelector('.jugar');
-const objetivo = document.querySelector('.objetivo');
-const marcador = document.querySelector('.marcador');
-const relojEl = document.querySelector('.tiempo');
-
-let puntos = 0;
-let tiempo = 15;
-let jugando = false;
-let relojId = null;
-
-// Conecta el botón Jugar (con un reloj cada segundo) y el objetivo (sumar puntos y moverse al azar):
-`,
+    js: ``,
     solution: {
-      js: `const btnJugar = document.querySelector('.jugar');
-const objetivo = document.querySelector('.objetivo');
-const marcador = document.querySelector('.marcador');
-const relojEl = document.querySelector('.tiempo');
-
-let puntos = 0;
-let tiempo = 15;
-let jugando = false;
-let relojId = null;
-
-function moverObjetivo() {
-  const x = Math.floor(Math.random() * 82) + 4;
-  const y = Math.floor(Math.random() * 76) + 4;
-  objetivo.style.left = x + '%';
-  objetivo.style.top = y + '%';
+      css: `:root {
+  --primario: #38bdf8;
+  --superficie: #1a1e2e;
 }
 
-objetivo.addEventListener('click', () => {
-  if (!jugando) return;
-  puntos++;
-  marcador.textContent = puntos;
-  moverObjetivo();
-});
+.hero {
+  width: 100%;
+  max-width: 520px;
+  padding: 36px;
+  border-radius: 20px;
+  background: var(--superficie);
+  border: 1px solid #2d344d;
+  text-align: center;
+}
 
-btnJugar.addEventListener('click', () => {
-  clearInterval(relojId);
-  puntos = 0;
-  tiempo = 15;
-  jugando = true;
-  marcador.textContent = puntos;
-  relojEl.textContent = tiempo;
-  btnJugar.textContent = 'En juego...';
-  moverObjetivo();
+.insignia {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--primario);
+  font-size: 12px;
+  font-weight: 700;
+}
 
-  relojId = setInterval(() => {
-    tiempo--;
-    relojEl.textContent = tiempo;
-    if (tiempo <= 0) {
-      clearInterval(relojId);
-      jugando = false;
-      btnJugar.textContent = \`▶ Jugar (\${puntos} pts)\`;
-    }
-  }, 1000);
-});`
+.hero-titulo {
+  margin: 14px 0 10px;
+  font-size: clamp(1.6rem, 4.5vw, 2.5rem);
+  line-height: 1.15;
+  color: #f8fafc;
+}
+
+.hero-sub {
+  margin: 0 0 24px;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.hero-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  background: var(--primario);
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.hero-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.hero-btn:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .hero {
+    padding: 22px;
+  }
+}`
     }
   }
 ]);

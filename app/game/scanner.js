@@ -7,9 +7,14 @@
     'circle', 'rect', 'line', 'polygon', 'polyline', 'path', 'stop', 'mpath', 'animate', 'animatetransform', 'set',
   ]);
   const PAIRED = new Set([
-    'h1', 'h2', 'h3', 'h4', 'p', 'div', 'span', 'strong', 'em', 'b', 'i',
-    'button', 'a', 'ul', 'ol', 'li', 'section', 'article', 'header', 'footer',
-    'main', 'nav', 'label', 'form', 'svg', 'canvas', 'g', 'defs', 'lineargradient', 'text',
+    'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div', 'span', 'strong', 'em', 'b', 'i',
+    'mark', 'small', 'code', 'pre', 'blockquote', 'cite', 'sub', 'sup', 'del',
+    'button', 'a', 'ul', 'ol', 'li', 'dl', 'dt', 'dd',
+    'section', 'article', 'header', 'footer', 'main', 'nav', 'aside',
+    'figure', 'figcaption', 'details', 'summary', 'time',
+    'label', 'form', 'textarea', 'select', 'option', 'fieldset', 'legend',
+    'table', 'thead', 'tbody', 'tr', 'th', 'td',
+    'svg', 'canvas', 'g', 'defs', 'lineargradient', 'text',
   ]);
 
   function editDistance(a, b) {
@@ -26,7 +31,7 @@
     return dp[m][n];
   }
 
-  function makeErr(lang, line, lines, title, what, fix) {
+  function makeErr(lang, line, lines, title, what, fix, category = 'syntax') {
     const idx = Math.max(0, Math.min(line, Math.max(0, lines.length - 1)));
     return {
       ok: false,
@@ -37,6 +42,7 @@
         title,
         what,
         fix,
+        category,
       },
     };
   }
@@ -81,6 +87,13 @@
     }
 
     const v = window.LAB?.validator;
+    if (v?.checkCleanCode) {
+      const cleanRes = v.checkCleanCode('html', userText, solText);
+      if (!cleanRes.ok) {
+        return makeErr('html', cleanRes.line, lines, `Código Limpio · ${cleanRes.title}`, cleanRes.what, cleanRes.fix, 'clean');
+      }
+    }
+
     if (v && solText.trim()) {
       const ev = v.evaluateTab('html', userText, solText, tierMode);
       if (!ev.complete) {
@@ -179,6 +192,13 @@
     }
 
     const v = window.LAB?.validator;
+    if (v?.checkCleanCode) {
+      const cleanRes = v.checkCleanCode('css', userText, solText);
+      if (!cleanRes.ok) {
+        return makeErr('css', cleanRes.line, lines, `Código Limpio · ${cleanRes.title}`, cleanRes.what, cleanRes.fix, 'clean');
+      }
+    }
+
     if (v && solText.trim()) {
       const ev = v.evaluateTab('css', userText, solText, tierMode);
       if (!ev.complete) {
@@ -237,6 +257,13 @@
     }
 
     const v = window.LAB?.validator;
+    if (v?.checkCleanCode) {
+      const cleanRes = v.checkCleanCode('js', userText, solText);
+      if (!cleanRes.ok) {
+        return makeErr('js', cleanRes.line, lines, `Código Limpio · ${cleanRes.title}`, cleanRes.what, cleanRes.fix, 'clean');
+      }
+    }
+
     if (v && solText.trim()) {
       const ev = v.evaluateTab('js', userText, solText, tierMode);
       if (!ev.complete) {

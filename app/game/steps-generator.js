@@ -58,26 +58,36 @@
   function modeLabelFor(level) {
     if (level.id % 10 === 0) return '👑 JEFE · Reto Maestro';
     const map = {
-      1:  '🧱 HTML · Cero Absoluto',
-      2:  '🎨 CSS · Pintar y Forma',
-      3:  '📐 CSS · Flex y Grid',
-      4:  '🎭 CSS · Capas y Hover',
-      5:  '⚡ Misión · Transiciones',
-      6:  '🧊 Lab 3D · Espacio',
-      7:  '💓 Motor · Keyframes',
-      8:  '🖋️ Trazo Vivo · SVG',
-      9:  '🧠 JS · Cero Absoluto',
-      10: '🔌 JS · DOM y Eventos',
-      11: '🪄 Reflejo · JS + CSS',
-      12: '🪐 Física Real · 60 FPS',
-      13: '🎆 Lienzo · Canvas',
-      14: '🧩 UI de Producción',
-      15: '🕹️ Fábrica de Juegos',
-      16: '✨ Atajo · anime.js',
-      17: '🎬 Orquesta · GSAP',
-      18: '👑 Leyenda · GSAP Pro',
-      19: '💎 Efectos de Agencia',
-      20: '🏆 Maestría Total',
+      1:  '🧱 HTML · Etiquetas Base',
+      2:  '📝 HTML · Textos y Énfasis',
+      3:  '🔗 HTML · Enlaces y Listas',
+      4:  '📋 HTML · Formularios',
+      5:  '🏛️ HTML · Semántico Pro',
+      6:  '🔤 CSS · Tipografía',
+      7:  '🌈 CSS · Color y Fondos',
+      8:  '📦 CSS · Box Model',
+      9:  '🧩 CSS · Display y Flujo',
+      10: '📱 CSS · Responsive',
+      11: '🧱 HTML + CSS · Integración',
+      12: '🎨 CSS · Pintar y Forma',
+      13: '📐 CSS · Flex y Grid',
+      14: '🎭 CSS · Capas y Hover',
+      15: '⚡ Misión · Transiciones',
+      16: '🧊 Lab 3D · Espacio',
+      17: '💓 Motor · Keyframes',
+      18: '🖋️ Trazo Vivo · SVG',
+      19: '🧠 JS · Cero Absoluto',
+      20: '🔌 JS · DOM y Eventos',
+      21: '🪄 Reflejo · JS + CSS',
+      22: '🪐 Física Real · 60 FPS',
+      23: '🎆 Lienzo · Canvas',
+      24: '🧩 UI de Producción',
+      25: '🕹️ Fábrica de Juegos',
+      26: '✨ Atajo · anime.js',
+      27: '🎬 Orquesta · GSAP',
+      28: '👑 Leyenda · GSAP Pro',
+      29: '💎 Efectos de Agencia',
+      30: '🏆 Maestría Total',
     };
     return map[level.stage] || '⚡ Misión Práctica';
   }
@@ -87,18 +97,18 @@
     const basePrompt = level.observe?.[0] || 'Mira cómo funciona la escena y prueba los controles en vivo.';
     let controls = [];
 
-    if (st <= 2) {
+    if (st <= 8 || st === 11 || st === 12) {
       controls = [
         { type: 'range', id: 'zoom', label: 'Zoom visual', min: 0.7, max: 1.5, step: 0.1, value: 1, unit: 'x' },
         { type: 'button', id: 'replay', label: '⟲ Ver de nuevo' },
       ];
-    } else if (st === 3 || st === 4) {
+    } else if (st === 9 || st === 10 || st === 13 || st === 14) {
       controls = [
         { type: 'range', id: 'zoom', label: 'Zoom visual', min: 0.7, max: 1.5, step: 0.1, value: 1, unit: 'x' },
         { type: 'button', id: 'hoverToggle', label: '👆 Simular Hover' },
         { type: 'button', id: 'replay', label: '⟲ Reiniciar' },
       ];
-    } else if (st === 5) {
+    } else if (st === 15) {
       controls = [
         { type: 'range', id: 'dur', label: 'Duración', min: 0.1, max: 2.2, step: 0.1, value: 0.4, unit: 's' },
         { type: 'choice', id: 'ease', label: 'Curva', value: 'ease', options: [
@@ -108,19 +118,19 @@
         ]},
         { type: 'button', id: 'hoverToggle', label: '👆 Simular Hover' },
       ];
-    } else if (st === 6) {
+    } else if (st === 16) {
       controls = [
         { type: 'range', id: 'speed', label: 'Velocidad', min: 0.25, max: 2.5, step: 0.25, value: 1, unit: 'x' },
         { type: 'button', id: 'hoverToggle', label: '🧊 Activar Transform / 3D' },
         { type: 'button', id: 'replay', label: '⟲ Repetir' },
       ];
-    } else if (st === 7 || st === 8) {
+    } else if (st === 17 || st === 18) {
       controls = [
         { type: 'range', id: 'speed', label: 'Velocidad', min: 0.25, max: 2.5, step: 0.25, value: 1, unit: 'x' },
         { type: 'button', id: 'pauseToggle', label: '⏸ Pausar / Seguir' },
         { type: 'button', id: 'replay', label: '⟲ Reiniciar' },
       ];
-    } else if (st >= 9 && st <= 11) {
+    } else if (st >= 19 && st <= 21) {
       controls = [
         { type: 'button', id: 'triggerClick', label: '⚡ Disparar acción' },
         { type: 'range', id: 'speed', label: 'Velocidad', min: 0.25, max: 2.5, step: 0.25, value: 1, unit: 'x' },
@@ -423,7 +433,8 @@
     const isBoss = level.id % 10 === 0;
     const sol = levelSolution(level);
     const round1 = buildRound1(level);
-    const round2 = level.id <= 40 ? buildCalcoFullSteps(level) : generateSmartSteps(level);
+    const isFullCalco = (window.LAB?.ghost?.getDifficulty(level.id)?.mode || (level.id <= 80 ? 'full' : 'partial')) === 'full';
+    const round2 = isFullCalco ? buildCalcoFullSteps(level) : generateSmartSteps(level);
 
     const round3 = {
       goal: level.mission,
@@ -433,7 +444,7 @@
       solution: sol,
       probeRequirements: {
         requireDom: Boolean(sol.html.trim()),
-        requireCssMotion: level.stage >= 5 && level.stage <= 8 && level.id !== 79,
+        requireCssMotion: level.stage >= 15 && level.stage <= 18 && level.id !== 179,
         requireNoErrors: true,
       },
     };

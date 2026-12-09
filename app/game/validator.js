@@ -4,10 +4,22 @@
   'use strict';
 
   const PAIRED_TAGS = [
-    'h1', 'h2', 'h3', 'h4', 'p', 'div', 'span', 'strong', 'em', 'b', 'i',
-    'button', 'a', 'ul', 'ol', 'li', 'section', 'article', 'header', 'footer',
-    'main', 'nav', 'label', 'form', 'svg', 'canvas', 'g', 'defs', 'lineargradient', 'text',
+    'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div', 'span', 'strong', 'em', 'b', 'i',
+    'mark', 'small', 'code', 'pre', 'blockquote', 'cite', 'sub', 'sup', 'del',
+    'button', 'a', 'ul', 'ol', 'li', 'dl', 'dt', 'dd',
+    'section', 'article', 'header', 'footer', 'main', 'nav', 'aside',
+    'figure', 'figcaption', 'details', 'summary', 'time',
+    'label', 'form', 'textarea', 'select', 'option', 'fieldset', 'legend',
+    'table', 'thead', 'tbody', 'tr', 'th', 'td',
+    'svg', 'canvas', 'g', 'defs', 'lineargradient', 'text',
   ];
+
+  const HTML_INDENT_PARENTS = new Set([
+    'div', 'section', 'article', 'header', 'footer', 'main', 'nav', 'aside',
+    'ul', 'ol', 'dl', 'form', 'fieldset', 'figure', 'details', 'select',
+    'blockquote', 'table', 'thead', 'tbody', 'tr',
+    'svg', 'g', 'defs', 'lineargradient',
+  ]);
 
   function stripCssComments(s) {
     return (s || '').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -100,6 +112,202 @@
     }
   }
 
+  function hasCrammedHtmlLine(text) {
+    const clean = stripHtmlComments(text || '').trim();
+    if (!clean) return false;
+    return clean.split('\n').some(line => {
+      const blocks = line.match(/<(div|section|article|header|footer|main|nav|aside|ul|ol|li|form|fieldset|figure|h[1-6]|p)\b/gi) || [];
+      return blocks.length >= 3;
+    });
+  }
+
+  function checkCleanCode(lang, userText, solText = '') {
+    const text = (userText || '').replace(/\r\n/g, '\n');
+    if (!text.trim()) return { ok: true };
+    const lines = text.split('\n');
+
+    for (let i = 0; i < lines.length; i++) {
+      if (lines[i].includes('\t')) {
+        return {
+          ok: false,
+          line: i,
+          rule: 'tabs',
+          title: 'Tabulación real detectada (usa 2 espacios)',
+          what: 'La industria prohíbe mezclar tabulaciones reales (\\t) porque cada editor las dibuja de distinto ancho.',
+          fix: 'Reemplaza la tabulación por 2 espacios exactos.',
+        };
+      }
+    }
+
+    if (lang === 'html') {
+      const solClean = stripHtmlComments(solText || '').trim();
+      const solNonEmpty = solClean ? solClean.split('\n').map(l => l.trim()).filter(Boolean).length : 0;
+      const solHasCrammed = hasCrammedHtmlLine(solText);
+      const stack = [];
+      let inPre = false;
+      let inCodeBlock = false;
+
+      for (let i = 0; i < lines.length; i++) {
+        const raw = lines[i];
+        const clean = stripHtmlComments(raw).trim();
+        if (!clean) continue;
+
+        if (!inPre && !inCodeBlock && !solHasCrammed && (solNonEmpty >= 3 || !solClean)) {
+          const blocks = clean.match(/<(div|section|article|header|footer|main|nav|aside|ul|ol|li|form|fieldset|figure|h[1-6]|p)\b/gi) || [];
+          if (blocks.length >= 3) {
+            return {
+              ok: false,
+              line: i,
+              rule: 'html-crammed',
+              title: 'Etiquetas HTML amontonadas en una línea',
+              what: 'Poner muchas etiquetas bloque en una sola línea vuelve imposible leer la jerarquía del proyecto en equipo.',
+              fix: 'Separa cada etiqueta en su propia línea con sangría de 2 espacios.',
+            };
+          }
+        }
+
+        const closesFirst = clean.match(/^<\/([a-z][a-z0-9-]*)\s*>/i);
+        const effectiveDepth = closesFirst ? Math.max(0, stack.length - 1) : stack.length;
+        if (!inPre && !inCodeBlock && effectiveDepth > 0) {
+          const spaces = raw.match(/^ */)[0].length;
+          if (spaces < 2 || spaces % 2 !== 0) {
+            return {
+              ok: false,
+              line: i,
+              rule: 'html-indent',
+              title: 'Falta sangría de 2 espacios en HTML',
+              what: `Todo elemento hijo dentro de <${stack[stack.length - 1]}> debe llevar sangría en múltiplos de 2 espacios (tienes ${spaces}).`,
+              fix: `Agrega ${Math.max(2, effectiveDepth * 2)} espacios al inicio de esta línea.`,
+            };
+          }
+        }
+
+        for (const m of clean.matchAll(/<\/?([a-z][a-z0-9-]*)[^>]*?(\/?)>/gi)) {
+          const full = m[0];
+          const tag = m[1].toLowerCase();
+          const isSelf = Boolean(m[2]);
+          const isClose = full.startsWith('</');
+          if (tag === 'pre') inPre = !isClose && !isSelf;
+          if (tag === 'code') inCodeBlock = !isClose && !isSelf;
+          if (!HTML_INDENT_PARENTS.has(tag)) continue;
+          if (isClose) {
+            const idx = stack.lastIndexOf(tag);
+            if (idx !== -1) stack.splice(idx, 1);
+          } else if (!isSelf) {
+            stack.push(tag);
+          }
+        }
+      }
+      return { ok: true };
+    }
+
+    if (lang === 'css') {
+      const solClean = stripCssComments(solText || '');
+      const solHasInlineBlocks = /\{[^}\n]*:[^}\n]*\}/.test(solClean);
+      let braceDepth = 0;
+      let parenDepth = 0;
+
+      for (let i = 0; i < lines.length; i++) {
+        const raw = lines[i];
+        const clean = stripCssComments(raw).trim();
+        if (!clean) continue;
+        const prevBrace = braceDepth;
+        const prevParen = parenDepth;
+
+        if (!solHasInlineBlocks && /\{[^}\n]*:[^}\n]*\}/.test(clean)) {
+          return {
+            ok: false,
+            line: i,
+            rule: 'css-inline-rule',
+            title: 'Regla CSS compactada en una sola línea',
+            what: 'En equipos reales cada propiedad CSS va en su propia línea para evitar conflictos de Git y facilitar cambios.',
+            fix: 'Abre "{", baja cada propiedad con 2 espacios y cierra "}" en otra línea.',
+          };
+        }
+
+        if (prevBrace > 0 && !clean.startsWith('}')) {
+          const spaces = raw.match(/^ */)[0].length;
+          if (prevParen === 0 && (spaces < 2 || spaces % 2 !== 0)) {
+            return {
+              ok: false,
+              line: i,
+              rule: 'css-indent',
+              title: 'Sangría obligatoria de 2 espacios en CSS',
+              what: `Las propiedades dentro de { } deben ir alineadas con múltiplos de 2 espacios (tienes ${spaces}).`,
+              fix: `Agrega ${prevBrace * 2} espacios al inicio de esta línea.`,
+            };
+          }
+        }
+
+        if (/:\s*[^;{}]+\s*\}/.test(clean) && !/;\s*\}/.test(clean)) {
+          return {
+            ok: false,
+            line: i,
+            rule: 'css-semi',
+            title: 'Falta punto y coma ";" antes de cerrar }',
+            what: 'Aunque CSS a veces tolera omitir el último ";", al agregar otra propiedad rompe toda la regla.',
+            fix: 'Escribe ";" justo al terminar el valor de la propiedad.',
+          };
+        }
+
+        for (const ch of clean) {
+          if (ch === '{') braceDepth++;
+          else if (ch === '}') braceDepth = Math.max(0, braceDepth - 1);
+          else if (ch === '(') parenDepth++;
+          else if (ch === ')') parenDepth = Math.max(0, parenDepth - 1);
+        }
+
+        if (prevBrace > 0 && prevParen === 0 && parenDepth === 0 && /^([a-z-]+|--[a-z0-9-]+)\s*:\s*[^;{},(]+$/i.test(clean) && !/,\s*$/.test(clean)) {
+          let nextClean = '';
+          for (let j = i + 1; j < lines.length; j++) {
+            const t = stripCssComments(lines[j]).trim();
+            if (t) { nextClean = t; break; }
+          }
+          if (!nextClean || nextClean.startsWith('}') || /^([a-z-]+|--[a-z0-9-]+)\s*:/i.test(nextClean)) {
+            return {
+              ok: false,
+              line: i,
+              rule: 'css-semi',
+              title: 'Falta punto y coma ";" al final de la propiedad',
+              what: 'Toda propiedad CSS en producción debe terminar con ";" incluso si es la última antes de "}".',
+              fix: 'Agrega ";" al final de esta línea.',
+            };
+          }
+        }
+      }
+      return { ok: true };
+    }
+
+    if (lang === 'js') {
+      let braceDepth = 0;
+      for (let i = 0; i < lines.length; i++) {
+        const raw = lines[i];
+        const clean = stripJsComments(raw).trim();
+        if (!clean) continue;
+        const prevBrace = braceDepth;
+        if (prevBrace > 0 && !/^[}\])]/.test(clean)) {
+          const spaces = raw.match(/^ */)[0].length;
+          if (spaces < 2) {
+            return {
+              ok: false,
+              line: i,
+              rule: 'js-indent',
+              title: 'Falta sangría dentro de bloque { } en JS',
+              what: 'Las instrucciones dentro de funciones, condicionales o bucles deben indentarse con 2 espacios.',
+              fix: 'Agrega 2 espacios al inicio de esta línea.',
+            };
+          }
+        }
+        for (const ch of clean) {
+          if (ch === '{') braceDepth++;
+          else if (ch === '}') braceDepth = Math.max(0, braceDepth - 1);
+        }
+      }
+    }
+
+    return { ok: true };
+  }
+
   function checkSyntax(code, sol) {
     const htmlRes = sol?.html?.trim() ? checkHtmlSyntax(code.html || '') : { ok: true, reason: '' };
     if (!htmlRes.ok) return { ok: false, lang: 'html', reason: htmlRes.reason };
@@ -188,7 +396,7 @@
 
   function evaluateTab(lang, userText, solText, tierMode = 'full') {
     if (!solText || !solText.trim()) {
-      return { required: false, complete: true, pct: 100, syntax: { ok: true, reason: '' }, missingHint: '' };
+      return { required: false, complete: true, pct: 100, syntax: { ok: true, reason: '' }, clean: { ok: true }, missingHint: '' };
     }
     const uTrim = (userText || '').trim();
     if (!uTrim) {
@@ -197,6 +405,7 @@
         complete: false,
         pct: 0,
         syntax: { ok: true, reason: '' },
+        clean: { ok: true },
         missingHint: `Falta escribir el código en ${lang.toUpperCase()}.`,
       };
     }
@@ -206,6 +415,7 @@
       : lang === 'css'
       ? checkCssSyntax(userText)
       : checkJsSyntax(userText);
+    const clean = syntax.ok ? checkCleanCode(lang, userText, solText) : { ok: true };
 
     const solTokens = extractStructureTokens(lang, solText);
     const userTokens = new Set(extractStructureTokens(lang, userText));
@@ -230,6 +440,9 @@
     if (!syntax.ok) {
       complete = false;
       missingHint = syntax.reason;
+    } else if (!clean.ok) {
+      complete = false;
+      missingHint = `✨ Código Limpio (${lang.toUpperCase()} L${clean.line + 1}): ${clean.title}`;
     } else if (tierMode === 'full') {
       const needLines = userLines >= solLines;
       complete = structRatio === 1 && needLines && matchPct >= 97;
@@ -247,7 +460,7 @@
           : `Completa todas las propiedades clave en ${lang.toUpperCase()} (${pct}%).`;
       }
     } else {
-      // comments / master: estructura principal + sintaxis limpia (checks del nivel validan el resto)
+      // comments / master: estructura principal + sintaxis limpia + codigo limpio obligatorio
       complete = structRatio >= 0.5 && (solLines >= 2 ? userLines >= 1 : true);
       if (!complete) {
         missingHint = `Completa tu código en ${lang.toUpperCase()} para continuar.`;
@@ -259,6 +472,7 @@
       complete,
       pct: complete ? 100 : Math.min(99, pct),
       syntax,
+      clean,
       missing,
       missingHint,
     };
@@ -313,6 +527,15 @@
     } else if (!tabs.js.syntax.ok) {
       statusType = 'err';
       statusBanner = `⚠ JS: ${tabs.js.syntax.reason}`;
+    } else if (tabs.html.clean && !tabs.html.clean.ok) {
+      statusType = 'err';
+      statusBanner = `✨ Código Limpio HTML (L${tabs.html.clean.line + 1}): ${tabs.html.clean.title}`;
+    } else if (tabs.css.clean && !tabs.css.clean.ok) {
+      statusType = 'err';
+      statusBanner = `✨ Código Limpio CSS (L${tabs.css.clean.line + 1}): ${tabs.css.clean.title}`;
+    } else if (tabs.js.clean && !tabs.js.clean.ok) {
+      statusType = 'err';
+      statusBanner = `✨ Código Limpio JS (L${tabs.js.clean.line + 1}): ${tabs.js.clean.title}`;
     } else if (!allDone) {
       const firstIncomplete = ['html', 'css', 'js'].find(k => tabs[k].required && !tabs[k].complete);
       if (firstIncomplete) {
@@ -344,6 +567,7 @@
     checkCssSyntax,
     checkJsSyntax,
     checkSyntax,
+    checkCleanCode,
     evaluateTab,
     runChecks,
     evaluateRound2Complete,

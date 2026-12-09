@@ -1,1260 +1,764 @@
-// Etapa 13 · El Lienzo Mágico (Canvas + Partículas) — niveles 121-130
+// Etapa 3 · Acomodar Todo (CSS · Flexbox y Grid) — niveles 21-30
 LAB.addLevels([
   {
     id: 121,
     stage: 13,
-    title: 'Tu primer planeta en el lienzo',
-    hook: '¿Y si en vez de mover cajas HTML, pintaras píxeles directos a 60 fps?',
+    title: 'Fila mágica',
+    hook: '¿Por qué estas tres fichas se apilan una debajo de otra si deberían viajar juntas en fila?',
     concept: [
-      'Un <code>&lt;canvas&gt;</code> es una hoja en blanco donde JavaScript dibuja con un pincel llamado <b>contexto 2D</b> (<code>ctx</code>).',
-      'Para pintar un círculo abres un trazo con <code>beginPath()</code>, trazas un arco completo con <code>arc(x, y, radio, 0, Math.PI * 2)</code> y lo rellenas con <code>fill()</code>.'
+      'Por defecto, las cajas HTML son <b>egoístas</b>: cada <code>&lt;div&gt;</code> ocupa todo el renglón y empuja al siguiente abajo.',
+      'Al poner <code>display: flex;</code> en el contenedor padre, sus hijos directos se alinean en una fila horizontal automática.'
     ],
-    analogy: 'Piensa en <code>ctx</code> como un compás con tinta neón: primero apoyas la punta (<code>beginPath</code>), das la vuelta entera (<code>arc</code>) y luego coloreas adentro (<code>fill</code>).',
+    analogy: 'Es como pasar de gente haciendo fila india en un pasillo a amigos sentados hombro con hombro en un sillón.',
     observe: [
-      'Mira el lienzo espacial: ya tiene estrellas y una estación cuadrada pintadas con <code>fillRect</code>.',
-      'El centro está vacío esperando un planeta luminoso.'
+      'Mira el panel oscuro: los tres chips de colores están apilados en vertical.',
+      'Fíjate que cada chip mide solo lo que necesita su texto, pero no deja a nadie ponerse a su lado.'
     ],
-    mission: 'Dibuja un planeta circular en el centro del canvas usando <code>ctx.beginPath()</code>, <code>ctx.arc(...)</code> y <code>ctx.fill()</code>.',
+    mission: 'Agrega display: flex; dentro de .fila para colocar los tres chips uno al lado del otro.',
     steps: [
-      'Elige un color vivo para el planeta con <code>ctx.fillStyle = "#f87171"</code>.',
-      'Abre el trazo con <code>ctx.beginPath()</code> y dibuja el círculo con <code>ctx.arc(260, 175, 58, 0, Math.PI * 2)</code>.',
-      'Rellénalo llamando a <code>ctx.fill()</code>.'
+      'Ubica la regla .fila en el editor CSS.',
+      'Escribe display: flex; debajo de border-radius: 18px;.',
+      'Mira cómo saltan al instante a una fila horizontal.'
     ],
     checks: [
-      { in: 'js', re: 'beginPath\\s*\\(', hint: 'Llama a ctx.beginPath() antes de trazar el círculo' },
-      { in: 'js', re: 'arc\\s*\\(', hint: 'Usa ctx.arc(x, y, radio, 0, Math.PI * 2) para dibujar el círculo' },
-      { in: 'js', re: 'fill\\s*\\(', hint: 'Llama a ctx.fill() para pintar el interior del círculo' }
+      {
+        in: 'css',
+        re: '\\.fila\\s*\\{[^}]*display\\s*:\\s*flex',
+        hint: 'Agrega display: flex; dentro de la regla .fila'
+      }
     ],
     challenges: [
-      'Agrega un segundo círculo más pequeño arriba a la derecha como si fuera una luna.',
-      'Añade <code>ctx.shadowBlur = 30; ctx.shadowColor = "#f87171";</code> antes de <code>fill()</code> para darle aura neón.'
+      'Cambia flex por inline-flex y mira si el borde del contenedor se ajusta al contenido.',
+      'Agrega un cuarto chip en el HTML: ¡se acomoda solo sin tocar el CSS!'
     ],
-    goldenRule: 'En Canvas, un círculo siempre son tres pasos: beginPath, arc y fill.',
+    goldenRule: 'display: flex siempre va en el padre, nunca en los hijos que quieres acomodar.',
     libs: [],
-    html: `<canvas id="lienzo" width="520" height="350"></canvas>`,
-    css: `canvas {
-  background: radial-gradient(circle at 50% 45%, #1c2238, #0b0d14);
-  border: 1px solid #2b324a;
-  border-radius: 16px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-  max-width: 100%;
-}`,
-    js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-
-// Estrellas de fondo (cuadritos diminutos)
-for (let i = 0; i < 65; i++) {
-  ctx.fillStyle = i % 3 === 0 ? '#93c5fd' : '#e2e8f0';
-  const x = (i * 73) % canvas.width;
-  const y = (i * 47) % canvas.height;
-  ctx.fillRect(x, y, 2, 2);
+    html: `<div class="fila">
+  <div class="chip a">HTML</div>
+  <div class="chip b">CSS</div>
+  <div class="chip c">FLEX</div>
+</div>`,
+    css: `.fila {
+  padding: 16px;
+  border: 2px solid #334155;
+  border-radius: 18px;
 }
-
-// Estación espacial cuadrada
-ctx.fillStyle = '#38bdf8';
-ctx.fillRect(90, 80, 26, 26);
-
-// TU TURNO: pinta el planeta circular en el centro (260, 175)
-`,
+.chip {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  color: #11131a;
+}
+.a { background: #38bdf8; }
+.b { background: #c084fc; }
+.c { background: #f472b6; }`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-
-// Estrellas de fondo (cuadritos diminutos)
-for (let i = 0; i < 65; i++) {
-  ctx.fillStyle = i % 3 === 0 ? '#93c5fd' : '#e2e8f0';
-  const x = (i * 73) % canvas.width;
-  const y = (i * 47) % canvas.height;
-  ctx.fillRect(x, y, 2, 2);
+      css: `.fila {
+  display: flex;
+  padding: 16px;
+  border: 2px solid #334155;
+  border-radius: 18px;
 }
-
-// Estación espacial cuadrada
-ctx.fillStyle = '#38bdf8';
-ctx.fillRect(90, 80, 26, 26);
-
-// Planeta circular con brillo neón
-ctx.shadowBlur = 32;
-ctx.shadowColor = '#f87171';
-ctx.fillStyle = '#f87171';
-ctx.beginPath();
-ctx.arc(260, 175, 58, 0, Math.PI * 2);
-ctx.fill();`
+.chip {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  color: #11131a;
+}
+.a { background: #38bdf8; }
+.b { background: #c084fc; }
+.c { background: #f472b6; }`
     }
   },
 
   {
     id: 122,
     stage: 13,
-    title: 'El borrador de 60 fotos por segundo',
-    hook: '¿Por qué esta pelota parece un gusano pintando toda la pantalla?',
+    title: 'Respirar entre piezas',
+    hook: 'Ya están en fila, pero quedaron pegados como sardinas. Sepáralos con UNA sola propiedad.',
     concept: [
-      'Canvas no "mueve" objetos: pinta tinta encima de lo que ya estaba.',
-      'Para crear ilusión de movimiento necesitas borrar el lienzo al inicio de cada cuadro con <code>ctx.clearRect(0, 0, canvas.width, canvas.height)</code>.'
+      'Antes había que pelearse con <code>margin</code> en cada hijo y luego quitárselo al último.',
+      'Con <code>gap</code> en el contenedor flex, creas un pasillo limpio únicamente <b>entre</b> los elementos.'
     ],
-    analogy: 'Es como una pizarra mágica: si no borras el dibujo anterior antes de pintar el siguiente, todas las fotos se enciman.',
+    analogy: 'Es como poner separadores de espuma entre vasos en una caja: solo hay espacio donde dos cosas se tocan.',
     observe: [
-      'Mira la bola neón rebotando: deja un rastro sólido que mancha todo el lienzo.',
-      'En cada frame cambiamos <code>x</code> e <code>y</code>, pero nunca limpiamos la pintura vieja.'
+      'Los tres botones ya forman una fila gracias a display: flex.',
+      'Pero sus bordes se tocan sin ningún espacio entre sí.'
     ],
-    mission: 'Agrega <code>ctx.clearRect(0, 0, canvas.width, canvas.height)</code> al inicio de la función <code>dibujar()</code> para que la pelota se mueva limpia.',
+    mission: 'Agrega gap: 16px; dentro de .barra para dar aire entre los botones.',
     steps: [
-      'Ubica el comentario <code>// Borra el cuadro anterior aquí</code> dentro de <code>dibujar()</code>.',
-      'Escribe <code>ctx.clearRect(0, 0, canvas.width, canvas.height);</code> justo ahí.'
+      'Busca la regla .barra en el CSS.',
+      'Debajo de display: flex;, agrega gap: 16px;.',
+      'Comprueba que el espacio aparece solo entre botones, sin empujar los bordes exteriores.'
     ],
     checks: [
-      { in: 'js', re: 'clearRect\\s*\\(', hint: 'Llama a ctx.clearRect(0, 0, canvas.width, canvas.height) dentro de dibujar()' }
+      {
+        in: 'css',
+        re: '\\.barra\\s*\\{[^}]*gap\\s*:\\s*\\d+\\s*(px|rem|em)',
+        hint: 'Agrega gap: 16px; dentro de .barra'
+      }
     ],
     challenges: [
-      'Sube la velocidad a <code>vx = 7; vy = 5;</code> y mira si sigue viéndose nítida.',
-      'Cambia el color de la pelota cada vez que rebote contra una pared.'
+      'Prueba gap: 4px; y luego gap: 36px; para sentir cómo cambia el ritmo visual.',
+      'Quita padding de .barra para confirmar que gap nunca agrega margen afuera.'
     ],
-    goldenRule: 'Animar en Canvas es un bucle eterno: borrar, actualizar posición y volver a pintar.',
+    goldenRule: 'Para separar hijos de un flex o grid, usa gap en el padre en lugar de margin en cada hijo.',
     libs: [],
-    html: `<canvas id="lienzo" width="520" height="350"></canvas>`,
-    css: `canvas {
-  background: #0d101b;
-  border: 1px solid #2b324a;
+    html: `<div class="barra">
+  <div class="pill">Inicio</div>
+  <div class="pill">Juegos</div>
+  <div class="pill">Perfil</div>
+</div>`,
+    css: `.barra {
+  display: flex;
+  padding: 14px;
+  background: #1b1f2e;
   border-radius: 16px;
-  max-width: 100%;
+}
+.pill {
+  padding: 10px 18px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #c084fc, #818cf8);
+  color: #11131a;
+  font-weight: 700;
 }`,
-    js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-
-let x = 120, y = 120;
-let vx = 4, vy = 3.2;
-const radio = 22;
-
-function dibujar() {
-  // Borra el cuadro anterior aquí
-
-  x += vx;
-  y += vy;
-  if (x + radio > canvas.width || x - radio < 0) vx *= -1;
-  if (y + radio > canvas.height || y - radio < 0) vy *= -1;
-
-  ctx.shadowBlur = 20;
-  ctx.shadowColor = '#fb7185';
-  ctx.fillStyle = '#fb7185';
-  ctx.beginPath();
-  ctx.arc(x, y, radio, 0, Math.PI * 2);
-  ctx.fill();
-
-  requestAnimationFrame(dibujar);
-}
-
-dibujar();`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-
-let x = 120, y = 120;
-let vx = 4, vy = 3.2;
-const radio = 22;
-
-function dibujar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  x += vx;
-  y += vy;
-  if (x + radio > canvas.width || x - radio < 0) vx *= -1;
-  if (y + radio > canvas.height || y - radio < 0) vy *= -1;
-
-  ctx.shadowBlur = 20;
-  ctx.shadowColor = '#fb7185';
-  ctx.fillStyle = '#fb7185';
-  ctx.beginPath();
-  ctx.arc(x, y, radio, 0, Math.PI * 2);
-  ctx.fill();
-
-  requestAnimationFrame(dibujar);
+      css: `.barra {
+  display: flex;
+  gap: 16px;
+  padding: 14px;
+  background: #1b1f2e;
+  border-radius: 16px;
 }
-
-dibujar();`
+.pill {
+  padding: 10px 18px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #c084fc, #818cf8);
+  color: #11131a;
+  font-weight: 700;
+}`
     }
   },
 
   {
     id: 123,
     stage: 13,
-    title: 'Enjambre de cien luciérnagas',
-    hook: 'Mover 1 punto es fácil. ¿Qué tal mover 80 a la vez sin escribir 80 variables?',
+    title: 'Repartir a lo ancho',
+    hook: 'Tienes espacio de sobra a la derecha y tus botones están amontonados a la izquierda.',
     concept: [
-      'En lugar de crear <code>x1, x2, x3...</code>, guardamos cada luciérnaga como un objeto <code>{ x, y, vx, vy, r }</code> dentro de un <b>array</b>.',
-      'Con un bucle <code>for</code> creamos decenas en 5 líneas, y en cada frame recorremos la lista para mover y pintar todas.'
+      '<code>justify-content</code> controla cómo se reparten los hijos a lo largo del <b>eje principal</b> (horizontal en una fila).',
+      'Con <code>space-between</code> mandas el primero al borde izquierdo, el último al derecho y repartes el resto.'
     ],
-    analogy: 'Un array es una caja de huevos: en vez de cargar un huevo por mano, mueves toda la caja de un solo viaje.',
+    analogy: 'Es como acomodar 3 cuadros en una pared ancha: juntos en una esquina, centrados o repartidos de punta a punta.',
     observe: [
-      'Ahora solo flotan 3 luciérnagas solitarias porque se escribieron a mano.',
-      'Fíjate cómo el bucle dentro de <code>animar()</code> ya sabe dibujar todas las que estén en el array <code>bichos</code>.'
+      'La barra .menu mide 360px de ancho, pero los tres ítems están pegados a la izquierda.',
+      'Sobra un hueco vacío enorme a la derecha.'
     ],
-    mission: 'Usa un bucle <code>for</code> y <code>bichos.push(...)</code> para agregar 60 luciérnagas aleatorias al enjambre.',
+    mission: 'Agrega justify-content: space-between; dentro de .menu para repartir los ítems de extremo a extremo.',
     steps: [
-      'Debajo del array <code>bichos</code>, abre un bucle <code>for (let i = 0; i &lt; 60; i++)</code>.',
-      'Dentro, llama a <code>bichos.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 2.5, vy: (Math.random() - 0.5) * 2.5, r: 2 + Math.random() * 4 })</code>.'
+      'Localiza .menu en el CSS.',
+      'Agrega justify-content: space-between; después de display: flex;.',
+      'Mira cómo el primer y último ítem tocan los extremos del menú.'
     ],
     checks: [
-      { in: 'js', re: 'for\\s*\\([^)]*;|Array\\.from', hint: 'Usa un bucle for (let i = 0; i < 60; i++) para generar muchas luciérnagas' },
-      { in: 'js', re: '\\.push\\s*\\(', hint: 'Agrega cada luciérnaga nueva al array con bichos.push({...})' }
+      {
+        in: 'css',
+        re: '\\.menu\\s*\\{[^}]*justify-content\\s*:\\s*(space-between|space-around|space-evenly|center|flex-end)',
+        hint: 'Agrega justify-content: space-between; en .menu'
+      }
     ],
     challenges: [
-      'Sube el bucle a 250 luciérnagas y comprueba lo suave que sigue corriendo Canvas.',
-      'Dale a cada luciérnaga su propia propiedad <code>color</code> elegida al azar entre amarillo, cyan y coral.'
+      'Cambia space-between por center para juntarlos todos al medio.',
+      'Prueba space-evenly para dejar exactamente el mismo aire a los lados y en el centro.'
     ],
-    goldenRule: 'Un objeto describe a un personaje; un array + un bucle crea un ejército.',
+    goldenRule: 'justify-content reparte el espacio sobrante en la dirección de la fila.',
     libs: [],
-    html: `<canvas id="lienzo" width="520" height="350"></canvas>`,
-    css: `canvas {
-  background: radial-gradient(circle at 50% 80%, #16222a, #090c14);
-  border: 1px solid #263147;
+    html: `<nav class="menu">
+  <span class="item">⚡ Logo</span>
+  <span class="item">Explorar</span>
+  <span class="item">Entrar</span>
+</nav>`,
+    css: `.menu {
+  display: flex;
+  width: 360px;
+  padding: 14px 18px;
+  background: #1b1f2e;
+  border: 1px solid #334155;
   border-radius: 16px;
-  max-width: 100%;
+}
+.item {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #11131a;
+  font-weight: 700;
 }`,
-    js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-
-const bichos = [
-  { x: 140, y: 120, vx: 1.5, vy: 1.1, r: 4 },
-  { x: 260, y: 200, vx: -1.2, vy: 1.4, r: 5 },
-  { x: 380, y: 150, vx: 1.1, vy: -1.6, r: 3.5 }
-];
-
-// TU TURNO: llena el array con 60 luciérnagas aleatorias usando un bucle
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (const b of bichos) {
-    b.x += b.vx;
-    b.y += b.vy;
-    if (b.x < 0 || b.x > canvas.width) b.vx *= -1;
-    if (b.y < 0 || b.y > canvas.height) b.vy *= -1;
-
-    ctx.shadowBlur = 14;
-    ctx.shadowColor = '#fde047';
-    ctx.fillStyle = '#fef08a';
-    ctx.beginPath();
-    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  requestAnimationFrame(animar);
-}
-
-animar();`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-
-const bichos = [];
-for (let i = 0; i < 60; i++) {
-  bichos.push({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height,
-    vx: (Math.random() - 0.5) * 2.6,
-    vy: (Math.random() - 0.5) * 2.6,
-    r: 2 + Math.random() * 4
-  });
+      css: `.menu {
+  display: flex;
+  justify-content: space-between;
+  width: 360px;
+  padding: 14px 18px;
+  background: #1b1f2e;
+  border: 1px solid #334155;
+  border-radius: 16px;
 }
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (const b of bichos) {
-    b.x += b.vx;
-    b.y += b.vy;
-    if (b.x < 0 || b.x > canvas.width) b.vx *= -1;
-    if (b.y < 0 || b.y > canvas.height) b.vy *= -1;
-
-    ctx.shadowBlur = 14;
-    ctx.shadowColor = '#fde047';
-    ctx.fillStyle = '#fef08a';
-    ctx.beginPath();
-    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  requestAnimationFrame(animar);
-}
-
-animar();`
+.item {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #11131a;
+  font-weight: 700;
+}`
     }
   },
 
   {
     id: 124,
     stage: 13,
-    title: 'Chispas con fecha de caducidad',
-    hook: 'Si creas chispas sin parar y nunca mueren, tu navegador explota. ¿Cómo las apagamos con estilo?',
+    title: 'Alinear en vertical',
+    hook: '¿Por qué todas las tarjetas se estiraron hasta tocar el techo y el piso del contenedor?',
     concept: [
-      'Cada partícula nace con <code>vida = 1</code> (100% visible) y en cada frame le restamos un poquito.',
-      'Usamos <code>ctx.globalAlpha = p.vida</code> para que se vuelva transparente al envejecer, y sacamos del array las que llegan a <code>0</code>.'
+      'En Flexbox, <code>align-items</code> alinea los elementos en el eje cruzado (arriba, centro o abajo).',
+      'Su valor por defecto es <code>stretch</code> (estirar), por eso llenan toda la altura a menos que indiques <code>center</code>.'
     ],
-    analogy: 'Son como las chispas de una bengala: salen brillantes, se apagan despacio en el aire y desaparecen sin dejar basura.',
+    analogy: 'Imagina personas de distintas estaturas posando para una foto: align-items: center alinea sus cinturas al mismo nivel.',
     observe: [
-      'La fuente central dispara chispas hacia arriba con gravedad.',
-      'Fíjate que nunca se desvanecen y el contador de partículas sigue subiendo sin control.'
+      'La caja .escena tiene 180px de alto.',
+      'Los tres bloques se estiran de arriba a abajo ocupando toda la caja.'
     ],
-    mission: 'Haz que cada partícula pierda vida en cada cuadro, aplícala a <code>ctx.globalAlpha</code> y elimina las muertas con <code>filter()</code> o <code>splice()</code>.',
+    mission: 'Agrega align-items: center; dentro de .escena para centrar los bloques verticalmente con su tamaño real.',
     steps: [
-      'Dentro del bucle, resta vida: <code>p.vida -= 0.015;</code>.',
-      'Antes de dibujar el círculo, aplica <code>ctx.globalAlpha = Math.max(0, p.vida);</code> (y vuelve a <code>1</code> al terminar).',
-      'Al final del bucle, limpia el array: <code>particulas = particulas.filter(p =&gt; p.vida &gt; 0);</code>.'
+      'Busca .escena en el editor CSS.',
+      'Agrega align-items: center; debajo de gap: 14px;.',
+      'Observa cómo recuperan su tamaño propio y flotan al centro vertical.'
     ],
     checks: [
-      { in: 'js', re: 'globalAlpha', hint: 'Usa ctx.globalAlpha = p.vida para desvanecer cada chispa' },
-      { in: 'js', re: '\\.(filter|splice)\\s*\\(', hint: 'Elimina las partículas con vida <= 0 usando .filter() o .splice()' }
+      {
+        in: 'css',
+        re: '\\.escena\\s*\\{[^}]*align-items\\s*:\\s*(center|flex-start|flex-end)',
+        hint: 'Agrega align-items: center; dentro de .escena'
+      }
     ],
     challenges: [
-      'Haz que el radio también se encoja según su vida: <code>p.r * p.vida</code>.',
-      'Cambia la gravedad a negativa (<code>p.vy -= 0.05</code>) para convertir la fuente en humo que sube.'
+      'Cambia center por flex-end para apoyarlos en el suelo de la caja.',
+      'Prueba flex-start para pegarlos todos al techo.'
     ],
-    goldenRule: 'Toda partícula tiene ciclo de vida: nacer, envejecer, desvanecerse y limpiarse de memoria.',
+    goldenRule: 'justify-content mueve a lo ancho; align-items alinea arriba, al centro o abajo.',
     libs: [],
-    html: `<canvas id="lienzo" width="520" height="350"></canvas>`,
-    css: `canvas {
-  background: #0b0e17;
-  border: 1px solid #2b324a;
-  border-radius: 16px;
-  max-width: 100%;
-}`,
-    js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-const colores = ['#f87171', '#fb923c', '#facc15', '#38bdf8'];
-let particulas = [];
-
-function crearChispa() {
-  particulas.push({
-    x: canvas.width / 2,
-    y: canvas.height - 40,
-    vx: (Math.random() - 0.5) * 5,
-    vy: -4 - Math.random() * 5,
-    r: 3 + Math.random() * 4,
-    color: colores[Math.floor(Math.random() * colores.length)],
-    vida: 1
-  });
+    html: `<div class="escena">
+  <div class="bloque">Corto</div>
+  <div class="bloque alto">Más alto</div>
+  <div class="bloque">Corto</div>
+</div>`,
+    css: `.escena {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  width: 340px;
+  height: 180px;
+  border: 2px dashed #475569;
+  border-radius: 18px;
 }
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  // Nacen 3 chispas por frame
-  for (let i = 0; i < 3; i++) crearChispa();
-
-  for (const p of particulas) {
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vy += 0.14; // gravedad
-
-    // TU TURNO: resta vida a cada chispa y aplica transparencia al pincel
-
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // TU TURNO: elimina las partículas muertas del array
-
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = '13px system-ui';
-  ctx.fillText('Partículas activas: ' + particulas.length, 16, 26);
-
-  requestAnimationFrame(animar);
+.bloque {
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #c084fc;
+  color: #11131a;
+  font-weight: 700;
 }
-
-animar();`,
+.alto { padding: 34px 18px; background: #22d3ee; }`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-const colores = ['#f87171', '#fb923c', '#facc15', '#38bdf8'];
-let particulas = [];
-
-function crearChispa() {
-  particulas.push({
-    x: canvas.width / 2,
-    y: canvas.height - 40,
-    vx: (Math.random() - 0.5) * 5,
-    vy: -4 - Math.random() * 5,
-    r: 3 + Math.random() * 4,
-    color: colores[Math.floor(Math.random() * colores.length)],
-    vida: 1
-  });
+      css: `.escena {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  width: 340px;
+  height: 180px;
+  border: 2px dashed #475569;
+  border-radius: 18px;
 }
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (let i = 0; i < 3; i++) crearChispa();
-
-  for (const p of particulas) {
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vy += 0.14;
-    p.vida -= 0.015;
-
-    ctx.globalAlpha = Math.max(0, p.vida);
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  ctx.globalAlpha = 1;
-  particulas = particulas.filter(p => p.vida > 0);
-
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = '13px system-ui';
-  ctx.fillText('Partículas activas: ' + particulas.length, 16, 26);
-
-  requestAnimationFrame(animar);
+.bloque {
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #c084fc;
+  color: #11131a;
+  font-weight: 700;
 }
-
-animar();`
+.alto { padding: 34px 18px; background: #22d3ee; }`
     }
   },
 
   {
     id: 125,
     stage: 13,
-    title: 'Bomba de confeti al hacer click',
-    hook: 'El lienzo ya sabe explotar... ahora pon el detonador en tu dedo.',
+    title: 'Apilar o girar la fila',
+    hook: 'Flexbox no solo sirve para filas: con una línea giras toda la lista en torre vertical.',
     concept: [
-      'Para saber dónde hiciste click <b>dentro</b> del canvas, restas su esquina usando <code>canvas.getBoundingClientRect()</code>.',
-      'Con esas coordenadas exactas <code>(x, y)</code> disparas 40 partículas en todas direcciones.'
+      '<code>flex-direction</code> decide hacia dónde apunta el tren de elementos: en fila (<code>row</code>) o en columna (<code>column</code>).',
+      'Al usar <code>column</code> mantienes el superpoder de <code>gap</code> y centrado sin perder orden.'
     ],
-    analogy: 'Es como apuntar con un láser sobre un mapa: necesitas saber dónde empieza el mapa para traducir tu dedo a coordenadas exactas.',
+    analogy: 'Es como girar una estantería 90 grados: lo que iba de izquierda a derecha ahora baja de arriba hacia abajo.',
     observe: [
-      'Cada 2 segundos hay una explosión automática en el centro.',
-      'Prueba hacer click en las esquinas: todavía no pasa nada.'
+      'Las tres tarjetas de pasos aparecen una al lado de la otra en horizontal.',
+      'En pantallas pequeñas o listas de pasos se lee mejor en vertical.'
     ],
-    mission: 'Escucha el evento <code>click</code> en el canvas, calcula <code>(x, y)</code> con <code>getBoundingClientRect()</code> y llama a <code>explotar(x, y)</code>.',
+    mission: 'Agrega flex-direction: column; dentro de .pila para apilar las tarjetas una debajo de otra.',
     steps: [
-      'Agrega <code>canvas.addEventListener("click", (e) =&gt; { ... })</code>.',
-      'Calcula <code>const rect = canvas.getBoundingClientRect();</code>.',
-      'Obtén <code>x = (e.clientX - rect.left) * (canvas.width / rect.width)</code> y lo mismo para <code>y</code>, luego llama <code>explotar(x, y)</code>.'
+      'Abre la regla .pila en el CSS.',
+      'Escribe flex-direction: column; debajo de display: flex;.',
+      'Observa cómo la fila gira en una columna ordenada con gap intacto.'
     ],
     checks: [
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"](click|pointerdown|mousedown)[\'"]', hint: 'Escucha el evento click (o pointerdown) en el canvas' },
-      { in: 'js', re: 'getBoundingClientRect\\s*\\(', hint: 'Usa canvas.getBoundingClientRect() para calcular la posición exacta del click' }
+      {
+        in: 'css',
+        re: '\\.pila\\s*\\{[^}]*flex-direction\\s*:\\s*column',
+        hint: 'Agrega flex-direction: column; dentro de .pila'
+      }
     ],
     challenges: [
-      'Cambia <code>click</code> por <code>mousemove</code> y dibuja un pincel explosivo al arrastrar.',
-      'Multiplica la cantidad de partículas a 100 por click para una fiesta total.'
+      'Prueba column-reverse: ¡el paso 3 sube arriba del todo!',
+      'Agrega align-items: center; en .pila para centrar la columna.'
     ],
-    goldenRule: 'Siempre resta getBoundingClientRect() para traducir el mouse de la ventana al canvas.',
+    goldenRule: 'flex-direction: column convierte una fila flex en una pila vertical sin perder gap ni alineación.',
     libs: [],
-    html: `<canvas id="lienzo" width="520" height="350"></canvas>`,
-    css: `canvas {
-  background: #0d101b;
-  border: 1px solid #2b324a;
-  border-radius: 16px;
-  cursor: crosshair;
-  max-width: 100%;
+    html: `<div class="pila">
+  <div class="paso">1. Elegir color</div>
+  <div class="paso">2. Dar forma</div>
+  <div class="paso">3. ¡Animar!</div>
+</div>`,
+    css: `.pila {
+  display: flex;
+  gap: 12px;
+  width: 240px;
+  padding: 16px;
+  background: #1b1f2e;
+  border-radius: 18px;
+}
+.paso {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  color: #11131a;
+  font-weight: 700;
 }`,
-    js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-const paleta = ['#f43f5e', '#fb923c', '#facc15', '#34d399', '#38bdf8', '#c084fc'];
-let chispas = [];
-
-function explotar(x, y) {
-  for (let i = 0; i < 45; i++) {
-    const ang = Math.random() * Math.PI * 2;
-    const vel = 1.5 + Math.random() * 5.5;
-    chispas.push({
-      x, y,
-      vx: Math.cos(ang) * vel,
-      vy: Math.sin(ang) * vel,
-      r: 2.5 + Math.random() * 3.5,
-      color: paleta[Math.floor(Math.random() * paleta.length)],
-      vida: 1
-    });
-  }
-}
-
-// Demo automática en el centro
-explotar(260, 175);
-setInterval(() => explotar(260, 175), 2200);
-
-// TU TURNO: dispara explotar(x, y) donde el usuario haga click
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (const c of chispas) {
-    c.x += c.vx;
-    c.y += c.vy;
-    c.vx *= 0.98;
-    c.vy = c.vy * 0.98 + 0.12;
-    c.vida -= 0.018;
-
-    ctx.globalAlpha = Math.max(0, c.vida);
-    ctx.fillStyle = c.color;
-    ctx.beginPath();
-    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-  chispas = chispas.filter(c => c.vida > 0);
-
-  ctx.fillStyle = '#64748b';
-  ctx.font = '13px system-ui';
-  ctx.fillText('Haz click en cualquier punto del lienzo', 16, 26);
-
-  requestAnimationFrame(animar);
-}
-
-animar();`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-const paleta = ['#f43f5e', '#fb923c', '#facc15', '#34d399', '#38bdf8', '#c084fc'];
-let chispas = [];
-
-function explotar(x, y) {
-  for (let i = 0; i < 45; i++) {
-    const ang = Math.random() * Math.PI * 2;
-    const vel = 1.5 + Math.random() * 5.5;
-    chispas.push({
-      x, y,
-      vx: Math.cos(ang) * vel,
-      vy: Math.sin(ang) * vel,
-      r: 2.5 + Math.random() * 3.5,
-      color: paleta[Math.floor(Math.random() * paleta.length)],
-      vida: 1
-    });
-  }
+      css: `.pila {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 240px;
+  padding: 16px;
+  background: #1b1f2e;
+  border-radius: 18px;
 }
-
-explotar(260, 175);
-
-canvas.addEventListener('click', (e) => {
-  const rect = canvas.getBoundingClientRect();
-  const x = (e.clientX - rect.left) * (canvas.width / rect.width);
-  const y = (e.clientY - rect.top) * (canvas.height / rect.height);
-  explotar(x, y);
-});
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (const c of chispas) {
-    c.x += c.vx;
-    c.y += c.vy;
-    c.vx *= 0.98;
-    c.vy = c.vy * 0.98 + 0.12;
-    c.vida -= 0.018;
-
-    ctx.globalAlpha = Math.max(0, c.vida);
-    ctx.fillStyle = c.color;
-    ctx.beginPath();
-    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-  chispas = chispas.filter(c => c.vida > 0);
-
-  ctx.fillStyle = '#64748b';
-  ctx.font = '13px system-ui';
-  ctx.fillText('Haz click en cualquier punto del lienzo', 16, 26);
-
-  requestAnimationFrame(animar);
-}
-
-animar();`
+.paso {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  color: #11131a;
+  font-weight: 700;
+}`
     }
   },
 
   {
     id: 126,
     stage: 13,
-    title: 'Estelas de cometa en el cielo',
-    hook: '¿Quieres colas luminosas dignas de videojuego con solo 2 líneas de código?',
+    title: 'Tu primera cuadrícula',
+    hook: 'Flexbox domina una dirección; Grid domina filas Y columnas al mismo tiempo.',
     concept: [
-      '<code>clearRect</code> borra el 100% del cuadro anterior. ¿Y si solo borraras el <b>15%</b>?',
-      'Pintar un rectángulo oscuro semitransparente con <code>rgba(11, 14, 23, 0.14)</code> apaga el pasado poco a poco y regala estelas automáticas.'
+      'Con <code>display: grid;</code> activas una rejilla de dos dimensiones dentro del padre.',
+      'Luego defines cuántas columnas quieres con <code>grid-template-columns: 1fr 1fr;</code> (dos columnas de igual fracción).'
     ],
-    analogy: 'Es como fotografiar autos de noche con la cámara abierta un segundo: las luces dejan cintas brillantes que se van apagando.',
+    analogy: '1fr significa "una fracción del espacio disponible": poner 1fr 1fr es partir un pastel en dos mitades exactas.',
     observe: [
-      'Cinco cometas de colores vuelan en curvas suaves por el cielo.',
-      'Como usamos <code>clearRect</code>, solo ves bolitas sueltas sin cola.'
+      'Las cuatro celdas A, B, C y D están amontonadas en una sola columna.',
+      'Ni siquiera el gap funciona todavía porque el contenedor no es grid.'
     ],
-    mission: 'Reemplaza <code>ctx.clearRect(...)</code> por un fondo semitransparente con <code>rgba(...)</code> y <code>ctx.fillRect(0, 0, canvas.width, canvas.height)</code>.',
+    mission: 'Agrega display: grid; y grid-template-columns: 1fr 1fr; dentro de .malla para formar una cuadrícula 2x2.',
     steps: [
-      'Borra la línea de <code>ctx.clearRect(...)</code>.',
-      'En su lugar escribe <code>ctx.fillStyle = "rgba(11, 14, 23, 0.14)";</code>.',
-      'Pinta todo el lienzo con <code>ctx.fillRect(0, 0, canvas.width, canvas.height);</code>.'
+      'Ubica .malla en el CSS.',
+      'Agrega display: grid; arriba de gap: 12px;.',
+      'Debajo escribe grid-template-columns: 1fr 1fr;.'
     ],
     checks: [
-      { in: 'js', re: 'clearRect', not: true, hint: 'Quita ctx.clearRect para que no borre la estela de golpe' },
-      { in: 'js', re: 'rgba\\s*\\([^)]*,\\s*0?\\.\\d+\\s*\\)', hint: 'Usa un color rgba con opacidad baja, por ejemplo rgba(11, 14, 23, 0.14)' },
-      { in: 'js', re: 'fillRect\\s*\\(', hint: 'Pinta el velo semitransparente con ctx.fillRect(0, 0, canvas.width, canvas.height)' }
+      {
+        in: 'css',
+        re: '\\.malla\\s*\\{[^}]*display\\s*:\\s*grid',
+        hint: 'Agrega display: grid; dentro de .malla'
+      },
+      {
+        in: 'css',
+        re: '\\.malla\\s*\\{[^}]*grid-template-columns\\s*:\\s*[^;]+',
+        hint: 'Define las columnas con grid-template-columns: 1fr 1fr;'
+      }
     ],
     challenges: [
-      'Baja la opacidad a <code>0.04</code> para lograr estelas gigantes que casi pintan cuadros abstractos.',
-      'Súbela a <code>0.35</code> para colas cortas y rápidas.'
+      'Cambia 1fr 1fr por 1fr 2fr: la segunda columna ahora mide el doble.',
+      'Prueba repeat(4, 1fr) para poner las cuatro tarjetas en una sola fila.'
     ],
-    goldenRule: 'Un velo semitransparente en cada frame convierte cualquier punto en un cometa.',
+    goldenRule: 'display: grid + grid-template-columns arma tableros y galerías en dos líneas.',
     libs: [],
-    html: `<canvas id="lienzo" width="520" height="350"></canvas>`,
-    css: `canvas {
-  background: #0b0e17;
-  border: 1px solid #2b324a;
-  border-radius: 16px;
-  max-width: 100%;
+    html: `<div class="malla">
+  <div class="celda">A</div>
+  <div class="celda">B</div>
+  <div class="celda">C</div>
+  <div class="celda">D</div>
+</div>`,
+    css: `.malla {
+  gap: 12px;
+  width: 260px;
+  padding: 16px;
+  background: #1b1f2e;
+  border-radius: 18px;
+}
+.celda {
+  padding: 22px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f472b6, #c084fc);
+  color: #11131a;
+  font-weight: 800;
+  text-align: center;
 }`,
-    js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-
-const cometas = [
-  { a: 0,   vel: 0.035, rx: 190, ry: 110, color: '#f87171', r: 6 },
-  { a: 1.3, vel: 0.042, rx: 150, ry: 130, color: '#38bdf8', r: 5 },
-  { a: 2.6, vel: -0.03, rx: 210, ry: 85,  color: '#facc15', r: 5.5 },
-  { a: 4.1, vel: 0.05,  rx: 120, ry: 120, color: '#c084fc', r: 4.5 },
-  { a: 5.2, vel: -0.045,rx: 175, ry: 95,  color: '#34d399', r: 5 }
-];
-
-function animar() {
-  // Reemplaza clearRect por fillStyle rgba + fillRect
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (const c of cometas) {
-    c.a += c.vel;
-    const x = canvas.width / 2 + Math.cos(c.a) * c.rx;
-    const y = canvas.height / 2 + Math.sin(c.a * 1.5) * c.ry;
-
-    ctx.fillStyle = c.color;
-    ctx.beginPath();
-    ctx.arc(x, y, c.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  requestAnimationFrame(animar);
-}
-
-animar();`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-
-const cometas = [
-  { a: 0,   vel: 0.035, rx: 190, ry: 110, color: '#f87171', r: 6 },
-  { a: 1.3, vel: 0.042, rx: 150, ry: 130, color: '#38bdf8', r: 5 },
-  { a: 2.6, vel: -0.03, rx: 210, ry: 85,  color: '#facc15', r: 5.5 },
-  { a: 4.1, vel: 0.05,  rx: 120, ry: 120, color: '#c084fc', r: 4.5 },
-  { a: 5.2, vel: -0.045,rx: 175, ry: 95,  color: '#34d399', r: 5 }
-];
-
-function animar() {
-  ctx.fillStyle = 'rgba(11, 14, 23, 0.14)';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  for (const c of cometas) {
-    c.a += c.vel;
-    const x = canvas.width / 2 + Math.cos(c.a) * c.rx;
-    const y = canvas.height / 2 + Math.sin(c.a * 1.5) * c.ry;
-
-    ctx.fillStyle = c.color;
-    ctx.beginPath();
-    ctx.arc(x, y, c.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  requestAnimationFrame(animar);
+      css: `.malla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 260px;
+  padding: 16px;
+  background: #1b1f2e;
+  border-radius: 18px;
 }
-
-animar();`
+.celda {
+  padding: 22px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f472b6, #c084fc);
+  color: #11131a;
+  font-weight: 800;
+  text-align: center;
+}`
     }
   },
 
   {
     id: 127,
     stage: 13,
-    title: 'El campo de fuerza repulsor',
-    hook: '¿Puedes hacer que 90 partículas sientan pánico cuando acercas el cursor?',
+    title: 'El truco de 2 líneas',
+    hook: 'Centrar algo en horizontal y vertical solía ser un dolor de cabeza en CSS. Hoy toma 2 líneas.',
     concept: [
-      'Para saber qué tan cerca está una partícula del mouse medimos la distancia: <code>const dist = Math.hypot(p.x - mouse.x, p.y - mouse.y)</code>.',
-      'Si <code>dist &lt; 90</code>, la empujamos en dirección contraria sumando a su velocidad <code>p.vx</code> y <code>p.vy</code>.'
+      'Cuando activas <code>display: grid;</code> en una caja, puedes usar <code>place-items: center;</code>.',
+      'Ese atajo centra el contenido en los dos ejes (horizontal y vertical) de un solo golpe.'
     ],
-    analogy: 'Es como acercar dos imanes con el mismo polo: cuanto más los juntas, más fuerte se empujan.',
+    analogy: 'Es como colocar una mira láser en el centro exacto de una diana y soltar ahí el objeto.',
     observe: [
-      'Mueve el mouse sobre el lienzo: aparece un aro rojo que representa tu campo de fuerza.',
-      'Por ahora las bolitas pasan por encima del aro como si no existiera.'
+      'El núcleo brillante está atrapado en la esquina superior izquierda de .marco.',
+      'Queremos que flote justo en el centro de la caja punteada.'
     ],
-    mission: 'Calcula la distancia entre cada partícula y el mouse con <code>Math.hypot(dx, dy)</code> y empuja <code>p.vx</code> y <code>p.vy</code> cuando esté a menos de 90 px.',
+    mission: 'Agrega display: grid; y place-items: center; dentro de .marco para centrar el núcleo.',
     steps: [
-      'Calcula <code>const dx = p.x - mouse.x; const dy = p.y - mouse.y;</code> y <code>const dist = Math.hypot(dx, dy);</code>.',
-      'Si <code>dist &lt; 90 &amp;&amp; dist &gt; 0</code>, calcula <code>const fuerza = (90 - dist) / 90;</code>.',
-      'Empuja la partícula: <code>p.vx += (dx / dist) * fuerza * 1.4;</code> y <code>p.vy += (dy / dist) * fuerza * 1.4;</code>.'
+      'Encuentra .marco en el editor CSS.',
+      'Agrega display: grid; y en la línea siguiente place-items: center;.',
+      'Mira cómo el rayo queda clavado en el centro exacto.'
     ],
     checks: [
-      { in: 'js', re: 'Math\\.(hypot|sqrt)\\s*\\(', hint: 'Calcula la distancia al mouse con Math.hypot(dx, dy) o Math.sqrt(...)' },
-      { in: 'js', re: 'p\\.vx\\s*[+-]=', hint: 'Empuja la partícula modificando p.vx cuando esté cerca del mouse' }
+      {
+        in: 'css',
+        re: '\\.marco\\s*\\{[^}]*display\\s*:\\s*grid',
+        hint: 'Agrega display: grid; dentro de .marco'
+      },
+      {
+        in: 'css',
+        re: '\\.marco\\s*\\{[^}]*place-items\\s*:\\s*center',
+        hint: 'Agrega place-items: center; dentro de .marco'
+      }
     ],
     challenges: [
-      'Cambia <code>+=</code> por <code>-=</code> para invertir el imán y convertir el mouse en un agujero negro.',
-      'Sube el radio del campo de fuerza de 90 a 150 píxeles.'
+      'Cambia center por end para mandar el núcleo a la esquina inferior derecha.',
+      'Prueba start center (arriba al centro) o end start (abajo a la izquierda).'
     ],
-    goldenRule: 'Restar posiciones te da la dirección; Math.hypot te dice la distancia exacta.',
+    goldenRule: 'display: grid; place-items: center; es el hechizo más rápido para centrar cualquier cosa.',
     libs: [],
-    html: `<canvas id="lienzo" width="520" height="350"></canvas>`,
-    css: `canvas {
-  background: #0b0e17;
-  border: 1px solid #2b324a;
-  border-radius: 16px;
-  cursor: none;
-  max-width: 100%;
+    html: `<div class="marco">
+  <div class="nucleo">⚡</div>
+</div>`,
+    css: `.marco {
+  width: 240px;
+  height: 190px;
+  border: 2px dashed #c084fc;
+  border-radius: 22px;
+}
+.nucleo {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22d3ee, #c084fc);
+  font-size: 30px;
 }`,
-    js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-const mouse = { x: -999, y: -999 };
-
-canvas.addEventListener('mousemove', (e) => {
-  const r = canvas.getBoundingClientRect();
-  mouse.x = (e.clientX - r.left) * (canvas.width / r.width);
-  mouse.y = (e.clientY - r.top) * (canvas.height / r.height);
-});
-canvas.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });
-
-const puntos = Array.from({ length: 90 }, () => ({
-  x: Math.random() * canvas.width,
-  y: Math.random() * canvas.height,
-  vx: (Math.random() - 0.5) * 1.6,
-  vy: (Math.random() - 0.5) * 1.6,
-  r: 3 + Math.random() * 3
-}));
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (const p of puntos) {
-    // TU TURNO: calcula la distancia al mouse y empuja la partícula si está a menos de 90 px
-
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vx *= 0.97;
-    p.vy *= 0.97;
-    if (Math.abs(p.vx) < 0.35) p.vx = (Math.random() - 0.5) * 1.4;
-    if (Math.abs(p.vy) < 0.35) p.vy = (Math.random() - 0.5) * 1.4;
-
-    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-    ctx.fillStyle = '#38bdf8';
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  if (mouse.x > 0) {
-    ctx.strokeStyle = 'rgba(248, 113, 113, 0.55)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(mouse.x, mouse.y, 90, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-
-  requestAnimationFrame(animar);
-}
-
-animar();`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-const mouse = { x: -999, y: -999 };
-
-canvas.addEventListener('mousemove', (e) => {
-  const r = canvas.getBoundingClientRect();
-  mouse.x = (e.clientX - r.left) * (canvas.width / r.width);
-  mouse.y = (e.clientY - r.top) * (canvas.height / r.height);
-});
-canvas.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });
-
-const puntos = Array.from({ length: 90 }, () => ({
-  x: Math.random() * canvas.width,
-  y: Math.random() * canvas.height,
-  vx: (Math.random() - 0.5) * 1.6,
-  vy: (Math.random() - 0.5) * 1.6,
-  r: 3 + Math.random() * 3
-}));
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (const p of puntos) {
-    const dx = p.x - mouse.x;
-    const dy = p.y - mouse.y;
-    const dist = Math.hypot(dx, dy);
-    if (dist < 90 && dist > 0) {
-      const fuerza = (90 - dist) / 90;
-      p.vx += (dx / dist) * fuerza * 1.6;
-      p.vy += (dy / dist) * fuerza * 1.6;
-    }
-
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vx *= 0.97;
-    p.vy *= 0.97;
-    if (Math.abs(p.vx) < 0.4) p.vx += (Math.random() - 0.5) * 0.2;
-    if (Math.abs(p.vy) < 0.4) p.vy += (Math.random() - 0.5) * 0.2;
-
-    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-    ctx.fillStyle = '#38bdf8';
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  if (mouse.x > 0) {
-    ctx.strokeStyle = 'rgba(248, 113, 113, 0.55)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(mouse.x, mouse.y, 90, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-
-  requestAnimationFrame(animar);
+      css: `.marco {
+  display: grid;
+  place-items: center;
+  width: 240px;
+  height: 190px;
+  border: 2px dashed #c084fc;
+  border-radius: 22px;
 }
-
-animar();`
+.nucleo {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22d3ee, #c084fc);
+  font-size: 30px;
+}`
     }
   },
 
   {
     id: 128,
     stage: 13,
-    title: 'Red de estrellas conectadas',
-    hook: '¿Has visto esos fondos futuristas con puntos que tejen telarañas al acercarse? Se hacen en 10 líneas.',
+    title: 'Profundidad real',
+    hook: 'Esta tarjeta se ve plana y pegada al fondo. Hazla levitar con luz y sombra.',
     concept: [
-      'Comparamos cada estrella <code>i</code> con las siguientes <code>j = i + 1</code> usando un doble bucle.',
-      'Si la distancia entre ellas es menor a <code>100</code>, trazamos una línea con <code>moveTo</code>, <code>lineTo</code> y <code>stroke</code>.'
+      '<code>box-shadow</code> proyecta una sombra (o un brillo neón en fondos oscuros) detrás de cualquier caja.',
+      'Sus números significan: <code>desplazamiento-X  desplazamiento-Y  difuminado  color</code>.'
     ],
-    analogy: 'Es como amigos en una fiesta: cuando dos se acercan lo suficiente, se saludan con un hilo de luz que se borra al alejarse.',
+    analogy: 'Si levantas una hoja sobre la mesa y le apuntas con una linterna de color, la distancia se nota por la sombra debajo.',
     observe: [
-      'Hay 42 estrellas flotando suavemente por el cielo oscuro.',
-      'Cuando dos pasan muy cerca, todavía no se conectan entre sí.'
+      'La tarjeta .carta parece pegada al fondo #11131a.',
+      'Falta sensación de altura y energía.'
     ],
-    mission: 'Conecta los pares de estrellas cercanas (<code>dist &lt; 100</code>) dibujando líneas con <code>ctx.moveTo</code>, <code>ctx.lineTo</code> y <code>ctx.stroke</code>.',
+    mission: 'Agrega box-shadow: 0 18px 40px rgba(192, 132, 252, 0.45); dentro de .carta.',
     steps: [
-      'Después de mover los puntos, recorre pares con <code>for (let i = 0; i &lt; estrellas.length; i++)</code> y dentro <code>for (let j = i + 1; j &lt; estrellas.length; j++)</code>.',
-      'Mide <code>const dist = Math.hypot(a.x - b.x, a.y - b.y)</code>.',
-      'Si <code>dist &lt; 100</code>, dibuja: <code>ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();</code>.'
+      'Ubica .carta en el editor CSS.',
+      'Añade box-shadow: 0 18px 40px rgba(192, 132, 252, 0.45); antes de cerrar la llave.',
+      'Mira cómo la tarjeta se despega del fondo con un aura violeta.'
     ],
     checks: [
-      { in: 'js', re: 'moveTo\\s*\\(', hint: 'Empieza cada línea en la primera estrella con ctx.moveTo(a.x, a.y)' },
-      { in: 'js', re: 'lineTo\\s*\\(', hint: 'Lleva la línea hasta la segunda estrella con ctx.lineTo(b.x, b.y)' },
-      { in: 'js', re: 'stroke\\s*\\(', hint: 'Pinta el trazo llamando a ctx.stroke()' }
+      {
+        in: 'css',
+        re: '\\.carta\\s*\\{[^}]*box-shadow\\s*:\\s*[^;]+',
+        hint: 'Agrega box-shadow dentro de .carta'
+      }
     ],
     challenges: [
-      'Haz que la opacidad de la línea dependa de la distancia: <code>1 - dist / 100</code> para que aparezca suave.',
-      'Aumenta la distancia máxima a 140 y mira cómo se forma una red densa.'
+      'Pon 0 0 35px #22d3ee: al centrar X e Y en 0 obtienes un brillo neón parejo.',
+      'Agrega inset al inicio de box-shadow para meter la sombra hacia adentro.'
     ],
-    goldenRule: 'Un doble bucle con j = i + 1 compara todos los pares una sola vez sin repetir trabajo.',
+    goldenRule: 'En interfaces oscuras, box-shadow con colores semitransparentes crea brillos neón y profundidad real.',
     libs: [],
-    html: `<canvas id="lienzo" width="520" height="350"></canvas>`,
-    css: `canvas {
-  background: radial-gradient(circle at 50% 50%, #151b2e, #090b12);
-  border: 1px solid #2b324a;
-  border-radius: 16px;
-  max-width: 100%;
-}`,
-    js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-
-const estrellas = Array.from({ length: 42 }, () => ({
-  x: Math.random() * canvas.width,
-  y: Math.random() * canvas.height,
-  vx: (Math.random() - 0.5) * 1.4,
-  vy: (Math.random() - 0.5) * 1.4
-}));
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (const e of estrellas) {
-    e.x += e.vx;
-    e.y += e.vy;
-    if (e.x < 0 || e.x > canvas.width) e.vx *= -1;
-    if (e.y < 0 || e.y > canvas.height) e.vy *= -1;
-  }
-
-  // TU TURNO: doble bucle para unir estrellas a menos de 100 px con moveTo, lineTo y stroke
-
-  for (const e of estrellas) {
-    ctx.fillStyle = '#f8fafc';
-    ctx.beginPath();
-    ctx.arc(e.x, e.y, 2.8, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  requestAnimationFrame(animar);
+    html: `<div class="carta">
+  <h3>MODO TURBO</h3>
+  <p>Energía al 100%</p>
+</div>`,
+    css: `.carta {
+  width: 230px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #1b1f2e;
+  border: 1px solid #c084fc;
+  text-align: center;
 }
-
-animar();`,
+.carta h3 { margin: 0 0 8px; color: #f472b6; }
+.carta p { margin: 0; color: #cbd5e1; }`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-
-const estrellas = Array.from({ length: 42 }, () => ({
-  x: Math.random() * canvas.width,
-  y: Math.random() * canvas.height,
-  vx: (Math.random() - 0.5) * 1.4,
-  vy: (Math.random() - 0.5) * 1.4
-}));
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (const e of estrellas) {
-    e.x += e.vx;
-    e.y += e.vy;
-    if (e.x < 0 || e.x > canvas.width) e.vx *= -1;
-    if (e.y < 0 || e.y > canvas.height) e.vy *= -1;
-  }
-
-  for (let i = 0; i < estrellas.length; i++) {
-    for (let j = i + 1; j < estrellas.length; j++) {
-      const a = estrellas[i];
-      const b = estrellas[j];
-      const dist = Math.hypot(a.x - b.x, a.y - b.y);
-      if (dist < 100) {
-        ctx.strokeStyle = \`rgba(248, 113, 113, \${(1 - dist / 100) * 0.8})\`;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.stroke();
-      }
-    }
-  }
-
-  for (const e of estrellas) {
-    ctx.fillStyle = '#f8fafc';
-    ctx.beginPath();
-    ctx.arc(e.x, e.y, 2.8, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  requestAnimationFrame(animar);
+      css: `.carta {
+  width: 230px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #1b1f2e;
+  border: 1px solid #c084fc;
+  box-shadow: 0 18px 40px rgba(192, 132, 252, 0.45);
+  text-align: center;
 }
-
-animar();`
+.carta h3 { margin: 0 0 8px; color: #f472b6; }
+.carta p { margin: 0; color: #cbd5e1; }`
     }
   },
 
   {
     id: 129,
     stage: 13,
-    title: 'Órbitas perfectas con seno y coseno',
-    hook: '¿Miedo a la trigonometría del colegio? Aquí solo sirve para hacer círculos y olas hipnóticas.',
+    title: 'Cristal translúcido',
+    hook: 'Convierte este bloque sólido en vidrio esmerilado que deje ver y borre lo que tiene detrás.',
     concept: [
-      '<code>Math.cos(angulo)</code> te da el movimiento horizontal de un círculo y <code>Math.sin(angulo)</code> te da el vertical.',
-      'Solo sumas un poquito al ángulo en cada frame y multiplicas por el radio: <code>x = cx + Math.cos(a) * radio</code>.'
+      '<code>rgba(r, g, b, alpha)</code> pinta un fondo con transparencia (alpha de 0 a 1), mientras <code>opacity</code> vuelve semitransparente toda la caja.',
+      'Con <code>backdrop-filter: blur(10px);</code> difuminas exactamente lo que queda detrás del panel: el famoso efecto cristal.'
     ],
-    analogy: 'Imagina la manecilla de un reloj: el ángulo es la hora, <code>cos</code> te dice qué tan a la derecha apunta y <code>sin</code> qué tan arriba o abajo.',
+    analogy: 'Es como mirar unas luces de neón a través de la puerta de una ducha con vidrio esmerilado.',
     observe: [
-      'El sol brilla en el centro y sus tres anillos de órbita están trazados.',
-      'Los tres planetas están congelados en fila a la derecha esperando girar.'
+      'Detrás hay franjas de colores vivos en .fondo, pero .cristal tiene un gris sólido que las tapa por completo.',
+      'Necesita transparencia en el fondo y desenfoque detrás.'
     ],
-    mission: 'Usa <code>Math.cos(p.angulo)</code> para la <code>x</code> y <code>Math.sin(p.angulo)</code> para la <code>y</code> de cada planeta para poner el sistema solar en órbita.',
+    mission: 'Cambia el background de .cristal a rgba(17, 19, 26, 0.45) y agrega backdrop-filter: blur(10px); y opacity: 0.95;.',
     steps: [
-      'Dentro del bucle de <code>planetas</code>, aumenta el ángulo: <code>p.angulo += p.vel;</code>.',
-      'Reemplaza <code>const x = cx + p.dist;</code> por <code>const x = cx + Math.cos(p.angulo) * p.dist;</code>.',
-      'Reemplaza <code>const y = cy;</code> por <code>const y = cy + Math.sin(p.angulo) * p.dist;</code>.'
+      'En .cristal, reemplaza #1b1f2e por rgba(17, 19, 26, 0.45).',
+      'Agrega debajo backdrop-filter: blur(10px);.',
+      'Añade opacity: 0.95; y observa el efecto vidrio.'
     ],
     checks: [
-      { in: 'js', re: 'Math\\.cos\\s*\\(', hint: 'Usa Math.cos(p.angulo) para calcular la coordenada x del planeta' },
-      { in: 'js', re: 'Math\\.sin\\s*\\(', hint: 'Usa Math.sin(p.angulo) para calcular la coordenada y del planeta' }
+      {
+        in: 'css',
+        re: '\\.cristal\\s*\\{[^}]*rgba\\(',
+        hint: 'Usa un fondo semitransparente con rgba(...) en .cristal'
+      },
+      {
+        in: 'css',
+        re: '\\.cristal\\s*\\{[^}]*backdrop-filter\\s*:\\s*blur\\(',
+        hint: 'Agrega backdrop-filter: blur(10px); en .cristal'
+      },
+      {
+        in: 'css',
+        re: '\\.cristal\\s*\\{[^}]*opacity\\s*:',
+        hint: 'Agrega opacity: 0.95; en .cristal'
+      }
     ],
     challenges: [
-      'Multiplica <code>p.dist</code> por <code>0.6</code> solo en la <code>y</code> para convertir las órbitas en elipses 3D.',
-      'Agrega una luna que orbite alrededor del segundo planeta usando su <code>x</code> e <code>y</code> como centro.'
+      'Sube blur(10px) a blur(24px) y baja el alpha a 0.25.',
+      'Baja opacity a 0.3 y nota la diferencia: opacity también atenúa el texto, rgba() solo el fondo.'
     ],
-    goldenRule: 'coseno mueve en X, seno mueve en Y; juntos dibujan cualquier órbita u onda.',
+    goldenRule: 'rgba() hace transparente solo el fondo; backdrop-filter: blur() difumina lo que está detrás.',
     libs: [],
-    html: `<canvas id="lienzo" width="520" height="350"></canvas>`,
-    css: `canvas {
-  background: radial-gradient(circle at 50% 50%, #17152b, #080910);
-  border: 1px solid #2b324a;
+    html: `<div class="fondo">
+  <div class="cristal">GLASS UI</div>
+</div>`,
+    css: `.fondo {
+  padding: 28px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ec4899 30%, #38bdf8 70%);
+}
+.cristal {
+  padding: 24px 36px;
   border-radius: 16px;
-  max-width: 100%;
+  background: #1b1f2e;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-weight: 800;
+  letter-spacing: 2px;
 }`,
-    js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-const cx = canvas.width / 2;
-const cy = canvas.height / 2;
-
-const planetas = [
-  { dist: 65,  r: 8,  vel: 0.035, angulo: 0, color: '#38bdf8' },
-  { dist: 110, r: 12, vel: 0.022, angulo: 2, color: '#f87171' },
-  { dist: 155, r: 10, vel: 0.014, angulo: 4, color: '#c084fc' }
-];
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  // Sol central
-  ctx.shadowBlur = 35;
-  ctx.shadowColor = '#facc15';
-  ctx.fillStyle = '#fde047';
-  ctx.beginPath();
-  ctx.arc(cx, cy, 24, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.shadowBlur = 0;
-
-  for (const p of planetas) {
-    // Anillo guía
-    ctx.strokeStyle = 'rgba(255,255,255,0.09)';
-    ctx.beginPath();
-    ctx.arc(cx, cy, p.dist, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // TU TURNO: avanza p.angulo y usa Math.cos y Math.sin
-    const x = cx + p.dist;
-    const y = cy;
-
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(x, y, p.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  requestAnimationFrame(animar);
-}
-
-animar();`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-const cx = canvas.width / 2;
-const cy = canvas.height / 2;
-
-const planetas = [
-  { dist: 65,  r: 8,  vel: 0.035, angulo: 0, color: '#38bdf8' },
-  { dist: 110, r: 12, vel: 0.022, angulo: 2, color: '#f87171' },
-  { dist: 155, r: 10, vel: 0.014, angulo: 4, color: '#c084fc' }
-];
-
-function animar() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.shadowBlur = 35;
-  ctx.shadowColor = '#facc15';
-  ctx.fillStyle = '#fde047';
-  ctx.beginPath();
-  ctx.arc(cx, cy, 24, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.shadowBlur = 0;
-
-  for (const p of planetas) {
-    ctx.strokeStyle = 'rgba(255,255,255,0.09)';
-    ctx.beginPath();
-    ctx.arc(cx, cy, p.dist, 0, Math.PI * 2);
-    ctx.stroke();
-
-    p.angulo += p.vel;
-    const x = cx + Math.cos(p.angulo) * p.dist;
-    const y = cy + Math.sin(p.angulo) * p.dist;
-
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(x, y, p.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  requestAnimationFrame(animar);
+      css: `.fondo {
+  padding: 28px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ec4899 30%, #38bdf8 70%);
 }
-
-animar();`
+.cristal {
+  padding: 24px 36px;
+  border-radius: 16px;
+  background: rgba(17, 19, 26, 0.45);
+  backdrop-filter: blur(10px);
+  opacity: 0.95;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-weight: 800;
+  letter-spacing: 2px;
+}`
     }
   },
 
   {
     id: 130,
     stage: 13,
-    title: 'JEFE: Show de fuegos artificiales',
-    hook: 'Es hora de juntar TODO lo de Canvas en un espectáculo interactivo nocturno.',
+    title: 'JEFE: Panel de nave espacial',
+    hook: '¡Misión final de la etapa! El tablero de la Nave Orión está desarmado. Ordénalo con Flex y Grid.',
     concept: [
-      'Un fuego artificial tiene dos fases: un <b>cohete</b> que sube dejando estela y una <b>explosión</b> de 50 chispas en círculo con <code>cos</code> y <code>sin</code>.',
-      'El velo <code>rgba</code> crea las colas de luz, la gravedad curva las chispas hacia abajo y <code>globalAlpha</code> las apaga suavemente.'
+      'Un panel profesional combina <b>Flexbox</b> para barras superiores (título a la izquierda, estado a la derecha) y <b>Grid</b> para tarjetas de datos.',
+      'Rematamos con <code>gap</code> y <code>box-shadow</code> para que el tablero brille como cabina futurista.'
     ],
-    analogy: 'Eres el director pirotécnico: cada click lanza un cohete y tú programaste la física exacta de su estallido.',
+    analogy: 'Flex es la barra de instrumentos superior; Grid es la matriz de botones cuadrados debajo.',
     observe: [
-      'Los cohetes ya suben desde abajo cada vez que haces click (y automáticamente cada 1.6s).',
-      'Al llegar arriba desaparecen en silencio sin estela ni explosión.'
+      'El encabezado .top tiene el nombre y el estado pegados a la izquierda.',
+      'Los cuatro módulos .mod están apilados en una sola columna sin separación.'
     ],
-    mission: 'Completa el show: cambia <code>clearRect</code> por un velo <code>rgba</code> para estelas, crea las chispas radiales con <code>Math.cos</code>/<code>Math.sin</code> dentro de <code>estallar()</code> y desvanécelas con <code>ctx.globalAlpha</code>.',
+    mission: 'Convierte .top en fila Flex repartida (display: flex; justify-content: space-between; align-items: center;) y .paneles en cuadrícula 2x2 con gap: 12px;.',
     steps: [
-      'En <code>animar()</code>, sustituye <code>clearRect</code> por <code>ctx.fillStyle = "rgba(9, 11, 20, 0.2)"; ctx.fillRect(0, 0, canvas.width, canvas.height);</code>.',
-      'En <code>estallar(x, y, color)</code>, usa un bucle de 50 chispas con ángulo aleatorio y velocidades <code>Math.cos(ang) * vel</code> y <code>Math.sin(ang) * vel</code>.',
-      'Al dibujar las chispas, aplica <code>ctx.globalAlpha = Math.max(0, ch.vida)</code> y restablece a <code>1</code> al final.'
+      'En .top agrega display: flex; justify-content: space-between; align-items: center;.',
+      'En .paneles agrega display: grid; grid-template-columns: 1fr 1fr; gap: 12px;.',
+      'Comprueba cómo todo el tablero encaja con precisión.'
     ],
     checks: [
-      { in: 'js', re: 'rgba\\s*\\([^)]*,\\s*0?\\.\\d+\\s*\\)', hint: 'Usa fillStyle con rgba semitransparente para dejar estelas luminosas' },
-      { in: 'js', re: 'Math\\.cos\\s*\\(', hint: 'Usa Math.cos y Math.sin dentro de estallar() para repartir las chispas en círculo' },
-      { in: 'js', re: 'globalAlpha', hint: 'Aplica ctx.globalAlpha para que las chispas se apaguen poco a poco' }
+      {
+        in: 'css',
+        re: '\\.top\\s*\\{[^}]*display\\s*:\\s*flex',
+        hint: 'Agrega display: flex; en .top'
+      },
+      {
+        in: 'css',
+        re: '\\.top\\s*\\{[^}]*justify-content\\s*:\\s*space-between',
+        hint: 'Agrega justify-content: space-between; en .top'
+      },
+      {
+        in: 'css',
+        re: '\\.paneles\\s*\\{[^}]*display\\s*:\\s*grid[^}]*grid-template-columns\\s*:|\\.paneles\\s*\\{[^}]*grid-template-columns\\s*:[^}]*display\\s*:\\s*grid',
+        hint: 'Agrega display: grid; y grid-template-columns: 1fr 1fr; en .paneles'
+      }
     ],
     challenges: [
-      'Haz que cada explosión tenga un segundo anillo interior más lento y de color blanco.',
-      'Dispara 3 cohetes seguidos en abanico con un solo click.'
+      'Cambia grid-template-columns a 1fr 1fr 1fr 1fr y ensancha .nave a 480px.',
+      'Añade backdrop-filter: blur(8px) y sombra neón verde a .estado.'
     ],
-    goldenRule: 'Cuando combinas arrays, estelas, trigonometría y vida útil, un simple canvas se vuelve cine.',
+    goldenRule: 'Flex para barras en una línea; Grid para tableros en dos dimensiones.',
     libs: [],
-    html: `<canvas id="lienzo" width="520" height="350"></canvas>`,
-    css: `canvas {
-  background: #090b14;
-  border: 1px solid #2b324a;
-  border-radius: 16px;
-  cursor: pointer;
-  max-width: 100%;
+    html: `<div class="nave">
+  <div class="top">
+    <span>🚀 ORIÓN-9</span>
+    <span class="estado">ONLINE</span>
+  </div>
+  <div class="paneles">
+    <div class="mod">⚡ Motor 98%</div>
+    <div class="mod">🛡️ Escudo 84%</div>
+    <div class="mod">🛰️ Radar OK</div>
+    <div class="mod">🔋 Núcleo 100%</div>
+  </div>
+</div>`,
+    css: `.nave {
+  width: 310px; padding: 18px; border-radius: 20px;
+  background: #191d2b; border: 1px solid #334155;
+  box-shadow: 0 20px 45px rgba(56, 189, 248, 0.25);
+}
+.top { margin-bottom: 14px; font-weight: 800; }
+.estado {
+  padding: 4px 10px; border-radius: 99px; font-size: 12px;
+  background: #22c55e; color: #052e16;
+}
+.paneles { margin-top: 8px; }
+.mod {
+  padding: 14px; border-radius: 12px; font-weight: 600;
+  background: #252b3d; border: 1px solid #475569;
 }`,
-    js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-const colores = ['#f87171', '#fb923c', '#facc15', '#34d399', '#38bdf8', '#e879f9'];
-
-let cohetes = [];
-let chispas = [];
-
-function lanzar(tx, ty) {
-  cohetes.push({
-    x: tx,
-    y: canvas.height,
-    ty,
-    vy: -7.5,
-    color: colores[Math.floor(Math.random() * colores.length)]
-  });
-}
-
-function estallar(x, y, color) {
-  // TU TURNO: agrega 50 chispas en círculo usando Math.cos y Math.sin
-}
-
-canvas.addEventListener('click', (e) => {
-  const r = canvas.getBoundingClientRect();
-  const x = (e.clientX - r.left) * (canvas.width / r.width);
-  const y = (e.clientY - r.top) * (canvas.height / r.height);
-  lanzar(x, y);
-});
-
-lanzar(260, 120);
-setInterval(() => lanzar(80 + Math.random() * 360, 70 + Math.random() * 130), 1600);
-
-function animar() {
-  // TU TURNO: cambia clearRect por un velo rgba semitransparente
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (const c of cohetes) {
-    c.y += c.vy;
-    ctx.fillStyle = '#fff';
-    ctx.beginPath();
-    ctx.arc(c.x, c.y, 3, 0, Math.PI * 2);
-    ctx.fill();
-    if (c.y <= c.ty) {
-      c.listo = true;
-      estallar(c.x, c.y, c.color);
-    }
-  }
-  cohetes = cohetes.filter(c => !c.listo);
-
-  for (const ch of chispas) {
-    ch.x += ch.vx;
-    ch.y += ch.vy;
-    ch.vx *= 0.97;
-    ch.vy = ch.vy * 0.97 + 0.08;
-    ch.vida -= 0.016;
-
-    // TU TURNO: desvanece cada chispa según su vida restante
-    ctx.fillStyle = ch.color;
-    ctx.beginPath();
-    ctx.arc(ch.x, ch.y, 2.6, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  chispas = chispas.filter(ch => ch.vida > 0);
-
-  requestAnimationFrame(animar);
-}
-
-animar();`,
+    js: ``,
     solution: {
-      js: `const canvas = document.getElementById('lienzo');
-const ctx = canvas.getContext('2d');
-const colores = ['#f87171', '#fb923c', '#facc15', '#34d399', '#38bdf8', '#e879f9'];
-
-let cohetes = [];
-let chispas = [];
-
-function lanzar(tx, ty) {
-  cohetes.push({
-    x: tx,
-    y: canvas.height,
-    ty,
-    vy: -7.5,
-    color: colores[Math.floor(Math.random() * colores.length)]
-  });
+      css: `.nave {
+  width: 310px; padding: 18px; border-radius: 20px;
+  background: #191d2b; border: 1px solid #334155;
+  box-shadow: 0 20px 45px rgba(56, 189, 248, 0.25);
 }
-
-function estallar(x, y, color) {
-  for (let i = 0; i < 55; i++) {
-    const ang = Math.random() * Math.PI * 2;
-    const vel = 1 + Math.random() * 5.2;
-    chispas.push({
-      x, y,
-      vx: Math.cos(ang) * vel,
-      vy: Math.sin(ang) * vel,
-      color,
-      vida: 1
-    });
-  }
+.top {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 14px; font-weight: 800;
 }
-
-canvas.addEventListener('click', (e) => {
-  const r = canvas.getBoundingClientRect();
-  const x = (e.clientX - r.left) * (canvas.width / r.width);
-  const y = (e.clientY - r.top) * (canvas.height / r.height);
-  lanzar(x, y);
-});
-
-lanzar(260, 120);
-setInterval(() => lanzar(80 + Math.random() * 360, 70 + Math.random() * 130), 1600);
-
-function animar() {
-  ctx.fillStyle = 'rgba(9, 11, 20, 0.2)';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  for (const c of cohetes) {
-    c.y += c.vy;
-    ctx.fillStyle = '#fff';
-    ctx.beginPath();
-    ctx.arc(c.x, c.y, 3, 0, Math.PI * 2);
-    ctx.fill();
-    if (c.y <= c.ty) {
-      c.listo = true;
-      estallar(c.x, c.y, c.color);
-    }
-  }
-  cohetes = cohetes.filter(c => !c.listo);
-
-  for (const ch of chispas) {
-    ch.x += ch.vx;
-    ch.y += ch.vy;
-    ch.vx *= 0.97;
-    ch.vy = ch.vy * 0.97 + 0.08;
-    ch.vida -= 0.016;
-
-    ctx.globalAlpha = Math.max(0, ch.vida);
-    ctx.fillStyle = ch.color;
-    ctx.beginPath();
-    ctx.arc(ch.x, ch.y, 2.6, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-  chispas = chispas.filter(ch => ch.vida > 0);
-
-  requestAnimationFrame(animar);
+.estado {
+  padding: 4px 10px; border-radius: 99px; font-size: 12px;
+  background: #22c55e; color: #052e16;
 }
-
-animar();`
+.paneles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mod {
+  padding: 14px; border-radius: 12px; font-weight: 600;
+  background: #252b3d; border: 1px solid #475569;
+}`
     }
   }
 ]);

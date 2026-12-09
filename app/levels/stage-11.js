@@ -1,1128 +1,590 @@
-// Etapa 11 · El Cerebro y los Reflejos (JS + CSS) — niveles 101-110
+// Etapa 1 · Tu Primer Código (HTML · Cero absoluto) — niveles 1-10
 LAB.addLevels([
   {
     id: 101,
     stage: 11,
-    title: 'El primer reflejo: click + estilo',
-    hook: '¿Puedes encender un reactor nuclear con una sola línea de JavaScript?',
+    title: 'Tu primera palabra en pantalla',
+    hook: 'Esa frase blanca se ve tímida. ¿La convertimos en un título gigante con una sola etiqueta?',
     concept: [
-      'Hasta ahora solo usabas <code>:hover</code>. Pero CSS no sabe si hiciste clic en otro botón ni qué pasó antes.',
-      '<b>JavaScript es el cerebro</b>: busca un elemento con <code>document.querySelector()</code>, escucha un <code>click</code> y le cambia el <code>.style</code>. CSS solo hace la transición suave.'
+      'En HTML, las etiquetas son como cajas con superpoderes que envuelven tu texto para decirle al navegador qué es.',
+      'La etiqueta <code>&lt;h1&gt;</code> significa "título principal": abre con <code>&lt;h1&gt;</code> y cierra con <code>&lt;/h1&gt;</code>.'
     ],
-    analogy: 'JavaScript es tu dedo apretando el interruptor; CSS es la lámpara que se enciende poco a poco.',
+    analogy: 'Es como escribir en un cuaderno y subrayar el título con marcador neón para que todos lo vean primero.',
     observe: [
-      'Mira el núcleo dorado latiendo suavemente en el centro.',
-      'Haz clic en el botón "⚡ Sobrecargar": todavía no pasa nada porque el cable de JS no está conectado.'
+      'Mira la vista previa: "Jugador Uno" aparece como texto normal y pequeño.',
+      'En la pestaña CSS ya hay un estilo esperando a cualquier <h1> que aparezca.'
     ],
-    mission: 'Conecta el botón con <code>addEventListener("click", ...)</code> para que al hacer clic cambie el <code>transform</code> y el <code>background</code> de <code>.nucleo</code>.',
+    mission: 'Envuelve el texto Jugador Uno entre <h1> y </h1> para convertirlo en un título principal.',
     steps: [
-      'El código ya tiene seleccionados <code>btn</code> y <code>nucleo</code> con <code>querySelector</code>.',
-      'Agrega <code>btn.addEventListener(\'click\', () => { ... })</code>.',
-      'Dentro, cambia <code>nucleo.style.transform = \'scale(1.35) rotate(180deg)\'</code> y <code>nucleo.style.background = \'#22d3ee\'</code>.'
+      'Ve a la pestaña HTML.',
+      'Escribe <h1> justo antes de Jugador Uno.',
+      'Escribe </h1> justo después de Jugador Uno.'
     ],
     checks: [
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]click[\'"`]', hint: 'Escucha el evento click con addEventListener("click", ...)' },
-      { in: 'js', re: '\\.style\\.(transform|background|boxShadow|filter)\\s*=', hint: 'Modifica una propiedad en nucleo.style (como transform o background)' }
+      {
+        in: 'html',
+        re: '<h1[^>]*>\\s*[^<\\s][^<]*</h1>',
+        hint: 'Envuelve tu texto con <h1>Jugador Uno</h1>'
+      }
     ],
     challenges: [
-      'Cambia también <code>nucleo.style.boxShadow</code> por un resplandor gigante cian.',
-      'Haz que el texto del botón cambie a <code>"⚡ ¡ACTIVO!"</code> usando <code>btn.textContent</code>.',
-      'Agrega un segundo clic que lo devuelva al tamaño original con una variable booleana.'
+      'Cambia Jugador Uno por tu propio apodo o nombre de héroe.',
+      'Prueba agregar un emoji dentro del <h1>, como ⚡ o 🚀.'
     ],
-    goldenRule: 'JavaScript decide CUÁNDO ocurre el cambio; CSS decide CÓMO de suave se ve.',
+    goldenRule: 'Casi toda etiqueta que abres (<h1...>) se cierra con una barra inclinada (</h1>).',
     libs: [],
-    html: `<div class="escena">
-  <div class="nucleo">⚡</div>
-  <button class="btn">⚡ Sobrecargar</button>
-</div>`,
-    css: `.escena {
-  display: grid;
-  place-items: center;
-  gap: 28px;
-}
-.nucleo {
-  width: 110px;
-  height: 110px;
-  border-radius: 28px;
-  display: grid;
-  place-items: center;
-  font-size: 42px;
-  background: linear-gradient(135deg, #fbbf24, #f97316);
-  box-shadow: 0 0 32px rgba(251, 191, 36, 0.45);
-  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
-              background 0.4s ease,
-              box-shadow 0.4s ease;
-}
-.btn {
-  padding: 12px 24px;
-  border: 0;
-  border-radius: 999px;
-  background: #fbbf24;
-  color: #11131a;
-  font-weight: 800;
-  font-size: 15px;
-  cursor: pointer;
-  transition: transform 0.15s ease;
-}
-.btn:active {
-  transform: scale(0.94);
+    html: `Jugador Uno`,
+    css: `h1 {
+  color: #38bdf8;
+  font-size: 46px;
+  text-shadow: 0 0 24px rgba(56, 189, 248, 0.5);
 }`,
-    js: `const nucleo = document.querySelector('.nucleo');
-const btn = document.querySelector('.btn');
-
-// Conecta aquí el click del botón para transformar .nucleo
-`,
+    js: ``,
     solution: {
-      js: `const nucleo = document.querySelector('.nucleo');
-const btn = document.querySelector('.btn');
-
-btn.addEventListener('click', () => {
-  nucleo.style.transform = 'scale(1.35) rotate(180deg)';
-  nucleo.style.background = 'linear-gradient(135deg, #22d3ee, #6366f1)';
-  nucleo.style.boxShadow = '0 0 55px rgba(34, 211, 238, 0.85)';
-  btn.textContent = '⚡ ¡SOBRECARGADO!';
-});`
+      html: `<h1>Jugador Uno</h1>`
     }
   },
 
   {
     id: 102,
     stage: 11,
-    title: 'Dispara el cohete: classList.add',
-    hook: '¿Por qué escribir 5 líneas de .style cuando una sola clase lo hace todo?',
+    title: 'Un párrafo debajo del título',
+    hook: 'Ya tienes un título enorme, pero está solo en el espacio. ¿Le damos una historia debajo?',
     concept: [
-      'Cambiar estilos uno por uno en JS ensucia el código muy rápido.',
-      'El truco profesional: diseñas el estado final en CSS dentro de una clase (como <code>.despegar</code>) y desde JS solo la pegas con <code>classList.add()</code>.'
+      'Después de un título casi siempre viene texto normal: para eso existe <code>&lt;p&gt;</code> (de <i>paragraph</i>, párrafo).',
+      'Cada etiqueta va en su propia línea para que tu código se lea limpio y ordenado.'
     ],
-    analogy: 'En vez de vestir a un actor prenda por prenda en escena, le pones el disfraz completo de un solo golpe.',
+    analogy: 'Si <h1> es el titular gigante de un periódico, <p> es la nota que explica de qué trata.',
     observe: [
-      'Mira la pestaña CSS: la clase <code>.cohete.despegar</code> ya existe y tiene toda la animación preparada.',
-      'Haz clic en "🚀 Despegar": la consola avisa, pero el cohete sigue en tierra.'
+      'En la vista previa solo ves el título azul brillante "Misión Espacial".',
+      'Fíjate en CSS: ya dejamos preparado el color suave de <p> para cuando lo escribas.'
     ],
-    mission: 'Dentro del evento <code>click</code>, agrega la clase <code>despegar</code> al cohete usando <code>cohete.classList.add("despegar")</code>.',
+    mission: 'Agrega una etiqueta <p> debajo del <h1> con un texto corto adentro.',
     steps: [
-      'Ubica el <code>btn.addEventListener(\'click\', ...)</code> en el archivo JS.',
-      'Escribe <code>cohete.classList.add(\'despegar\')</code> dentro de las llaves.',
-      'Presiona el botón y mira el despegue.'
+      'Coloca el cursor al final de la línea del <h1> y presiona Enter.',
+      'Escribe <p>Despegue en 3, 2, 1...</p> en la línea nueva.'
     ],
     checks: [
-      { in: 'js', re: 'classList\\.add\\s*\\(\\s*[\'"`]despegar[\'"`]\\s*\\)', hint: 'Agrega la clase "despegar" con cohete.classList.add("despegar")' }
+      {
+        in: 'html',
+        re: '<h1[^>]*>[^<]+</h1>',
+        hint: 'Conserva tu título <h1> en la primera línea'
+      },
+      {
+        in: 'html',
+        re: '<p[^>]*>\\s*[^<\\s][^<]*</p>',
+        hint: 'Agrega un párrafo debajo con <p>tu texto</p>'
+      }
     ],
     challenges: [
-      'Agrega también la clase <code>encendida</code> a <code>.plataforma</code> para que brille el fuego al despegar.',
-      'Cambia la curva en CSS por <code>cubic-bezier(0.55, 0.06, 0.68, 0.19)</code> para que acelere como un cohete real.',
-      'Agrega un botón "Aterrizar" que use <code>classList.remove("despegar")</code>.'
+      'Cambia el texto del párrafo por la frase de tu juego favorito.',
+      'Agrega un segundo <p> debajo para ver cómo se apilan uno tras otro.'
     ],
-    goldenRule: 'Deja los estilos en CSS y usa JS solo para poner o quitar clases.',
+    goldenRule: 'Usa <h1> para el título principal y <p> para cada bloque de texto normal.',
     libs: [],
-    html: `<div class="escena">
-  <div class="cielo">
-    <div class="cohete">🚀</div>
-    <div class="plataforma"></div>
-  </div>
-  <button class="btn">🚀 Despegar</button>
-</div>`,
-    css: `.escena {
-  display: grid;
-  place-items: center;
-  gap: 20px;
-}
-.cielo {
-  width: 280px;
-  height: 280px;
-  border-radius: 24px;
-  background: radial-gradient(circle at 50% 85%, #1e293b, #0b0e17 75%);
-  border: 1px solid #2a3148;
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  place-items: end center;
-  padding-bottom: 24px;
-}
-.cohete {
-  font-size: 56px;
-  transform: translateY(0) rotate(-45deg);
-  transition: transform 1.1s cubic-bezier(0.5, 0, 0.75, 0),
-              filter 0.4s ease;
-  z-index: 2;
-}
-.cohete.despegar {
-  transform: translateY(-290px) rotate(-45deg) scale(1.15);
-  filter: drop-shadow(0 18px 16px #fb923c);
-}
-.plataforma {
-  position: absolute;
-  bottom: 14px;
-  width: 110px;
-  height: 10px;
-  border-radius: 999px;
-  background: #334155;
-  transition: background 0.3s, box-shadow 0.3s;
-}
-.plataforma.encendida {
-  background: #fbbf24;
-  box-shadow: 0 0 28px #fb923c;
-}
-.btn {
-  padding: 12px 24px;
-  border: 0;
-  border-radius: 999px;
-  background: #fbbf24;
-  color: #11131a;
-  font-weight: 800;
-  cursor: pointer;
-}`,
-    js: `const cohete = document.querySelector('.cohete');
-const plataforma = document.querySelector('.plataforma');
-const btn = document.querySelector('.btn');
-
-btn.addEventListener('click', () => {
-  console.log('Motores listos...');
-  // Agrega aquí la clase "despegar" al cohete
-});`,
+    html: `<h1>Misión Espacial</h1>`,
+    css: `body { place-content: center; text-align: center; }
+h1 { color: #38bdf8; margin: 0 0 10px; }
+p { color: #a5b4fc; font-size: 18px; margin: 0; }`,
+    js: ``,
     solution: {
-      js: `const cohete = document.querySelector('.cohete');
-const plataforma = document.querySelector('.plataforma');
-const btn = document.querySelector('.btn');
-
-btn.addEventListener('click', () => {
-  cohete.classList.add('despegar');
-  plataforma.classList.add('encendida');
-  btn.textContent = '✨ En órbita';
-});`
+      html: `<h1>Misión Espacial</h1>
+<p>Despegue en 3, 2, 1...</p>`
     }
   },
 
   {
     id: 103,
     stage: 11,
-    title: 'Ida y vuelta: classList.toggle',
-    hook: 'Haz clic en la tarjeta: se voltea una vez… ¿y por qué ya no regresa?',
+    title: 'Tu primera caja invisible',
+    hook: 'En la web, casi todo lo que ves (tarjetas, botones, menús) vive dentro de cajas llamadas div.',
     concept: [
-      '<code>classList.add()</code> solo pone la clase una vez. Si vuelves a hacer clic, la clase ya está ahí y no pasa nada.',
-      '<code>classList.toggle()</code> es un interruptor inteligente: si la clase no existe la pone; si ya existe, la quita.'
+      '<code>&lt;div&gt;</code> es una caja genérica para agrupar cosas. Por sí sola es invisible, pero con CSS cobra vida.',
+      'Sirve para encerrar un bloque completo y moverlo o pintarlo todo junto.'
     ],
-    analogy: 'Como el botón de un bolígrafo: un clic saca la punta, otro clic la guarda.',
+    analogy: 'Es como una caja de cartón transparente: no hace nada sola, pero te permite guardar y decorar lo que hay adentro.',
     observe: [
-      'Haz clic en la tarjeta dorada para revelar el código secreto.',
-      'Vuelve a hacer clic: está atascada en el reverso porque el código usa <code>add</code>.'
+      'Ahora solo se ve el título "Mi Inventario" flotando en la pantalla.',
+      'En CSS ya pintamos el <div> con fondo oscuro y borde neón para que lo veas aparecer al instante.'
     ],
-    mission: 'Cambia <code>classList.add("volteada")</code> por <code>classList.toggle("volteada")</code> para que la tarjeta gire 180° ida y vuelta en cada clic.',
+    mission: 'Escribe una caja <div> debajo del <h1> con el texto de un objeto adentro.',
     steps: [
-      'Mira la línea dentro del <code>click</code> en JS.',
-      'Reemplaza <code>add</code> por <code>toggle</code>.',
-      'Haz varios clics seguidos sobre la tarjeta para comprobarlo.'
+      'En una línea nueva debajo del <h1>, abre la etiqueta <div>.',
+      'Escribe un texto como Escudo de energía y cierra con </div>.'
     ],
     checks: [
-      { in: 'js', re: 'classList\\.toggle\\s*\\(\\s*[\'"`]volteada[\'"`]\\s*\\)', hint: 'Usa tarjeta.classList.toggle("volteada") en lugar de add' }
+      {
+        in: 'html',
+        re: '<div[^>]*>\\s*[^<\\s][^<]*</div>',
+        hint: 'Agrega una caja <div>Escudo de energía</div> debajo del título'
+      }
     ],
     challenges: [
-      'Cambia <code>rotateY(180deg)</code> en CSS por <code>rotateX(180deg)</code> para voltearla en vertical.',
-      'Agrega un contador de vueltas en el reverso cada vez que se gira.',
-      'Haz que también gire cuando presionas la tecla Espacio.'
+      'Agrega otra caja <div> debajo con otro objeto de inventario.',
+      'Cambia el texto a algo divertido como Poción de café.'
     ],
-    goldenRule: 'Siempre que algo tenga estado abierto/cerrado o encendido/apagado, usa classList.toggle.',
+    goldenRule: 'El <div> es el ladrillo básico de la web: una caja lista para recibir estilo.',
     libs: [],
-    html: `<div class="escena">
-  <div class="tarjeta">
-    <div class="cara frente">
-      <span class="badge">TOCA PARA VOLTEAR</span>
-      <strong>❓</strong>
-      <small>Tarjeta Secreta</small>
-    </div>
-    <div class="cara reverso">
-      <span class="badge">DESBLOQUEADO</span>
-      <strong>🏆</strong>
-      <small>CLAVE: LAB-43</small>
-    </div>
-  </div>
-</div>`,
-    css: `.escena {
-  perspective: 900px;
-}
-.tarjeta {
-  width: 210px;
-  height: 280px;
-  position: relative;
-  transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
-  cursor: pointer;
-}
-.tarjeta.volteada {
-  transform: rotateY(180deg);
-}
-.cara {
-  position: absolute;
-  inset: 0;
-  border-radius: 22px;
-  backface-visibility: hidden;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 14px;
+    html: `<h1>Mi Inventario</h1>`,
+    css: `body { place-content: center; text-align: center; }
+h1 { color: #38bdf8; margin: 0 0 14px; font-size: 24px; }
+div {
+  width: 240px;
   padding: 20px;
-  border: 2px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-}
-.frente {
-  background: linear-gradient(145deg, #1e293b, #0f172a);
-}
-.reverso {
-  background: linear-gradient(145deg, #fbbf24, #ea580c);
-  color: #11131a;
-  transform: rotateY(180deg);
-}
-.cara strong {
-  font-size: 62px;
-}
-.badge {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-}
-.reverso .badge {
-  background: rgba(17, 19, 26, 0.18);
+  border-radius: 16px;
+  background: #1e293b;
+  border: 2px solid #38bdf8;
+  color: #e2e8f0;
 }`,
-    js: `const tarjeta = document.querySelector('.tarjeta');
-
-tarjeta.addEventListener('click', () => {
-  // Esto solo funciona una vez... cámbialo por toggle
-  tarjeta.classList.add('volteada');
-});`,
+    js: ``,
     solution: {
-      js: `const tarjeta = document.querySelector('.tarjeta');
-
-tarjeta.addEventListener('click', () => {
-  tarjeta.classList.toggle('volteada');
-});`
+      html: `<h1>Mi Inventario</h1>
+<div>Escudo de energía</div>`
     }
   },
 
   {
     id: 104,
     stage: 11,
-    title: 'Controla al héroe con el teclado',
-    hook: '¿Cuántas líneas hacen falta para convertir una web en un videojuego?',
+    title: 'Meter cosas dentro de la caja',
+    hook: 'La caja está vacía arriba y el texto anda suelto abajo. ¿Cómo metemos el texto adentro?',
     concept: [
-      'Con <code>window.addEventListener("keydown", e => ...)</code> tu página siente cada tecla que presionas.',
-      '<code>e.key</code> te dice exactamente cuál tecla fue: <code>"ArrowRight"</code>, <code>"ArrowLeft"</code>, <code>"ArrowUp"</code> o <code>"ArrowDown"</code>. Solo sumas o restas a <code>x</code> e <code>y</code>.'
+      'En HTML puedes meter etiquetas dentro de otras etiquetas: a eso se le llama <b>anidamiento</b>.',
+      'La caja de afuera es el "padre" y lo que pones entre <code>&lt;div&gt;</code> y <code>&lt;/div&gt;</code> son sus "hijos".'
     ],
-    analogy: 'Es el control de una consola: cada flecha manda una orden de pasos al personaje.',
+    analogy: 'Es como una lonchera: primero abres la tapa (<div>), metes el sándwich y el jugo (<h1> y <p>), y al final cierras la tapa (</div>).',
     observe: [
-      'Mira la arena espacial: puedes hacer clic en el botón "Paso →" para ver cómo se mueve el robot.',
-      'Ahora presiona las flechas de tu teclado: todavía no obedecen.'
+      'Mira la vista previa: la caja azul brillante está vacía arriba.',
+      'El título "Espada Láser" y "Daño +50" quedaron tirados afuera, debajo de la caja.'
     ],
-    mission: 'Agrega <code>window.addEventListener("keydown", ...)</code> para mover al personaje con las flechas (<code>ArrowRight</code>, <code>ArrowLeft</code>, <code>ArrowUp</code>, <code>ArrowDown</code>) llamando a <code>dibujar()</code>.',
+    mission: 'Mueve el <h1> y el <p> para que queden adentro, entre <div> y </div>.',
     steps: [
-      'Haz clic dentro de la vista previa antes de probar el teclado (para darle foco).',
-      'Escucha <code>keydown</code> en <code>window</code>.',
-      'Si <code>e.key === "ArrowRight"</code> suma <code>paso</code> a <code>x</code> (y lo mismo para las demás flechas), luego llama a <code>dibujar()</code>.'
+      'Deja <div> solo en la primera línea.',
+      'Coloca <h1>Espada Láser</h1> y <p>Daño +50</p> debajo.',
+      'Pon la etiqueta de cierre </div> al final de todo.'
     ],
     checks: [
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]keydown[\'"`]', hint: 'Escucha el teclado con window.addEventListener("keydown", ...)' },
-      { in: 'js', re: 'Arrow(Right|Left|Up|Down)', hint: 'Comprueba e.key con las flechas (ej. "ArrowRight", "ArrowUp")' }
+      {
+        in: 'html',
+        re: '<div[^>]*>[\\s\\S]*<h1[^>]*>[^<]+</h1>[\\s\\S]*<p[^>]*>[^<]+</p>[\\s\\S]*</div>',
+        hint: 'Coloca tanto <h1> como <p> dentro de <div>...</div>'
+      }
     ],
     challenges: [
-      'Agrega límites con <code>Math.max</code> y <code>Math.min</code> para que el robot no se salga de la arena.',
-      'Haz que la tecla <code>" "</code> (Espacio) le dé un salto con <code>scale(1.4)</code>.',
-      'Voltea al robot horizontalmente (<code>scaleX(-1)</code>) cuando camina hacia la izquierda.'
+      'Agrega dos espacios al inicio de <h1> y <p> para que se note a simple vista que están adentro.',
+      'Añade un segundo <p> adentro con el precio: 120 monedas.'
     ],
-    goldenRule: 'Guarda la posición en variables (x, y) y actualiza el transform cada vez que cambien.',
+    goldenRule: 'La última etiqueta que abres por dentro es la primera que cierras antes de salir del padre.',
     libs: [],
-    html: `<div class="arena" tabindex="0">
-  <div class="hud">Haz clic aquí y usa las flechas ⬆️⬇️⬅️➡️</div>
-  <div class="heroe">🤖</div>
-  <button class="demo-btn">Paso →</button>
-</div>`,
-    css: `.arena {
-  width: 460px;
-  height: 320px;
-  border-radius: 20px;
-  position: relative;
-  overflow: hidden;
-  outline: none;
-  background:
-    linear-gradient(rgba(251, 191, 36, 0.07) 1px, transparent 1px) 0 0 / 32px 32px,
-    linear-gradient(90deg, rgba(251, 191, 36, 0.07) 1px, transparent 1px) 0 0 / 32px 32px,
-    #0b0e17;
-  border: 2px solid #2a3148;
-  display: grid;
-  place-items: center;
+    html: `<div></div>
+<h1>Espada Láser</h1>
+<p>Daño +50</p>`,
+    css: `body { place-content: center; text-align: center; }
+div {
+  width: 260px;
+  min-height: 80px;
+  padding: 22px;
+  border-radius: 18px;
+  background: #181c2a;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.25);
 }
-.arena:focus {
-  border-color: #fbbf24;
-  box-shadow: 0 0 24px rgba(251, 191, 36, 0.2);
-}
-.hud {
-  position: absolute;
-  top: 12px;
-  font-size: 12px;
-  color: #94a3b8;
-  background: rgba(15, 23, 42, 0.8);
-  padding: 5px 12px;
-  border-radius: 999px;
-}
-.heroe {
-  font-size: 46px;
-  filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.6));
-  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.demo-btn {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  padding: 7px 14px;
-  border: 0;
-  border-radius: 10px;
-  background: #fbbf24;
-  color: #11131a;
-  font-weight: 800;
-  cursor: pointer;
-}`,
-    js: `const arena = document.querySelector('.arena');
-const heroe = document.querySelector('.heroe');
-const demoBtn = document.querySelector('.demo-btn');
-
-let x = 0;
-let y = 0;
-const paso = 32;
-
-function dibujar() {
-  heroe.style.transform = \`translate(\${x}px, \${y}px)\`;
-}
-
-arena.addEventListener('click', () => arena.focus());
-demoBtn.addEventListener('click', () => {
-  x = x > 140 ? -140 : x + paso;
-  dibujar();
-});
-
-// Escucha aquí el teclado en window para mover al héroe con las flechas
-`,
+h1 { color: #38bdf8; margin: 0 0 8px; font-size: 24px; }
+p { color: #cbd5e1; margin: 0; }`,
+    js: ``,
     solution: {
-      js: `const arena = document.querySelector('.arena');
-const heroe = document.querySelector('.heroe');
-const demoBtn = document.querySelector('.demo-btn');
-
-let x = 0;
-let y = 0;
-const paso = 32;
-
-function dibujar() {
-  x = Math.max(-190, Math.min(190, x));
-  y = Math.max(-110, Math.min(110, y));
-  heroe.style.transform = \`translate(\${x}px, \${y}px)\`;
-}
-
-arena.addEventListener('click', () => arena.focus());
-demoBtn.addEventListener('click', () => {
-  x += paso;
-  dibujar();
-});
-
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowRight') x += paso;
-  else if (e.key === 'ArrowLeft') x -= paso;
-  else if (e.key === 'ArrowUp') y -= paso;
-  else if (e.key === 'ArrowDown') y += paso;
-  else return;
-  e.preventDefault();
-  dibujar();
-});`
+      html: `<div>
+  <h1>Espada Láser</h1>
+  <p>Daño +50</p>
+</div>`
     }
   },
 
   {
     id: 105,
     stage: 11,
-    title: 'Encadenar escenas: transitionend',
-    hook: '¿Cómo sabes el instante EXACTO en que terminó una animación sin adivinar milisegundos?',
+    title: 'Ponerle nombre a tu caja',
+    hook: 'Tienes un estilo rojo de alerta listo en CSS, pero tu <div> no sabe que le pertenece. ¡Bautízalo!',
     concept: [
-      'Adivinar tiempos con <code>setTimeout</code> falla en cuanto cambias la duración en CSS.',
-      'El navegador te avisa solo: el evento <code>transitionend</code> (y <code>animationend</code> para keyframes) se dispara justo cuando termina el movimiento.'
+      'Si tienes muchas cajas <code>&lt;div&gt;</code>, necesitas darles un nombre para distinguirlas.',
+      'Para eso existe el atributo <code>class="nombre"</code> dentro de la etiqueta de apertura.'
     ],
-    analogy: 'Es una carrera de relevos: el segundo corredor sale justo cuando le entregan el bastón, no mirando el reloj.',
+    analogy: 'Es como ponerle una etiqueta con su nombre a cada mochila para saber cuál es la tuya.',
     observe: [
-      'Haz clic en "🔓 Abrir cápsula". La compuerta se desliza y el texto dice "Abriendo...".',
-      'Fíjate que el tesoro nunca aparece porque nadie está avisando cuándo terminó de abrirse.'
+      'El texto "Alerta Roja" ya aparece centrado, pero sin fondo ni marco brillante.',
+      'En CSS existe una regla llamada .alerta que está esperando conectarse con tu HTML.'
     ],
-    mission: 'Escucha <code>transitionend</code> en <code>compuerta</code> para agregar la clase <code>visible</code> a <code>premio</code> justo al terminar.',
+    mission: 'Agrega class="alerta" dentro de la etiqueta <div de apertura.',
     steps: [
-      'Agrega <code>compuerta.addEventListener(\'transitionend\', () => { ... })</code>.',
-      'Dentro, escribe <code>premio.classList.add(\'visible\')</code>.',
-      'Opcional: cambia <code>estado.textContent = "¡Tesoro revelado!"</code>.'
+      'Ubica <div en la primera línea del HTML.',
+      'Antes de cerrar el >, deja un espacio y escribe class="alerta".'
     ],
     checks: [
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`](transitionend|animationend)[\'"`]', hint: 'Escucha transitionend (o animationend) con addEventListener' },
-      { in: 'js', re: 'premio\\.classList\\.add\\s*\\(\\s*[\'"`]visible[\'"`]\\s*\\)', hint: 'Agrega la clase "visible" a premio cuando termine la transición' }
+      {
+        in: 'html',
+        re: '<div[^>]*\\bclass\\s*=\\s*["\']alerta["\']',
+        hint: 'Escribe <div class="alerta"> en la etiqueta de apertura'
+      }
     ],
     challenges: [
-      'Cambia la duración de <code>.compuerta</code> en CSS a <code>1.8s</code>: ¡el premio sigue saliendo en el instante exacto!',
-      'Haz que al volver a pulsar el botón se cierre todo y se reinicie el texto.',
-      'Agrega una tercera fase: cuando <code>premio</code> termine su transición, cambia el color del borde de la cápsula.'
+      'Cambia el texto a "Batería al 5%" para que combine con la alerta roja.',
+      'En CSS, prueba cambiar #fb7185 por #facc15 para volverla alerta amarilla.'
     ],
-    goldenRule: 'No adivines cuándo termina una transición: escucha transitionend y deja que el navegador te avise.',
+    goldenRule: 'En HTML se escribe class="alerta" y en CSS se conecta con un punto: .alerta.',
     libs: [],
-    html: `<div class="escena">
-  <div class="capsula">
-    <div class="premio">💎</div>
-    <div class="compuerta">🔒</div>
-  </div>
-  <p class="estado">Cápsula sellada</p>
-  <button class="btn">🔓 Abrir cápsula</button>
+    html: `<div>
+  <h1>Alerta Roja</h1>
+  <p>Escudos al 15%</p>
 </div>`,
-    css: `.escena {
-  display: grid;
-  place-items: center;
-  gap: 16px;
+    css: `.alerta {
+  width: 260px;
+  padding: 22px;
+  border-radius: 18px;
+  background: #2a121b;
+  border: 2px solid #fb7185;
+  box-shadow: 0 0 30px rgba(251, 113, 133, 0.3);
+  text-align: center;
 }
-.capsula {
-  width: 170px;
-  height: 170px;
-  border-radius: 26px;
-  background: radial-gradient(circle, #1e293b, #0b0e17);
-  border: 2px solid #334155;
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-}
-.compuerta {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #334155, #1e293b);
-  display: grid;
-  place-items: center;
-  font-size: 46px;
-  transition: transform 0.85s cubic-bezier(0.7, 0, 0.3, 1);
-}
-.compuerta.abierta {
-  transform: translateY(-100%);
-}
-.premio {
-  font-size: 64px;
-  opacity: 0;
-  transform: scale(0.3) rotate(-30deg);
-  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s;
-}
-.premio.visible {
-  opacity: 1;
-  transform: scale(1) rotate(0deg);
-  filter: drop-shadow(0 0 24px #38bdf8);
-}
-.estado {
-  margin: 0;
-  font-size: 14px;
-  color: #fbbf24;
-  font-weight: 600;
-}
-.btn {
-  padding: 11px 22px;
-  border: 0;
-  border-radius: 999px;
-  background: #fbbf24;
-  color: #11131a;
-  font-weight: 800;
-  cursor: pointer;
-}`,
-    js: `const compuerta = document.querySelector('.compuerta');
-const premio = document.querySelector('.premio');
-const estado = document.querySelector('.estado');
-const btn = document.querySelector('.btn');
-
-btn.addEventListener('click', () => {
-  estado.textContent = 'Abriendo compuerta...';
-  compuerta.classList.add('abierta');
-});
-
-// Escucha 'transitionend' en compuerta para mostrar el premio
-`,
+h1 { color: #fda4af; margin: 0 0 8px; font-size: 24px; }
+p { color: #fecdd3; margin: 0; }`,
+    js: ``,
     solution: {
-      js: `const compuerta = document.querySelector('.compuerta');
-const premio = document.querySelector('.premio');
-const estado = document.querySelector('.estado');
-const btn = document.querySelector('.btn');
-
-btn.addEventListener('click', () => {
-  estado.textContent = 'Abriendo compuerta...';
-  compuerta.classList.add('abierta');
-});
-
-compuerta.addEventListener('transitionend', () => {
-  premio.classList.add('visible');
-  estado.textContent = '¡Tesoro revelado!';
-});`
+      html: `<div class="alerta">
+  <h1>Alerta Roja</h1>
+  <p>Escudos al 15%</p>
+</div>`
     }
   },
 
   {
     id: 106,
     stage: 11,
-    title: 'El truco del reflow: reiniciar animación',
-    hook: '¿Por qué tu animación funciona la primera vez… y luego muere para siempre?',
+    title: 'Tu primer botón clickable',
+    hook: 'Esta nave dice "Listo para encender", pero no hay nada que presionar. ¡Crea el botón de despegue!',
     concept: [
-      'Si quitas y pones una clase en dos líneas seguidas, el navegador es "demasiado listo": las agrupa y piensa que nunca cambió nada.',
-      'El truco secreto es leer <code>void elemento.offsetWidth;</code> en medio. Eso obliga al navegador a recalcular la pantalla (<b>reflow</b>) y reiniciar la animación desde cero.'
+      'La etiqueta <code>&lt;button&gt;</code> crea un botón real que el usuario puede presionar con clic o teclado.',
+      'Todo texto que pongas entre <code>&lt;button&gt;</code> y <code>&lt;/button&gt;</code> aparece encima del botón.'
     ],
-    analogy: 'Es como parpadear entre dos fotos: si no cierras los ojos un instante, no notas el corte.',
+    analogy: 'Un <div> es un cartel informativo; un <button> es el interruptor físico que invita a apretarlo.',
     observe: [
-      'Haz clic en "💥 Golpear escudo": el primer golpe se sacude brutal.',
-      'Haz clic una segunda y tercera vez: el contador sube, pero el escudo ni se inmuta.'
+      'La tarjeta azul muestra el título y el subtítulo, pero le falta la acción.',
+      'Cuando agregues <button>, tomará al instante el diseño cyan brillante que preparamos en CSS.'
     ],
-    mission: 'Antes de volver a agregar <code>golpe</code>, quítala con <code>escudo.classList.remove("golpe")</code> y fuerza el reflow leyendo <code>void escudo.offsetWidth;</code>.',
+    mission: 'Agrega un <button>Despegar</button> debajo del párrafo, dentro de .panel.',
     steps: [
-      'Dentro del <code>click</code>, antes de <code>classList.add(\'golpe\')</code>, escribe <code>escudo.classList.remove(\'golpe\')</code>.',
-      'Justo en la línea siguiente escribe <code>void escudo.offsetWidth;</code>.',
-      'Haz 5 clics seguidos rápido y disfruta el impacto repetible.'
+      'Haz espacio en una línea nueva después de </p>.',
+      'Escribe <button>Despegar</button> antes de cerrar el </div>.'
     ],
     checks: [
-      { in: 'js', re: 'classList\\.remove\\s*\\(\\s*[\'"`]golpe[\'"`]\\s*\\)', hint: 'Quita primero la clase "golpe" con escudo.classList.remove("golpe")' },
-      { in: 'js', re: 'offsetWidth|offsetHeight|getBoundingClientRect\\s*\\(', hint: 'Fuerza el reflow leyendo escudo.offsetWidth entre remove y add' }
+      {
+        in: 'html',
+        re: '<button[^>]*>\\s*[^<\\s][^<]*</button>',
+        hint: 'Agrega un botón con <button>Despegar</button>'
+      }
     ],
     challenges: [
-      'Prueba comentar la línea de <code>offsetWidth</code> y verifica que vuelve a romperse.',
-      'Haz que cada golpe muestre "+100" saltando o cambie el color del borde.',
-      'Cambia la duración de <code>@keyframes sacudir</code> a <code>0.22s</code> para combos ultrarrápidos.'
+      'Cambia el texto del botón a "🚀 ¡Acelerar!".',
+      'Agrega otro <button> al lado que diga "Cancelar".'
     ],
-    goldenRule: 'Quitar clase + leer offsetWidth + poner clase = animación CSS reiniciable infinitas veces.',
+    goldenRule: 'Siempre usa <button> para acciones que se presionan, no un <div> disfrazado.',
     libs: [],
-    html: `<div class="escena">
-  <div class="escudo">🛡️</div>
-  <div class="cuenta">Golpes: <b>0</b></div>
-  <button class="btn">💥 Golpear escudo</button>
+    html: `<div class="panel">
+  <h1>Motor Turbo</h1>
+  <p>Listo para encender</p>
 </div>`,
-    css: `.escena {
-  display: grid;
-  place-items: center;
-  gap: 18px;
+    css: `.panel {
+  width: 260px;
+  padding: 22px;
+  border-radius: 18px;
+  background: #181c2a;
+  border: 2px solid #38bdf8;
+  text-align: center;
 }
-.escudo {
-  width: 120px;
-  height: 120px;
-  border-radius: 30px;
-  background: linear-gradient(145deg, #1e293b, #0f172a);
-  border: 3px solid #fbbf24;
-  display: grid;
-  place-items: center;
-  font-size: 56px;
-  box-shadow: 0 0 30px rgba(251, 191, 36, 0.25);
-}
-.escudo.golpe {
-  animation: sacudir 0.4s ease;
-}
-@keyframes sacudir {
-  0%   { transform: translateX(0) scale(1); border-color: #ef4444; box-shadow: 0 0 42px #ef4444; }
-  20%  { transform: translateX(-16px) rotate(-10deg) scale(0.92); }
-  45%  { transform: translateX(14px) rotate(8deg) scale(1.06); }
-  70%  { transform: translateX(-8px) rotate(-4deg); }
-  100% { transform: translateX(0) rotate(0) scale(1); }
-}
-.cuenta {
-  font-size: 14px;
-  color: #94a3b8;
-}
-.cuenta b {
-  color: #fbbf24;
-}
-.btn {
-  padding: 12px 24px;
-  border: 0;
-  border-radius: 999px;
-  background: #ef4444;
-  color: #fff;
-  font-weight: 800;
-  cursor: pointer;
+h1 { color: #e2e8f0; margin: 0 0 6px; font-size: 22px; }
+p { color: #94a3b8; margin: 0 0 14px; }
+button {
+  padding: 10px 22px; border: 0; border-radius: 10px;
+  background: #38bdf8; color: #08121a; font-weight: 700; cursor: pointer;
 }`,
-    js: `const escudo = document.querySelector('.escudo');
-const num = document.querySelector('.cuenta b');
-const btn = document.querySelector('.btn');
-let golpes = 0;
-
-btn.addEventListener('click', () => {
-  golpes++;
-  num.textContent = golpes;
-  // Quita 'golpe' y fuerza reflow antes de volver a agregarla
-  escudo.classList.add('golpe');
-});`,
+    js: ``,
     solution: {
-      js: `const escudo = document.querySelector('.escudo');
-const num = document.querySelector('.cuenta b');
-const btn = document.querySelector('.btn');
-let golpes = 0;
-
-btn.addEventListener('click', () => {
-  golpes++;
-  num.textContent = golpes;
-  escudo.classList.remove('golpe');
-  void escudo.offsetWidth;
-  escudo.classList.add('golpe');
-});`
+      html: `<div class="panel">
+  <h1>Motor Turbo</h1>
+  <p>Listo para encender</p>
+  <button>Despegar</button>
+</div>`
     }
   },
 
   {
     id: 107,
     stage: 11,
-    title: 'Puente directo: variables CSS desde JS',
-    hook: '¿Y si un deslizador pudiera controlar el color y tamaño de toda una escena en tiempo real?',
+    title: 'Etiquetas de texto con poder',
+    hook: '¿Cómo pintas solo UNA palabra dentro de una frase sin romper el renglón?',
     concept: [
-      'Las variables CSS (como <code>--hue</code>) no son fijas: JavaScript puede actualizarlas al instante con <code>elemento.style.setProperty("--hue", valor)</code>.',
-      'Así un solo dato de JS puede mover colores, sombras, bordes y rotaciones en CSS sin tocar ninguna clase.'
+      'A diferencia de <code>&lt;div&gt;</code> o <code>&lt;p&gt;</code>, las etiquetas en línea no saltan de renglón.',
+      '<code>&lt;strong&gt;</code> resalta algo muy importante (por defecto en negrita) y <code>&lt;span&gt;</code> envuelve un trocito de texto para decorarlo.'
     ],
-    analogy: 'Es una mesa de mezclas de DJ: mueves una perilla en JS y todos los instrumentos en CSS responden juntos.',
+    analogy: 'Es como pasar un marcador amarillo solo por encima de una palabra clave dentro de un libro.',
     observe: [
-      'Arrastra el deslizador de abajo: el número en grados cambia en vivo.',
-      'El anillo de plasma aún no cambia de color porque falta enviar el valor a la variable <code>--hue</code>.'
+      'La frase "Recompensa: 500 monedas de oro." se ve toda del mismo gris.',
+      'En CSS, strong tiene color dorado y span tiene forma de plaquita azul.'
     ],
-    mission: 'Dentro del evento <code>input</code> del slider, actualiza la variable CSS <code>--hue</code> usando <code>reactor.style.setProperty("--hue", slider.value)</code>.',
+    mission: 'Envuelve el número 500 con <strong>500</strong> y la palabra oro con <span>oro</span>.',
     steps: [
-      'Busca <code>slider.addEventListener(\'input\', ...)</code> en el JS.',
-      'Agrega <code>reactor.style.setProperty(\'--hue\', slider.value)</code>.',
-      'Desliza de 0° a 360° y observa cómo cambian color, brillo y rotación.'
+      'En la línea del <p>, rodea 500 con <strong> y </strong>.',
+      'En esa misma línea, rodea oro con <span> y </span>.'
     ],
     checks: [
-      { in: 'js', re: 'style\\.setProperty\\s*\\(\\s*[\'"`]--hue[\'"`]', hint: 'Usa .style.setProperty("--hue", slider.value) dentro del evento input' }
+      {
+        in: 'html',
+        re: '<strong[^>]*>\\s*[^<\\s][^<]*</strong>',
+        hint: 'Envuelve una parte importante del texto con <strong>...</strong>'
+      },
+      {
+        in: 'html',
+        re: '<span[^>]*>\\s*[^<\\s][^<]*</span>',
+        hint: 'Envuelve otra palabra del texto con <span>...</span>'
+      }
     ],
     challenges: [
-      'Usa <code>--hue</code> también para rotar el anillo en CSS: <code>transform: rotate(calc(var(--hue) * 1deg))</code>.',
-      'Agrega un segundo slider para controlar <code>--tamano</code> entre 0.6 y 1.5.',
-      'Haz un botón "🎲 Aleatorio" que ponga un número al azar entre 0 y 360.'
+      'Prueba envolver "monedas de" también con otro <span>.',
+      'Cambia el color de strong en CSS de #facc15 a #4ade80.'
     ],
-    goldenRule: 'style.setProperty("--var", valor) es el cable de alta velocidad entre JavaScript y CSS.',
+    goldenRule: 'Usa <strong> para dar fuerza e importancia, y <span> para dar estilo a un pedacito de línea.',
     libs: [],
-    html: `<div class="escena">
-  <div class="reactor">
-    <div class="anillo"></div>
-    <span class="valor">45°</span>
-  </div>
-  <input class="slider" type="range" min="0" max="360" value="45">
+    html: `<div class="ficha">
+  <h1>Misión Nocturna</h1>
+  <p>Recompensa: 500 monedas de oro.</p>
 </div>`,
-    css: `.escena {
-  display: grid;
-  place-items: center;
-  gap: 28px;
+    css: `.ficha {
+  width: 280px;
+  padding: 22px;
+  border-radius: 18px;
+  background: #181c2a;
+  border: 2px solid #38bdf8;
+  text-align: center;
 }
-.reactor {
-  --hue: 45;
-  width: 170px;
-  height: 170px;
-  border-radius: 50%;
-  position: relative;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle, hsla(var(--hue), 95%, 60%, 0.25), #0b0e17 70%);
-  box-shadow: 0 0 45px hsla(var(--hue), 95%, 55%, 0.45);
-}
-.anillo {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 6px solid transparent;
-  border-top-color: hsl(var(--hue), 95%, 60%);
-  border-right-color: hsl(calc(var(--hue) + 40), 95%, 60%);
-  transform: rotate(calc(var(--hue) * 1deg));
-}
-.valor {
-  font-size: 28px;
-  font-weight: 800;
-  color: hsl(var(--hue), 95%, 72%);
-}
-.slider {
-  width: 240px;
-  accent-color: #fbbf24;
-  cursor: pointer;
-}`,
-    js: `const reactor = document.querySelector('.reactor');
-const valor = document.querySelector('.valor');
-const slider = document.querySelector('.slider');
-
-slider.addEventListener('input', () => {
-  valor.textContent = slider.value + '°';
-  // Actualiza aquí la variable CSS --hue en reactor
-});`,
+h1 { color: #f8fafc; margin: 0 0 10px; font-size: 22px; }
+p { color: #cbd5e1; margin: 0; line-height: 1.5; }
+strong { color: #facc15; }
+span { background: #0c4a6e; color: #38bdf8; padding: 2px 8px; border-radius: 6px; }`,
+    js: ``,
     solution: {
-      js: `const reactor = document.querySelector('.reactor');
-const valor = document.querySelector('.valor');
-const slider = document.querySelector('.slider');
-
-slider.addEventListener('input', () => {
-  valor.textContent = slider.value + '°';
-  reactor.style.setProperty('--hue', slider.value);
-});`
+      html: `<div class="ficha">
+  <h1>Misión Nocturna</h1>
+  <p>Recompensa: <strong>500</strong> monedas de <span>oro</span>.</p>
+</div>`
     }
   },
 
   {
     id: 108,
     stage: 11,
-    title: 'Efecto ola: cascada con setTimeout',
-    hook: '¿Por qué 6 bloques saltando juntos aburren, pero con 90 ms de diferencia hipnotizan?',
+    title: 'Una lista de poderes',
+    hook: 'Un héroe sin lista de habilidades no impresiona a nadie. ¡Armemos una lista con viñetas!',
     concept: [
-      'Cuando recorres varios elementos con <code>forEach((ficha, i) => ...)</code>, la variable <code>i</code> es su número de turno: 0, 1, 2, 3, 4, 5.',
-      'Si multiplicas ese turno por unos milisegundos dentro de <code>setTimeout(..., i * 90)</code>, creas una <b>cascada</b> automática sin escribir tiempos a mano.'
+      'Para hacer una lista en HTML necesitas dos etiquetas trabajando en equipo: <code>&lt;ul&gt;</code> y <code>&lt;li&gt;</code>.',
+      '<code>&lt;ul&gt;</code> es el contenedor de toda la lista, y cada punto adentro va dentro de su propio <code>&lt;li&gt;</code>.'
     ],
-    analogy: 'Es la ola en un estadio: cada persona se levanta un instante después que la de al lado.',
+    analogy: '<ul> es la hoja donde vas a anotar el súper, y cada <li> es un renglón con su bolita al inicio.',
     observe: [
-      'Haz clic en "🌊 Lanzar ola": las 6 fichas saltan en bloque exactamente al mismo tiempo.',
-      'Se siente rígido y robótico porque todavía no tienen retraso escalonado.'
+      'La tarjeta "Superpoderes" muestra el título y el texto, pero está vacía debajo.',
+      'En CSS ya coloreamos las viñetas (::marker) de azul neón para que luzcan increíbles.'
     ],
-    mission: 'Envuelve el salto de cada ficha en un <code>setTimeout</code> cuyo tiempo sea <code>i * 90</code> milisegundos.',
+    mission: 'Agrega una lista <ul> debajo del <p> con al menos 3 poderes usando <li>.',
     steps: [
-      'Dentro del <code>fichas.forEach((ficha, i) => { ... })</code>, envuelve el código del salto en <code>setTimeout(() => { ... }, i * 90)</code>.',
-      'Pulsa "🌊 Lanzar ola" y mira cómo viaja el movimiento de izquierda a derecha.'
+      'Debajo de </p>, abre la lista con <ul>.',
+      'Agrega 3 líneas con <li>Visión láser</li>, <li>Súper salto</li> y <li>Escudo de hielo</li>.',
+      'Cierra la lista con </ul> antes del </div>.'
     ],
     checks: [
-      { in: 'js', re: 'setTimeout\\s*\\([\\s\\S]*i\\s*\\*\\s*\\d+|setTimeout\\s*\\([\\s\\S]*\\d+\\s*\\*\\s*i', hint: 'Envuelve el salto en un setTimeout cuyo retraso multiplique el índice i (ej. i * 90)' }
+      {
+        in: 'html',
+        re: '<ul[^>]*>[\\s\\S]*<li[^>]*>',
+        hint: 'Abre una lista <ul> y coloca etiquetas <li> adentro'
+      },
+      {
+        in: 'html',
+        re: '(<li[^>]*>[^<]+</li>[\\s\\S]*){3,}',
+        hint: 'Escribe al menos 3 elementos <li>...</li> dentro de la lista'
+      }
     ],
     challenges: [
-      'Invierte la ola usando <code>(fichas.length - 1 - i) * 90</code> para que viaje de derecha a izquierda.',
-      'Cambia <code>90</code> por <code>40</code> (ola veloz) y por <code>200</code> (ola lenta).',
-      'Haz que la ola salga desde el centro hacia los lados usando <code>Math.abs(i - 2.5) * 110</code>.'
+      'Cambia <ul> y </ul> por <ol> y </ol>: ¡se convierte en lista numerada 1, 2, 3!',
+      'Agrega un cuarto poder inventado por ti.'
     ],
-    goldenRule: 'Multiplicar el índice i por unos pocos milisegundos convierte un bloque aburrido en coreografía.',
+    goldenRule: 'Dentro de un <ul> siempre viven elementos <li>, uno por cada punto de la lista.',
     libs: [],
-    html: `<div class="escena">
-  <div class="fila">
-    <div class="ficha">1</div>
-    <div class="ficha">2</div>
-    <div class="ficha">3</div>
-    <div class="ficha">4</div>
-    <div class="ficha">5</div>
-    <div class="ficha">6</div>
-  </div>
-  <button class="btn">🌊 Lanzar ola</button>
+    html: `<div class="ficha">
+  <h1>Superpoderes</h1>
+  <p>Elige tu favorito:</p>
 </div>`,
-    css: `.escena {
-  display: grid;
-  place-items: center;
-  gap: 32px;
+    css: `.ficha {
+  width: 270px;
+  padding: 22px;
+  border-radius: 18px;
+  background: #181c2a;
+  border: 2px solid #38bdf8;
 }
-.fila {
-  display: flex;
-  gap: 12px;
-}
-.ficha {
-  width: 56px;
-  height: 76px;
-  border-radius: 14px;
-  background: linear-gradient(160deg, #fbbf24, #f97316);
-  color: #11131a;
-  font-size: 22px;
-  font-weight: 900;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 10px 24px rgba(251, 191, 36, 0.25);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s;
-}
-.ficha.salto {
-  transform: translateY(-48px) scale(1.12);
-  background: linear-gradient(160deg, #22d3ee, #6366f1);
-  color: #fff;
-}
-.btn {
-  padding: 12px 24px;
-  border: 0;
-  border-radius: 999px;
-  background: #fbbf24;
-  color: #11131a;
-  font-weight: 800;
-  cursor: pointer;
-}`,
-    js: `const fichas = document.querySelectorAll('.ficha');
-const btn = document.querySelector('.btn');
-
-btn.addEventListener('click', () => {
-  fichas.forEach((ficha, i) => {
-    // Retrasa cada ficha multiplicando su turno por milisegundos para crear la ola
-    ficha.classList.add('salto');
-    setTimeout(() => ficha.classList.remove('salto'), 360);
-  });
-});`,
+h1 { color: #38bdf8; margin: 0 0 6px; font-size: 22px; }
+p { color: #94a3b8; margin: 0 0 12px; }
+ul { margin: 0; padding-left: 20px; }
+li { color: #e2e8f0; margin: 6px 0; }
+li::marker { color: #38bdf8; }`,
+    js: ``,
     solution: {
-      js: `const fichas = document.querySelectorAll('.ficha');
-const btn = document.querySelector('.btn');
-
-btn.addEventListener('click', () => {
-  fichas.forEach((ficha, i) => {
-    setTimeout(() => {
-      ficha.classList.add('salto');
-      setTimeout(() => ficha.classList.remove('salto'), 360);
-    }, i * 90);
-  });
-});`
+      html: `<div class="ficha">
+  <h1>Superpoderes</h1>
+  <p>Elige tu favorito:</p>
+  <ul>
+    <li>Visión láser</li>
+    <li>Súper salto</li>
+    <li>Escudo de hielo</li>
+  </ul>
+</div>`
     }
   },
 
   {
     id: 109,
     stage: 11,
-    title: 'Animar directo en JS: element.animate()',
-    hook: '¿Sabías que los navegadores traen su propio motor de animación en JS sin instalar nada?',
+    title: 'Varias cajas con clases distintas',
+    hook: 'Las tres cajas usan la misma forma, pero están aburridas en gris. ¿Cómo las pintamos distinto sin repetir código?',
     concept: [
-      'La <b>Web Animations API</b> te permite animar cualquier elemento llamando a <code>elemento.animate(keyframes, opciones)</code>.',
-      'Le pasas una lista de pasos (como un <code>@keyframes</code> en JS) y un objeto con <code>duration</code> y <code>easing</code>. Además, ¡se reinicia sola en cada clic sin reflow!'
+      'Una misma etiqueta puede tener <b>varias clases</b> separadas por un espacio dentro de <code>class="..."</code>.',
+      'Así reutilizas una clase base (<code>caja</code>) para el tamaño y agregas otra (<code>azul</code>, <code>rosa</code>, <code>oro</code>) solo para el color.'
     ],
-    analogy: 'Es como tener @keyframes de bolsillo directamente dentro de JavaScript.',
+    analogy: 'Es como elegir la misma camiseta talla M (clase caja) en tres colores distintos (azul, rosa, oro).',
     observe: [
-      'Mira la estrella neón flotando en el centro.',
-      'Haz clic en "✨ Impulso": el contador aumenta, pero falta llamar a <code>estrella.animate(...)</code>.'
+      'Ves tres cajas apiladas: Agua, Fuego y Rayo, todas con borde gris.',
+      'En CSS ya existen .azul, .rosa y .oro esperando que las combines.'
     ],
-    mission: 'Dentro del <code>click</code>, llama a <code>estrella.animate([...], { duration: 750, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" })</code> con al menos 2 keyframes de <code>transform</code>.',
+    mission: 'Agrega una clase de color distinta a cada caja: azul en Agua, rosa en Fuego y oro en Rayo.',
     steps: [
-      'Dentro del <code>btn.addEventListener(\'click\', ...)</code> escribe <code>estrella.animate([ ... ], { duration: 750 })</code>.',
-      'En el array de keyframes pon el inicio, un punto medio (por ejemplo subir y girar 180°) y el regreso.',
-      'Haz varios clics seguidos y nota que nunca se traba.'
+      'En la primera línea cambia class="caja" por class="caja azul".',
+      'En la segunda usa class="caja rosa".',
+      'En la tercera usa class="caja oro".'
     ],
     checks: [
-      { in: 'js', re: '\\.animate\\s*\\(\\s*\\[', hint: 'Llama a estrella.animate([...], { ... }) pasando un array de keyframes' },
-      { in: 'js', re: 'duration\\s*:\\s*\\d+', hint: 'Define la duración en milisegundos dentro de las opciones (ej. duration: 750)' }
+      {
+        in: 'html',
+        re: 'class\\s*=\\s*["\'][^"\']*\\bcaja\\b[^"\']*\\bazul\\b',
+        hint: 'Combina las clases en la primera caja: class="caja azul"'
+      },
+      {
+        in: 'html',
+        re: 'class\\s*=\\s*["\'][^"\']*\\bcaja\\b[^"\']*\\brosa\\b',
+        hint: 'Combina las clases en la segunda caja: class="caja rosa"'
+      },
+      {
+        in: 'html',
+        re: 'class\\s*=\\s*["\'][^"\']*\\bcaja\\b[^"\']*\\boro\\b',
+        hint: 'Combina las clases en la tercera caja: class="caja oro"'
+      }
     ],
     challenges: [
-      'Agrega <code>iterations: 2</code> en las opciones para que haga doble pirueta.',
-      'Anima también <code>filter: "hue-rotate(180deg)"</code> en el keyframe del medio.',
-      'Guarda <code>const anim = estrella.animate(...)</code> y cambia su velocidad con <code>anim.playbackRate = 2</code>.'
+      'Intercambia los colores entre las cajas a tu gusto.',
+      'Crea una cuarta caja con la combinación class="caja azul" y texto "Hielo".'
     ],
-    goldenRule: 'element.animate() te da el poder de @keyframes con el control total de JavaScript.',
+    goldenRule: 'Separa varias clases con un espacio dentro de class="..." para mezclar poderes sin repetir CSS.',
     libs: [],
-    html: `<div class="escena">
-  <div class="estrella">⭐</div>
-  <small class="info">Impulsos: <b>0</b></small>
-  <button class="btn">✨ Impulso</button>
-</div>`,
-    css: `.escena {
-  display: grid;
-  place-items: center;
-  gap: 20px;
+    html: `<div class="caja">Agua</div>
+<div class="caja">Fuego</div>
+<div class="caja">Rayo</div>`,
+    css: `body { place-content: center; gap: 12px; }
+.caja {
+  width: 220px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: #1e293b;
+  border: 2px solid #475569;
+  font-weight: 700;
+  text-align: center;
 }
-.estrella {
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(251, 191, 36, 0.3), rgba(251, 191, 36, 0.04));
-  border: 2px solid rgba(251, 191, 36, 0.5);
-  display: grid;
-  place-items: center;
-  font-size: 52px;
-  box-shadow: 0 0 36px rgba(251, 191, 36, 0.35);
-}
-.info {
-  color: #94a3b8;
-  font-size: 13px;
-}
-.info b {
-  color: #fbbf24;
-}
-.btn {
-  padding: 12px 24px;
-  border: 0;
-  border-radius: 999px;
-  background: #fbbf24;
-  color: #11131a;
-  font-weight: 800;
-  cursor: pointer;
-}`,
-    js: `const estrella = document.querySelector('.estrella');
-const contador = document.querySelector('.info b');
-const btn = document.querySelector('.btn');
-let n = 0;
-
-btn.addEventListener('click', () => {
-  n++;
-  contador.textContent = n;
-  // Anima aquí la estrella con la Web Animations API
-});`,
+.azul { border-color: #38bdf8; color: #38bdf8; }
+.rosa { border-color: #f472b6; color: #f472b6; }
+.oro { border-color: #facc15; color: #facc15; }`,
+    js: ``,
     solution: {
-      js: `const estrella = document.querySelector('.estrella');
-const contador = document.querySelector('.info b');
-const btn = document.querySelector('.btn');
-let n = 0;
-
-btn.addEventListener('click', () => {
-  n++;
-  contador.textContent = n;
-  estrella.animate([
-    { transform: 'translateY(0) rotate(0deg) scale(1)' },
-    { transform: 'translateY(-70px) rotate(180deg) scale(1.35)', offset: 0.45 },
-    { transform: 'translateY(0) rotate(360deg) scale(1)' }
-  ], {
-    duration: 750,
-    easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)'
-  });
-});`
+      html: `<div class="caja azul">Agua</div>
+<div class="caja rosa">Fuego</div>
+<div class="caja oro">Rayo</div>`
     }
   },
 
   {
     id: 110,
     stage: 11,
-    title: 'JEFE: Menú hamburguesa que se vuelve X',
-    hook: 'Es hora del jefe de etapa: convierte 3 simples rayitas en un menú de app profesional.',
+    title: 'JEFE: Tu primera tarjeta de perfil completa en HTML puro',
+    hook: '¡Primer Jefe! Reúne todo lo que aprendiste en HTML para completar la tarjeta de perfil de Nova-07.',
     concept: [
-      'Un menú hamburguesa real junta todo lo de la etapa 5: <code>click</code>, <code>classList.toggle()</code> y retraso escalonado para que las opciones entren en cascada.',
-      'El CSS ya sabe cómo girar la rayita superior y la inferior para formar una <b>X</b> y esconder la del medio. Tu cerebro de JS dirige la escena.'
+      'Una tarjeta real de cualquier sitio web combina las piezas que ya dominas: una caja contenedora, título, párrafo resaltado, lista y botón.',
+      'Si anidas todo con orden dentro de <code>.perfil</code>, el diseño CSS lo acomodará como magia.'
     ],
-    analogy: 'Eres el director de teatro: levantas el telón, transformas el ícono y haces entrar a los actores uno tras otro.',
+    analogy: 'Es como armar tu credencial de agente secreto: foto/nombre arriba, rango, lista de habilidades y botón de contacto.',
     observe: [
-      'Mira la barra superior de la mini app y el botón de 3 líneas a la derecha.',
-      'Haz clic en el botón: todavía no se transforma ni abre las opciones.'
+      'La tarjeta de Nova-07 ya tiene el marco azul y el título, pero le falta casi toda la información.',
+      'En CSS ya están estilados <span>, <ul>, <li> y <button> listos para brillar.'
     ],
-    mission: 'Al hacer clic en <code>.burger</code>, alterna la clase <code>abierto</code> en <code>burger</code> y <code>menu</code> con <code>classList.toggle("abierto")</code>, y escalona la entrada de cada <code>.item</code> usando <code>transitionDelay</code> (o <code>setTimeout</code>).',
+    mission: 'Completa la tarjeta dentro de .perfil agregando: un <span> dentro del <p>, una lista <ul> con al menos 2 <li>, y un <button> al final.',
     steps: [
-      'Agrega <code>burger.addEventListener(\'click\', () => { ... })</code>.',
-      'Haz <code>burger.classList.toggle(\'abierto\')</code> y <code>menu.classList.toggle(\'abierto\')</code>.',
-      'Recorre <code>items</code> con <code>forEach((item, i) => ...)</code> y asigna <code>item.style.transitionDelay = (i * 65) + \'ms\'</code> (o usa <code>setTimeout</code>).'
+      'Envuelve el rango dentro del <p> con <span>Comandante</span>.',
+      'Debajo del párrafo agrega una lista <ul> con 2 habilidades en <li>.',
+      'Antes de cerrar el </div>, agrega <button>Enviar señal</button>.'
     ],
     checks: [
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]click[\'"`]', hint: 'Escucha el evento click en el botón hamburguesa' },
-      { in: 'js', re: 'classList\\.toggle\\s*\\(\\s*[\'"`]abierto[\'"`]\\s*\\)', hint: 'Usa classList.toggle("abierto") en burger y menu' },
-      { in: 'js', re: 'transitionDelay|setTimeout\\s*\\(|setProperty\\s*\\(', hint: 'Escala la entrada de los ítems con transitionDelay, setTimeout o setProperty' }
+      {
+        in: 'html',
+        re: '<span[^>]*>\\s*[^<\\s][^<]*</span>',
+        hint: 'Agrega una etiqueta <span> dentro de tu tarjeta para resaltar el rango'
+      },
+      {
+        in: 'html',
+        re: '<ul[^>]*>[\\s\\S]*<li[^>]*>[^<]+</li>[\\s\\S]*<li[^>]*>[^<]+</li>[\\s\\S]*</ul>',
+        hint: 'Agrega una lista <ul> con al menos 2 habilidades <li>'
+      },
+      {
+        in: 'html',
+        re: '<button[^>]*>\\s*[^<\\s][^<]*</button>',
+        hint: 'Agrega un <button>Enviar señal</button> al final de la tarjeta'
+      }
     ],
     challenges: [
-      'Haz que al hacer clic en cualquier opción del menú, éste se cierre automáticamente.',
-      'Permite cerrar el menú presionando la tecla <code>Escape</code>.',
-      'Cambia el retraso cuando se cierra a <code>0ms</code> para que desaparezca al instante.'
+      'Personaliza la tarjeta con tu propio nombre, rango y habilidades reales.',
+      'Agrega un <strong> dentro del <p> para destacar otra palabra.'
     ],
-    goldenRule: 'Las mejores interfaces no hacen magia: combinan toggle de clases con micro-retrasos precisos.',
+    goldenRule: 'Un HTML limpio, bien anidado y con las etiquetas correctas es la mitad de cualquier buen diseño.',
     libs: [],
-    html: `<div class="app">
-  <header class="barra">
-    <span class="logo">⚡ NOVA</span>
-    <button class="burger" aria-label="Menú">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-  </header>
-  <nav class="menu">
-    <a class="item" href="#">🏠 Inicio</a>
-    <a class="item" href="#">🚀 Proyectos</a>
-    <a class="item" href="#">🎨 Laboratorio</a>
-    <a class="item" href="#">⚡ Contacto</a>
-  </nav>
+    html: `<div class="perfil">
+  <h1>Nova-07</h1>
+  <p>Piloto espacial</p>
 </div>`,
-    css: `.app {
-  width: 340px;
-  height: 360px;
-  border-radius: 24px;
-  background: #161b29;
-  border: 1px solid #2a3148;
-  overflow: hidden;
-  position: relative;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    css: `.perfil {
+  width: 280px; padding: 22px; border-radius: 20px;
+  background: #181c2a; border: 2px solid #38bdf8;
+  box-shadow: 0 12px 35px rgba(56, 189, 248, 0.2);
 }
-.barra {
-  height: 64px;
-  padding: 0 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #252c40;
-  position: relative;
-  z-index: 5;
-  background: #161b29;
-}
-.logo {
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  color: #fbbf24;
-}
-.burger {
-  width: 42px;
-  height: 42px;
-  border: 0;
-  border-radius: 12px;
-  background: #232a3e;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 5px;
-  cursor: pointer;
-}
-.burger span {
-  width: 20px;
-  height: 2.5px;
-  border-radius: 99px;
-  background: #e8e8f0;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s;
-}
-.burger.abierto span:nth-child(1) {
-  transform: translateY(7.5px) rotate(45deg);
-  background: #fbbf24;
-}
-.burger.abierto span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0);
-}
-.burger.abierto span:nth-child(3) {
-  transform: translateY(-7.5px) rotate(-45deg);
-  background: #fbbf24;
-}
-.menu {
-  position: absolute;
-  inset: 64px 0 0 0;
-  padding: 20px;
-  display: grid;
-  align-content: start;
-  gap: 12px;
-  background: rgba(15, 20, 34, 0.96);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(-14px);
-  transition: opacity 0.3s ease, transform 0.35s ease;
-}
-.menu.abierto {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-.item {
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: #22293e;
-  color: #e8e8f0;
-  text-decoration: none;
-  font-weight: 700;
-  opacity: 0;
-  transform: translateX(-22px);
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease, background 0.2s;
-}
-.menu.abierto .item {
-  opacity: 1;
-  transform: translateX(0);
-}
-.item:hover {
-  background: #fbbf24;
-  color: #11131a;
+h1 { color: #f8fafc; margin: 0 0 6px; font-size: 24px; }
+p { color: #94a3b8; margin: 0 0 12px; }
+span { background: #0c4a6e; color: #38bdf8; padding: 2px 8px; border-radius: 6px; font-size: 13px; }
+ul { margin: 0 0 16px; padding-left: 18px; color: #cbd5e1; }
+li { margin: 4px 0; }
+button {
+  width: 100%; padding: 10px; border: 0; border-radius: 10px;
+  background: #38bdf8; color: #08121a; font-weight: 700; cursor: pointer;
 }`,
-    js: `const burger = document.querySelector('.burger');
-const menu = document.querySelector('.menu');
-const items = document.querySelectorAll('.item');
-
-// Conecta el clic en burger para alternar 'abierto' y escalonar los ítems
-`,
+    js: ``,
     solution: {
-      js: `const burger = document.querySelector('.burger');
-const menu = document.querySelector('.menu');
-const items = document.querySelectorAll('.item');
-
-burger.addEventListener('click', () => {
-  const estaAbierto = burger.classList.toggle('abierto');
-  menu.classList.toggle('abierto', estaAbierto);
-  items.forEach((item, i) => {
-    item.style.transitionDelay = estaAbierto ? \`\${i * 65}ms\` : '0ms';
-  });
-});
-
-items.forEach((item) => {
-  item.addEventListener('click', (e) => {
-    e.preventDefault();
-    burger.classList.remove('abierto');
-    menu.classList.remove('abierto');
-  });
-});`
+      html: `<div class="perfil">
+  <h1>Nova-07</h1>
+  <p>Rango: <span>Comandante</span></p>
+  <ul>
+    <li>Vuelo supersónico</li>
+    <li>Escudo cuántico</li>
+  </ul>
+  <button>Enviar señal</button>
+</div>`
     }
   }
 ]);

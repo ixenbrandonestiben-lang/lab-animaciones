@@ -1,201 +1,220 @@
-// Etapa 6 · Doblar el Espacio (Transform y 3D) — niveles 51-60
+// Etapa 6 · Tipografía de Estudio (Mundo 2: Estética y Letras) — niveles 51-60
 LAB.addLevels([
   {
     id: 51,
     stage: 6,
-    title: 'Teletransportación suave',
-    hook: '¿Cómo mover una tarjeta sin empujar ni despeinar nada de lo que tiene alrededor?',
+    title: 'Pilas tipográficas: font-family',
+    vocab: { term: 'Font Stack', category: 'Tipografía CSS' },
+    hook: 'Todo el texto de la tarjeta usa la misma fuente de sistema. ¿Mezclamos voz editorial y código técnico?',
     concept: [
-      '<code>transform: translate(X, Y)</code> desliza un elemento en horizontal (X) y vertical (Y) sin alterar el espacio que ocupa en la página.',
-      'Valores negativos suben (<code>translateY(-14px)</code>) o van a la izquierda; positivos bajan o van a la derecha.'
+      '<code>font-family</code> recibe una lista de fuentes separadas por coma llamada <b>pila de fuentes</b> (font stack): si falla la primera, el navegador usa la siguiente.',
+      'Sin depender de internet tienes tres personalidades listas: <code>system-ui, sans-serif</code> (limpia), <code>Georgia, serif</code> (editorial) y <code>monospace</code> (código).'
     ],
-    analogy: 'Es como levantar una ficha de ajedrez del tablero: su casilla sigue ahí, pero la ficha flota donde tú quieras.',
+    analogy: 'Es elegir el vestuario de cada personaje: traje clásico (serif) para una revista y uniforme de laboratorio (monospace) para un dato técnico.',
     observe: [
-      'Pasa el mouse sobre la notificación: el borde violeta brilla, pero la tarjeta sigue pegada al suelo.',
-      'La sombra ya está lista para acompañar el efecto de levitación.'
+      'La tarjeta tiene una frase literaria (.editorial) y un fragmento técnico (.codigo).',
+      'Por ahora ambos lucen idénticos porque heredan la fuente sans-serif del documento.'
     ],
-    mission: 'En .toast:hover agrega transform: translateY(-14px); (o translate con X e Y) para que la tarjeta levite.',
+    mission: 'Agrega font-family: Georgia, serif; en .editorial y font-family: monospace; en .codigo.',
     steps: [
-      'Busca la regla .toast:hover en el CSS.',
-      'Agrega transform: translateY(-14px); dentro de .toast:hover.',
-      'Pasa el mouse y mira cómo flota suavemente sobre su sombra.'
+      'Ve a la pestaña CSS y ubica .editorial { ... }.',
+      'Agrega font-family: Georgia, serif; dentro de .editorial.',
+      'Agrega font-family: monospace; dentro de .codigo.'
     ],
     checks: [
       {
         in: 'css',
-        re: ':hover\\s*\\{[^}]*transform\\s*:[^;]*translate(?:X|Y)?\\s*\\(',
-        hint: 'En .toast:hover agrega transform con translate(), translateX() o translateY()'
+        re: '\\.editorial\\s*\\{[^}]*font-family\\s*:[^;]*serif',
+        hint: 'Agrega font-family: Georgia, serif; en .editorial'
+      },
+      {
+        in: 'css',
+        re: '\\.codigo\\s*\\{[^}]*font-family\\s*:[^;]*monospace',
+        hint: 'Agrega font-family: monospace; en .codigo'
       }
     ],
     challenges: [
-      'Prueba translate(18px, -14px): ahora despega en diagonal.',
-      'Usa porcentajes como translateY(-50%): se mueve exactamente la mitad de su propia altura.'
+      'Prueba poner "Courier New", monospace en .codigo y compara los remates.',
+      'Aplica Georgia, serif también a un título para crear contraste clásico.'
     ],
-    goldenRule: 'Para mover elementos con fluidez usa siempre translate(), nunca margin o top/left: es mucho más rápido para el navegador.',
+    goldenRule: 'Cada font-family termina siempre con una familia genérica de respaldo (sans-serif, serif o monospace).',
     libs: [],
-    html: `<div class="toast">
-  <div class="icono">⚡</div>
-  <div>
-    <strong>Nuevo logro desbloqueado</strong>
-    <p>Maestro del movimiento en el eje Y</p>
-  </div>
-</div>`,
-    css: `.toast {
-  width: 340px;
-  padding: 20px 22px;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #1d1b33, #151726);
-  border: 1px solid #3b3663;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  cursor: pointer;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+    html: `<article class="tarjeta">
+  <span class="etiqueta">TIPOGRAFÍA</span>
+  <p class="editorial">“La buena letra desaparece para que la idea brille primero.”</p>
+  <p class="codigo">font-family: Georgia, serif;</p>
+</article>`,
+    css: `.tarjeta {
+  width: 460px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #181c28;
+  border: 1px solid #2d354c;
+  font-family: system-ui, sans-serif;
 }
 
-.toast:hover {
-  border-color: #a78bfa;
-  box-shadow: 0 26px 45px rgba(167, 139, 250, 0.28);
-  /* 👇 Hazla flotar hacia arriba aquí */
+.etiqueta {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #38bdf8;
+  margin-bottom: 12px;
 }
 
-.icono {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #a78bfa, #ec4899);
-  display: grid;
-  place-items: center;
-  font-size: 22px;
+.editorial {
+  margin: 0 0 16px;
+  font-size: 20px;
+  line-height: 1.45;
+  color: #f8fafc;
 }
 
-strong { display: block; font-size: 15px; margin-bottom: 3px; }
-p { margin: 0; font-size: 13px; color: #94a3b8; }`,
+.codigo {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #34d399;
+  font-size: 14px;
+}`,
     js: ``,
     solution: {
-      css: `.toast {
-  width: 340px;
-  padding: 20px 22px;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #1d1b33, #151726);
-  border: 1px solid #3b3663;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  cursor: pointer;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+      css: `.tarjeta {
+  width: 460px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #181c28;
+  border: 1px solid #2d354c;
+  font-family: system-ui, sans-serif;
 }
 
-.toast:hover {
-  border-color: #a78bfa;
-  box-shadow: 0 26px 45px rgba(167, 139, 250, 0.28);
-  transform: translateY(-14px);
+.etiqueta {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #38bdf8;
+  margin-bottom: 12px;
 }
 
-.icono {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #a78bfa, #ec4899);
-  display: grid;
-  place-items: center;
-  font-size: 22px;
+.editorial {
+  margin: 0 0 16px;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  line-height: 1.45;
+  color: #f8fafc;
 }
 
-strong { display: block; font-size: 15px; margin-bottom: 3px; }
-p { margin: 0; font-size: 13px; color: #94a3b8; }`
+.codigo {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #34d399;
+  font-family: monospace;
+  font-size: 14px;
+}`
     }
   },
 
   {
     id: 52,
     stage: 6,
-    title: 'Zoom sin romper nada',
-    hook: 'Agranda una insignia frente a tus ojos sin empujar ni un milímetro a sus vecinas.',
+    title: 'Escala tipográfica: px y rem',
+    vocab: { term: 'Type Scale', category: 'Tipografía CSS' },
+    hook: 'El título, el párrafo y la nota al pie tienen exactamente el mismo tamaño. ¿Creamos una escala con jerarquía real?',
     concept: [
-      '<code>transform: scale(1.25)</code> multiplica el tamaño visual del elemento: <code>1</code> es normal, mayor que <code>1</code> agranda y menor que <code>1</code> encoge.',
-      'A diferencia de cambiar <code>width</code> o <code>height</code>, <code>scale</code> no mueve a los elementos de al lado.'
+      '<code>font-size</code> define el tamaño del texto. Mientras <code>px</code> es una medida fija, <code>rem</code> multiplica el tamaño base de la página (normalmente <code>1rem = 16px</code>).',
+      'Una buena escala separa claramente el protagonista (<code>2.25rem</code>) del cuerpo (<code>1rem</code>) y de las notas (<code>0.875rem</code>).'
     ],
-    analogy: 'Es acercar una lupa sobre una estampilla: la ves gigante, pero las demás estampillas de la mesa ni se enteran.',
+    analogy: 'Es como el volumen en una canción: si todo suena igual de fuerte, nada destaca; necesitas contraste entre voz principal y coros.',
     observe: [
-      'Pasa el mouse sobre cada una de las 3 medallas: hoy solo cambia el color del borde.',
-      'Fíjate en la distancia entre ellas: cuando apliques scale, las vecinas se quedarán quietas.'
+      'Mira la vista previa: "Diseño que respira", la bajada y la nota están todos en 16px y compiten por tu mirada.',
+      'Al escalar el h1 en rem y achicar .nota, la página se ordena al instante.'
     ],
-    mission: 'En .badge:hover agrega transform: scale(1.25); (cualquier número mayor a 1) para hacer zoom limpio.',
+    mission: 'Cambia .ficha h1 a font-size: 2.25rem; y .nota a font-size: 0.875rem;.',
     steps: [
-      'Ubica .badge:hover en el editor CSS.',
-      'Agrega transform: scale(1.25); dentro de .badge:hover.',
-      'Pasa el mouse de una medalla a otra y disfruta el efecto lupa.'
+      'En .ficha h1, reemplaza 16px por 2.25rem (equivale a 36px).',
+      'En .nota, reemplaza 16px por 0.875rem (equivale a 14px).'
     ],
     checks: [
       {
         in: 'css',
-        re: '\\.badge:hover\\s*\\{[^}]*transform\\s*:[^;]*scale(?:X|Y)?\\s*\\(\\s*(?:1\\.[0-9]*[1-9]|[2-9])',
-        hint: 'En .badge:hover usa transform: scale(...) con un número mayor que 1 (por ejemplo 1.25)'
+        re: '\\.ficha\\s+h1\\s*\\{[^}]*font-size\\s*:\\s*(?:[2-9](?:\\.\\d+)?rem|[2-9]\\dpx)',
+        hint: 'Dale a .ficha h1 un tamaño grande como 2.25rem o 36px'
+      },
+      {
+        in: 'css',
+        re: '\\.nota\\s*\\{[^}]*font-size\\s*:\\s*(?:0\\.\\d+rem|1[0-4]px)',
+        hint: 'Reduce .nota a un tamaño sutil como 0.875rem o 14px'
       }
     ],
     challenges: [
-      'Prueba scale(1.3, 0.85): se aplasta a lo ancho como un personaje de dibujos animados.',
-      'Prueba scale(-1, 1): ¡voltea el ícono como un espejo!'
+      'Prueba subir .ficha h1 a 2.75rem y mira cómo cambia el impacto.',
+      'Ajusta .bajada a 1.125rem para crear tres escalones suaves.'
     ],
-    goldenRule: 'Usa scale() para zoom y énfasis: nunca empuja el layout y corre a 60 cuadros por segundo.',
+    goldenRule: 'Usa rem para escalar con accesibilidad: 2rem+ para títulos, 1rem para lectura y <1rem para notas.',
     libs: [],
-    html: `<div class="fila">
-  <div class="badge">🔥</div>
-  <div class="badge">💎</div>
-  <div class="badge">👾</div>
-</div>`,
-    css: `.fila {
-  display: flex;
-  gap: 24px;
+    html: `<article class="ficha">
+  <h1>Diseño que respira</h1>
+  <p class="bajada">Las proporciones claras guían al ojo antes de que empieces a leer.</p>
+  <p class="nota">Lectura estimada: 2 minutos · Edición 2026</p>
+</article>`,
+    css: `.ficha {
+  width: 470px;
+  padding: 26px;
+  border-radius: 18px;
+  background: linear-gradient(155deg, #1b2133, #131722);
+  border: 1px solid #2e3752;
 }
 
-.badge {
-  width: 92px;
-  height: 92px;
-  border-radius: 24px;
-  background: linear-gradient(145deg, #221f3b, #151726);
-  border: 2px solid #3b3663;
-  display: grid;
-  place-items: center;
-  font-size: 38px;
-  cursor: pointer;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+.ficha h1 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  line-height: 1.15;
+  color: #f8fafc;
 }
 
-.badge:hover {
-  border-color: #c084fc;
-  box-shadow: 0 18px 40px rgba(192, 132, 252, 0.4);
-  /* 👇 Haz zoom a la insignia aquí */
+.bajada {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.nota {
+  margin: 0;
+  font-size: 16px;
+  color: #818cf8;
 }`,
     js: ``,
     solution: {
-      css: `.fila {
-  display: flex;
-  gap: 24px;
+      css: `.ficha {
+  width: 470px;
+  padding: 26px;
+  border-radius: 18px;
+  background: linear-gradient(155deg, #1b2133, #131722);
+  border: 1px solid #2e3752;
 }
 
-.badge {
-  width: 92px;
-  height: 92px;
-  border-radius: 24px;
-  background: linear-gradient(145deg, #221f3b, #151726);
-  border: 2px solid #3b3663;
-  display: grid;
-  place-items: center;
-  font-size: 38px;
-  cursor: pointer;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+.ficha h1 {
+  margin: 0 0 10px;
+  font-size: 2.25rem;
+  line-height: 1.15;
+  color: #f8fafc;
 }
 
-.badge:hover {
-  border-color: #c084fc;
-  box-shadow: 0 18px 40px rgba(192, 132, 252, 0.4);
-  transform: scale(1.25);
+.bajada {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.nota {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #818cf8;
 }`
     }
   },
@@ -203,143 +222,111 @@ p { margin: 0; font-size: 13px; color: #94a3b8; }`
   {
     id: 53,
     stage: 6,
-    title: 'El poder del giro',
-    hook: 'Este vinilo neón está listo para sonar, pero necesita que lo pongas a girar.',
+    title: 'Peso y presencia: font-weight',
+    vocab: { term: 'Font Weight', category: 'Tipografía CSS' },
+    hook: 'Un número con peso ligero junto a una etiqueta gruesa cambia por completo la personalidad de una métrica.',
     concept: [
-      '<code>transform: rotate(360deg)</code> gira un elemento como las agujas del reloj (números negativos giran al revés).',
-      'También puedes escribir vueltas completas con <code>turn</code>: <code>1turn</code> es igual a <code>360deg</code> y <code>0.5turn</code> es media vuelta.'
+      '<code>font-weight</code> controla el grosor del trazo: <code>300</code> es ligero, <code>400</code> es normal, <code>700</code> es negrita y <code>800</code> es extra grueso.',
+      'Combinar pesos extremos (<code>800</code> frente a <code>300</code>) genera elegancia sin cambiar el tamaño.'
     ],
-    analogy: 'Es un tocadiscos: 90deg es un cuarto de vuelta, 180deg lo pone cabeza abajo y 1turn da la vuelta completa.',
+    analogy: 'Es dibujar con dos rotuladores: uno de punta gruesa para el dato clave y uno de punta fina para el subtítulo.',
     observe: [
-      'Pasa el mouse sobre el disco: el aro exterior brilla, pero los surcos y el sello siguen quietos.',
-      'Fíjate en la marca blanca del sello: te ayudará a notar claramente cuántas vueltas da.'
+      'En la tarjeta de estadística, tanto el número "99.8%" como el subtítulo están en peso normal (400).',
+      'Vamos a dar músculo al dato principal y ligereza al subtítulo.'
     ],
-    mission: 'En .disco:hover agrega transform: rotate(360deg); (o 1turn) para hacer girar el vinilo.',
+    mission: 'Cambia .super-titulo a font-weight: 800; y .subtitulo a font-weight: 300;.',
     steps: [
-      'Encuentra .disco:hover en el CSS.',
-      'Agrega transform: rotate(360deg); dentro de las llaves.',
-      'Pasa el mouse y mira cómo da una vuelta completa; quítalo para verlo rebobinar.'
+      'En .super-titulo, cambia 400 por 800.',
+      'En .subtitulo, cambia 400 por 300.'
     ],
     checks: [
       {
         in: 'css',
-        re: ':hover\\s*\\{[^}]*transform\\s*:[^;]*rotate\\s*\\(\\s*-?(?:[1-9]\\d*|0\\.\\d*[1-9])\\s*(?:deg|turn|rad)',
-        hint: 'En .disco:hover agrega transform: rotate(...) con un ángulo distinto de 0 (ej. 360deg o 1turn)'
+        re: '\\.super-titulo\\s*\\{[^}]*font-weight\\s*:\\s*(?:[789]00|bold)',
+        hint: 'Sube el peso de .super-titulo a 700 u 800'
+      },
+      {
+        in: 'css',
+        re: '\\.subtitulo\\s*\\{[^}]*font-weight\\s*:\\s*[123]00',
+        hint: 'Baja el peso de .subtitulo a 300 para crear contraste'
       }
     ],
     challenges: [
-      'Cambia 360deg por 3turn: ¡arranca como turbina!',
-      'Prueba -180deg para verlo girar al revés.'
+      'Prueba poner font-weight: 700; también en .etiqueta.',
+      'Compara cómo se ve 300 frente a 400 en un texto largo.'
     ],
-    goldenRule: 'Usa deg para ángulos precisos (15deg, 90deg) y turn cuando pienses en vueltas completas (1turn, 2turn).',
+    goldenRule: 'Contrastar font-weight (800 vs 300) ordena la lectura incluso con un solo color.',
     libs: [],
-    html: `<div class="disco">
-  <div class="sello">
-    <span class="marca"></span>
-    <span class="agujero"></span>
-  </div>
-</div>`,
-    css: `.disco {
-  width: 190px;
-  height: 190px;
-  border-radius: 50%;
-  background: repeating-radial-gradient(
-    circle,
-    #181825 0px,
-    #181825 5px,
-    #25253a 6px,
-    #181825 8px
-  );
-  border: 3px solid #3b3663;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    html: `<section class="metrica">
+  <span class="etiqueta">RENDIMIENTO</span>
+  <h2 class="super-titulo">99.8%</h2>
+  <p class="subtitulo">Disponibilidad promedio en los últimos treinta días</p>
+</section>`,
+    css: `.metrica {
+  width: 420px;
+  padding: 26px;
+  border-radius: 18px;
+  background: #171c28;
+  border: 1px solid rgba(34, 211, 238, 0.35);
 }
 
-.disco:hover {
-  border-color: #a78bfa;
-  box-shadow: 0 0 42px rgba(167, 139, 250, 0.45);
-  /* 👇 Pon a girar el disco aquí */
+.etiqueta {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #22d3ee;
+  margin-bottom: 10px;
 }
 
-.sello {
-  position: relative;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #a78bfa, #f472b6);
-  display: grid;
-  place-items: center;
+.super-titulo {
+  margin: 0 0 8px;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1;
+  color: #f8fafc;
 }
 
-.marca {
-  position: absolute;
-  top: 8px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #fff;
-}
-
-.agujero {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #11131a;
+.subtitulo {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #cbd5e1;
 }`,
     js: ``,
     solution: {
-      css: `.disco {
-  width: 190px;
-  height: 190px;
-  border-radius: 50%;
-  background: repeating-radial-gradient(
-    circle,
-    #181825 0px,
-    #181825 5px,
-    #25253a 6px,
-    #181825 8px
-  );
-  border: 3px solid #3b3663;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      css: `.metrica {
+  width: 420px;
+  padding: 26px;
+  border-radius: 18px;
+  background: #171c28;
+  border: 1px solid rgba(34, 211, 238, 0.35);
 }
 
-.disco:hover {
-  border-color: #a78bfa;
-  box-shadow: 0 0 42px rgba(167, 139, 250, 0.45);
-  transform: rotate(360deg);
+.etiqueta {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #22d3ee;
+  margin-bottom: 10px;
 }
 
-.sello {
-  position: relative;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #a78bfa, #f472b6);
-  display: grid;
-  place-items: center;
+.super-titulo {
+  margin: 0 0 8px;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
+  color: #f8fafc;
 }
 
-.marca {
-  position: absolute;
-  top: 8px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #fff;
-}
-
-.agujero {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #11131a;
+.subtitulo {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.45;
+  color: #cbd5e1;
 }`
     }
   },
@@ -347,72 +334,102 @@ p { margin: 0; font-size: 13px; color: #94a3b8; }`
   {
     id: 54,
     stage: 6,
-    title: 'Velocidad inclinada',
-    hook: '¿Por qué los logos deportivos y de carreras siempre están inclinados? Porque skew grita velocidad.',
+    title: 'Énfasis con font-style: italic',
+    vocab: { term: 'Italic Emphasis', category: 'Tipografía CSS' },
+    hook: 'Una cita inclinada cambia el tono de voz al leer. ¿Qué pasa si además combinas cursiva con negrita en la palabra clave?',
     concept: [
-      '<code>transform: skewX(-16deg)</code> inclina un rectángulo empujando su parte superior hacia un lado y la inferior hacia el otro, convirtiéndolo en un paralelogramo.',
-      'También existe <code>skewY()</code> para inclinar en vertical y <code>skew(X, Y)</code> para ambos ejes.'
+      '<code>font-style: italic;</code> inclina las letras con un diseño cursivo real para citas, pensamientos o términos especiales.',
+      'Puedes sumar <code>font-weight: 700;</code> junto con <code>font-style: italic;</code> para dar un golpe de énfasis doble.'
     ],
-    analogy: 'Es como empujar de costado una pila de cartas: las cartas siguen rectas, pero la pila entera se inclina hacia adelante.',
+    analogy: 'Es cambiar tu tono de voz al contar una anécdota y remarcar justo la palabra que resume toda la historia.',
     observe: [
-      'Pasa el mouse sobre el cartel TURBO MODE: se ilumina, pero sigue demasiado cuadrado y quieto.',
-      'Cuando lo inclines, parecerá que acaba de arrancar a toda velocidad.'
+      'Ves una cita en fuente Georgia totalmente recta, incluida la frase resaltada (.destacado).',
+      'Inclina toda la cita y dale peso + cursiva a .destacado.'
     ],
-    mission: 'En .etiqueta:hover inclina el cartel usando transform: skewX(-16deg); (o skew / skewY).',
+    mission: 'Agrega font-style: italic; en .cita, y combina font-weight: 700; con font-style: italic; en .destacado.',
     steps: [
-      'Encuentra .etiqueta:hover en el editor CSS.',
-      'Agrega transform: skewX(-16deg); dentro de la regla.',
-      'Pasa el mouse sobre la placa y siente el efecto cómic/deportivo.'
+      'En .cita, añade font-style: italic;.',
+      'En .destacado, cambia font-weight a 700 y añade font-style: italic;.'
     ],
     checks: [
       {
         in: 'css',
-        re: ':hover\\s*\\{[^}]*transform\\s*:[^;]*skew(?:X|Y)?\\s*\\(',
-        hint: 'En .etiqueta:hover agrega transform con skewX(), skewY() o skew()'
+        re: '\\.cita\\s*\\{[^}]*font-style\\s*:\\s*italic',
+        hint: 'Agrega font-style: italic; dentro de .cita'
+      },
+      {
+        in: 'css',
+        re: '\\.destacado\\s*\\{(?=[^}]*font-weight\\s*:\\s*(?:[6-9]00|bold))(?=[^}]*font-style\\s*:\\s*italic)',
+        hint: 'En .destacado combina font-weight: 700; y font-style: italic;'
       }
     ],
     challenges: [
-      'Combina skewX(-16deg) con scale(1.08) en la misma línea de transform.',
-      'Prueba skewY(8deg) para crear un letrero estilo cómic inclinado hacia arriba.'
+      'Cambia font-family de .cita por system-ui, sans-serif para comparar ambas cursivas.',
+      'Prueba quitar el color rosado de .destacado para ver si el peso + cursiva basta.'
     ],
-    goldenRule: 'Un skewX sutil (-10deg a -18deg) transmite velocidad y energía; si te pasas de 30deg el texto cuesta leerlo.',
+    goldenRule: 'font-style: italic cambia el tono de voz; al sumarle font-weight: 700 creas un énfasis editorial claro.',
     libs: [],
-    html: `<div class="etiqueta">⚡ TURBO MODE</div>`,
-    css: `.etiqueta {
-  padding: 20px 44px;
-  border-radius: 14px;
-  font-size: 24px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  color: #fff;
-  background: linear-gradient(135deg, #8b5cf6, #ec4899);
-  box-shadow: 0 14px 34px rgba(139, 92, 246, 0.4);
-  cursor: pointer;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    html: `<figure class="tarjeta-cita">
+  <blockquote class="cita">
+    “Los detalles no son adornos: son el <span class="destacado">diseño mismo</span>.”
+  </blockquote>
+  <figcaption class="autor">— Charles Eames</figcaption>
+</figure>`,
+    css: `.tarjeta-cita {
+  margin: 0;
+  width: 460px;
+  padding: 26px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #25192f, #161925);
+  border: 1px solid rgba(244, 114, 182, 0.35);
 }
 
-.etiqueta:hover {
-  box-shadow: 0 18px 44px rgba(236, 72, 153, 0.55);
-  /* 👇 Inclina el cartel aquí */
+.cita {
+  margin: 0 0 14px;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  line-height: 1.45;
+  color: #f8fafc;
+}
+
+.destacado {
+  font-weight: 400;
+  color: #f472b6;
+}
+
+.autor {
+  font-size: 13px;
+  color: #cbd5e1;
 }`,
     js: ``,
     solution: {
-      css: `.etiqueta {
-  padding: 20px 44px;
-  border-radius: 14px;
-  font-size: 24px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  color: #fff;
-  background: linear-gradient(135deg, #8b5cf6, #ec4899);
-  box-shadow: 0 14px 34px rgba(139, 92, 246, 0.4);
-  cursor: pointer;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+      css: `.tarjeta-cita {
+  margin: 0;
+  width: 460px;
+  padding: 26px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #25192f, #161925);
+  border: 1px solid rgba(244, 114, 182, 0.35);
 }
 
-.etiqueta:hover {
-  box-shadow: 0 18px 44px rgba(236, 72, 153, 0.55);
-  transform: skewX(-16deg);
+.cita {
+  margin: 0 0 14px;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.45;
+  color: #f8fafc;
+}
+
+.destacado {
+  font-weight: 700;
+  font-style: italic;
+  color: #f472b6;
+}
+
+.autor {
+  font-size: 13px;
+  color: #cbd5e1;
 }`
     }
   },
@@ -420,137 +437,90 @@ p { margin: 0; font-size: 13px; color: #94a3b8; }`
   {
     id: 55,
     stage: 6,
-    title: 'La bisagra secreta',
-    hook: 'Esta puerta gira desde el centro como un molino loco. Mueve su bisagra al borde izquierdo.',
+    title: 'Aire para leer: line-height',
+    vocab: { term: 'Line Height / Leading', category: 'Tipografía CSS' },
+    hook: 'El título parece despegarse demasiado entre líneas, mientras el párrafo está tan apretado que da dolor de cabeza. ¿Ajustamos el aire?',
     concept: [
-      'Por defecto, todo gira y escala desde su <b>centro exacto</b> (<code>50% 50%</code>).',
-      '<code>transform-origin</code> mueve ese punto de apoyo donde tú quieras: <code>left center</code>, <code>top right</code>, <code>bottom</code> o coordenadas como <code>0 50%</code>.'
+      '<code>line-height</code> define la altura vertical de cada renglón. Un número sin unidad (como <code>1.6</code>) multiplica el tamaño actual de la letra.',
+      'Los títulos grandes lucen compactos con <code>1.1</code>; los párrafos largos necesitan aire alrededor de <code>1.6</code> para no perder el renglón.'
     ],
-    analogy: 'Es poner la chincheta en una esquina de una hoja en vez de clavarla en el medio: al girarla se abre como una puerta.',
+    analogy: 'Es la distancia entre escalones de una escalera: muy juntos tropiezas al leer, demasiado separados en un cartel rompen la unidad.',
     observe: [
-      'Pasa el mouse sobre el marco oscuro: la puerta gira, pero rota sobre su propio centro y se sale del marco.',
-      'Mira la pequeña bisagra brillante a la izquierda: ahí debería estar el eje de giro.'
+      'Mira la vista previa: las dos líneas del título .titular flotan muy lejos una de otra (1.5).',
+      'En cambio, las líneas del párrafo .lectura casi se chocan entre sí (1.05).'
     ],
-    mission: 'Agrega transform-origin: left center; (o left / 0 50%) dentro de .puerta para que abra desde su borde izquierdo.',
+    mission: 'Ajusta .titular a line-height: 1.1; y .lectura a line-height: 1.6;.',
     steps: [
-      'Busca la regla .puerta en el CSS.',
-      'Agrega transform-origin: left center; dentro de .puerta.',
-      'Vuelve a pasar el mouse sobre el marco y mira cómo ahora gira sobre la bisagra.'
+      'En .titular, cambia line-height: 1.5; por line-height: 1.1;.',
+      'En .lectura, cambia line-height: 1.05; por line-height: 1.6;.'
     ],
     checks: [
       {
         in: 'css',
-        re: 'transform-origin\\s*:\\s*(?:left|0(?:px|%)?)',
-        hint: 'Agrega transform-origin: left center; (o left) dentro de .puerta'
+        re: '\\.titular\\s*\\{[^}]*line-height\\s*:\\s*1\\.[012]\\b',
+        hint: 'Compacta el título .titular con line-height: 1.1;'
+      },
+      {
+        in: 'css',
+        re: '\\.lectura\\s*\\{[^}]*line-height\\s*:\\s*1\\.[5678]\\b',
+        hint: 'Dale aire al párrafo .lectura con line-height: 1.6;'
       }
     ],
     challenges: [
-      'Cambia left center por right center: ahora abre hacia el otro lado.',
-      'Prueba bottom left y gira -25deg: parece una tarjeta cayendo por su esquina.'
+      'Prueba poner line-height: 1.75; en .lectura y observa qué tan relajado se siente.',
+      'Prueba 0.95 en .titular para ver cuándo empiezan a rozarse las letras.'
     ],
-    goldenRule: 'Antes de rotar o escalar algo que "nace" de un borde (puertas, agujas de reloj, menús), fija su transform-origin.',
+    goldenRule: 'Títulos apretados (line-height ~1.1); párrafos respirables (line-height ~1.6).',
     libs: [],
-    html: `<div class="marco">
-  <div class="puerta">
-    <span class="bisagra"></span>
-    <span class="manija"></span>
-  </div>
-</div>`,
-    css: `.marco {
-  width: 150px;
-  height: 210px;
-  padding: 10px;
+    html: `<article class="articulo">
+  <h1 class="titular">Cómo el espacio invisible mejora cualquier lectura</h1>
+  <p class="lectura">Cuando das suficiente aire vertical entre renglones, el ojo encuentra el inicio de la siguiente línea sin esfuerzo. Un buen interlineado convierte un muro pesado de texto en una conversación cómoda y fluida.</p>
+</article>`,
+    css: `.articulo {
+  width: 470px;
+  padding: 26px;
   border-radius: 18px;
-  background: #0d1018;
-  border: 2px dashed #475569;
-  cursor: pointer;
+  background: #181c28;
+  border: 1px solid #2e364f;
 }
 
-.puerta {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 12px;
-  background: linear-gradient(155deg, #a78bfa, #6366f1);
-  box-shadow: 0 14px 30px rgba(99, 102, 241, 0.4);
-  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-  /* 👇 Coloca el punto de bisagra en el borde izquierdo */
+.titular {
+  margin: 0 0 14px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: #f8fafc;
 }
 
-.marco:hover .puerta {
-  transform: rotate(-42deg);
-}
-
-.bisagra {
-  position: absolute;
-  left: -4px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 8px;
-  height: 36px;
-  border-radius: 99px;
-  background: #facc15;
-}
-
-.manija {
-  position: absolute;
-  right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #fef08a;
-  box-shadow: 0 0 12px rgba(254, 240, 138, 0.8);
+.lectura {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.05;
+  color: #cbd5e1;
 }`,
     js: ``,
     solution: {
-      css: `.marco {
-  width: 150px;
-  height: 210px;
-  padding: 10px;
+      css: `.articulo {
+  width: 470px;
+  padding: 26px;
   border-radius: 18px;
-  background: #0d1018;
-  border: 2px dashed #475569;
-  cursor: pointer;
+  background: #181c28;
+  border: 1px solid #2e364f;
 }
 
-.puerta {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 12px;
-  background: linear-gradient(155deg, #a78bfa, #6366f1);
-  box-shadow: 0 14px 30px rgba(99, 102, 241, 0.4);
-  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-  transform-origin: left center;
+.titular {
+  margin: 0 0 14px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #f8fafc;
 }
 
-.marco:hover .puerta {
-  transform: rotate(-42deg);
-}
-
-.bisagra {
-  position: absolute;
-  left: -4px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 8px;
-  height: 36px;
-  border-radius: 99px;
-  background: #facc15;
-}
-
-.manija {
-  position: absolute;
-  right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #fef08a;
-  box-shadow: 0 0 12px rgba(254, 240, 138, 0.8);
+.lectura {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #cbd5e1;
 }`
     }
   },
@@ -558,149 +528,109 @@ p { margin: 0; font-size: 13px; color: #94a3b8; }`
   {
     id: 56,
     stage: 6,
-    title: 'El orden sí altera el producto',
-    hook: 'Mismo giro, misma distancia... ¿cómo pueden dos naves terminar en lugares completamente distintos?',
+    title: 'Tracking fino: letter-spacing',
+    vocab: { term: 'Tracking / Letter Spacing', category: 'Tipografía CSS' },
+    hook: 'Las etiquetas en mayúscula se ven apretadas y el título gigante se siente algo suelto. ¿Calibramos el espacio entre letras?',
     concept: [
-      'En <code>transform</code> puedes encadenar funciones separadas por espacio, pero <b>el orden importa muchísimo</b>.',
-      '<code>translateX(120px) rotate(45deg)</code> avanza recto y luego gira en su sitio. <code>rotate(45deg) translateX(120px)</code> gira primero y avanza en diagonal.'
+      '<code>letter-spacing</code> (llamado <i>tracking</i> en diseño) ajusta la separación horizontal entre cada letra usando <code>em</code>.',
+      'Las etiquetas pequeñas en mayúsculas respiran con valores positivos (<code>0.14em</code>); los títulos enormes se ven más sólidos con un toque negativo (<code>-0.02em</code>).'
     ],
-    analogy: 'No es lo mismo caminar 5 pasos al frente y voltear a la derecha, que voltear a la derecha primero y caminar 5 pasos.',
+    analogy: 'Es acomodar sillas en una fila: si son pequeñas y van en mayúsculas conviene separarlas; si son sillones gigantes, juntarlos un poquito los une visualmente.',
     observe: [
-      'Pasa el mouse sobre el radar: ambas naves (A y B) hacen exactamente el mismo recorrido horizontal.',
-      'Observa qué pasará cuando la nave B gire ANTES de avanzar.'
+      'Arriba ves una etiqueta eyebrow ("EDICIÓN DE ESTUDIO") y debajo un titular grande ("Tipografía Viva").',
+      'Ambos están con su espaciado por defecto (0).'
     ],
-    mission: 'En .radar:hover .nave-b invierte el orden para escribir primero rotate(45deg) y después translateX(120px).',
+    mission: 'Agrega letter-spacing: 0.14em; a .eyebrow y letter-spacing: -0.02em; a .display.',
     steps: [
-      'Localiza .radar:hover .nave-b al final del CSS.',
-      'Cambia transform: translateX(120px) rotate(45deg); por transform: rotate(45deg) translateX(120px);.',
-      'Pasa el mouse por el radar y mira cómo la nave B sale disparada en diagonal.'
+      'En .eyebrow, agrega letter-spacing: 0.14em;.',
+      'En .display, agrega letter-spacing: -0.02em;.'
     ],
     checks: [
       {
         in: 'css',
-        re: '\\.nave-b[^{]*\\{[^}]*transform\\s*:\\s*rotate\\s*\\([^)]+\\)\\s+translate(?:X|Y)?\\s*\\(',
-        hint: 'En .radar:hover .nave-b escribe primero rotate(...) y después translateX(...)'
+        re: '\\.eyebrow\\s*\\{[^}]*letter-spacing\\s*:\\s*0?\\.\\d+em',
+        hint: 'Abre el tracking de .eyebrow con letter-spacing: 0.14em;'
+      },
+      {
+        in: 'css',
+        re: '\\.display\\s*\\{[^}]*letter-spacing\\s*:\\s*-0?\\.\\d+em',
+        hint: 'Ajusta el tracking de .display con letter-spacing: -0.02em;'
       }
     ],
     challenges: [
-      'Cambia 45deg por -45deg en .nave-b: ahora sale volando hacia arriba.',
-      'Agrega scale(1.3) al final de .nave-b para que además crezca al despegar.'
+      'Sube .eyebrow a 0.22em y mira ese aire editorial de revista.',
+      'Prueba -0.04em en .display para un estilo de póster compacto.'
     ],
-    goldenRule: 'CSS aplica las funciones de transform en cadena: si quieres moverte en línea recta, pon translate antes de rotate.',
+    goldenRule: 'Abre el letter-spacing (+0.14em) en etiquetas pequeñas; ciérralo (-0.02em) en títulos enormes.',
     libs: [],
-    html: `<div class="radar">
-  <div class="pista">
-    <span class="etiq">A · translate → rotate</span>
-    <div class="nave nave-a">➤</div>
-  </div>
-  <div class="pista">
-    <span class="etiq">B · rotate → translate</span>
-    <div class="nave nave-b">➤</div>
-  </div>
-</div>`,
-    css: `.radar {
-  width: 440px;
-  height: 260px;
-  padding: 24px 28px;
-  border-radius: 22px;
-  background: #161926;
-  border: 1px solid #2e3450;
-  display: grid;
-  align-content: space-between;
-  cursor: pointer;
+    html: `<section class="poster">
+  <span class="eyebrow">EDICIÓN DE ESTUDIO</span>
+  <h1 class="display">Tipografía Viva</h1>
+  <p class="detalle">Ajustes milimétricos que separan un boceto de una pieza profesional.</p>
+</section>`,
+    css: `.poster {
+  width: 460px;
+  padding: 28px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #162238, #141724);
+  border: 1px solid rgba(56, 189, 248, 0.35);
 }
 
-.pista {
-  position: relative;
-  height: 80px;
-}
-
-.etiq {
-  display: block;
+.eyebrow {
+  display: inline-block;
   font-size: 12px;
-  font-family: monospace;
-  color: #94a3b8;
+  font-weight: 700;
+  color: #38bdf8;
   margin-bottom: 10px;
 }
 
-.nave {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 20px;
-  color: #fff;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+.display {
+  margin: 0 0 10px;
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.08;
+  color: #f8fafc;
 }
 
-.nave-a {
-  background: linear-gradient(135deg, #22d3ee, #3b82f6);
-}
-
-.nave-b {
-  background: linear-gradient(135deg, #a78bfa, #ec4899);
-}
-
-.radar:hover .nave-a {
-  transform: translateX(120px) rotate(45deg);
-}
-
-.radar:hover .nave-b {
-  transform: translateX(120px) rotate(45deg); /* 👈 Invierte el orden aquí */
+.detalle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #cbd5e1;
 }`,
     js: ``,
     solution: {
-      css: `.radar {
-  width: 440px;
-  height: 260px;
-  padding: 24px 28px;
-  border-radius: 22px;
-  background: #161926;
-  border: 1px solid #2e3450;
-  display: grid;
-  align-content: space-between;
-  cursor: pointer;
+      css: `.poster {
+  width: 460px;
+  padding: 28px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #162238, #141724);
+  border: 1px solid rgba(56, 189, 248, 0.35);
 }
 
-.pista {
-  position: relative;
-  height: 80px;
-}
-
-.etiq {
-  display: block;
+.eyebrow {
+  display: inline-block;
   font-size: 12px;
-  font-family: monospace;
-  color: #94a3b8;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #38bdf8;
   margin-bottom: 10px;
 }
 
-.nave {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 20px;
-  color: #fff;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+.display {
+  margin: 0 0 10px;
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
 }
 
-.nave-a {
-  background: linear-gradient(135deg, #22d3ee, #3b82f6);
-}
-
-.nave-b {
-  background: linear-gradient(135deg, #a78bfa, #ec4899);
-}
-
-.radar:hover .nave-a {
-  transform: translateX(120px) rotate(45deg);
-}
-
-.radar:hover .nave-b {
-  transform: rotate(45deg) translateX(120px);
+.detalle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #cbd5e1;
 }`
     }
   },
@@ -708,648 +638,518 @@ p { margin: 0; font-size: 13px; color: #94a3b8; }`
   {
     id: 57,
     stage: 6,
-    title: 'La cámara 3D',
-    hook: 'Este panel ya está girando en 3D... pero se ve aplastado como papel. Enciende la cámara con UNA línea.',
+    title: 'Alineación con intención: text-align',
+    vocab: { term: 'Text Alignment', category: 'Tipografía CSS' },
+    hook: 'Centrar párrafos largos cansa la vista, pero centrar un título corto o alinear una firma a la derecha crea equilibrio visual.',
     concept: [
-      '<code>rotateX()</code> y <code>rotateY()</code> inclinan un elemento en el espacio 3D, pero sin <b>perspectiva</b> el navegador lo dibuja plano.',
-      '<code>perspective: 700px;</code> en el contenedor padre define a qué distancia está tu ojo: números más chicos (<code>300px</code>) exageran el 3D; más grandes (<code>1200px</code>) lo hacen sutil.'
+      '<code>text-align</code> alinea el texto dentro de su bloque: <code>left</code> (izquierda), <code>center</code> (centro) o <code>right</code> (derecha).',
+      'Regla práctica: títulos cortos lucen bien en <code>center</code>, párrafos de lectura van en <code>left</code> y firmas o cifras en <code>right</code>.'
     ],
-    analogy: 'Es acercar o alejar una cámara fotográfica: muy cerca (250px) todo se deforma dramáticamente como un lente gran angular.',
+    analogy: 'Es como una carta formal: el encabezado va centrado arriba, el mensaje alineado a la izquierda para leer rápido, y tu firma abajo a la derecha.',
     observe: [
-      'Pasa el mouse sobre el panel holográfico: se aplasta raro, sin sensación real de profundidad.',
-      'Fíjate que .panel ya tiene rotateX(38deg) rotateY(-24deg) en hover; solo falta la cámara en .escena.'
+      'En el diploma, la cabecera, el texto y la firma están todos pegados a la izquierda.',
+      'Mantendremos .resumen a la izquierda y alinearemos la cabecera y la firma según su rol.'
     ],
-    mission: 'Agrega perspective: 700px; dentro de .escena para activar la profundidad 3D real.',
+    mission: 'Aplica text-align: center; a .cabecera-centro y text-align: right; a .firma.',
     steps: [
-      'Encuentra la regla .escena al principio del CSS.',
-      'Agrega perspective: 700px; dentro de .escena.',
-      'Pasa el mouse sobre el panel y mira cómo ahora sí se inclina hacia el fondo.'
+      'En .cabecera-centro, cambia left por center.',
+      'En .firma, cambia left por right.'
     ],
     checks: [
       {
         in: 'css',
-        re: '\\.escena\\s*\\{[^}]*perspective\\s*:\\s*\\d+px',
-        hint: 'Agrega perspective (por ejemplo perspective: 700px;) dentro de .escena'
+        re: '\\.cabecera-centro\\s*\\{[^}]*text-align\\s*:\\s*center',
+        hint: 'Centra .cabecera-centro con text-align: center;'
+      },
+      {
+        in: 'css',
+        re: '\\.firma\\s*\\{[^}]*text-align\\s*:\\s*right',
+        hint: 'Alinea .firma a la derecha con text-align: right;'
       }
     ],
     challenges: [
-      'Baja perspective a 250px: ¡efecto cine IMAX extremo!',
-      'Súbelo a 1600px: el 3D se vuelve mucho más elegante y discreto.'
+      'Prueba centrar también .resumen y nota por qué es más difícil leer varias líneas centradas.',
+      'Cambia la firma por tu propio nombre y ciudad.'
     ],
-    goldenRule: 'Sin perspective en el padre no hay 3D real; entre 600px y 1000px es el punto dulce para interfaces.',
+    goldenRule: 'Centra títulos cortos, alinea a la izquierda párrafos reales y usa la derecha para firmas o totales.',
     libs: [],
-    html: `<div class="escena">
-  <div class="panel">
-    <span class="chip">HOLO · 3D</span>
-    <h2>Profundidad</h2>
-    <p>Pasa el mouse para inclinar</p>
-  </div>
-</div>`,
-    css: `.escena {
-  cursor: pointer;
-  /* 👇 Enciende la cámara 3D aquí */
+    html: `<article class="diploma">
+  <header class="cabecera-centro">
+    <span class="sello">CERTIFICADO</span>
+    <h1>Maestría en Tipografía</h1>
+  </header>
+  <p class="resumen">Por dominar el ritmo, la escala, el contraste de pesos y la lectura cómoda en interfaces web modernas sin depender de librerías externas.</p>
+  <p class="firma">— Dirección Académica, 2026</p>
+</article>`,
+    css: `.diploma {
+  width: 470px;
+  padding: 26px;
+  border-radius: 18px;
+  background: #171c28;
+  border: 1px solid rgba(250, 204, 21, 0.4);
 }
 
-.panel {
-  width: 270px;
-  height: 170px;
-  padding: 24px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #6d28d9, #a855f7 55%, #ec4899);
-  box-shadow: 0 22px 48px rgba(139, 92, 246, 0.45);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+.cabecera-centro {
+  text-align: left;
+  margin-bottom: 16px;
 }
 
-.escena:hover .panel {
-  transform: rotateX(38deg) rotateY(-24deg);
-}
-
-.chip {
-  align-self: flex-start;
+.sello {
+  display: inline-block;
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  padding: 5px 10px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.2);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #facc15;
+  margin-bottom: 6px;
 }
 
-h2 { margin: 0; font-size: 26px; }
-p  { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.8); }`,
+h1 {
+  margin: 0;
+  font-size: 24px;
+  color: #f8fafc;
+}
+
+.resumen {
+  margin: 0 0 18px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.firma {
+  margin: 0;
+  text-align: left;
+  font-size: 13px;
+  font-style: italic;
+  color: #fde68a;
+}`,
     js: ``,
     solution: {
-      css: `.escena {
-  cursor: pointer;
-  perspective: 700px;
+      css: `.diploma {
+  width: 470px;
+  padding: 26px;
+  border-radius: 18px;
+  background: #171c28;
+  border: 1px solid rgba(250, 204, 21, 0.4);
 }
 
-.panel {
-  width: 270px;
-  height: 170px;
-  padding: 24px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #6d28d9, #a855f7 55%, #ec4899);
-  box-shadow: 0 22px 48px rgba(139, 92, 246, 0.45);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+.cabecera-centro {
+  text-align: center;
+  margin-bottom: 16px;
 }
 
-.escena:hover .panel {
-  transform: rotateX(38deg) rotateY(-24deg);
-}
-
-.chip {
-  align-self: flex-start;
+.sello {
+  display: inline-block;
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  padding: 5px 10px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.2);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #facc15;
+  margin-bottom: 6px;
 }
 
-h2 { margin: 0; font-size: 26px; }
-p  { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.8); }`
+h1 {
+  margin: 0;
+  font-size: 24px;
+  color: #f8fafc;
+}
+
+.resumen {
+  margin: 0 0 18px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.firma {
+  margin: 0;
+  text-align: right;
+  font-size: 13px;
+  font-style: italic;
+  color: #fde68a;
+}`
     }
   },
 
   {
     id: 58,
     stage: 6,
-    title: 'La moneda de dos caras',
-    hook: 'Una tarjeta con secreto oculto en la espalda. Voltéala 180° en el aire sin que se transparente al revés.',
+    title: 'Mayúsculas y enlaces limpios',
+    vocab: { term: 'Text Transform', category: 'Tipografía CSS' },
+    hook: 'En el HTML escribiste la etiqueta en minúsculas y el enlace-botón todavía muestra esa raya azul debajo. ¿Lo pulimos solo con CSS?',
     concept: [
-      'Para voltear una tarjeta necesitas dos caras pegadas espalda con espalda: el <code>.reverso</code> empieza ya girado con <code>rotateY(180deg)</code>.',
-      '<code>backface-visibility: hidden</code> esconde cualquier cara cuando te da la espalda, evitando ver texto invertido como en espejo.'
+      '<code>text-transform: uppercase;</code> convierte visualmente el texto a MAYÚSCULAS sin tener que reescribir el HTML.',
+      '<code>text-decoration: none;</code> elimina el subrayado por defecto de los enlaces <code>&lt;a&gt;</code> cuando los diseñas como botones o píldoras.'
     ],
-    analogy: 'Son dos cartas pegadas por detrás: cuando giras la mano, la de adelante desaparece de tu vista y aparece la de atrás.',
+    analogy: 'text-transform es un filtro de presentación instantáneo; text-decoration: none quita el subrayado escolar cuando el botón ya brilla por sí solo.',
     observe: [
-      'Ahora mismo ves el reverso atravesando el frente (¡y al revés!) porque falta backface-visibility: hidden.',
-      'Además, al pasar el mouse todavía no gira 180deg en Y.'
+      'Mira la tarjeta: la etiqueta dice "nuevo lanzamiento" en minúsculas y el botón "Explorar colección" trae subrayado.',
+      'Transforma la etiqueta y limpia el botón desde el CSS.'
     ],
-    mission: 'Agrega backface-visibility: hidden; en .cara y gira .flip-card con transform: rotateY(180deg); en .escena:hover .flip-card.',
+    mission: 'Agrega text-transform: uppercase; a .etiqueta y text-decoration: none; a .boton-link.',
     steps: [
-      'En .cara agrega backface-visibility: hidden;.',
-      'En .escena:hover .flip-card agrega transform: rotateY(180deg);.',
-      'Pasa el mouse sobre la carta para revelar el mensaje secreto.'
+      'Dentro de .etiqueta, añade text-transform: uppercase;.',
+      'Dentro de .boton-link, añade text-decoration: none;.'
     ],
     checks: [
       {
         in: 'css',
-        re: 'backface-visibility\\s*:\\s*hidden',
-        hint: 'Agrega backface-visibility: hidden; dentro de .cara'
+        re: '\\.etiqueta\\s*\\{[^}]*text-transform\\s*:\\s*uppercase',
+        hint: 'Agrega text-transform: uppercase; en .etiqueta'
       },
       {
         in: 'css',
-        re: ':hover[^{]*\\{[^}]*rotateY\\s*\\(\\s*-?180deg\\s*\\)',
-        hint: 'En .escena:hover .flip-card gira con transform: rotateY(180deg);'
+        re: '\\.boton-link\\s*\\{[^}]*text-decoration\\s*:\\s*none',
+        hint: 'Quita el subrayado en .boton-link con text-decoration: none;'
       }
     ],
     challenges: [
-      'Cambia rotateY(180deg) por rotateX(180deg) tanto en .reverso como en :hover: ahora voltea hacia arriba como un calendario.',
-      'Usa cubic-bezier(0.68, -0.4, 0.32, 1.4) en .flip-card para que el giro tenga rebote.'
+      'Prueba text-transform: capitalize; en .etiqueta para ver la diferencia.',
+      'Agrega text-transform: uppercase; también al botón para un look más técnico.'
     ],
-    goldenRule: 'Toda tarjeta volteable usa el trío mágico: perspective en la escena, preserve-3d en la tarjeta y backface-visibility: hidden en cada cara.',
+    goldenRule: 'Deja el HTML con mayúsculas naturales y usa text-transform: uppercase en CSS; limpia enlaces-botón con text-decoration: none.',
     libs: [],
-    html: `<div class="escena">
-  <div class="flip-card">
-    <div class="cara frente">
-      <span class="emoji">🃏</span>
-      <strong>CARTA MISTERIOSA</strong>
-      <small>Pasa el mouse</small>
-    </div>
-    <div class="cara reverso">
-      <span class="emoji">🏆</span>
-      <strong>¡NIVEL PRO!</strong>
-      <small>Dominas el flip 3D</small>
-    </div>
-  </div>
-</div>`,
-    css: `.escena {
-  perspective: 900px;
-  cursor: pointer;
+    html: `<article class="lanzamiento">
+  <span class="etiqueta">nuevo lanzamiento</span>
+  <h2>Colección Prism 2026</h2>
+  <p>Paletas oscuras calibradas para lectura nocturna sin fatiga visual.</p>
+  <a class="boton-link" href="#explorar">Explorar colección</a>
+</article>`,
+    css: `.lanzamiento {
+  width: 440px;
+  padding: 26px;
+  border-radius: 18px;
+  background: #171c28;
+  border: 1px solid rgba(52, 211, 153, 0.35);
 }
 
-.flip-card {
-  position: relative;
-  width: 220px;
-  height: 280px;
-  transform-style: preserve-3d;
-  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+.etiqueta {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #34d399;
+  margin-bottom: 10px;
 }
 
-.escena:hover .flip-card {
-  /* 👇 Gira la tarjeta media vuelta en el eje Y */
+h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  color: #f8fafc;
 }
 
-.cara {
-  position: absolute;
-  inset: 0;
-  border-radius: 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
-  /* 👇 Esconde la cara trasera cuando dé la espalda */
+p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #cbd5e1;
 }
 
-.frente {
-  background: linear-gradient(155deg, #2e1065, #6d28d9);
-  border: 2px solid #a78bfa;
-}
-
-.reverso {
-  background: linear-gradient(155deg, #0f766e, #22d3ee);
-  color: #08121a;
-  transform: rotateY(180deg);
-}
-
-.emoji { font-size: 48px; }
-strong { font-size: 17px; letter-spacing: 1px; }
-small  { opacity: 0.8; }`,
+.boton-link {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #34d399;
+  color: #06281e;
+  font-size: 14px;
+  font-weight: 700;
+}`,
     js: ``,
     solution: {
-      css: `.escena {
-  perspective: 900px;
-  cursor: pointer;
+      css: `.lanzamiento {
+  width: 440px;
+  padding: 26px;
+  border-radius: 18px;
+  background: #171c28;
+  border: 1px solid rgba(52, 211, 153, 0.35);
 }
 
-.flip-card {
-  position: relative;
-  width: 220px;
-  height: 280px;
-  transform-style: preserve-3d;
-  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+.etiqueta {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #34d399;
+  margin-bottom: 10px;
 }
 
-.escena:hover .flip-card {
-  transform: rotateY(180deg);
+h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  color: #f8fafc;
 }
 
-.cara {
-  position: absolute;
-  inset: 0;
-  border-radius: 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
-  backface-visibility: hidden;
+p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #cbd5e1;
 }
 
-.frente {
-  background: linear-gradient(155deg, #2e1065, #6d28d9);
-  border: 2px solid #a78bfa;
-}
-
-.reverso {
-  background: linear-gradient(155deg, #0f766e, #22d3ee);
-  color: #08121a;
-  transform: rotateY(180deg);
-}
-
-.emoji { font-size: 48px; }
-strong { font-size: 17px; letter-spacing: 1px; }
-small  { opacity: 0.8; }`
+.boton-link {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #34d399;
+  color: #06281e;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}`
     }
   },
 
   {
     id: 59,
     stage: 6,
-    title: 'El cubo imposible',
-    hook: 'Seis cuadrados planos que al activar el espacio 3D se arman solos en un cubo holográfico real.',
+    title: 'Jerarquía y luz con text-shadow',
+    vocab: { term: 'Visual Hierarchy', category: 'Diseño UI' },
+    hook: 'Tienes un eyebrow, un h1 y un párrafo inicial (.lead). ¿Los unimos en una escalera visual perfecta con un toque de luz?',
     concept: [
-      '<code>translateZ(65px)</code> empuja un elemento hacia ti (fuera de la pantalla). Así colocas cada cara de un cubo a la mitad de su tamaño desde el centro.',
-      'Sin <code>transform-style: preserve-3d</code> en el contenedor <code>.cubo</code>, el navegador aplasta todas las caras como una calcomanía.'
+      '<code>text-shadow: X Y difuminado color;</code> proyecta una sombra o resplandor detrás de las letras (con <code>0 0 28px</code> creas un brillo neón limpio).',
+      'La jerarquía visual nace al combinar tres niveles: <code>.eyebrow</code> pequeño y espaciado, <code>h1</code> pesado con luz, y <code>.lead</code> con buen <code>line-height</code>.'
     ],
-    analogy: 'Es doblar una caja de cartón: translateZ separa las paredes del centro y preserve-3d evita que alguien la pise y la vuelva plana.',
+    analogy: 'Es como iluminar un escenario: foco sutil arriba para el cartelito, reflector principal en el protagonista y luz cálida en el narrador.',
     observe: [
-      'Ahora el cubo se ve aplastado y raro porque .cubo aún no preserva el 3D de sus caras.',
-      'Además, la cara .frente todavía está hundida en el centro: le falta avanzar 65px hacia ti.'
+      'Ahora mismo el título parece plano, .eyebrow está comprimido y .lead tiene poco interlineado.',
+      'Con tres ajustes coordinados, toda la portada cobrará profundidad.'
     ],
-    mission: 'Agrega transform-style: preserve-3d; en .cubo y empuja .frente hacia ti con transform: translateZ(65px);.',
+    mission: 'Agrega letter-spacing a .eyebrow, text-shadow y peso 800 a h1, y line-height: 1.6; a .lead.',
     steps: [
-      'En .cubo agrega transform-style: preserve-3d;.',
-      'En .frente agrega transform: translateZ(65px);.',
-      'Pasa el mouse sobre la escena para girar tu cubo 3D en el aire.'
+      'En .eyebrow, agrega letter-spacing: 0.16em;.',
+      'En h1, cambia font-weight a 800 y añade text-shadow: 0 0 28px rgba(56, 189, 248, 0.5);.',
+      'En .lead, cambia line-height: 1.15; por line-height: 1.6;.'
     ],
     checks: [
       {
         in: 'css',
-        re: 'transform-style\\s*:\\s*preserve-3d',
-        hint: 'Agrega transform-style: preserve-3d; dentro de .cubo'
+        re: 'h1\\s*\\{[^}]*text-shadow\\s*:\\s*[^;}\\n]+',
+        hint: 'Agrega text-shadow: 0 0 28px rgba(56, 189, 248, 0.5); a h1'
       },
       {
         in: 'css',
-        re: '\\.frente\\s*\\{[^}]*translateZ\\s*\\(\\s*[1-9]\\d*px\\s*\\)',
-        hint: 'En .frente agrega transform: translateZ(65px);'
+        re: '\\.eyebrow\\s*\\{[^}]*letter-spacing\\s*:\\s*0?\\.\\d+em',
+        hint: 'Agrega letter-spacing: 0.16em; a .eyebrow'
+      },
+      {
+        in: 'css',
+        re: '\\.lead\\s*\\{[^}]*line-height\\s*:\\s*1\\.[5678]',
+        hint: 'Sube el interlineado de .lead a line-height: 1.6;'
       }
     ],
     challenges: [
-      'Sube translateZ(65px) a 95px en todas las caras: ¡el cubo explota y las 6 caras flotan separadas!',
-      'En .escena:hover .cubo cambia el ángulo a rotateX(340deg) rotateY(380deg) para una voltereta completa.'
+      'Cambia el color del text-shadow por rgba(167, 139, 250, 0.55) para un aura violeta.',
+      'Prueba añadir una segunda sombra separada por coma en text-shadow.'
     ],
-    goldenRule: 'Siempre que un objeto 3D tenga hijos posicionados en profundidad (translateZ), su padre directo necesita transform-style: preserve-3d.',
+    goldenRule: 'Jerarquía = escala + peso + tracking + aire; text-shadow es el brillo final sobre el protagonista.',
     libs: [],
-    html: `<div class="escena">
-  <div class="cubo">
-    <div class="cara frente">1</div>
-    <div class="cara atras">2</div>
-    <div class="cara derecha">3</div>
-    <div class="cara izquierda">4</div>
-    <div class="cara arriba">5</div>
-    <div class="cara abajo">6</div>
-  </div>
-</div>`,
-    css: `.escena {
-  perspective: 800px;
-  padding: 50px;
-  cursor: pointer;
+    html: `<section class="hero">
+  <span class="eyebrow">LABORATORIO VISUAL</span>
+  <h1>Domina la luz de cada palabra</h1>
+  <p class="lead">Cuando cada nivel de texto cumple su rol, la pantalla se entiende en menos de un segundo.</p>
+</section>`,
+    css: `.hero {
+  width: 480px;
+  padding: 28px;
+  border-radius: 18px;
+  background: radial-gradient(circle at top right, #1e293b, #111521);
+  border: 1px solid #2c3650;
 }
 
-.cubo {
-  position: relative;
-  width: 130px;
-  height: 130px;
-  transform: rotateX(-22deg) rotateY(-30deg);
-  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
-  /* 👇 1. Activa el espacio 3D para las caras hijas */
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #38bdf8;
+  margin-bottom: 10px;
 }
 
-.escena:hover .cubo {
-  transform: rotateX(200deg) rotateY(220deg);
-}
-
-.cara {
-  position: absolute;
-  inset: 0;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
+h1 {
+  margin: 0 0 12px;
   font-size: 36px;
-  font-weight: 800;
-  color: #fff;
-  background: rgba(139, 92, 246, 0.32);
-  border: 2px solid #c4b5fd;
-  box-shadow: inset 0 0 24px rgba(167, 139, 250, 0.35);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #f8fafc;
 }
 
-.frente    { /* 👇 2. Empuja esta cara 65px hacia ti */ }
-.atras     { transform: rotateY(180deg) translateZ(65px); }
-.derecha   { transform: rotateY(90deg)  translateZ(65px); }
-.izquierda { transform: rotateY(-90deg) translateZ(65px); }
-.arriba    { transform: rotateX(90deg)  translateZ(65px); }
-.abajo     { transform: rotateX(-90deg) translateZ(65px); }`,
+.lead {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.15;
+  color: #cbd5e1;
+}`,
     js: ``,
     solution: {
-      css: `.escena {
-  perspective: 800px;
-  padding: 50px;
-  cursor: pointer;
+      css: `.hero {
+  width: 480px;
+  padding: 28px;
+  border-radius: 18px;
+  background: radial-gradient(circle at top right, #1e293b, #111521);
+  border: 1px solid #2c3650;
 }
 
-.cubo {
-  position: relative;
-  width: 130px;
-  height: 130px;
-  transform: rotateX(-22deg) rotateY(-30deg);
-  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
-  transform-style: preserve-3d;
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #38bdf8;
+  margin-bottom: 10px;
 }
 
-.escena:hover .cubo {
-  transform: rotateX(200deg) rotateY(220deg);
-}
-
-.cara {
-  position: absolute;
-  inset: 0;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
+h1 {
+  margin: 0 0 12px;
   font-size: 36px;
   font-weight: 800;
-  color: #fff;
-  background: rgba(139, 92, 246, 0.32);
-  border: 2px solid #c4b5fd;
-  box-shadow: inset 0 0 24px rgba(167, 139, 250, 0.35);
+  line-height: 1.1;
+  color: #f8fafc;
+  text-shadow: 0 0 28px rgba(56, 189, 248, 0.5);
 }
 
-.frente    { transform: translateZ(65px); }
-.atras     { transform: rotateY(180deg) translateZ(65px); }
-.derecha   { transform: rotateY(90deg)  translateZ(65px); }
-.izquierda { transform: rotateY(-90deg) translateZ(65px); }
-.arriba    { transform: rotateX(90deg)  translateZ(65px); }
-.abajo     { transform: rotateX(-90deg) translateZ(65px); }`
+.lead {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #cbd5e1;
+}`
     }
   },
 
   {
     id: 60,
     stage: 6,
-    title: 'JEFE: Tarjeta 3D con capas flotantes',
-    hook: 'Jefe final de la Etapa 2: una tarjeta de perfil que se voltea en 3D con su avatar flotando fuera del vidrio.',
+    title: 'JEFE: Portada Editorial Moderna',
+    vocab: { term: 'Hero Typography', category: 'Componentes UI' },
+    hook: 'Esta portada de revista tiene el HTML perfecto y los colores listos, pero cero estilo tipográfico. ¿La conviertes en una pieza digna de portada?',
     concept: [
-      'Cuando pones <code>transform-style: preserve-3d</code> tanto en la tarjeta como en cada cara, sus elementos internos (avatar, título, insignia) pueden despegarse con <code>translateZ()</code>.',
-      'Al girar <code>180deg</code> en Y verás la magia: las capas flotan en distintos planos de profundidad.'
+      'Una portada editorial moderna domina las 7 palancas de la etapa: <code>font-family</code>, <code>font-size</code>, <code>font-weight</code>, <code>line-height</code>, <code>letter-spacing</code>, <code>text-transform</code> y <code>text-align</code>.',
+      'Combinar una <code>serif</code> elegante en el titular con una <code>sans-serif</code> limpia en el cuerpo crea contraste de revista profesional.'
     ],
-    analogy: 'Es una tarjeta holográfica coleccionable dentro de un cubo de cristal: el personaje flota por delante del fondo.',
+    analogy: 'Es dirigir la portada completa de un número especial: tú decides qué grita, qué susurra, qué respira y qué se alinea al centro.',
     observe: [
-      'La escena ya tiene perspective: 1000px y las caras ya ocultan su espalda con backface-visibility: hidden.',
-      'Pero la tarjeta todavía está plana y congelada: le falta activar preserve-3d, elevar las capas con translateZ y voltear 180deg en hover.'
+      'La tarjeta ya tiene fondo degradado y colores, pero todos los textos se ven planos, pequeños y alineados igual.',
+      'Usa todas las propiedades aprendidas en la etapa para transformar .portada, .eyebrow, .titular, .bajada y .cta.'
     ],
-    mission: 'Activa el 3D completo: 1) agrega transform-style: preserve-3d en .perfil-card y .cara, 2) eleva .avatar con transform: translateZ(50px), y 3) voltea la tarjeta con rotateY(180deg) en .escena:hover .perfil-card.',
+    mission: 'Estiliza la portada aplicando font-family, font-size, font-weight, line-height, letter-spacing, text-transform y text-align.',
     steps: [
-      'Agrega transform-style: preserve-3d; en .perfil-card y también en .cara.',
-      'En .avatar agrega transform: translateZ(50px); (y si quieres, translateZ(30px) en .nombre).',
-      'En .escena:hover .perfil-card agrega transform: rotateY(180deg); y observa cómo flotan las capas al girar.'
+      'En .portada, agrega font-family: system-ui, sans-serif; y text-align: center;.',
+      'En .eyebrow, define font-size, font-weight, letter-spacing y text-transform: uppercase;.',
+      'En .titular, aplica font-family: Georgia, serif;, font-size grande, font-weight: 800;, line-height: 1.1; y letter-spacing: -0.02em;.',
+      'En .bajada y .cta, ajusta font-size, line-height y text-transform para cerrar la composición.'
     ],
     checks: [
       {
         in: 'css',
-        re: 'transform-style\\s*:\\s*preserve-3d',
-        hint: 'Agrega transform-style: preserve-3d; en .perfil-card y en .cara'
+        re: '^(?=[\\s\\S]*font-family\\s*:)(?=[\\s\\S]*font-size\\s*:)(?=[\\s\\S]*font-weight\\s*:)',
+        hint: 'Define font-family, font-size y font-weight para crear escala y carácter'
       },
       {
         in: 'css',
-        re: 'translateZ\\s*\\(\\s*[1-9]\\d*px\\s*\\)',
-        hint: 'Eleva una capa interna (como .avatar) usando transform: translateZ(50px);'
+        re: '^(?=[\\s\\S]*line-height\\s*:)(?=[\\s\\S]*letter-spacing\\s*:)',
+        hint: 'Ajusta line-height y letter-spacing para dar aire y ritmo editorial'
       },
       {
         in: 'css',
-        re: ':hover[^{]*\\{[^}]*rotateY\\s*\\(\\s*-?180deg\\s*\\)',
-        hint: 'En .escena:hover .perfil-card gira con transform: rotateY(180deg);'
+        re: '^(?=[\\s\\S]*text-transform\\s*:\\s*uppercase)(?=[\\s\\S]*text-align\\s*:\\s*(?:center|left|right))',
+        hint: 'Aplica text-transform: uppercase y text-align en la portada'
       }
     ],
     challenges: [
-      'Agrega transform: translateZ(45px) también a .stats en el reverso para que las estadísticas floten por detrás.',
-      'Cambia rotateY(180deg) por rotateY(180deg) rotateX(8deg) para un ángulo cinematográfico.'
+      'Agrega un text-shadow suave al .titular para despegarlo aún más del fondo.',
+      'Prueba alinear toda .portada a la izquierda (text-align: left;) y compara el estilo editorial.'
     ],
-    goldenRule: 'Combinar preserve-3d + capas con distintos translateZ convierte una tarjeta normal en un objeto 3D inolvidable.',
+    goldenRule: 'La tipografía profesional es equilibrio entre voz (font-family), escala (font-size/weight) y aire (line-height/letter-spacing).',
     libs: [],
-    html: `<div class="escena">
-  <div class="perfil-card">
-    <div class="cara frente">
-      <div class="avatar">🦊</div>
-      <h2 class="nombre">Alex Nova</h2>
-      <span class="rol">Motion Designer</span>
-    </div>
-    <div class="cara reverso">
-      <h3>Stats 3D</h3>
-      <div class="stats">
-        <span>⚡ Velocidad · 99</span>
-        <span>🎨 Estilo · 100</span>
-        <span>🧊 3D · Pro</span>
-      </div>
-      <span class="badge">ETAPA 2 SUPERADA</span>
-    </div>
-  </div>
-</div>`,
-    css: `.escena {
-  perspective: 1000px;
-  cursor: pointer;
+    html: `<section class="portada">
+  <span class="eyebrow">número especial · diseño web</span>
+  <h1 class="titular">El arte silencioso de las letras</h1>
+  <p class="bajada">Cómo siete propiedades CSS transforman texto común en una experiencia editorial memorable.</p>
+  <a class="cta" href="#leer">Leer artículo</a>
+</section>`,
+    css: `.portada {
+  width: 500px;
+  padding: 32px;
+  border-radius: 20px;
+  background: linear-gradient(155deg, #1b1736, #131724);
+  border: 1px solid rgba(167, 139, 250, 0.4);
 }
 
-.perfil-card {
-  position: relative;
-  width: 250px;
-  height: 310px;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  /* 👇 1. Activa el espacio 3D para las caras */
+.eyebrow {
+  display: inline-block;
+  color: #a78bfa;
+  margin-bottom: 12px;
 }
 
-.escena:hover .perfil-card {
-  /* 👇 3. Gira la tarjeta media vuelta en Y */
+.titular {
+  margin: 0 0 14px;
+  color: #f8fafc;
 }
 
-.cara {
-  position: absolute;
-  inset: 0;
-  padding: 26px;
-  border-radius: 26px;
-  backface-visibility: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
-  /* 👇 1b. Preserva el 3D también para las capas internas */
+.bajada {
+  margin: 0 0 22px;
+  color: #cbd5e1;
 }
 
-.frente {
-  background: linear-gradient(155deg, #1e1b4b, #4c1d95 60%, #7c3aed);
-  border: 2px solid #a78bfa;
-}
-
-.reverso {
-  background: linear-gradient(155deg, #111827, #312e81);
-  border: 2px solid #22d3ee;
-  transform: rotateY(180deg);
-}
-
-.avatar {
-  width: 86px;
-  height: 86px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #f472b6, #a78bfa);
-  display: grid;
-  place-items: center;
-  font-size: 44px;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-  /* 👇 2. Eleva el avatar en el eje Z para que flote */
-}
-
-.nombre {
-  margin: 4px 0 0;
-  font-size: 22px;
-}
-
-.rol {
-  font-size: 13px;
-  color: #ddd6fe;
-  padding: 5px 12px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.14);
-}
-
-h3 { margin: 0; color: #67e8f9; font-size: 20px; }
-
-.stats {
-  width: 100%;
-  display: grid;
-  gap: 8px;
-  margin: 8px 0;
-}
-
-.stats span {
-  padding: 8px 12px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 13px;
-  text-align: center;
-}
-
-.badge {
-  margin-top: 6px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  padding: 6px 12px;
-  border-radius: 99px;
-  background: #22d3ee;
-  color: #08121a;
+.cta {
+  display: inline-block;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: #a78bfa;
+  color: #130f26;
+  text-decoration: none;
 }`,
     js: ``,
     solution: {
-      css: `.escena {
-  perspective: 1000px;
-  cursor: pointer;
-}
-
-.perfil-card {
-  position: relative;
-  width: 250px;
-  height: 310px;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  transform-style: preserve-3d;
-}
-
-.escena:hover .perfil-card {
-  transform: rotateY(180deg);
-}
-
-.cara {
-  position: absolute;
-  inset: 0;
-  padding: 26px;
-  border-radius: 26px;
-  backface-visibility: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
-  transform-style: preserve-3d;
-}
-
-.frente {
-  background: linear-gradient(155deg, #1e1b4b, #4c1d95 60%, #7c3aed);
-  border: 2px solid #a78bfa;
-}
-
-.reverso {
-  background: linear-gradient(155deg, #111827, #312e81);
-  border: 2px solid #22d3ee;
-  transform: rotateY(180deg);
-}
-
-.avatar {
-  width: 86px;
-  height: 86px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #f472b6, #a78bfa);
-  display: grid;
-  place-items: center;
-  font-size: 44px;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-  transform: translateZ(50px);
-}
-
-.nombre {
-  margin: 4px 0 0;
-  font-size: 22px;
-  transform: translateZ(30px);
-}
-
-.rol {
-  font-size: 13px;
-  color: #ddd6fe;
-  padding: 5px 12px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.14);
-  transform: translateZ(20px);
-}
-
-h3 { margin: 0; color: #67e8f9; font-size: 20px; transform: translateZ(35px); }
-
-.stats {
-  width: 100%;
-  display: grid;
-  gap: 8px;
-  margin: 8px 0;
-  transform: translateZ(45px);
-}
-
-.stats span {
-  padding: 8px 12px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 13px;
+      css: `.portada {
+  width: 500px;
+  padding: 32px;
+  border-radius: 20px;
+  background: linear-gradient(155deg, #1b1736, #131724);
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  font-family: system-ui, sans-serif;
   text-align: center;
 }
 
-.badge {
-  margin-top: 6px;
-  font-size: 11px;
+.eyebrow {
+  display: inline-block;
+  color: #a78bfa;
+  margin-bottom: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.titular {
+  margin: 0 0 14px;
+  color: #f8fafc;
+  font-family: Georgia, serif;
+  font-size: 2.35rem;
   font-weight: 800;
-  letter-spacing: 1px;
-  padding: 6px 12px;
-  border-radius: 99px;
-  background: #22d3ee;
-  color: #08121a;
-  transform: translateZ(30px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.bajada {
+  margin: 0 0 22px;
+  color: #cbd5e1;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.cta {
+  display: inline-block;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: #a78bfa;
+  color: #130f26;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
 }`
     }
   }

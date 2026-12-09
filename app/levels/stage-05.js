@@ -1,1129 +1,1283 @@
-// Etapa 5 · El Engaño Visual (CSS Transiciones) — niveles 41-50
+// Etapa 5 · HTML Semántico Pro (Mundo 1: Arquitectura) — niveles 41-50
 LAB.addLevels([
   {
     id: 41,
     stage: 5,
-    title: 'La caja que respira',
-    hook: '¿Por qué este cuadrado se teletransporta en vez de moverse? Arréglalo con UNA sola línea.',
+    title: 'La cabecera con <header>',
+    vocab: { term: 'Header Landmark', category: 'HTML Semántico' },
+    hook: 'Tu página empieza con un <div> genérico que no dice nada. ¿Le damos identidad de cabecera real?',
     concept: [
-      'Una <b>transición</b> es el viaje entre un estado A y un estado B cuando pasa algo (como pasar el mouse).',
-      'Sin <code>transition</code>, el navegador salta de golpe. Con <code>transition</code>, rellena todos los pasos intermedios por ti.'
+      'La etiqueta <code>&lt;header&gt;</code> marca la zona superior introductoria de una página o tarjeta: logo, título y subtítulo.',
+      'Para un navegador o lector de pantalla, un <code>&lt;div&gt;</code> es una caja muda; <code>&lt;header&gt;</code> grita "aquí empieza lo importante".'
     ],
-    analogy: 'Es como pasar de un interruptor de luz (clac: apagado/encendido) a un regulador que sube el brillo poco a poco.',
+    analogy: 'Es la marquesina luminosa en la entrada de un cine: antes de entrar a la sala, te anuncia dónde estás.',
     observe: [
-      'Pasa el mouse por encima de la caja cyan: crece y gira, pero de golpe.',
-      'Quita el mouse: regresa con el mismo salto brusco.'
+      'Mira la vista previa: la caja superior dice "Estudio Órbita", pero se ve apagada dentro de un simple <div>.',
+      'En la pestaña CSS ya hay un estilo brillante esperando a la etiqueta <header>.'
     ],
-    mission: 'Agrega la propiedad transition: 0.4s; dentro de .caja para que el movimiento sea suave.',
+    mission: 'Cambia <div class="top"> y su cierre </div> por la etiqueta semántica <header> y </header>.',
     steps: [
-      'Busca la regla .caja en el editor de CSS.',
-      'Agrega una línea nueva con transition: 0.4s; antes de cerrar la llave }.',
-      'Vuelve a pasar el mouse sobre la caja y siente la diferencia.'
+      'Ve a la pestaña HTML.',
+      'Reemplaza <div class="top"> por <header>.',
+      'Reemplaza el </div> que cierra esa cabecera por </header>.'
     ],
     checks: [
       {
-        in: 'css',
-        re: '\\.caja\\s*\\{[^}]*transition\\s*:\\s*[^;]*(?:\\d|\\.)\\s*m?s',
-        hint: 'Agrega transition con un tiempo (por ejemplo transition: 0.4s;) dentro de .caja'
+        in: 'html',
+        re: '<header\\b[^>]*>[\\s\\S]*</header>',
+        hint: 'Envuelve la cabecera con <header>...</header>'
+      },
+      {
+        in: 'html',
+        re: '<div\\s+class=["\']top["\']',
+        not: true,
+        hint: 'Reemplaza <div class="top"> por <header> en lugar de dejar ambos'
       }
     ],
     challenges: [
-      'Cambia 0.4s por 2s: ahora la caja parece moverse debajo del agua.',
-      'Pon 0.08s: se vuelve hiperactiva y nerviosa.',
-      'En .caja:hover sube scale(1.25) a scale(1.5) y gira 45deg.'
+      'Cambia el texto del <h1> por el nombre de tu propio estudio creativo.',
+      'Agrega un pequeño emoji o insignia dentro del <span> del logo.'
     ],
-    goldenRule: 'Siempre pon transition en el estado normal (.caja), nunca solo en :hover, para que también regrese suave.',
+    goldenRule: 'Si es la zona de presentación superior, no uses <div>: usa <header>.',
     libs: [],
-    html: `<div class="caja"><span>Tócame</span></div>`,
-    css: `.caja {
-  width: 150px;
-  height: 150px;
-  border-radius: 26px;
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  color: #08121a;
-  background: linear-gradient(135deg, #22d3ee, #38bdf8);
-  box-shadow: 0 12px 35px rgba(34, 211, 238, 0.35);
-  cursor: pointer;
-  /* 👇 Escribe tu transición aquí */
+    html: `<div class="pagina">
+  <div class="top">
+    <span class="insignia">ÓRBITA</span>
+    <h1>Estudio Órbita</h1>
+    <p>Diseño interactivo y código claro</p>
+  </div>
+  <div class="cuerpo">
+    <p>Bienvenido a nuestra vitrina digital.</p>
+  </div>
+</div>`,
+    css: `body {
+  display: block;
+  padding: 20px;
 }
 
-.caja:hover {
-  transform: scale(1.22) rotate(12deg);
-  border-radius: 44px;
-  background: linear-gradient(135deg, #67e8f9, #818cf8);
-  box-shadow: 0 20px 50px rgba(129, 140, 248, 0.5);
+.pagina {
+  max-width: 520px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+
+.top {
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px dashed #475569;
+  background: #181c28;
+}
+
+header {
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: linear-gradient(135deg, #172554, #1e1b4b);
+  box-shadow: 0 10px 28px rgba(56, 189, 248, 0.16);
+}
+
+.insignia {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #38bdf8;
+  margin-bottom: 6px;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  color: #f8fafc;
+}
+
+p {
+  margin: 0;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.cuerpo {
+  padding: 18px;
+  border-radius: 14px;
+  background: #181c28;
+  border: 1px solid #272d3f;
 }`,
     js: ``,
     solution: {
-      css: `.caja {
-  width: 150px;
-  height: 150px;
-  border-radius: 26px;
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  color: #08121a;
-  background: linear-gradient(135deg, #22d3ee, #38bdf8);
-  box-shadow: 0 12px 35px rgba(34, 211, 238, 0.35);
-  cursor: pointer;
-  transition: 0.4s;
-}
-
-.caja:hover {
-  transform: scale(1.22) rotate(12deg);
-  border-radius: 44px;
-  background: linear-gradient(135deg, #67e8f9, #818cf8);
-  box-shadow: 0 20px 50px rgba(129, 140, 248, 0.5);
-}`
+      html: `<div class="pagina">
+  <header>
+    <span class="insignia">ÓRBITA</span>
+    <h1>Estudio Órbita</h1>
+    <p>Diseño interactivo y código claro</p>
+  </header>
+  <div class="cuerpo">
+    <p>Bienvenido a nuestra vitrina digital.</p>
+  </div>
+</div>`
     }
   },
 
   {
     id: 42,
     stage: 5,
-    title: 'El tiempo es emoción',
-    hook: 'Dos esferas idénticas, el mismo recorrido... ¿puede el tiempo cambiar cómo se sienten?',
+    title: 'Menú accesible con <nav>',
+    vocab: { term: 'Nav Landmark', category: 'Accesibilidad A11y' },
+    hook: 'Tus enlaces flotan dentro de un <div>. ¿Cómo sabe alguien que usa lector de pantalla que eso es el menú?',
     concept: [
-      'En animación, la <b>duración</b> decide la emoción: un cambio de <code>0.12s</code> se siente eléctrico y urgente; uno de <code>2s</code> se siente calmado o pesado.',
-      'Puedes escribir el tiempo en segundos (<code>1.5s</code>) o milisegundos (<code>1500ms</code>).'
+      'La etiqueta <code>&lt;nav&gt;</code> agrupa enlaces de navegación importantes entre páginas o secciones.',
+      'Agregar el atributo <code>aria-label="Principal"</code> le da un nombre claro cuando existen varios menús en el sitio.'
     ],
-    analogy: 'Cerrar una puerta en 0.1s es un portazo furioso; cerrarla en 2s es entrar de puntitas para no despertar a nadie.',
+    analogy: 'Es como el directorio de un centro comercial con un cartel grande que dice "Mapa Principal": te orientas al instante.',
     observe: [
-      'Pasa el mouse por la pista oscura para mover las dos esferas al mismo tiempo.',
-      'Ahora mismo ambas cruzan a la misma velocidad nerviosa (0.12s).'
+      'Arriba ves tres enlaces: Inicio, Proyectos y Contacto dentro de un bloque sin semántica.',
+      'En CSS ya existe un diseño en píldora esperando a nav para destacar el menú.'
     ],
-    mission: 'Cambia la duración de .perezosa a 2s (o cualquier valor de 1s en adelante) para sentir el contraste contra la esfera nerviosa.',
+    mission: 'Convierte <div class="menu"> en <nav aria-label="Principal"> con su cierre </nav>.',
     steps: [
-      'Ubica la regla .perezosa en el CSS.',
-      'Cambia transition: 0.12s; por transition: 2s;.',
-      'Pasa el mouse por la pista y compara la energía de cada esfera.'
+      'Busca <div class="menu"> dentro de <header>.',
+      'Cámbialo por <nav aria-label="Principal">.',
+      'Cambia el </div> correspondiente por </nav>.'
     ],
     checks: [
       {
-        in: 'css',
-        re: '\\.perezosa\\s*\\{[^}]*transition\\s*:\\s*[^;]*(?<![0-9.])(?:[1-9]\\d*(?:\\.\\d+)?s|[1-9]\\d{3,}ms)',
-        hint: 'En .perezosa cambia la duración de transition a 1s o más (por ejemplo 2s)'
+        in: 'html',
+        re: '<nav\\b[^>]*aria-label\\s*=\\s*["\'][^"\']+["\'][^>]*>[\\s\\S]*<a\\b[\\s\\S]*</nav>',
+        hint: 'Usa <nav aria-label="Principal"> envolviendo los enlaces <a>'
       }
     ],
     challenges: [
-      'Prueba 5s en .perezosa y quita el mouse a mitad de camino: ¡mira cómo da la vuelta sin saltar!',
-      'Pon 0.05s en .nerviosa: casi parece un parpadeo.'
+      'Agrega un cuarto enlace como <a href="#equipo">Equipo</a> dentro del <nav>.',
+      'Prueba cambiar el aria-label por "Navegación del sitio".'
     ],
-    goldenRule: 'Botones y micro-interacciones viven entre 0.15s y 0.35s; movimientos grandes y dramáticos piden más tiempo.',
+    goldenRule: 'Los bloques de navegación principales viven en <nav aria-label="...">, nunca en un <div> anónimo.',
     libs: [],
-    html: `<div class="pista">
-  <div class="carril">
-    <span class="label">⚡ Nerviosa (0.12s)</span>
-    <div class="bola nerviosa"></div>
-  </div>
-  <div class="carril">
-    <span class="label">🌙 Perezosa</span>
-    <div class="bola perezosa"></div>
-  </div>
-  <p class="tip">Pasa el mouse por aquí</p>
+    html: `<div class="pagina">
+  <header>
+    <span class="marca">NEXO</span>
+    <div class="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </header>
 </div>`,
-    css: `.pista {
-  width: 440px;
-  padding: 26px;
-  border-radius: 22px;
+    css: `body {
+  display: block;
+  padding: 20px;
+}
+
+.pagina {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 14px;
   background: #181c28;
   border: 1px solid #2b3248;
-  display: grid;
-  gap: 20px;
-  cursor: pointer;
 }
 
-.carril {
-  display: grid;
+.marca {
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #38bdf8;
+}
+
+.menu {
+  display: flex;
+  gap: 10px;
+}
+
+nav {
+  display: flex;
   gap: 8px;
+  padding: 6px;
+  border-radius: 999px;
+  background: #0f172a;
+  border: 1px solid rgba(56, 189, 248, 0.35);
 }
 
-.label {
+a {
+  color: #e2e8f0;
+  text-decoration: none;
   font-size: 13px;
-  color: #94a3b8;
-  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
 }
 
-.bola {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-}
-
-.nerviosa {
-  background: linear-gradient(135deg, #facc15, #f97316);
-  box-shadow: 0 0 24px rgba(250, 204, 21, 0.45);
-  transition: 0.12s;
-}
-
-.perezosa {
-  background: linear-gradient(135deg, #38bdf8, #a78bfa);
-  box-shadow: 0 0 24px rgba(167, 139, 250, 0.45);
-  transition: 0.12s; /* 👈 Hazla lenta aquí */
-}
-
-.pista:hover .bola {
-  transform: translateX(330px) scale(1.1);
-}
-
-.tip {
-  margin: 4px 0 0;
-  text-align: center;
-  font-size: 12px;
-  color: #64748b;
+a:hover {
+  background: #38bdf8;
+  color: #0f172a;
 }`,
     js: ``,
     solution: {
-      css: `.pista {
-  width: 440px;
-  padding: 26px;
-  border-radius: 22px;
-  background: #181c28;
-  border: 1px solid #2b3248;
-  display: grid;
-  gap: 20px;
-  cursor: pointer;
-}
-
-.carril {
-  display: grid;
-  gap: 8px;
-}
-
-.label {
-  font-size: 13px;
-  color: #94a3b8;
-  font-weight: 600;
-}
-
-.bola {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-}
-
-.nerviosa {
-  background: linear-gradient(135deg, #facc15, #f97316);
-  box-shadow: 0 0 24px rgba(250, 204, 21, 0.45);
-  transition: 0.12s;
-}
-
-.perezosa {
-  background: linear-gradient(135deg, #38bdf8, #a78bfa);
-  box-shadow: 0 0 24px rgba(167, 139, 250, 0.45);
-  transition: 2s;
-}
-
-.pista:hover .bola {
-  transform: translateX(330px) scale(1.1);
-}
-
-.tip {
-  margin: 4px 0 0;
-  text-align: center;
-  font-size: 12px;
-  color: #64748b;
-}`
+      html: `<div class="pagina">
+  <header>
+    <span class="marca">NEXO</span>
+    <nav aria-label="Principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+</div>`
     }
   },
 
   {
     id: 43,
     stage: 5,
-    title: 'Personalidad del movimiento',
-    hook: 'Las tres naves tardan exactamente 1.2s en cruzar... pero pueden sentirse totalmente distintas.',
+    title: 'El corazón único: <main>',
+    vocab: { term: 'Main Landmark', category: 'HTML Semántico' },
+    hook: 'Ya tienes cabecera y menú, pero el contenido estrella sigue atrapado en un <div>.',
     concept: [
-      'La <b>curva de aceleración</b> (timing function) decide cómo reparte el tiempo una animación.',
-      '<code>linear</code> va a velocidad constante (robótico). <code>ease-in</code> arranca lento y acelera (despegue). <code>ease-out</code> arranca rápido y frena suave (aterrizaje).'
+      '<code>&lt;main&gt;</code> envuelve el contenido principal y único de la pantalla, dejando fuera cabeceras o pies repetidos.',
+      'Solo debe existir un <code>&lt;main&gt;</code> visible por página para que las teclas de salto rápido funcionen bien.'
     ],
-    analogy: 'Un ascensor viejo va en linear; un cohete despega en ease-in; un coche frenando en un semáforo hace ease-out.',
+    analogy: 'Si una obra de teatro tiene telón y pasillos, <main> es el escenario iluminado donde ocurre la historia.',
     observe: [
-      'Pasa el mouse sobre la pista: las 3 cápsulas salen y llegan exactamente juntas.',
-      'Nota lo artificial y plano que se ve linear cuando todo se mueve igual.'
+      'Debajo del <header> hay una caja gris con borde punteado que contiene el título y la descripción principal.',
+      'El CSS ya tiene preparado un estilo protagonista en cuanto uses la etiqueta <main>.'
     ],
-    mission: 'Cambia la curva de .cohete a ease-in y la de .freno a ease-out para ver cómo se adelantan y alcanzan en el camino.',
+    mission: 'Reemplaza <div class="principal"> y su </div> por <main> y </main>.',
     steps: [
-      'En .cohete cambia linear por ease-in.',
-      'En .freno cambia linear por ease-out.',
-      'Pasa el mouse sobre la pista y observa quién sale primero y cómo llegan al final.'
+      'Localiza <div class="principal"> debajo de </header>.',
+      'Cambia la apertura a <main>.',
+      'Cambia su cierre </div> a </main>.'
     ],
     checks: [
       {
-        in: 'css',
-        re: '\\.cohete\\s*\\{[^}]*ease-in(?!-out)',
-        hint: 'En .cohete cambia linear por ease-in'
+        in: 'html',
+        re: '<main\\b[^>]*>[\\s\\S]*</main>',
+        hint: 'Envuelve el contenido principal con <main>...</main>'
       },
       {
-        in: 'css',
-        re: '\\.freno\\s*\\{[^}]*ease-out',
-        hint: 'En .freno cambia linear por ease-out'
+        in: 'html',
+        re: '<div\\s+class=["\']principal["\']',
+        not: true,
+        hint: 'Sustituye <div class="principal"> por <main>'
       }
     ],
     challenges: [
-      'Cambia .robot a ease-in-out: arranca suave, acelera en medio y frena suave.',
-      'Baja la duración de las tres a 0.5s: ¿cuál se siente más natural para un menú que aparece?'
+      'Añade un botón o enlace de acción dentro de <main>.',
+      'Verifica que <header> quede fuera de <main>, nunca dentro.'
     ],
-    goldenRule: 'En interfaces reales casi nunca uses linear para mover cosas: ease-out hace que todo responda al instante y frene con elegancia.',
+    goldenRule: 'Una página, un solo <main> para el contenido protagonista.',
     libs: [],
-    html: `<div class="pista">
-  <div class="fila">
-    <span class="tag">linear</span>
-    <div class="nave robot">🤖</div>
-  </div>
-  <div class="fila">
-    <span class="tag">ease-in</span>
-    <div class="nave cohete">🚀</div>
-  </div>
-  <div class="fila">
-    <span class="tag">ease-out</span>
-    <div class="nave freno">🛸</div>
+    html: `<div class="pagina">
+  <header>
+    <span class="marca">ATLAS UI</span>
+  </header>
+  <div class="principal">
+    <h1>Guía de componentes vivos</h1>
+    <p>Aprende a construir interfaces claras desde la estructura base del documento.</p>
   </div>
 </div>`,
-    css: `.pista {
-  width: 460px;
-  padding: 24px;
-  border-radius: 22px;
-  background: #171b27;
-  border: 1px solid #2a3147;
-  display: grid;
-  gap: 18px;
-  cursor: pointer;
+    css: `body {
+  display: block;
+  padding: 20px;
 }
 
-.fila {
-  display: flex;
-  align-items: center;
+.pagina {
+  max-width: 520px;
+  margin: 0 auto;
+  display: grid;
   gap: 14px;
 }
 
-.tag {
-  width: 72px;
+header {
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #181c28;
+  border: 1px solid #2b3248;
+}
+
+.marca {
   font-size: 12px;
-  font-family: monospace;
-  color: #94a3b8;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #818cf8;
 }
 
-.nave {
-  width: 48px;
-  height: 48px;
+.principal {
+  padding: 22px;
   border-radius: 14px;
-  display: grid;
-  place-items: center;
-  font-size: 22px;
+  border: 1px dashed #475569;
+  background: #161923;
 }
 
-.robot {
-  background: #334155;
-  transition: transform 1.2s linear;
+main {
+  padding: 24px;
+  border-radius: 14px;
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  background: linear-gradient(160deg, #1e1b4b, #151926);
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.16);
 }
 
-.cohete {
-  background: linear-gradient(135deg, #f43f5e, #fb923c);
-  transition: transform 1.2s linear; /* 👈 Cambia la curva de despegue */
+h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  color: #f8fafc;
 }
 
-.freno {
-  background: linear-gradient(135deg, #22d3ee, #34d399);
-  transition: transform 1.2s linear; /* 👈 Cambia la curva de aterrizaje */
-}
-
-.pista:hover .nave {
-  transform: translateX(280px);
+p {
+  margin: 0;
+  line-height: 1.5;
+  color: #cbd5e1;
+  font-size: 14px;
 }`,
     js: ``,
     solution: {
-      css: `.pista {
-  width: 460px;
-  padding: 24px;
-  border-radius: 22px;
-  background: #171b27;
-  border: 1px solid #2a3147;
-  display: grid;
-  gap: 18px;
-  cursor: pointer;
-}
-
-.fila {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.tag {
-  width: 72px;
-  font-size: 12px;
-  font-family: monospace;
-  color: #94a3b8;
-}
-
-.nave {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-}
-
-.robot {
-  background: #334155;
-  transition: transform 1.2s linear;
-}
-
-.cohete {
-  background: linear-gradient(135deg, #f43f5e, #fb923c);
-  transition: transform 1.2s ease-in;
-}
-
-.freno {
-  background: linear-gradient(135deg, #22d3ee, #34d399);
-  transition: transform 1.2s ease-out;
-}
-
-.pista:hover .nave {
-  transform: translateX(280px);
-}`
+      html: `<div class="pagina">
+  <header>
+    <span class="marca">ATLAS UI</span>
+  </header>
+  <main>
+    <h1>Guía de componentes vivos</h1>
+    <p>Aprende a construir interfaces claras desde la estructura base del documento.</p>
+  </main>
+</div>`
     }
   },
 
   {
     id: 44,
     stage: 5,
-    title: 'Rompe la física',
-    hook: '¿Y si le dices al navegador que se pase de la meta y luego regrese rebotando como gelatina?',
+    title: 'Bloques temáticos con <section>',
+    vocab: { term: 'Section Block', category: 'HTML Semántico' },
+    hook: 'Dentro de <main> hay contenido mezclado sin capítulos. ¿Lo organizamos con un bloque temático real?',
     concept: [
-      '<code>cubic-bezier(x1, y1, x2, y2)</code> te deja inventar tu propia curva de velocidad con 4 números.',
-      'El truco secreto: si <code>y1</code> es negativo (ej. <code>-0.55</code>) coge impulso hacia atrás; si <code>y2</code> pasa de <code>1</code> (ej. <code>1.55</code>) se pasa de largo y rebota.'
+      '<code>&lt;section&gt;</code> agrupa una parte temática de la página, como "Características" o "Preguntas frecuentes".',
+      'Regla de oro de accesibilidad: casi toda <code>&lt;section&gt;</code> lleva su propio encabezado (como <code>&lt;h2&gt;</code>) que explica su tema.'
     ],
-    analogy: 'Es como estirar una liga antes de soltarla: primero retrocede un poquito y al llegar rebota antes de quedarse quieta.',
+    analogy: 'Si <main> es un libro completo, cada <section> es un capítulo con su título en la primera línea.',
     observe: [
-      'Pasa el mouse sobre el botón BOOM: sube y crece, pero frena muy serio con ease.',
-      'Fíjate que todavía no tiene vida ni elasticidad.'
+      'En la vista previa ves un bloque con un párrafo en negrita simulando un subtítulo.',
+      'Vamos a convertir ese bloque en una <section> real con su <h2>.'
     ],
-    mission: 'Reemplaza ease en .gelatina por cubic-bezier(0.68, -0.55, 0.27, 1.55) para darle un rebote elástico.',
+    mission: 'Cambia <div class="bloque"> por <section> y convierte <p class="sub"> en <h2>.',
     steps: [
-      'Encuentra transition: transform 0.6s ease; dentro de .gelatina.',
-      'Sustituye ease por cubic-bezier(0.68, -0.55, 0.27, 1.55).',
-      'Pasa y quita el mouse varias veces: siente el tirón elástico.'
+      'Reemplaza <div class="bloque"> y su </div> por <section> y </section>.',
+      'Cambia <p class="sub">Características clave</p> por <h2>Características clave</h2>.'
     ],
     checks: [
       {
-        in: 'css',
-        re: 'cubic-bezier\\s*\\([^)]+\\)',
-        hint: 'Usa la función cubic-bezier(...) dentro de transition en .gelatina'
-      },
-      {
-        in: 'css',
-        re: 'cubic-bezier\\s*\\([^)]*(?:-[0-9.]+|[1-9]\\.[0-9]+|[2-9])',
-        hint: 'Usa al menos un número fuera del rango 0 a 1 (negativo o mayor que 1, como -0.55 o 1.55)'
+        in: 'html',
+        re: '<section\\b[^>]*>[\\s\\S]*<h2\\b[^>]*>[^<]+</h2>[\\s\\S]*</section>',
+        hint: 'Crea una <section> que contenga un <h2> dentro'
       }
     ],
     challenges: [
-      'Sube 1.55 a 2.1: ¡rebote de caricatura!',
-      'Prueba cubic-bezier(0.34, 1.56, 0.64, 1): sin retroceso al inicio, solo rebote al final (súper limpio para botones reales).'
+      'Duplica la estructura para agregar una segunda <section> con otro <h2>.',
+      'Añade un tercer <li> a la lista de características.'
     ],
-    goldenRule: 'Un valor mayor a 1 en cubic-bezier crea el efecto "overshoot": pasarse un poco y volver hace que el objeto parezca vivo.',
+    goldenRule: 'Una <section> agrupa un tema y se presenta siempre con su encabezado (<h2> o <h3>).',
     libs: [],
-    html: `<button class="gelatina">💥 BOOM</button>`,
-    css: `.gelatina {
-  border: 0;
-  padding: 22px 44px;
-  border-radius: 999px;
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  color: #fff;
-  background: linear-gradient(135deg, #ec4899, #f97316);
-  box-shadow: 0 14px 35px rgba(236, 72, 153, 0.45);
-  cursor: pointer;
-  transition: transform 0.6s ease; /* 👈 Reemplaza ease por cubic-bezier */
+    html: `<main>
+  <h1>Sistema Solar CSS</h1>
+  <div class="bloque">
+    <p class="sub">Características clave</p>
+    <ul>
+      <li>Diseño limpio sin librerías externas</li>
+      <li>Estructura pensada para lectores de pantalla</li>
+    </ul>
+  </div>
+</main>`,
+    css: `body {
+  display: block;
+  padding: 20px;
 }
 
-.gelatina:hover {
-  transform: translateY(-14px) scale(1.25);
+main {
+  max-width: 520px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+  color: #f8fafc;
+}
+
+.bloque {
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px dashed #475569;
+  background: #171b26;
+}
+
+section {
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  background: #151c2c;
+}
+
+.sub {
+  margin: 0 0 10px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  color: #22d3ee;
+}
+
+ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.6;
 }`,
     js: ``,
     solution: {
-      css: `.gelatina {
-  border: 0;
-  padding: 22px 44px;
-  border-radius: 999px;
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  color: #fff;
-  background: linear-gradient(135deg, #ec4899, #f97316);
-  box-shadow: 0 14px 35px rgba(236, 72, 153, 0.45);
-  cursor: pointer;
-  transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-}
-
-.gelatina:hover {
-  transform: translateY(-14px) scale(1.25);
-}`
+      html: `<main>
+  <h1>Sistema Solar CSS</h1>
+  <section>
+    <h2>Características clave</h2>
+    <ul>
+      <li>Diseño limpio sin librerías externas</li>
+      <li>Estructura pensada para lectores de pantalla</li>
+    </ul>
+  </section>
+</main>`
     }
   },
 
   {
     id: 45,
     stage: 5,
-    title: 'Cada cosa a su ritmo',
-    hook: '¿Por qué el color tiene que tardar lo mismo que el tamaño? Sepáralos y el diseño sube de nivel al instante.',
+    title: 'Tarjetas autónomas con <article>',
+    vocab: { term: 'Article Card', category: 'HTML Semántico' },
+    hook: '¿Qué diferencia una sección de una noticia o tarjeta que podrías compartir suelta en otro sitio?',
     concept: [
-      'Escribir <code>transition: all 0.5s;</code> obliga a todas las propiedades a ir al mismo ritmo.',
-      'Puedes separar cada propiedad con una coma: por ejemplo, <code>background</code> súper rápido y <code>transform</code> lento y elástico.'
+      '<code>&lt;article&gt;</code> identifica contenido independiente que tiene sentido por sí solo: un post, una noticia, una reseña o una tarjeta de producto.',
+      'Si pudieras recortar esa pieza y publicarla aparte sin perder contexto, entonces merece ser un <code>&lt;article&gt;</code>.'
     ],
-    analogy: 'Cuando enciendes un coche, las luces prenden al instante (0.15s), pero el motor tarda un segundo en acelerar.',
+    analogy: 'En un periódico, la sección "Tecnología" es <section>; cada reportaje completo que puedes recortar y guardar es un <article>.',
     observe: [
-      'Pasa el mouse sobre el portal: el color y la forma cambian a la misma velocidad.',
-      'Cuando el color tarda mucho se siente lento, pero si el tamaño es muy rápido pierde elegancia.'
+      'Ves una tarjeta de novedad dentro de la sección "Últimas notas".',
+      'Todavía usa <div class="tarjeta"> en lugar de <article>.'
     ],
-    mission: 'Quita "all" en .portal y anima background rápido (0.15s) y transform lento (0.8s) separados por coma.',
+    mission: 'Cambia <div class="tarjeta"> y su cierre </div> por <article> y </article>.',
     steps: [
-      'Localiza transition: all 0.5s ease; en .portal.',
-      'Reemplázala por: transition: background 0.15s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);.',
-      'Pasa el mouse y nota cómo el color reacciona al instante mientras la forma crece con calma.'
+      'Busca <div class="tarjeta"> dentro de <section>.',
+      'Reemplázalo por <article> y cierra con </article>.'
     ],
     checks: [
       {
-        in: 'css',
-        re: 'transition\\s*:[^;]*background[^;]*,[^;]*transform|transition\\s*:[^;]*transform[^;]*,[^;]*background',
-        hint: 'Escribe background y transform separados por una coma dentro de transition'
+        in: 'html',
+        re: '<article\\b[^>]*>[\\s\\S]*</article>',
+        hint: 'Envuelve la tarjeta independiente con <article>...</article>'
       },
       {
-        in: 'css',
-        re: 'transition\\s*:[^;]*\\ball\\b',
+        in: 'html',
+        re: '<div\\s+class=["\']tarjeta["\']',
         not: true,
-        hint: 'Elimina la palabra all de transition para controlar cada propiedad por separado'
+        hint: 'Reemplaza <div class="tarjeta"> por <article>'
       }
     ],
     challenges: [
-      'Agrega una tercera coma para border-radius 0.9s ease y mira cómo se redondea después de cambiar de color.',
-      'Invierte los tiempos: background en 1.2s y transform en 0.15s. ¿Cuál se siente mejor?'
+      'Agrega una segunda tarjeta <article> debajo de la primera.',
+      'Cambia el título <h3> por una noticia inventada.'
     ],
-    goldenRule: 'Evita transition: all en proyectos reales; nombrar cada propiedad te da control fino y mejor rendimiento.',
+    goldenRule: 'Si la pieza vive y se entiende por sí sola fuera de la página, usa <article>.',
     libs: [],
-    html: `<div class="portal">PORTAL</div>`,
-    css: `.portal {
-  width: 170px;
-  height: 110px;
-  border-radius: 20px;
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: #e2e8f0;
-  background: #1e293b;
-  border: 2px solid #22d3ee;
-  box-shadow: 0 0 25px rgba(34, 211, 238, 0.25);
-  cursor: pointer;
-  transition: all 0.5s ease; /* 👈 Separa background y transform */
+    html: `<main>
+  <section>
+    <h2>Últimas notas</h2>
+    <div class="tarjeta">
+      <span class="tag">Lanzamiento</span>
+      <h3>Motores CSS sin JavaScript</h3>
+      <p>Descubre cómo las transiciones nativas ahorran batería y simplifican tu código.</p>
+    </div>
+  </section>
+</main>`,
+    css: `body {
+  display: block;
+  padding: 20px;
 }
 
-.portal:hover {
-  background: #06b6d4;
-  color: #08121a;
-  border-radius: 60px;
-  transform: scale(1.28) rotate(-4deg);
-  box-shadow: 0 0 45px rgba(34, 211, 238, 0.65);
+main {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.tarjeta {
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px dashed #475569;
+  background: #171a24;
+}
+
+article {
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(244, 114, 182, 0.45);
+  background: linear-gradient(145deg, #24172b, #171b28);
+  box-shadow: 0 12px 28px rgba(244, 114, 182, 0.14);
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #f472b6;
+  margin-bottom: 8px;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: #f8fafc;
+}
+
+p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #cbd5e1;
 }`,
     js: ``,
     solution: {
-      css: `.portal {
-  width: 170px;
-  height: 110px;
-  border-radius: 20px;
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: #e2e8f0;
-  background: #1e293b;
-  border: 2px solid #22d3ee;
-  box-shadow: 0 0 25px rgba(34, 211, 238, 0.25);
-  cursor: pointer;
-  transition: background 0.15s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.8s ease;
-}
-
-.portal:hover {
-  background: #06b6d4;
-  color: #08121a;
-  border-radius: 60px;
-  transform: scale(1.28) rotate(-4deg);
-  box-shadow: 0 0 45px rgba(34, 211, 238, 0.65);
-}`
+      html: `<main>
+  <section>
+    <h2>Últimas notas</h2>
+    <article>
+      <span class="tag">Lanzamiento</span>
+      <h3>Motores CSS sin JavaScript</h3>
+      <p>Descubre cómo las transiciones nativas ahorran batería y simplifican tu código.</p>
+    </article>
+  </section>
+</main>`
     }
   },
 
   {
     id: 46,
     stage: 5,
-    title: 'Efecto dominó',
-    hook: 'Cinco barras moviéndose juntas aburren. Cinco barras con 0.08s de diferencia hipnotizan.',
+    title: 'Nota lateral con <aside>',
+    vocab: { term: 'Aside Sidebar', category: 'HTML Semántico' },
+    hook: 'Tienes el artículo principal y al costado un recuadro con datos extra. ¿Cómo separas lo central de lo complementario?',
     concept: [
-      '<code>transition-delay</code> le dice a un elemento cuántos segundos esperar antes de arrancar.',
-      'Si das un retraso un poquito mayor a cada elemento (<code>0.08s</code>, <code>0.16s</code>, <code>0.24s</code>...), creas una <b>ola en cascada</b>.'
+      '<code>&lt;aside&gt;</code> marca contenido relacionado pero secundario: una barra lateral, un glosario, un tip rápido o enlaces sugeridos.',
+      'Ayuda a que el lector (y los buscadores) no confundan una nota al margen con el tema principal.'
     ],
-    analogy: 'Es la ola en un estadio: nadie hace nada complicado, solo se levanta una fracción de segundo después del vecino.',
+    analogy: 'Es el recuadro de "Dato curioso" al costado de una revista: suma contexto, pero la historia principal sigue sin él.',
     observe: [
-      'Pasa el mouse sobre el ecualizador: las 5 barras suben como un bloque rígido.',
-      'Imagina lo genial que se vería si subieran una detrás de otra.'
+      'Ves dos columnas: a la izquierda <main> y a la derecha una nota lateral hecha con <div class="lateral">.',
+      'El CSS ya tiene una tarjeta ámbar preparada para cuando la cambies a <aside>.'
     ],
-    mission: 'Agrega transition-delay escalonado a .barra:nth-child(2), (3), (4) y (5) para crear una ola.',
+    mission: 'Reemplaza <div class="lateral"> y su cierre </div> por <aside> y </aside>.',
     steps: [
-      'Al final del CSS, agrega reglas para .barra:nth-child(2), .barra:nth-child(3), .barra:nth-child(4) y .barra:nth-child(5).',
-      'Pon transition-delay: 0.08s; en la 2, 0.16s en la 3, 0.24s en la 4 y 0.32s en la 5.',
-      'Pasa el mouse sobre el bloque y disfruta la ola.'
+      'Localiza <div class="lateral"> después de </main>.',
+      'Cambia la etiqueta de apertura a <aside>.',
+      'Cambia su cierre a </aside>.'
     ],
     checks: [
       {
-        in: 'css',
-        re: 'transition-delay\\s*:',
-        hint: 'Usa la propiedad transition-delay en las barras'
+        in: 'html',
+        re: '<aside\\b[^>]*>[\\s\\S]*</aside>',
+        hint: 'Envuelve el contenido complementario con <aside>...</aside>'
       },
       {
-        in: 'css',
-        re: ':nth-child\\s*\\(\\s*2\\s*\\)[^{]*\\{[^}]*transition-delay',
-        hint: 'Agrega transition-delay dentro de .barra:nth-child(2)'
-      },
-      {
-        in: 'css',
-        re: ':nth-child\\s*\\(\\s*3\\s*\\)[^{]*\\{[^}]*transition-delay',
-        hint: 'Agrega transition-delay dentro de .barra:nth-child(3) (y sigue con la 4 y 5)'
+        in: 'html',
+        re: '<div\\s+class=["\']lateral["\']',
+        not: true,
+        hint: 'Sustituye <div class="lateral"> por <aside>'
       }
     ],
     challenges: [
-      'Invierte los delays (la 1 con 0.32s y la 5 con 0s): la ola ahora corre de derecha a izquierda.',
-      'Pon el delay más pequeño en la barra 3 (el centro) y más grande en los extremos: ¡ola desde el centro!'
+      'Agrega un segundo consejo breve dentro del <aside>.',
+      'Cambia el título <h3> del <aside> por "Atajo Pro".'
     ],
-    goldenRule: 'Pequeños retrasos de 0.05s a 0.1s entre elementos transforman una animación simple en coreografía.',
+    goldenRule: 'Contenido extra, barras laterales y notas al margen van dentro de <aside>.',
     libs: [],
-    html: `<div class="ecualizador">
-  <div class="barra"></div>
-  <div class="barra"></div>
-  <div class="barra"></div>
-  <div class="barra"></div>
-  <div class="barra"></div>
+    html: `<div class="rejilla">
+  <main>
+    <h1>Diseño Modular</h1>
+    <p>Divide tu interfaz en piezas pequeñas, claras y fáciles de mantener con etiquetas con significado real.</p>
+  </main>
+  <div class="lateral">
+    <h3>Tip rápido</h3>
+    <p>Usa un solo &lt;main&gt; por página y deja las notas extra aparte.</p>
+  </div>
 </div>`,
-    css: `.ecualizador {
-  display: flex;
-  align-items: flex-end;
+    css: `body {
+  display: block;
+  padding: 20px;
+}
+
+.rejilla {
+  max-width: 560px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
   gap: 14px;
-  height: 180px;
-  padding: 28px 34px;
-  border-radius: 24px;
-  background: #171b27;
-  border: 1px solid #2a3147;
-  cursor: pointer;
 }
 
-.barra {
-  width: 28px;
-  height: 44px;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #22d3ee, #6366f1);
-  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+main {
+  padding: 20px;
+  border-radius: 14px;
+  background: #181c28;
+  border: 1px solid #2d354c;
 }
 
-.ecualizador:hover .barra {
-  transform: scaleY(2.6);
-  transform-origin: bottom;
-  background: linear-gradient(180deg, #f472b6, #22d3ee);
+h1 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: #f8fafc;
 }
 
-/* 👇 Agrega aquí .barra:nth-child(2), (3), (4), (5) con transition-delay */`,
+.lateral {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px dashed #475569;
+  background: #161822;
+}
+
+aside {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  background: linear-gradient(155deg, #292212, #181a24);
+}
+
+h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #facc15;
+}
+
+p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}`,
     js: ``,
     solution: {
-      css: `.ecualizador {
-  display: flex;
-  align-items: flex-end;
-  gap: 14px;
-  height: 180px;
-  padding: 28px 34px;
-  border-radius: 24px;
-  background: #171b27;
-  border: 1px solid #2a3147;
-  cursor: pointer;
-}
-
-.barra {
-  width: 28px;
-  height: 44px;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #22d3ee, #6366f1);
-  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
-}
-
-.ecualizador:hover .barra {
-  transform: scaleY(2.6);
-  transform-origin: bottom;
-  background: linear-gradient(180deg, #f472b6, #22d3ee);
-}
-
-.barra:nth-child(2) { transition-delay: 0.08s; }
-.barra:nth-child(3) { transition-delay: 0.16s; }
-.barra:nth-child(4) { transition-delay: 0.24s; }
-.barra:nth-child(5) { transition-delay: 0.32s; }`
+      html: `<div class="rejilla">
+  <main>
+    <h1>Diseño Modular</h1>
+    <p>Divide tu interfaz en piezas pequeñas, claras y fáciles de mantener con etiquetas con significado real.</p>
+  </main>
+  <aside>
+    <h3>Tip rápido</h3>
+    <p>Usa un solo &lt;main&gt; por página y deja las notas extra aparte.</p>
+  </aside>
+</div>`
     }
   },
 
   {
     id: 47,
     stage: 5,
-    title: 'El botón que se hunde',
-    hook: 'Un buen botón no solo brilla al tocarlo: se siente físico cuando haces click y respeta a quien navega con teclado.',
+    title: 'Cierre elegante con <footer>',
+    vocab: { term: 'Footer Landmark', category: 'HTML Semántico' },
+    hook: 'Toda buena página necesita un cierre con autoría, derechos o enlaces finales. ¿Sellamos la base?',
     concept: [
-      '<code>:active</code> se activa justo en el instante en que mantienes presionado el click.',
-      '<code>:focus-visible</code> aparece solo cuando alguien llega al botón usando la tecla <b>Tab</b>, sin ensuciar el click con mouse.'
+      '<code>&lt;footer&gt;</code> representa el pie de una página (o incluso de un <code>&lt;article&gt;</code>): créditos, año, enlaces legales o contacto.',
+      'Al igual que <code>&lt;header&gt;</code>, crea un punto de referencia claro para navegar directo al final.'
     ],
-    analogy: 'Es una tecla mecánica: al acercar el dedo la ves (:hover), al aplastarla baja físicamente (:active) y si vas a oscuras se ilumina su borde (:focus-visible).',
+    analogy: 'Son los créditos al terminar una película: te dicen quién la creó, el año y a dónde ir después.',
     observe: [
-      'Pasa el mouse sobre el botón PLAY: se ilumina ligeramente.',
-      'Haz click y mantén presionado: ¡todavía no se hunde! Y si pulsas Tab, no ves ningún contorno claro.'
+      'Al final de la página hay una barra discreta con el año y dos enlaces en <div class="pie">.',
+      'Cámbiala por <footer> para darle su lugar semántico.'
     ],
-    mission: 'Agrega .btn:active para hundir el botón con transform y .btn:focus-visible con un outline brillante.',
+    mission: 'Cambia <div class="pie"> y su cierre </div> por <footer> y </footer>.',
     steps: [
-      'Crea la regla .btn:active con transform: translateY(6px); y una sombra más baja (box-shadow: 0 2px 0 #0e7490;).',
-      'Crea la regla .btn:focus-visible con outline: 3px solid #facc15; y outline-offset: 5px;.',
-      'Prueba hacer click sostenido y luego presiona la tecla Tab dentro de la vista previa.'
+      'Ubica <div class="pie"> debajo de </main>.',
+      'Reemplázalo por <footer> y su cierre por </footer>.'
     ],
     checks: [
       {
-        in: 'css',
-        re: ':active\\s*\\{[^}]*transform\\s*:',
-        hint: 'Agrega una regla .btn:active con transform (ej. translateY(6px)) para hundirlo al hacer click'
+        in: 'html',
+        re: '<footer\\b[^>]*>[\\s\\S]*</footer>',
+        hint: 'Envuelve el pie de página con <footer>...</footer>'
       },
       {
-        in: 'css',
-        re: ':focus-visible\\s*\\{[^}]*(?:outline|box-shadow)',
-        hint: 'Agrega una regla .btn:focus-visible con outline o box-shadow para teclado'
+        in: 'html',
+        re: '<div\\s+class=["\']pie["\']',
+        not: true,
+        hint: 'Reemplaza <div class="pie"> por <footer>'
       }
     ],
     challenges: [
-      'En .btn:active agrega también scale(0.97) para que se sienta aún más gomoso.',
-      'Cambia la duración de .btn a 0.08s: ¿se siente más rápido el click?'
+      'Agrega tu nombre como autor dentro del <footer>.',
+      'Suma un enlace a #privacidad dentro del <footer>.'
     ],
-    goldenRule: 'Hover invita, active confirma el golpe, y focus-visible hace tu botón usable con teclado.',
+    goldenRule: 'Los créditos, derechos y enlaces de cierre viven dentro de <footer>.',
     libs: [],
-    html: `<button class="btn">▶ PLAY</button>`,
-    css: `.btn {
-  border: 0;
-  padding: 18px 46px;
-  border-radius: 18px;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  color: #08121a;
-  background: linear-gradient(180deg, #67e8f9, #22d3ee);
-  box-shadow: 0 8px 0 #0e7490, 0 14px 28px rgba(34, 211, 238, 0.35);
-  cursor: pointer;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    html: `<div class="pagina">
+  <main>
+    <h1>Proyecto Aurora</h1>
+    <p>Interfaz construida con arquitectura HTML limpia y sin adornos innecesarios.</p>
+  </main>
+  <div class="pie">
+    <span>© 2026 Aurora Lab</span>
+    <a href="#terminos">Términos</a>
+  </div>
+</div>`,
+    css: `body {
+  display: block;
+  padding: 20px;
 }
 
-.btn:hover {
-  filter: brightness(1.08);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 0 #0e7490, 0 18px 34px rgba(34, 211, 238, 0.5);
+.pagina {
+  max-width: 520px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
 }
 
-/* 👇 Agrega aquí .btn:active y .btn:focus-visible */`,
+main {
+  padding: 22px;
+  border-radius: 14px;
+  background: #181c28;
+  border: 1px solid #2c334a;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  color: #f8fafc;
+}
+
+p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.pie {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px dashed #475569;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  background: #11221e;
+  font-size: 13px;
+  color: #a7f3d0;
+}
+
+a {
+  color: #34d399;
+  text-decoration: none;
+}`,
     js: ``,
     solution: {
-      css: `.btn {
-  border: 0;
-  padding: 18px 46px;
-  border-radius: 18px;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  color: #08121a;
-  background: linear-gradient(180deg, #67e8f9, #22d3ee);
-  box-shadow: 0 8px 0 #0e7490, 0 14px 28px rgba(34, 211, 238, 0.35);
-  cursor: pointer;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
-}
-
-.btn:hover {
-  filter: brightness(1.08);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 0 #0e7490, 0 18px 34px rgba(34, 211, 238, 0.5);
-}
-
-.btn:active {
-  transform: translateY(6px);
-  box-shadow: 0 2px 0 #0e7490, 0 4px 12px rgba(34, 211, 238, 0.3);
-}
-
-.btn:focus-visible {
-  outline: 3px solid #facc15;
-  outline-offset: 5px;
-}`
+      html: `<div class="pagina">
+  <main>
+    <h1>Proyecto Aurora</h1>
+    <p>Interfaz construida con arquitectura HTML limpia y sin adornos innecesarios.</p>
+  </main>
+  <footer>
+    <span>© 2026 Aurora Lab</span>
+    <a href="#terminos">Términos</a>
+  </footer>
+</div>`
     }
   },
 
   {
     id: 48,
     stage: 5,
-    title: 'El padre manda',
-    hook: '¿Puedes tocar una tarjeta en la esquina y hacer que el cohete de adentro despegue solo?',
+    title: 'Gráficos con <figure> y <figcaption>',
+    vocab: { term: 'Figure & Caption', category: 'HTML Semántico' },
+    hook: 'Un gráfico sin pie descriptivo queda huérfano; si usas un <p> suelto, el código no los vincula. ¿Los unimos para siempre?',
     concept: [
-      'Con el selector <code>.card:hover .cohete</code>, el hover ocurre en el <b>padre</b> (<code>.card</code>), pero el que se mueve es el <b>hijo</b> (<code>.cohete</code>).',
-      'Así puedes coordinar varios elementos dentro de una tarjeta con un solo gesto del mouse.'
+      '<code>&lt;figure&gt;</code> envuelve un contenido visual autónomo (un gráfico SVG, diagrama o código).',
+      'Dentro, <code>&lt;figcaption&gt;</code> actúa como su pie oficial, asociando el texto descriptivo directamente con la imagen.'
     ],
-    analogy: 'Es como abrir la puerta de una tienda: tú empujas la puerta (el padre), pero la campanita de arriba es la que suena (el hijo).',
+    analogy: 'Es como el marco de una obra en un museo junto con su plaquita debajo: aunque cambies la obra de sala, su placa viaja con ella.',
     observe: [
-      'Pasa el mouse sobre la tarjeta: el borde se ilumina y sube ligeramente.',
-      'El cohete y la flecha todavía están congelados esperando órdenes del padre.'
+      'Ves un gráfico de barras SVG dentro de <div class="ilustracion"> y un texto debajo en <p class="pie-foto">.',
+      'Cuando los conviertas a <figure> y <figcaption>, el marco y la leyenda tomarán su estilo editorial.'
     ],
-    mission: 'Crea la regla .card:hover .cohete y muévelo con transform (por ejemplo translateY(-14px) rotate(-12deg) scale(1.2)).',
+    mission: 'Cambia <div class="ilustracion"> por <figure> y <p class="pie-foto"> por <figcaption>.',
     steps: [
-      'Al final del CSS escribe .card:hover .cohete { ... }.',
-      'Dentro, agrega transform: translateY(-14px) rotate(-12deg) scale(1.2);.',
-      'Pasa el mouse por cualquier rincón de la tarjeta y mira despegar el cohete.'
+      'Reemplaza <div class="ilustracion"> y su cierre </div> por <figure> y </figure>.',
+      'Reemplaza <p class="pie-foto"> y su </p> por <figcaption> y </figcaption>.'
     ],
     checks: [
       {
-        in: 'css',
-        re: '\\.card:hover\\s+\\.cohete\\s*\\{[^}]*transform\\s*:',
-        hint: 'Escribe .card:hover .cohete con una propiedad transform dentro'
+        in: 'html',
+        re: '<figure\\b[^>]*>[\\s\\S]*<svg\\b[\\s\\S]*</svg>[\\s\\S]*<figcaption\\b[^>]*>[^<]+</figcaption>[\\s\\S]*</figure>',
+        hint: 'Envuelve el <svg> y el <figcaption> dentro de <figure>...</figure>'
       }
     ],
     challenges: [
-      'Agrega también .card:hover .flecha { transform: translateX(8px); } para que la flecha te invite a entrar.',
-      'Pon un transition-delay: 0.08s; en .flecha para que reaccione justo después del cohete.'
+      'Cambia la altura o color de una barra <rect> en el SVG.',
+      'Edita el texto de <figcaption> para describir tus propios datos.'
     ],
-    goldenRule: 'Escucha el :hover en el contenedor padre y anima a sus hijos: evitarás saltos incómodos cuando el objeto se mueve lejos del cursor.',
+    goldenRule: 'Gráfico o ilustración + descripción siempre viven juntos en <figure> y <figcaption>.',
     libs: [],
-    html: `<div class="card">
-  <div class="cohete">🚀</div>
-  <div>
-    <h3>Misión Órbita</h3>
-    <p>Pasa el mouse por la tarjeta</p>
+    html: `<main>
+  <div class="ilustracion">
+    <svg viewBox="0 0 220 90" width="220" height="90">
+      <rect x="20" y="45" width="36" height="35" rx="6" fill="#38bdf8" />
+      <rect x="74" y="25" width="36" height="55" rx="6" fill="#818cf8" />
+      <rect x="128" y="10" width="36" height="70" rx="6" fill="#34d399" />
+      <rect x="182" y="32" width="18" height="48" rx="6" fill="#f472b6" />
+    </svg>
+    <p class="pie-foto">Figura 1: Velocidad de carga tras optimizar HTML.</p>
   </div>
-  <span class="flecha">→</span>
-</div>`,
-    css: `.card {
-  width: 340px;
-  padding: 22px 24px;
-  border-radius: 22px;
-  background: linear-gradient(145deg, #1b2132, #141824);
-  border: 1px solid #2c3550;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  cursor: pointer;
-  transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.35s ease;
+</main>`,
+    css: `body {
+  display: block;
+  padding: 20px;
 }
 
-.card:hover {
-  transform: translateY(-6px);
-  border-color: #22d3ee;
-  box-shadow: 0 18px 40px rgba(34, 211, 238, 0.2);
+main {
+  max-width: 440px;
+  margin: 0 auto;
 }
 
-.cohete {
-  width: 56px;
-  height: 56px;
+.ilustracion {
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px dashed #475569;
+  background: #171b26;
+  text-align: center;
+}
+
+figure {
+  margin: 0;
+  padding: 20px;
   border-radius: 16px;
-  background: rgba(34, 211, 238, 0.14);
-  display: grid;
-  place-items: center;
-  font-size: 28px;
-  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: #131926;
+  text-align: center;
 }
 
-h3 { margin: 0 0 4px; font-size: 18px; }
-p  { margin: 0; font-size: 13px; color: #94a3b8; }
-
-.flecha {
-  margin-left: auto;
-  font-size: 22px;
-  color: #22d3ee;
-  transition: transform 0.3s ease;
+svg {
+  display: block;
+  margin: 0 auto 12px;
 }
 
-/* 👇 Haz que .card:hover mueva a .cohete */`,
+.pie-foto {
+  margin: 0;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+figcaption {
+  font-size: 13px;
+  font-style: italic;
+  color: #7dd3fc;
+}`,
     js: ``,
     solution: {
-      css: `.card {
-  width: 340px;
-  padding: 22px 24px;
-  border-radius: 22px;
-  background: linear-gradient(145deg, #1b2132, #141824);
-  border: 1px solid #2c3550;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  cursor: pointer;
-  transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.35s ease;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  border-color: #22d3ee;
-  box-shadow: 0 18px 40px rgba(34, 211, 238, 0.2);
-}
-
-.cohete {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  background: rgba(34, 211, 238, 0.14);
-  display: grid;
-  place-items: center;
-  font-size: 28px;
-  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-h3 { margin: 0 0 4px; font-size: 18px; }
-p  { margin: 0; font-size: 13px; color: #94a3b8; }
-
-.flecha {
-  margin-left: auto;
-  font-size: 22px;
-  color: #22d3ee;
-  transition: transform 0.3s ease;
-}
-
-.card:hover .cohete {
-  transform: translateY(-14px) rotate(-12deg) scale(1.2);
-}
-
-.card:hover .flecha {
-  transform: translateX(8px);
-}`
+      html: `<main>
+  <figure>
+    <svg viewBox="0 0 220 90" width="220" height="90">
+      <rect x="20" y="45" width="36" height="35" rx="6" fill="#38bdf8" />
+      <rect x="74" y="25" width="36" height="55" rx="6" fill="#818cf8" />
+      <rect x="128" y="10" width="36" height="70" rx="6" fill="#34d399" />
+      <rect x="182" y="32" width="18" height="48" rx="6" fill="#f472b6" />
+    </svg>
+    <figcaption>Figura 1: Velocidad de carga tras optimizar HTML.</figcaption>
+  </figure>
+</main>`
     }
   },
 
   {
     id: 49,
     stage: 5,
-    title: 'Magia invisible',
-    hook: '¿Cómo crear un subrayado animado que nace desde el centro sin agregar ni una sola etiqueta extra al HTML?',
+    title: 'Acordeón nativo y fecha con <time>',
+    vocab: { term: 'Disclosure Widget', category: 'HTML Semántico' },
+    hook: '¿Sabías que HTML puede abrir y cerrar un acordeón interactivo con cero JavaScript y entender fechas reales?',
     concept: [
-      '<code>::before</code> y <code>::after</code> crean elementos fantasma dentro de un elemento usando solo CSS. Siempre necesitan <code>content: ""</code> para existir.',
-      'Si dibujas una línea con <code>transform: scaleX(0)</code> y en hover la pasas a <code>scaleX(1)</code>, crece suavemente desde el centro.'
+      '<code>&lt;details&gt;</code> crea una caja desplegable nativa; su primer hijo <code>&lt;summary&gt;</code> es el botón clicable que la abre y cierra.',
+      '<code>&lt;time datetime="2026-12-09"&gt;</code> muestra una fecha amigable para humanos y exacta para calendarios y buscadores.'
     ],
-    analogy: 'Son como bolsillos ocultos en una chaqueta: por fuera el HTML se ve limpio, pero guardas un truco listo para salir.',
+    analogy: '<details> es un sobre cerrado con pestaña (<summary>): haces clic y se abre sin magia extra. <time> es la estampilla oficial con fecha.',
     observe: [
-      'Mira el HTML: solo hay un enlace limpio sin divs extra.',
-      'Pasa el mouse sobre el texto: hoy solo cambia de color, sin línea luminosa debajo.'
+      'Ves una tarjeta de actualización con una fecha simple en <span> y una pregunta fija que no se puede desplegar.',
+      'Cuando uses <details>, <summary> y <time>, podrás hacer clic en la pregunta para abrirla y cerrarla.'
     ],
-    mission: 'Crea .link::after con content: "", escóndelo con transform: scaleX(0) y despliégalo en .link:hover::after con transform: scaleX(1).',
+    mission: 'Convierte la caja de pregunta en <details> con <summary>, y la fecha en <time datetime="2026-12-09">.',
     steps: [
-      'Agrega .link::after con content: "", position: absolute, left: 0, bottom: 0, width: 100%, height: 4px, background: #22d3ee y transform: scaleX(0).',
-      'Añade transition: transform 0.35s ease; dentro de .link::after.',
-      'Agrega .link:hover::after con transform: scaleX(1);.'
+      'Cambia <div class="caja-faq"> por <details> y <p class="pregunta"> por <summary>.',
+      'Cambia <span class="fecha">9 dic 2026</span> por <time datetime="2026-12-09">9 dic 2026</time>.'
     ],
     checks: [
       {
-        in: 'css',
-        re: '\\.link::?(?:after|before)\\s*\\{[^}]*content\\s*:',
-        hint: 'Crea .link::after con la propiedad content: ""'
+        in: 'html',
+        re: '<details\\b[^>]*>[\\s\\S]*<summary\\b[^>]*>[^<]+</summary>[\\s\\S]*</details>',
+        hint: 'Usa <details> con un <summary>...</summary> adentro'
       },
       {
-        in: 'css',
-        re: 'scaleX\\s*\\(\\s*0\\s*\\)',
-        hint: 'Esconde la línea inicialmente con transform: scaleX(0)'
-      },
-      {
-        in: 'css',
-        re: '\\.link:hover::?(?:after|before)\\s*\\{[^}]*scaleX\\s*\\(\\s*1\\s*\\)',
-        hint: 'En .link:hover::after cambia a transform: scaleX(1)'
+        in: 'html',
+        re: '<time\\b[^>]*datetime\\s*=\\s*["\']\\d{4}-\\d{2}-\\d{2}["\'][^>]*>[^<]+</time>',
+        hint: 'Envuelve la fecha con <time datetime="2026-12-09">9 dic 2026</time>'
       }
     ],
     challenges: [
-      'Agrega transform-origin: left; en .link::after: ahora la línea barre de izquierda a derecha.',
-      'Cambia background por linear-gradient(90deg, #22d3ee, #f472b6) para un subrayado neón.'
+      'Agrega el atributo open a <details open> para que aparezca abierto desde el inicio.',
+      'Haz clic en el <summary> dentro de la vista previa para probar el acordeón nativo.'
     ],
-    goldenRule: 'Sin content: "" un ::before o ::after no existe; con position: absolute y scaleX haces subrayados y brillos sin ensuciar el HTML.',
+    goldenRule: 'Acordeones simples van con <details> + <summary>, y las fechas reales con <time datetime="...">.',
     libs: [],
-    html: `<a class="link" href="#" onclick="return false">Explorar el futuro</a>`,
-    css: `.link {
-  position: relative;
+    html: `<article class="nota-version">
+  <span class="fecha">9 dic 2026</span>
+  <h2>Versión 2.4 disponible</h2>
+  <div class="caja-faq">
+    <p class="pregunta">¿Qué incluye esta mejora?</p>
+    <p class="respuesta">Soporte nativo para acordeones accesibles sin scripts adicionales.</p>
+  </div>
+</article>`,
+    css: `body {
+  display: block;
+  padding: 20px;
+}
+
+.nota-version {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 16px;
+  background: #181c28;
+  border: 1px solid #2c344b;
+}
+
+.fecha {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+time {
   display: inline-block;
-  padding: 10px 4px;
-  font-size: 32px;
-  font-weight: 800;
-  text-decoration: none;
-  color: #e2e8f0;
-  transition: color 0.25s ease;
+  font-size: 12px;
+  font-weight: 600;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  padding: 3px 10px;
+  border-radius: 999px;
 }
 
-.link:hover {
-  color: #67e8f9;
+h2 {
+  margin: 10px 0 14px;
+  font-size: 20px;
+  color: #f8fafc;
 }
 
-/* 👇 Crea aquí .link::after y .link:hover::after */`,
+.caja-faq {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px dashed #475569;
+  background: #121520;
+}
+
+details {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  background: #141827;
+}
+
+.pregunta {
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #c4b5fd;
+}
+
+.respuesta {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}`,
     js: ``,
     solution: {
-      css: `.link {
-  position: relative;
-  display: inline-block;
-  padding: 10px 4px;
-  font-size: 32px;
-  font-weight: 800;
-  text-decoration: none;
-  color: #e2e8f0;
-  transition: color 0.25s ease;
-}
-
-.link:hover {
-  color: #67e8f9;
-}
-
-.link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 4px;
-  border-radius: 99px;
-  background: linear-gradient(90deg, #22d3ee, #a78bfa);
-  transform: scaleX(0);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.link:hover::after {
-  transform: scaleX(1);
-}`
+      html: `<article class="nota-version">
+  <time datetime="2026-12-09">9 dic 2026</time>
+  <h2>Versión 2.4 disponible</h2>
+  <details>
+    <summary>¿Qué incluye esta mejora?</summary>
+    <p class="respuesta">Soporte nativo para acordeones accesibles sin scripts adicionales.</p>
+  </details>
+</article>`
     }
   },
 
   {
     id: 50,
     stage: 5,
-    title: 'JEFE: El botón premium',
-    hook: 'Hora del jefe final de la Etapa 1: construye un botón nivel agencia con relleno deslizante, rebote y click físico.',
+    title: 'JEFE: Página Semántica Completa',
+    vocab: { term: 'Page Shell Architecture', category: 'Arquitectura Web' },
+    hook: 'Frente a ti hay una "sopa de divs" imposible de leer. ¿La transformas en una arquitectura web profesional?',
     concept: [
-      'Vas a combinar todo lo aprendido: <b>transiciones</b> con <code>cubic-bezier</code>, un telón oculto con <code>::before</code>, <code>overflow: hidden</code> para recortarlo y <code>:active</code> para el golpe al hacer click.',
-      'El texto va dentro de un <code>&lt;span&gt;</code> con <code>z-index: 1</code> para quedar siempre encima del relleno deslizante.'
+      'Una página profesional combina los siete pilares semánticos: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code> y <code>&lt;footer&gt;</code>.',
+      'Mantener cada nivel indentado con 2 espacios hace que el árbol HTML sea fácil de leer, depurar y escalar.'
     ],
-    analogy: 'Es como una cortina luminosa que cruza por detrás del vidrio de un letrero justo cuando acercas la mano.',
+    analogy: 'Es pasar de guardar toda tu ropa en bolsas iguales a tener un armario etiquetado por cajones: todo tiene un propósito.',
     observe: [
-      'El botón ya tiene su forma, borde neón y brillo base, pero al pasar el mouse y hacer click aún no cobra vida.',
-      'Fíjate que .pro-btn ya tiene position: relative y overflow: hidden listos para el telón ::before.'
+      'La página actual funciona visualmente, pero en el HTML todo son <div class="...">.',
+      'Observa cómo al reemplazar cada <div> por su etiqueta semántica real se iluminan los bordes de arquitectura.'
     ],
-    mission: 'Completa el botón: 1) agrega transition con cubic-bezier elástico, 2) anima el telón .pro-btn:hover::before con transform, y 3) hunde el botón en .pro-btn:active.',
+    mission: 'Reemplaza los 7 contenedores <div> de la maqueta por header, nav (con aria-label), main, section, article, aside y footer.',
     steps: [
-      'En .pro-btn agrega transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, color 0.25s ease;.',
-      'Agrega .pro-btn:hover::before { transform: translateX(0); } para deslizar el relleno.',
-      'Agrega .pro-btn:active { transform: translateY(2px) scale(0.96); } para el golpe táctil.'
+      'Cambia .cabecera por <header> y .menu por <nav aria-label="Principal">.',
+      'Cambia .cuerpo por <main>, .bloque por <section> y .tarjeta por <article>.',
+      'Cambia .lateral por <aside> y .pie por <footer>, manteniendo 2 espacios de sangría.'
     ],
     checks: [
       {
-        in: 'css',
-        re: '\\.pro-btn\\s*\\{[^}]*cubic-bezier\\s*\\(',
-        hint: 'Agrega transition con cubic-bezier(...) dentro de .pro-btn para darle rebote elástico'
+        in: 'html',
+        re: '^(?=[\\s\\S]*<header\\b[^>]*>[\\s\\S]*</header>)(?=[\\s\\S]*<nav\\b[^>]*aria-label\\s*=\\s*["\'][^"\']+["\'][^>]*>[\\s\\S]*</nav>)',
+        hint: 'Incluye <header> y <nav aria-label="Principal"> bien cerrados'
       },
       {
-        in: 'css',
-        re: ':hover::?(?:before|after)\\s*\\{[^}]*transform\\s*:',
-        hint: 'Desliza el relleno en .pro-btn:hover::before usando transform'
+        in: 'html',
+        re: '^(?=[\\s\\S]*<main\\b[^>]*>[\\s\\S]*<section\\b[^>]*>[\\s\\S]*</section>[\\s\\S]*</main>)(?=[\\s\\S]*<article\\b[^>]*>[\\s\\S]*</article>)',
+        hint: 'Estructura <main> con <section> y <article> en su interior'
       },
       {
-        in: 'css',
-        re: ':active\\s*\\{[^}]*transform\\s*:',
-        hint: 'Agrega .pro-btn:active con transform para que el botón se hunda al hacer click'
+        in: 'html',
+        re: '^(?=[\\s\\S]*<aside\\b[^>]*>[\\s\\S]*</aside>)(?=[\\s\\S]*<footer\\b[^>]*>[\\s\\S]*</footer>)',
+        hint: 'Reemplaza la barra lateral por <aside> y el cierre por <footer>'
       }
     ],
     challenges: [
-      'Cambia translateX(-100%) por translateY(100%) en ::before: ahora el líquido llena el botón desde abajo.',
-      'Inclina el telón con skewX(-20deg) para un barrido diagonal tipo videojuego.'
+      'Agrega un segundo <article> dentro de <section> para mostrar dos noticias.',
+      'Incluye un <time datetime="2026-12-09"> dentro de la tarjeta <article>.'
     ],
-    goldenRule: 'Un botón memorable junta tres momentos: anticipación suave (hover), sorpresa visual (::before) y respuesta firme (active).',
+    goldenRule: 'Arquitectura primero: header, nav, main, section, article, aside y footer sustituyen a la sopa de divs.',
     libs: [],
-    html: `<button class="pro-btn"><span>⚡ Desbloquear</span></button>`,
-    css: `.pro-btn {
-  position: relative;
-  overflow: hidden;
-  border: 2px solid #22d3ee;
-  padding: 18px 44px;
-  border-radius: 16px;
-  background: #141926;
-  color: #67e8f9;
-  font-size: 19px;
+    html: `<div class="app">
+  <div class="cabecera">
+    <span class="logo">PULSO</span>
+    <div class="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#archivo">Archivo</a>
+    </div>
+  </div>
+  <div class="rejilla">
+    <div class="cuerpo">
+      <div class="bloque">
+        <h2>Portada semanal</h2>
+        <div class="tarjeta">
+          <h3>HTML limpio desde cero</h3>
+          <p>Cada etiqueta semántica comunica intención real al navegador y a tu equipo.</p>
+        </div>
+      </div>
+    </div>
+    <div class="lateral">
+      <h3>Glosario</h3>
+      <p>Landmarks: zonas clave para navegar sin ratón.</p>
+    </div>
+  </div>
+  <div class="pie">
+    <span>© 2026 Pulso Editorial</span>
+  </div>
+</div>`,
+    css: `body {
+  display: block;
+  padding: 16px;
+}
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+.cabecera,
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #181c28;
+  border: 1px dashed #475569;
+}
+
+header {
+  border-style: solid;
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+.logo {
   font-weight: 800;
-  letter-spacing: 0.8px;
-  cursor: pointer;
-  box-shadow: 0 10px 28px rgba(34, 211, 238, 0.2);
-  /* 👇 1. Agrega aquí transition con cubic-bezier */
+  letter-spacing: 0.14em;
+  color: #38bdf8;
 }
 
-.pro-btn span {
-  position: relative;
-  z-index: 1;
+.menu,
+nav {
+  display: flex;
+  gap: 10px;
 }
 
-.pro-btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #22d3ee, #818cf8);
-  transform: translateX(-100%);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+nav a {
+  color: #7dd3fc;
 }
 
-.pro-btn:hover {
-  color: #08121a;
-  transform: translateY(-4px) scale(1.05);
-  box-shadow: 0 18px 42px rgba(34, 211, 238, 0.5);
+a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 13px;
 }
 
-/* 👇 2. Desliza el telón con .pro-btn:hover::before */
+.rejilla {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 12px;
+}
 
-/* 👇 3. Hunde el botón con .pro-btn:active */`,
+.cuerpo,
+main {
+  padding: 14px;
+  border-radius: 12px;
+  background: #161a26;
+  border: 1px dashed #475569;
+}
+
+main {
+  border-style: solid;
+  border-color: rgba(129, 140, 248, 0.5);
+}
+
+.bloque,
+section {
+  display: grid;
+  gap: 10px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #818cf8;
+}
+
+.tarjeta,
+article {
+  padding: 14px;
+  border-radius: 10px;
+  background: #1d2233;
+  border: 1px dashed #475569;
+}
+
+article {
+  border-style: solid;
+  border-color: rgba(244, 114, 182, 0.5);
+}
+
+h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: #f8fafc;
+}
+
+p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.lateral,
+aside {
+  padding: 14px;
+  border-radius: 12px;
+  background: #1a1b24;
+  border: 1px dashed #475569;
+}
+
+aside {
+  border-style: solid;
+  border-color: rgba(250, 204, 21, 0.5);
+}
+
+.pie,
+footer {
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #151923;
+  border: 1px dashed #475569;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+footer {
+  border-style: solid;
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+}`,
     js: ``,
     solution: {
-      css: `.pro-btn {
-  position: relative;
-  overflow: hidden;
-  border: 2px solid #22d3ee;
-  padding: 18px 44px;
-  border-radius: 16px;
-  background: #141926;
-  color: #67e8f9;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: 0.8px;
-  cursor: pointer;
-  box-shadow: 0 10px 28px rgba(34, 211, 238, 0.2);
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, color 0.25s ease;
-}
-
-.pro-btn span {
-  position: relative;
-  z-index: 1;
-}
-
-.pro-btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #22d3ee, #818cf8);
-  transform: translateX(-100%);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.pro-btn:hover {
-  color: #08121a;
-  transform: translateY(-4px) scale(1.05);
-  box-shadow: 0 18px 42px rgba(34, 211, 238, 0.5);
-}
-
-.pro-btn:hover::before {
-  transform: translateX(0);
-}
-
-.pro-btn:active {
-  transform: translateY(2px) scale(0.96);
-  box-shadow: 0 6px 18px rgba(34, 211, 238, 0.35);
-}`
+      html: `<div class="app">
+  <header>
+    <span class="logo">PULSO</span>
+    <nav aria-label="Principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#archivo">Archivo</a>
+    </nav>
+  </header>
+  <div class="rejilla">
+    <main>
+      <section>
+        <h2>Portada semanal</h2>
+        <article>
+          <h3>HTML limpio desde cero</h3>
+          <p>Cada etiqueta semántica comunica intención real al navegador y a tu equipo.</p>
+        </article>
+      </section>
+    </main>
+    <aside>
+      <h3>Glosario</h3>
+      <p>Landmarks: zonas clave para navegar sin ratón.</p>
+    </aside>
+  </div>
+  <footer>
+    <span>© 2026 Pulso Editorial</span>
+  </footer>
+</div>`
     }
   }
 ]);

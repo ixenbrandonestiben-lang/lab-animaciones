@@ -1,769 +1,846 @@
-// Etapa 9 · Pensar en Código (JS · Cero absoluto) — niveles 81-90
+// Etapa 9 · Display, Flujo y Selectores (Mundo 2: Estructura CSS) — niveles 81-90
 LAB.addLevels([
   {
     id: 81,
     stage: 9,
-    title: 'Tu primera caja de memoria: let y const',
-    hook: '¿Cómo recuerda un videojuego tu nombre y cuánta vida te queda sin olvidarlo al segundo?',
+    title: 'Bloque vs Línea',
+    vocab: { term: 'Block vs Inline', category: 'Layout CSS' },
+    hook: 'Una etiqueta está partiendo la frase por la mitad y el botón no quiere estirarse. ¿Invertimos sus papeles?',
     concept: [
-      'En JavaScript, una <b>variable</b> es una caja con nombre donde guardas un dato para usarlo después.',
-      'Usa <code>const</code> para cajas que <b>nunca cambian</b> (como tu nombre) y <code>let</code> para cajas que <b>sí cambian</b> (como tu energía o puntaje).'
+      'Los elementos <code>display: block</code> ocupan todo el ancho disponible y empujan lo siguiente a una línea nueva.',
+      'Los elementos <code>display: inline</code> fluyen dentro del texto ocupando solo lo que mide su contenido.'
     ],
-    analogy: 'Imagina dos frascos: <code>const</code> tiene la tapa sellada con pegamento; <code>let</code> tiene tapa de rosca para cambiar lo de adentro cuando quieras.',
+    analogy: 'Un elemento block es como un vagón de tren que ocupa toda la vía; un inline es una palabra dentro de un renglón.',
     observe: [
-      'En la tarjeta ves al piloto "Novato" con <code>40%</code> de energía en la barra.',
-      'Mira el código JS: tanto <code>piloto</code> como <code>energia</code> usan <code>let</code> arriba.'
+      'La etiqueta azul "inline" está cortando la frase en líneas separadas porque tiene display: block.',
+      'El enlace "Botón en bloque" solo mide lo que mide su texto.'
     ],
-    mission: 'Cambia <code>let piloto</code> por <code>const piloto</code> con tu propio nombre y reasigna <code>energia = 95;</code> en una línea nueva (sin repetir <code>let</code>).',
+    mission: 'Cambia .etiqueta a display: inline; para que fluya en la frase y dale display: block; a .boton-ancho para que ocupe todo el ancho.',
     steps: [
-      'En la primera línea, cambia <code>let piloto = \'Novato\';</code> por <code>const piloto = \'Nova\';</code> (o el nombre que quieras).',
-      'Debajo de <code>let energia = 40;</code>, escribe <code>energia = 95;</code> sin volver a escribir la palabra <code>let</code>.',
-      'Mira cómo sube la barra y cambia tu tarjeta al instante.'
+      'En .etiqueta, reemplaza display: block; por display: inline;.',
+      'En .boton-ancho, agrega la propiedad display: block;.'
     ],
     checks: [
-      { in: 'js', re: '\\bconst\\s+piloto\\s*=', hint: 'Usa const piloto = "..." para que el nombre quede fijo' },
-      { in: 'js', re: '\\n\\s*energia\\s*=\\s*\\d+', hint: 'Cambia el valor escribiendo energia = 95; en una línea aparte (sin repetir let)' }
+      {
+        in: 'css',
+        re: '\\.etiqueta\\s*\\{[^}]*display\\s*:\\s*inline\\s*;',
+        hint: 'Cambia .etiqueta a display: inline;'
+      },
+      {
+        in: 'css',
+        re: '\\.boton-ancho\\s*\\{[^}]*display\\s*:\\s*block\\s*;',
+        hint: 'Agrega display: block; a .boton-ancho'
+      }
     ],
     challenges: [
-      'Intenta escribir <code>piloto = \'Otro\';</code> después de usar <code>const</code> y observa en la consola por qué JS te protege de cambiarlo.',
-      'Prueba poner <code>energia = 15;</code> para ver la barra casi vacía, o <code>100</code> para llenarla al máximo.'
+      'Prueba agregar margin-top: 20px; a .etiqueta siendo inline y nota que no empuja hacia arriba ni abajo.',
+      'Cambia text-align de .boton-ancho a right para mover el texto dentro de su bloque.'
     ],
-    goldenRule: 'Usa const por defecto para todo; usa let solo cuando el valor vaya a cambiar después.',
+    goldenRule: 'Usa block para estructuras que ocupan su propia fila e inline para fragmentos dentro de un texto.',
     libs: [],
-    html: `<div class="ficha">
-  <div class="arriba">
-    <div class="avatar">🧑‍🚀</div>
-    <div>
-      <div class="etiqueta">PILOTO ACTIVO</div>
-      <div class="piloto">---</div>
-    </div>
-  </div>
-  <div class="fila-dato">
-    <span>Energía de traje</span>
-    <span class="energia">0%</span>
-  </div>
-  <div class="pista"><div class="barra"></div></div>
-</div>`,
-    css: `.ficha {
+    html: `<section class="tarjeta">
+  <h2 class="titulo">Modo de flujo</h2>
+  <p class="texto">Este aviso es <span class="etiqueta">inline</span> dentro del texto.</p>
+  <a class="boton-ancho" href="#">Botón en bloque</a>
+</section>`,
+    css: `.tarjeta {
   width: 340px;
   padding: 24px;
-  border-radius: 22px;
-  background: linear-gradient(160deg, #1b2030, #131622);
-  border: 1px solid rgba(250, 204, 21, 0.35);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-}
-.arriba {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 20px;
-}
-.avatar {
-  width: 56px;
-  height: 56px;
   border-radius: 16px;
-  display: grid;
-  place-items: center;
-  font-size: 30px;
-  background: rgba(250, 204, 21, 0.14);
-  border: 1px solid rgba(250, 204, 21, 0.4);
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
 }
-.etiqueta {
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  color: #facc15;
-  font-weight: 700;
-}
-.piloto {
-  font-size: 24px;
-  font-weight: 800;
+
+.titulo {
+  margin: 0 0 12px;
+  font-size: 20px;
   color: #f8fafc;
 }
-.fila-dato {
-  display: flex;
-  justify-content: space-between;
-  font-size: 14px;
+
+.texto {
+  margin: 0 0 18px;
+  line-height: 1.6;
   color: #cbd5e1;
-  margin-bottom: 8px;
 }
-.energia {
-  font-weight: 800;
-  color: #22d3ee;
+
+.etiqueta {
+  display: block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
+  font-weight: 700;
 }
-.pista {
-  height: 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-}
-.barra {
-  height: 100%;
-  width: 0%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #facc15, #22d3ee);
-  transition: width 0.5s ease;
+
+.boton-ancho {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
 }`,
-    js: `let piloto = 'Novato';
-let energia = 40;
-
-// Reasigna energia aquí abajo con un número nuevo (sin escribir let otra vez):
-
-
-// Conexión con la tarjeta en pantalla
-document.querySelector('.piloto').textContent = piloto;
-document.querySelector('.energia').textContent = energia + '%';
-document.querySelector('.barra').style.width = energia + '%';`,
+    js: ``,
     solution: {
-      js: `const piloto = 'Nova';
-let energia = 40;
+      css: `.tarjeta {
+  width: 340px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
 
-energia = 95;
+.titulo {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: #f8fafc;
+}
 
-// Conexión con la tarjeta en pantalla
-document.querySelector('.piloto').textContent = piloto;
-document.querySelector('.energia').textContent = energia + '%';
-document.querySelector('.barra').style.width = energia + '%';`
+.texto {
+  margin: 0 0 18px;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.etiqueta {
+  display: inline;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+.boton-ancho {
+  display: block;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}`
     }
   },
 
   {
     id: 82,
     stage: 9,
-    title: 'Sumar puntos en vivo: puntos = puntos + 1 (++)',
-    hook: '¿Por qué en código se vale escribir algo tan raro como "puntos = puntos + 1"?',
+    title: 'Lo mejor de dos mundos',
+    vocab: { term: 'Inline-Block', category: 'Layout CSS' },
+    hook: 'Estos tres badges ignoran su ancho de 96px porque son inline. ¿Les devolvemos el poder de medir sin separarlos?',
     concept: [
-      'En matemáticas <code>x = x + 1</code> es imposible, pero en programación el signo <code>=</code> significa <b>"guarda esto en la caja"</b>.',
-      'Primero JavaScript lee lo que ya había en <code>puntos</code>, le suma 1, y guarda el resultado nuevo. Para sumar exactamente 1 existe el atajo <code>puntos++</code>.'
+      'Un elemento <code>display: inline</code> ignora <code>width</code> y <code>height</code>.',
+      'Con <code>display: inline-block</code> los elementos siguen en la misma fila, pero ya respetan <code>width</code>, <code>height</code> y <code>padding</code> vertical.'
     ],
-    analogy: 'Es como un marcador manual de estadio: tomas el número actual, lo giras +1 y lo dejas puesto en el mismo lugar.',
+    analogy: 'Es como sentar varios cubos de madera lado a lado en la misma repisa: comparten fila pero conservan su tamaño exacto.',
     observe: [
-      'El marcador arcade empieza en <code>10</code> puntos y la barra llega solo a la mitad.',
-      'Queremos subir el marcador sumando sobre el valor que ya teníamos.'
+      'Las tres píldoras HTML, CSS y UI están juntas, pero apretadas sin respetar width: 96px.',
+      'En el código CSS ya existe width: 96px; esperando a activarse.'
     ],
-    mission: 'Súmale puntos a la variable usando <code>puntos = puntos + 5;</code> (o cualquier número) y luego suma 1 punto extra con el atajo <code>puntos++;</code>.',
+    mission: 'Cambia display: inline; por display: inline-block; en .insignia para que los badges conserven su ancho de 96px en la misma línea.',
     steps: [
-      'Debajo de <code>let puntos = 10;</code>, escribe <code>puntos = puntos + 5;</code>.',
-      'En la línea siguiente escribe <code>puntos++;</code> para subir 1 más.',
-      'Observa cómo el número y la barra avanzan juntos.'
+      'Localiza la regla .insignia en CSS.',
+      'Reemplaza display: inline; por display: inline-block;.'
     ],
     checks: [
-      { in: 'js', re: 'puntos\\s*=\\s*puntos\\s*\\+\\s*\\d+|puntos\\s*\\+=\\s*\\d+', hint: 'Suma puntos sobre el valor actual: puntos = puntos + 5;' },
-      { in: 'js', re: 'puntos\\s*\\+\\+|\\+\\+\\s*puntos', hint: 'Usa el atajo puntos++ para sumar 1 punto extra' }
+      {
+        in: 'css',
+        re: '\\.insignia\\s*\\{[^}]*display\\s*:\\s*inline-block\\s*;',
+        hint: 'Cambia display: inline; a display: inline-block; en .insignia'
+      }
     ],
     challenges: [
-      'Escribe <code>puntos++;</code> tres veces seguidas y mira cómo sube el combo.',
-      'Prueba restar puntos con <code>puntos = puntos - 3;</code> o el atajo <code>puntos--;</code>.'
+      'Cambia width a 120px y añade margin: 0 6px; para darles más aire entre sí.',
+      'Prueba cambiarlo temporalmente a display: block; para ver cómo se apilan.'
     ],
-    goldenRule: 'El signo = no compara: toma el resultado de la derecha y lo guarda en la caja de la izquierda.',
+    goldenRule: 'Usa inline-block cuando quieras elementos en fila que respeten ancho y relleno vertical.',
     libs: [],
-    html: `<div class="arcade">
-  <div class="titulo">ARCADE SCORE</div>
-  <div class="puntos">0</div>
-  <div class="meta">Meta: 20 pts</div>
-  <div class="pista"><div class="barra"></div></div>
+    html: `<div class="fila-badges">
+  <span class="insignia">HTML</span>
+  <span class="insignia">CSS</span>
+  <span class="insignia">UI</span>
 </div>`,
-    css: `.arcade {
-  width: 310px;
-  padding: 26px;
-  border-radius: 22px;
+    css: `.fila-badges {
+  padding: 20px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
   text-align: center;
-  background: radial-gradient(circle at top, #221c3a, #131520);
-  border: 2px solid #a78bfa;
-  box-shadow: 0 0 36px rgba(167, 139, 250, 0.25);
 }
-.titulo {
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  color: #facc15;
-  font-weight: 800;
-}
-.puntos {
-  font-size: 68px;
-  font-weight: 900;
-  line-height: 1.1;
-  margin: 10px 0;
+
+.insignia {
+  display: inline;
+  width: 96px;
+  padding: 10px 0;
+  margin: 0 4px;
+  border-radius: 999px;
+  background: #0f172a;
+  border: 1px solid #38bdf8;
   color: #38bdf8;
-  text-shadow: 0 0 24px rgba(56, 189, 248, 0.5);
-}
-.meta {
-  font-size: 13px;
-  color: #94a3b8;
-  margin-bottom: 12px;
-}
-.pista {
-  height: 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-}
-.barra {
-  height: 100%;
-  width: 0%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #a78bfa, #38bdf8, #34d399);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
 }`,
-    js: `let puntos = 10;
-
-// Suma más puntos usando la misma variable y luego usa el atajo de +1:
-
-
-// Conexión con el marcador en pantalla
-document.querySelector('.puntos').textContent = puntos;
-document.querySelector('.barra').style.width = Math.min(puntos * 5, 100) + '%';`,
+    js: ``,
     solution: {
-      js: `let puntos = 10;
+      css: `.fila-badges {
+  padding: 20px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  text-align: center;
+}
 
-puntos = puntos + 5;
-puntos++;
-
-// Conexión con el marcador en pantalla
-document.querySelector('.puntos').textContent = puntos;
-document.querySelector('.barra').style.width = Math.min(puntos * 5, 100) + '%';`
+.insignia {
+  display: inline-block;
+  width: 96px;
+  padding: 10px 0;
+  margin: 0 4px;
+  border-radius: 999px;
+  background: #0f172a;
+  border: 1px solid #38bdf8;
+  color: #38bdf8;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}`
     }
   },
 
   {
     id: 83,
     stage: 9,
-    title: 'Textos con variables dentro: template strings',
-    hook: '¿Cansado de pegar textos y variables con decenas de signos + y espacios perdidos?',
+    title: 'Desaparecer o guardar el asiento',
+    vocab: { term: 'Visibility Modes', category: 'Layout CSS' },
+    hook: 'Hay dos formas de ocultar una ficha: borrarla del mapa o volverla fantasma dejando su lugar vacío.',
     concept: [
-      'Si usas comillas invertidas <code>` `</code> (<b>backticks</b>) en lugar de comillas normales, puedes meter cualquier variable directo dentro del texto con <code>\${nombre}</code>.',
-      'A esto se le llama <b>template string</b> (plantilla de texto): lees la frase tal cual aparecerá en pantalla.'
+      '<code>display: none</code> saca el elemento del flujo: los vecinos se recorren y ocupan su lugar.',
+      '<code>visibility: hidden</code> lo vuelve invisible, pero mantiene intacto el espacio que ocupaba.'
     ],
-    analogy: 'Es como un diploma impreso con espacios en blanco: solo rellenas el hueco con el nombre y listo.',
+    analogy: 'display: none es retirar una silla de la mesa; visibility: hidden es ponerle una capa de invisibilidad sin mover la silla.',
     observe: [
-      'La pantalla de la nave dice un genérico <code>"Hola viajero"</code>.',
-      'Arriba ya tienes listas las variables <code>rango</code>, <code>nombre</code> y <code>misiones</code>, pero nadie las está usando.'
+      'Ves cuatro fichas en fila: A, B, C y D.',
+      'B y C solo están un poco opacas por ahora.'
     ],
-    mission: 'Cambia el valor de <code>saludo</code> por un template string con backticks (<code>` `</code>) que incluya <code>\${nombre}</code> junto con <code>\${rango}</code> o <code>\${misiones}</code>.',
+    mission: 'Aplica display: none; a .oculta-sin-espacio y visibility: hidden; a .oculta-con-hueco para comprobar la diferencia.',
     steps: [
-      'Borra <code>\'Hola viajero\'</code> y pon dos comillas invertidas: <code>``</code>.',
-      'Escribe dentro una frase personalizada, por ejemplo: <code>\`Bienvenida \${rango} \${nombre}, llevas \${misiones} misiones\`</code>.',
-      'Mira cómo la consola espacial muestra tus datos combinados.'
+      'En .oculta-sin-espacio, reemplaza opacity: 0.4; por display: none;.',
+      'En .oculta-con-hueco, reemplaza opacity: 0.4; por visibility: hidden;.'
     ],
     checks: [
-      { in: 'js', re: '\\`[^`]*\\$\\{[^}]+\\}[^`]*\\`', hint: 'Usa comillas invertidas (` `) con al menos una variable dentro usando ${...}' },
-      { in: 'js', re: '\\$\\{\\s*nombre\\s*\\}', hint: 'Incluye ${nombre} dentro de tu template string' }
+      {
+        in: 'css',
+        re: '\\.oculta-sin-espacio\\s*\\{[^}]*display\\s*:\\s*none\\s*;',
+        hint: 'Agrega display: none; en .oculta-sin-espacio'
+      },
+      {
+        in: 'css',
+        re: '\\.oculta-con-hueco\\s*\\{[^}]*visibility\\s*:\\s*hidden\\s*;',
+        hint: 'Agrega visibility: hidden; en .oculta-con-hueco'
+      }
     ],
     challenges: [
-      'Cambia el valor de <code>nombre</code> arriba y mira cómo la frase completa se actualiza sola.',
-      'Prueba hacer operaciones dentro de las llaves, como <code>\${misiones + 1}</code>.'
+      'Intercambia ambas propiedades para ver cómo se mueve la fila.',
+      'Prueba visibility: visible; en .oculta-con-hueco para recuperarla sin mover a D.'
     ],
-    goldenRule: 'Siempre que mezcles texto y variables, usa backticks (` `) y ${variable}.',
+    goldenRule: 'Usa display: none para colapsar espacio y visibility: hidden cuando necesites conservar la alineación.',
     libs: [],
-    html: `<div class="consola">
-  <div class="barra-top"><span>●</span><span>●</span><span>●</span> TRANSMISIÓN ENTRANTE</div>
-  <div class="saludo">...</div>
+    html: `<div class="tablero">
+  <div class="ficha">A</div>
+  <div class="ficha oculta-sin-espacio">B</div>
+  <div class="ficha oculta-con-hueco">C</div>
+  <div class="ficha">D</div>
 </div>`,
-    css: `.consola {
-  width: 390px;
-  border-radius: 18px;
-  overflow: hidden;
-  background: #0f172a;
-  border: 1px solid rgba(56, 189, 248, 0.4);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
-}
-.barra-top {
-  padding: 10px 16px;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.1);
+    css: `.tablero {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
 }
-.barra-top span {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #22d3ee;
+
+.ficha {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-size: 22px;
+  font-weight: 800;
 }
-.saludo {
-  padding: 26px 20px;
-  font-size: 20px;
-  line-height: 1.5;
-  font-weight: 700;
-  color: #f8fafc;
+
+.oculta-sin-espacio {
+  opacity: 0.4;
+}
+
+.oculta-con-hueco {
+  opacity: 0.4;
 }`,
-    js: `const rango = 'Capitana';
-const nombre = 'Lyra';
-const misiones = 7;
-
-// Cambia este texto fijo por una plantilla con backticks y variables dentro:
-const saludo = 'Hola viajero';
-
-document.querySelector('.saludo').textContent = saludo;`,
+    js: ``,
     solution: {
-      js: `const rango = 'Capitana';
-const nombre = 'Lyra';
-const misiones = 7;
+      css: `.tablero {
+  display: flex;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
 
-const saludo = \`Bienvenida \${rango} \${nombre}, llevas \${misiones} misiones.\`;
+.ficha {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-size: 22px;
+  font-weight: 800;
+}
 
-document.querySelector('.saludo').textContent = saludo;`
+.oculta-sin-espacio {
+  display: none;
+}
+
+.oculta-con-hueco {
+  visibility: hidden;
+}`
     }
   },
 
   {
     id: 84,
     stage: 9,
-    title: 'Tomar decisiones: if / else',
-    hook: '¿Cómo sabe un semáforo o una alarma de reactor cuándo ponerse en rojo?',
+    title: '¿Por qué evitar #id en CSS?',
+    vocab: { term: 'CSS Specificity', category: 'Arquitectura CSS' },
+    hook: 'El botón "Guardar" tiene la clase azul .btn-primario, pero un selector #id lo mantiene gris a la fuerza.',
     concept: [
-      'Con <code>if (condición) { ... }</code> tu código hace una pregunta de Sí o No antes de actuar.',
-      'Si la respuesta es verdadera, ejecuta lo que está dentro de <code>if</code>. Si es falsa, salta al bloque <code>else { ... }</code>.'
+      'En CSS hay tres selectores básicos: <code>etiqueta</code> (bajo peso), <code>.clase</code> (peso medio y reutilizable) y <code>#id</code> (peso altísimo).',
+      'En proyectos reales se prefiere siempre <code>.clase</code> porque los <code>#id</code> tienen demasiada especificidad y bloquean futuros cambios.'
     ],
-    analogy: 'Es como salir de casa: <b>si</b> está lloviendo (<code>if</code>) llevas paraguas; <b>si no</b> (<code>else</code>) llevas lentes de sol.',
+    analogy: 'Un selector #id es como firmar con marcador permanente encima de una pizarra: después ninguna clase normal puede borrarlo.',
     observe: [
-      'El reactor marca <code>85°C</code>, pero la etiqueta sigue diciendo "Normal" en verde.',
-      'Falta que el código decida qué mostrar cuando la temperatura supera los <code>70</code> grados.'
+      'Ambos botones tienen class="btn btn-primario" en el HTML.',
+      'El primero se queda gris porque #principal pesa más que .btn-primario.'
     ],
-    mission: 'Escribe un <code>if / else</code> que revise si <code>temperatura &gt; 70</code>: si se cumple, pon <code>estado = \'¡PELIGRO!\'</code> y <code>color = \'#f87171\'</code>; en el <code>else</code>, pon <code>estado = \'SEGURO\'</code> y <code>color = \'#34d399\'</code>.',
+    mission: 'Elimina el selector de ID #principal del CSS (o cámbialo a una clase .btn-apagado) para que .btn-primario pinte ambos botones.',
     steps: [
-      'Escribe <code>if (temperatura &gt; 70) { ... }</code> y dentro cambia <code>estado</code> a <code>\'¡PELIGRO!\'</code> y <code>color</code> a <code>\'#f87171\'</code>.',
-      'Justo después agrega <code>else { ... }</code> con <code>estado = \'SEGURO\'</code> y <code>color = \'#34d399\'</code>.',
-      'Prueba cambiar <code>temperatura</code> de <code>85</code> a <code>40</code> para ver ambos caminos.'
+      'Busca la regla #principal en la pestaña CSS.',
+      'Reemplaza #principal por .btn-apagado para usar solo clases reutilizables.'
     ],
     checks: [
-      { in: 'js', re: '\\bif\\s*\\([^)]*>[^)]*\\)', hint: 'Escribe una condición con if (temperatura > 70) { ... }' },
-      { in: 'js', re: '\\belse\\s*\\{', hint: 'Agrega un bloque else { ... } para el caso contrario' }
+      {
+        in: 'css',
+        not: true,
+        re: '#principal',
+        hint: 'Quita el selector de ID #principal del CSS'
+      },
+      {
+        in: 'css',
+        re: '\\.btn-primario\\s*\\{[^}]*background\\s*:',
+        hint: 'Mantén la regla .btn-primario con su background'
+      }
     ],
     challenges: [
-      'Cambia <code>const temperatura = 85</code> a <code>45</code> para comprobar que entra en el <code>else</code>.',
-      'Agrega un <code>else if (temperatura &gt; 50)</code> en medio para tener un estado amarillo <code>"PRECAUCIÓN"</code>.'
+      'Aplica la clase btn-apagado en el HTML al segundo botón para probar cómo se reutilizan las clases.',
+      'Agrega una regla base button para dar bordes redondeados sin depender de IDs.'
     ],
-    goldenRule: 'if evalúa una pregunta: si da verdadero entra al primer bloque; si da falso entra al else.',
+    goldenRule: 'Reserva los #id para anclas o JavaScript; en CSS, diseña siempre con clases.',
     libs: [],
-    html: `<div class="reactor">
-  <div class="etiqueta">NÚCLEO TÉRMICO</div>
-  <div class="temp">0°C</div>
-  <div class="estado">---</div>
+    html: `<div class="grupo">
+  <button id="principal" class="btn btn-primario">Guardar</button>
+  <button class="btn btn-primario">Publicar</button>
 </div>`,
-    css: `.reactor {
-  width: 280px;
-  padding: 28px;
-  border-radius: 24px;
-  text-align: center;
-  background: #161925;
-  border: 3px solid #34d399;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-  transition: border-color 0.3s ease;
+    css: `.grupo {
+  display: flex;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
 }
-.etiqueta {
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  color: #94a3b8;
+
+.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
   font-weight: 700;
+  cursor: pointer;
 }
-.temp {
-  font-size: 56px;
-  font-weight: 900;
-  margin: 10px 0 6px;
-  color: #f8fafc;
+
+#principal {
+  background: #334155;
+  color: #94a3b8;
 }
-.estado {
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+
+.btn-primario {
+  background: #38bdf8;
+  color: #0f172a;
 }`,
-    js: `const temperatura = 85;
-let estado = 'Normal';
-let color = '#34d399';
-
-// Escribe aquí tu decisión según el valor de temperatura:
-
-
-// Conexión con la pantalla del reactor
-document.querySelector('.temp').textContent = temperatura + '°C';
-document.querySelector('.estado').textContent = estado;
-document.querySelector('.estado').style.color = color;
-document.querySelector('.reactor').style.borderColor = color;`,
+    js: ``,
     solution: {
-      js: `const temperatura = 85;
-let estado = 'Normal';
-let color = '#34d399';
-
-if (temperatura > 70) {
-  estado = '¡PELIGRO!';
-  color = '#f87171';
-} else {
-  estado = 'SEGURO';
-  color = '#34d399';
+      css: `.grupo {
+  display: flex;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
 }
 
-// Conexión con la pantalla del reactor
-document.querySelector('.temp').textContent = temperatura + '°C';
-document.querySelector('.estado').textContent = estado;
-document.querySelector('.estado').style.color = color;
-document.querySelector('.reactor').style.borderColor = color;`
+.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-apagado {
+  background: #334155;
+  color: #94a3b8;
+}
+
+.btn-primario {
+  background: #38bdf8;
+  color: #0f172a;
+}`
     }
   },
 
   {
     id: 85,
     stage: 9,
-    title: 'Tu primer poder reutilizable: function',
-    hook: '¿Para qué escribir el mismo código 5 veces si puedes empaquetarlo en una sola palabra?',
+    title: 'Descendientes vs Hijos directos',
+    vocab: { term: 'Combinadores CSS', category: 'Selectores CSS' },
+    hook: 'El submenú está heredando las cajas del menú principal y todo se ve duplicado. ¡Usa el combinador correcto!',
     concept: [
-      'Una <b>función</b> es un bloque de código con nombre que guardas para usarlo todas las veces que quieras.',
-      'Primero la <b>creas</b> con <code>function nombre() { ... }</code> y luego la <b>llamas</b> escribiendo <code>nombre()</code>.'
+      'El selector descendiente <code>.tarjeta h2</code> alcanza cualquier <code>h2</code> dentro de <code>.tarjeta</code>, sin importar qué tan profundo esté.',
+      'El selector de hijo directo <code>.menu &gt; li</code> solo afecta a los <code>li</code> que cuelgan directamente de <code>.menu</code>, dejando en paz a los submenús.'
     ],
-    analogy: 'Es como grabar un macro o un hechizo: lo escribes una vez en tu libro y luego solo dices su nombre para lanzarlo.',
+    analogy: 'Descendiente apunta a toda la familia (hijos, nietos, bisnietos); hijo directo (>) señala únicamente al primer escalón.',
     observe: [
-      'En el cielo nocturno solo hay una estrella inicial.',
-      'Si creas una función que agregue una estrella cada vez que la llamas, podrás llenar el cielo en 3 líneas.'
+      'El submenú de "Resumen" y "Estadísticas" también recibió borde azul porque .menu li alcanza a todos.',
+      'El título h2 está suelto sin conectarse al contexto de .tarjeta.'
     ],
-    mission: 'Crea una función llamada <code>agregarEstrella()</code> que sume <code>\'⭐ \'</code> a <code>estrellas</code>, y luego llámala al menos dos veces debajo.',
+    mission: 'Cambia h2 por .tarjeta h2 y reemplaza .menu li por .menu > li para estilizar solo los ítems del primer nivel.',
     steps: [
-      'Declara <code>function agregarEstrella() { estrellas = estrellas + \'⭐ \'; }</code>.',
-      'Fuera y debajo de la función, escribe <code>agregarEstrella();</code> dos o tres veces.',
-      'Mira cómo se multiplica la lluvia de estrellas en pantalla.'
+      'En CSS, cambia el selector h2 a .tarjeta h2.',
+      'Cambia el selector .menu li a .menu > li.'
     ],
     checks: [
-      { in: 'js', re: 'function\\s+agregarEstrella\\s*\\(\\s*\\)', hint: 'Declara la función escribiendo function agregarEstrella() { ... }' },
-      { in: 'js', re: '\\n\\s*agregarEstrella\\s*\\(\\s*\\)', hint: 'Llama a tu función en una nueva línea con agregarEstrella()' }
+      {
+        in: 'css',
+        re: '\\.tarjeta\\s+h2\\s*\\{',
+        hint: 'Usa el selector descendiente .tarjeta h2 { ... }'
+      },
+      {
+        in: 'css',
+        re: '\\.menu\\s*>\\s*li\\s*\\{',
+        hint: 'Cambia .menu li por hijo directo .menu > li'
+      },
+      {
+        in: 'css',
+        not: true,
+        re: '\\.menu\\s+li\\s*\\{',
+        hint: 'Elimina el selector .menu li con espacio y usa .menu > li'
+      }
     ],
     challenges: [
-      'Llama a <code>agregarEstrella()</code> 5 veces seguidas para llenar la constelación.',
-      'Cambia el emoji por <code>\'⚡ \'</code> o mezcla dos líneas dentro de tu función.'
+      'Agrega una regla .menu ul li { color: #94a3b8; } para darle un estilo sutil al submenú.',
+      'Prueba qué pasa si cambias .tarjeta h2 por .tarjeta > h2.'
     ],
-    goldenRule: 'Crear una función no la ejecuta: tienes que llamarla por su nombre con () para que actúe.',
+    goldenRule: 'Usa espacio para apuntar dentro de un bloque y > cuando quieras frenar la herencia en el primer nivel.',
     libs: [],
-    html: `<div class="panel">
-  <div class="titulo">CONSTELACIÓN</div>
-  <div class="cielo"></div>
-</div>`,
-    css: `.panel {
-  width: 360px;
-  padding: 26px;
-  border-radius: 22px;
-  text-align: center;
-  background: radial-gradient(circle at top, #1e293b, #0f172a);
-  border: 1px solid rgba(250, 204, 21, 0.35);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    html: `<article class="tarjeta">
+  <h2>Panel de control</h2>
+  <ul class="menu">
+    <li>
+      Inicio
+      <ul>
+        <li>Resumen</li>
+        <li>Estadísticas</li>
+      </ul>
+    </li>
+    <li>Ajustes</li>
+  </ul>
+</article>`,
+    css: `.tarjeta {
+  width: 320px;
+  padding: 22px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
 }
-.titulo {
-  font-size: 12px;
-  letter-spacing: 0.18em;
-  color: #facc15;
-  font-weight: 800;
-  margin-bottom: 14px;
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  color: #38bdf8;
 }
-.cielo {
-  min-height: 64px;
-  padding: 14px;
-  border-radius: 14px;
-  background: rgba(0, 0, 0, 0.3);
-  font-size: 30px;
-  letter-spacing: 4px;
+
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  place-items: center;
-}`,
-    js: `let estrellas = '⭐ ';
-
-// 1. Crea aquí la función agregarEstrella para sumar una estrella a la variable:
-
-
-// 2. Invoca tu función varias veces aquí abajo:
-
-
-document.querySelector('.cielo').textContent = estrellas;`,
-    solution: {
-      js: `let estrellas = '⭐ ';
-
-function agregarEstrella() {
-  estrellas = estrellas + '⭐ ';
+  gap: 10px;
 }
 
-agregarEstrella();
-agregarEstrella();
-agregarEstrella();
+.menu li {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #0f172a;
+  border: 1px solid #38bdf8;
+  color: #f8fafc;
+}
 
-document.querySelector('.cielo').textContent = estrellas;`
+.menu ul {
+  margin-top: 8px;
+  padding-left: 18px;
+  color: #94a3b8;
+}`,
+    js: ``,
+    solution: {
+      css: `.tarjeta {
+  width: 320px;
+  padding: 22px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
+
+.tarjeta h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  color: #38bdf8;
+}
+
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.menu > li {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #0f172a;
+  border: 1px solid #38bdf8;
+  color: #f8fafc;
+}
+
+.menu ul {
+  margin-top: 8px;
+  padding-left: 18px;
+  color: #94a3b8;
+}`
     }
   },
 
   {
     id: 86,
     stage: 9,
-    title: 'Recetas con ingredientes: parámetros y return',
-    hook: '¿Cómo hace una misma función para calcular un golpe suave y un golpe crítico distinto?',
+    title: 'Agrupar para no repetir (DRY)',
+    vocab: { term: 'Selector Grouping', category: 'Código Limpio' },
+    hook: 'El título y el subtítulo repiten exactamente las mismas líneas de fuente y espaciado. ¿Las unimos con una coma?',
     concept: [
-      'Los <b>parámetros</b> son los ingredientes que recibe una función entre paréntesis: <code>function calcularDano(fuerza, multiplicador)</code>.',
-      'La palabra <code>return</code> devuelve el resultado final hacia afuera para que puedas guardarlo en una variable.'
+      'En programación existe el principio DRY: <i>Don’t Repeat Yourself</i> (no te repitas).',
+      'En CSS puedes separar selectores con una coma (<code>.titulo, .subtitulo</code>) para compartir propiedades comunes en una sola regla.'
     ],
-    analogy: 'Una licuadora es una función: los parámetros son la fruta que metes arriba, y <code>return</code> es el jugo que sale en el vaso.',
+    analogy: 'En vez de enviar dos cartas idénticas por separado, pones ambos destinatarios en el mismo sobre.',
     observe: [
-      'Las dos tarjetas de ataque muestran <code>10</code> de daño fijo.',
-      'Queremos una función reutilizable que multiplique cualquier fuerza por cualquier multiplicador.'
+      'Mira .titulo y .subtitulo en CSS: ambos repiten font-family y letter-spacing.',
+      'Solo cambian en su tamaño, margen y color.'
     ],
-    mission: 'Crea <code>function calcularDano(fuerza, multiplicador)</code> que devuelva <code>return fuerza * multiplicador;</code> y úsala para calcular <code>golpeBasico</code> y <code>golpeCritico</code>.',
+    mission: 'Crea una regla agrupada .titulo, .subtitulo con font-family y letter-spacing compartidos, y quítalos de las reglas individuales.',
     steps: [
-      'Escribe <code>function calcularDano(fuerza, multiplicador) { return fuerza * multiplicador; }</code>.',
-      'Cambia <code>const golpeBasico = 10;</code> por <code>const golpeBasico = calcularDano(15, 2);</code>.',
-      'Cambia <code>const golpeCritico = 10;</code> por <code>const golpeCritico = calcularDano(15, 5);</code>.'
+      'Escribe .titulo, .subtitulo { ... } arriba de .titulo.',
+      'Mueve font-family: Georgia, serif; y letter-spacing: 0.04em; a esa regla agrupada.'
     ],
     checks: [
-      { in: 'js', re: 'function\\s+calcularDano\\s*\\([^)]+,[^)]+\\)', hint: 'Crea function calcularDano(fuerza, multiplicador) con dos parámetros' },
-      { in: 'js', re: '\\breturn\\b', hint: 'Usa return dentro de la función para devolver el resultado' },
-      { in: 'js', re: '=\\s*calcularDano\\s*\\(', hint: 'Guarda el resultado de llamar a calcularDano(...) en tus variables' }
+      {
+        in: 'css',
+        re: '\\.titulo\\s*,\\s*\\.subtitulo\\s*\\{[^}]*letter-spacing\\s*:',
+        hint: 'Agrupa .titulo, .subtitulo con sus propiedades compartidas'
+      }
     ],
     challenges: [
-      'Cambia los números que pasas a <code>calcularDano(25, 4)</code> y mira cómo cambia la tarjeta al instante.',
-      'Suma <code>+ 10</code> dentro del <code>return</code> para dar un bono fijo a todos los ataques.'
+      'Cambia letter-spacing a 0.08em en la regla agrupada y mira cómo cambian los dos a la vez.',
+      'Agrega text-transform: uppercase; dentro de .titulo, .subtitulo.'
     ],
-    goldenRule: 'Los parámetros entran por los paréntesis (); el resultado sale por return.',
+    goldenRule: 'Cuando dos selectores compartan estilos base, agrúpalos con coma y deja aparte solo sus diferencias.',
     libs: [],
-    html: `<div class="tablero">
-  <div class="carta">
-    <div class="tipo">⚔️ GOLPE BÁSICO</div>
-    <div class="valor basico">0</div>
-  </div>
-  <div class="carta crit">
-    <div class="tipo">💥 GOLPE CRÍTICO</div>
-    <div class="valor critico">0</div>
-  </div>
-</div>`,
-    css: `.tablero {
-  display: flex;
-  gap: 18px;
-}
-.carta {
-  width: 170px;
-  padding: 22px 16px;
-  border-radius: 20px;
+    html: `<header class="cabecera">
+  <h1 class="titulo">Laboratorio CSS</h1>
+  <p class="subtitulo">Código limpio y reutilizable</p>
+</header>`,
+    css: `.cabecera {
+  padding: 28px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
   text-align: center;
-  background: #161b2a;
-  border: 2px solid #38bdf8;
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
 }
-.carta.crit {
-  border-color: #f43f5e;
-  box-shadow: 0 16px 32px rgba(244, 63, 94, 0.22);
+
+.titulo {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-family: Georgia, serif;
+  letter-spacing: 0.04em;
+  color: #f8fafc;
 }
-.tipo {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: #cbd5e1;
-  margin-bottom: 10px;
-}
-.valor {
-  font-size: 52px;
-  font-weight: 900;
+
+.subtitulo {
+  margin: 0;
+  font-size: 14px;
+  font-family: Georgia, serif;
+  letter-spacing: 0.04em;
   color: #38bdf8;
-}
-.carta.crit .valor {
-  color: #fb7185;
 }`,
-    js: `// Crea aquí tu función con dos ingredientes (fuerza, multiplicador) y devuelve la multiplicación:
-
-
-// Usa tu función en estas dos líneas:
-const golpeBasico = 10;
-const golpeCritico = 10;
-
-document.querySelector('.basico').textContent = golpeBasico;
-document.querySelector('.critico').textContent = golpeCritico;`,
+    js: ``,
     solution: {
-      js: `function calcularDano(fuerza, multiplicador) {
-  return fuerza * multiplicador;
+      css: `.cabecera {
+  padding: 28px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  text-align: center;
 }
 
-const golpeBasico = calcularDano(15, 2);
-const golpeCritico = calcularDano(15, 5);
+.titulo,
+.subtitulo {
+  font-family: Georgia, serif;
+  letter-spacing: 0.04em;
+}
 
-document.querySelector('.basico').textContent = golpeBasico;
-document.querySelector('.critico').textContent = golpeCritico;`
+.titulo {
+  margin: 0 0 8px;
+  font-size: 28px;
+  color: #f8fafc;
+}
+
+.subtitulo {
+  margin: 0;
+  font-size: 14px;
+  color: #38bdf8;
+}`
     }
   },
 
   {
     id: 87,
     stage: 9,
-    title: 'Listas de cosas: Array ([ ... ])',
-    hook: '¿Tienes 50 objetos en tu mochila? No crees 50 variables distintas.',
+    title: 'Estados que responden al usuario',
+    vocab: { term: 'Interactive States', category: 'Interacción UI' },
+    hook: 'Un botón profesional reacciona al mouse, al teclado y al clic. Ahora mismo el tuyo solo escucha al mouse.',
     concept: [
-      'Un <b>Array</b> (lista) guarda muchos datos ordenados dentro de una sola variable usando corchetes <code>[ ]</code> y comas.',
-      'Cuidado: JavaScript empieza a contar desde <b>0</b>! Así que el primer elemento es <code>mochila[0]</code> y el total de elementos se lee con <code>mochila.length</code>.'
+      '<code>:hover</code> responde cuando pasas el cursor, pero quien navega con la tecla Tab necesita <code>:focus-visible</code> para saber dónde está.',
+      '<code>:active</code> se dispara en el instante exacto en que presionas el botón, dando sensación física de clic.'
     ],
-    analogy: 'Un array es un pastillero semanal con casillas numeradas: la primera casilla es la número 0, la segunda la 1, y así.',
+    analogy: 'Hover es acercar el dedo a la tecla; focus-visible es encenderle un foco al navegar con teclado; active es hundir la tecla.',
     observe: [
-      'La barra de inventario muestra 3 ranuras usando variables sueltas (<code>item1</code>, <code>item2</code>, <code>item3</code>).',
-      'El contador de abajo aún no usa el tamaño real de una lista.'
+      'Pasa el mouse sobre "Activar turbo": cambia de color suavemente.',
+      'Haz clic sobre el botón y presiona Tab: todavía no muestra ni hundimiento ni anillo de enfoque.'
     ],
-    mission: 'Crea un array llamado <code>mochila</code> con al menos 3 objetos entre corchetes <code>[...]</code>, muestra <code>mochila[0]</code> y <code>mochila[1]</code> en las ranuras, y usa <code>mochila.length</code> en <code>.total</code>.',
+    mission: 'Agrega .btn-accion:focus-visible con un outline llamativo y .btn-accion:active con transform: scale(0.96);.',
     steps: [
-      'Reemplaza las 3 variables sueltas por: <code>const mochila = [\'🗡️ Espada\', \'🛡️ Escudo\', \'🧪 Poción\'];</code>.',
-      'Asigna <code>mochila[0]</code> a <code>.slot-0</code> y <code>mochila[1]</code> a <code>.slot-1</code> (y <code>mochila[2]</code> a <code>.slot-2</code>).',
-      'En <code>.total</code>, muestra <code>mochila.length + \' objetos en mochila\'</code>.'
+      'Debajo de .btn-accion:hover, agrega .btn-accion:focus-visible con outline: 3px solid #facc15; y outline-offset: 3px;.',
+      'Agrega .btn-accion:active con transform: scale(0.96);.'
     ],
     checks: [
-      { in: 'js', re: '\\bmochila\\s*=\\s*\\[[^\\]]+,[^\\]]+\\]', hint: 'Crea el array mochila = ["...", "...", "..."] con corchetes' },
-      { in: 'js', re: 'mochila\\s*\\[\\s*0\\s*\\]', hint: 'Lee el primer elemento de la lista usando mochila[0]' },
-      { in: 'js', re: 'mochila\\.length', hint: 'Usa mochila.length para contar cuántos elementos hay en el array' }
+      {
+        in: 'css',
+        re: '\\.btn-accion:hover\\s*\\{',
+        hint: 'Mantén la regla .btn-accion:hover'
+      },
+      {
+        in: 'css',
+        re: '\\.btn-accion:focus-visible\\s*\\{[^}]*outline\\s*:',
+        hint: 'Agrega .btn-accion:focus-visible con la propiedad outline'
+      },
+      {
+        in: 'css',
+        re: '\\.btn-accion:active\\s*\\{[^}]*transform\\s*:',
+        hint: 'Agrega .btn-accion:active con transform: scale(0.96);'
+      }
     ],
     challenges: [
-      'Agrega un cuarto objeto a <code>mochila</code> (como <code>\'💎 Gema\'</code>) y mira cómo <code>mochila.length</code> sube solo a 4.',
-      'Usa <code>mochila.push(\'🗝️ Llave\')</code> debajo del array para meter un objeto extra en vivo.'
+      'Haz clic dentro de la vista previa y presiona Tab para ver tu nuevo anillo :focus-visible.',
+      'Cambia scale(0.96) a translateY(2px) en :active y compara cómo se siente.'
     ],
-    goldenRule: 'Un array agrupa listas entre [ ]; el primer lugar siempre es [0] y el tamaño es .length.',
+    goldenRule: 'Todo elemento interactivo merece tres respuestas claras: :hover, :focus-visible y :active.',
     libs: [],
-    html: `<div class="inventario">
-  <div class="titulo">MOCHILA DEL HÉROE</div>
-  <div class="slots">
-    <div class="slot slot-0">---</div>
-    <div class="slot slot-1">---</div>
-    <div class="slot slot-2">---</div>
-  </div>
-  <div class="total">0 objetos</div>
+    html: `<div class="acciones">
+  <button class="btn-accion">Activar turbo</button>
 </div>`,
-    css: `.inventario {
-  width: 400px;
-  padding: 22px;
-  border-radius: 20px;
-  background: #151926;
-  border: 1px solid rgba(250, 204, 21, 0.35);
-  text-align: center;
+    css: `.acciones {
+  padding: 28px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
 }
-.titulo {
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  color: #facc15;
-  font-weight: 800;
-  margin-bottom: 14px;
-}
-.slots {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 14px;
-}
-.slot {
-  padding: 14px 8px;
+
+.btn-accion {
+  padding: 14px 26px;
+  border: none;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 14px;
-  font-weight: 700;
-  color: #f8fafc;
+  background: #38bdf8;
+  color: #0f172a;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
 }
-.total {
-  font-size: 13px;
-  color: #38bdf8;
-  font-weight: 700;
+
+.btn-accion:hover {
+  background: #7dd3fc;
 }`,
-    js: `// Reemplaza estas variables sueltas por un único array llamado mochila:
-const item1 = '🗡️ Espada';
-const item2 = '🛡️ Escudo';
-const item3 = '🧪 Poción';
-
-document.querySelector('.slot-0').textContent = item1;
-document.querySelector('.slot-1').textContent = item2;
-document.querySelector('.slot-2').textContent = item3;
-document.querySelector('.total').textContent = '3 objetos (variables sueltas)';`,
+    js: ``,
     solution: {
-      js: `const mochila = ['🗡️ Espada', '🛡️ Escudo', '🧪 Poción'];
+      css: `.acciones {
+  padding: 28px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
 
-document.querySelector('.slot-0').textContent = mochila[0];
-document.querySelector('.slot-1').textContent = mochila[1];
-document.querySelector('.slot-2').textContent = mochila[2];
-document.querySelector('.total').textContent = mochila.length + ' objetos en mochila';`
+.btn-accion {
+  padding: 14px 26px;
+  border: none;
+  border-radius: 12px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-accion:hover {
+  background: #7dd3fc;
+}
+
+.btn-accion:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 3px;
+}
+
+.btn-accion:active {
+  transform: scale(0.96);
+}`
     }
   },
 
   {
     id: 88,
     stage: 9,
-    title: 'Recorrer toda la lista: forEach',
-    hook: '¿Y si tu lista tiene 200 poderes? No vas a escribir [0], [1], [2]... a mano.',
+    title: 'Selectores por posición en la lista',
+    vocab: { term: 'Structural Pseudo-classes', category: 'Selectores CSS' },
+    hook: '¿Pintar filas alternas y limpiar el último borde sin inventar clases en cada línea del HTML? CSS ya sabe contar.',
     concept: [
-      'El método <code>.forEach()</code> recorre un array de principio a fin y ejecuta tu código una vez por cada elemento.',
-      'Tú le das un nombre temporal al elemento actual (por ejemplo <code>poder</code>) y JavaScript se encarga de pasar por todos sin saltarse ninguno.'
+      '<code>:first-child</code> selecciona al primer hermano, y <code>:last-child</code> al último.',
+      '<code>:nth-child(even)</code> selecciona todas las filas pares (2, 4, 6...) para crear tablas tipo cebra automáticamente.'
     ],
-    analogy: 'Es como pasar lista en el salón de clases: el profesor llama a cada alumno uno por uno hasta terminar la fila.',
+    analogy: 'Es como pasar lista por número de asiento: primero, último o pares, sin ponerles gafete distinto.',
     observe: [
-      'El array <code>poderes</code> tiene 4 elementos, pero en pantalla solo aparece <code>🔥 Fuego</code>.',
-      'Eso pasa porque abajo solo llamamos a <code>agregarChip(poderes[0])</code> a mano.'
+      'Todas las filas de la tabla de puntuaciones se ven idénticas.',
+      'La última fila todavía dibuja una línea divisoria abajo que sobra.'
     ],
-    mission: 'Reemplaza la línea <code>agregarChip(poderes[0]);</code> usando <code>poderes.forEach((poder) => { agregarChip(poder); });</code> para dibujar los 4 poderes automáticamente.',
+    mission: 'Destaca la primera fila con :first-child, pinta las pares con :nth-child(even) y quita el borde inferior a :last-child.',
     steps: [
-      'Borra la línea <code>agregarChip(poderes[0]);</code>.',
-      'Escribe <code>poderes.forEach((poder) => { agregarChip(poder); });</code>.',
-      'Comprueba que aparecen los 4 chips de colores en la lista.'
+      'Agrega .fila:first-child con color: #facc15; y font-weight: 700;.',
+      'Agrega .fila:nth-child(even) con background: rgba(255, 255, 255, 0.04);.',
+      'Agrega .fila:last-child con border-bottom: none;.'
     ],
     checks: [
-      { in: 'js', re: 'poderes\\.forEach\\s*\\(', hint: 'Recorre el array llamando a poderes.forEach((poder) => { ... })' },
-      { in: 'js', re: 'agregarChip\\s*\\(\\s*[a-zA-Z_][a-zA-Z0-9_]*\\s*\\)', hint: 'Dentro del recorrido, llama a agregarChip(poder)' }
+      {
+        in: 'css',
+        re: '\\.fila:first-child\\s*\\{',
+        hint: 'Agrega .fila:first-child para destacar el primer lugar'
+      },
+      {
+        in: 'css',
+        re: '\\.fila:nth-child\\(\\s*even\\s*\\)\\s*\\{',
+        hint: 'Agrega .fila:nth-child(even) para las filas pares'
+      },
+      {
+        in: 'css',
+        re: '\\.fila:last-child\\s*\\{[^}]*border-bottom\\s*:\\s*none\\s*;',
+        hint: 'Agrega .fila:last-child con border-bottom: none;'
+      }
     ],
     challenges: [
-      'Agrega más poderes al array <code>poderes</code> (como <code>\'🌑 Sombra\'</code> y <code>\'✨ Luz\'</code>) y mira que aparecen solos sin tocar el resto del código.',
-      'Cambia el color de los <code>.chip</code> en CSS para darles otro estilo.'
+      'Prueba cambiar even por odd para invertir el rayado de cebra.',
+      'Agrega un quinto <li> en HTML y comprueba que todo sigue funcionando solo.'
     ],
-    goldenRule: 'Siempre que quieras hacer lo mismo con cada elemento de una lista, usa .forEach().',
+    goldenRule: 'Usa pseudo-clases estructurales para estilizar listas dinámicas sin ensuciar el HTML con clases extra.',
     libs: [],
-    html: `<div class="caja-poderes">
-  <div class="titulo">PODERES DESBLOQUEADOS</div>
-  <div class="lista"></div>
-</div>`,
-    css: `.caja-poderes {
-  width: 390px;
-  padding: 24px;
-  border-radius: 20px;
-  background: #151927;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  text-align: center;
+    html: `<ul class="lista-datos">
+  <li class="fila">1. Ana — 980 pts</li>
+  <li class="fila">2. Leo — 860 pts</li>
+  <li class="fila">3. Mia — 790 pts</li>
+  <li class="fila">4. Sol — 710 pts</li>
+</ul>`,
+    css: `.lista-datos {
+  width: 300px;
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  overflow: hidden;
 }
-.titulo {
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  color: #38bdf8;
-  font-weight: 800;
-  margin-bottom: 16px;
-}
-.lista {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
-.chip {
-  padding: 10px 16px;
-  border-radius: 999px;
-  background: rgba(250, 204, 21, 0.14);
-  border: 1px solid rgba(250, 204, 21, 0.45);
-  color: #fef08a;
-  font-weight: 700;
+
+.fila {
+  padding: 12px 18px;
+  border-bottom: 1px solid #2d344d;
+  color: #e2e8f0;
   font-size: 15px;
 }`,
-    js: `const poderes = ['🔥 Fuego', '❄️ Hielo', '⚡ Rayo', '🌪️ Viento'];
-
-// Ahora solo dibujamos el primero a mano. Recorre toda la lista automáticamente:
-agregarChip(poderes[0]);
-
-// --- Ayudante visual (no necesitas modificar esto) ---
-function agregarChip(texto) {
-  const span = document.createElement('span');
-  span.className = 'chip';
-  span.textContent = texto;
-  document.querySelector('.lista').appendChild(span);
-}`,
+    js: ``,
     solution: {
-      js: `const poderes = ['🔥 Fuego', '❄️ Hielo', '⚡ Rayo', '🌪️ Viento'];
+      css: `.lista-datos {
+  width: 300px;
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  overflow: hidden;
+}
 
-poderes.forEach((poder) => {
-  agregarChip(poder);
-});
+.fila {
+  padding: 12px 18px;
+  border-bottom: 1px solid #2d344d;
+  color: #e2e8f0;
+  font-size: 15px;
+}
 
-// --- Ayudante visual (no necesitas modificar esto) ---
-function agregarChip(texto) {
-  const span = document.createElement('span');
-  span.className = 'chip';
-  span.textContent = texto;
-  document.querySelector('.lista').appendChild(span);
+.fila:first-child {
+  color: #facc15;
+  font-weight: 700;
+}
+
+.fila:nth-child(even) {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.fila:last-child {
+  border-bottom: none;
 }`
     }
   },
@@ -771,217 +848,244 @@ function agregarChip(texto) {
   {
     id: 89,
     stage: 9,
-    title: 'Fichas completas: Object ({ nombre, poder })',
-    hook: 'Un array guarda una lista, pero ¿cómo guardas todos los datos de un personaje juntos?',
+    title: 'Orden de cascada y jerarquía',
+    vocab: { term: 'CSS Cascade & Order', category: 'Código Limpio' },
+    hook: 'El CSS de esta tarjeta funciona a medias porque las reglas están revueltas como ropa en una maleta.',
     concept: [
-      'Un <b>Object</b> (objeto) agrupa propiedades con nombre y valor usando llaves <code>{ clave: valor }</code>.',
-      'Para leer un dato del objeto usas un punto: <code>heroe.nombre</code> o <code>heroe.nivel</code>. ¡Súper limpio y fácil de leer!'
+      'Leer CSS se vuelve fácil cuando sigue la misma jerarquía visual del HTML: primero el contenedor, luego sus hijos en orden de aparición y al final sus estados (<code>:hover</code>).',
+      'Además, cuando dos reglas empatan en peso, gana la que aparece más abajo en el archivo (la <b>cascada</b>).'
     ],
-    analogy: 'Si un array es una fila de casilleros numerados, un objeto es una ficha de personaje con etiquetas: Nombre, Poder y Nivel.',
+    analogy: 'Primero construyes las paredes de la casa (.tarjeta), luego pones los muebles (.tarjeta-titulo, .tarjeta-texto, .tarjeta-btn) y al final las luces que reaccionan (:hover).',
     observe: [
-      'La carta del héroe Kael funciona, pero sus datos están regados en 3 variables separadas.',
-      'Si tuvieras 10 héroes así, el código sería un desastre.'
+      'En el código CSS, .tarjeta-btn:hover está arriba del todo y .tarjeta aparece casi al final.',
+      'El orden no coincide con el árbol HTML.'
     ],
-    mission: 'Agrupa los datos en un objeto llamado <code>heroe</code> con propiedades <code>nombre</code>, <code>poder</code> y <code>nivel</code>, y léelos abajo con <code>heroe.nombre</code>, <code>heroe.poder</code> y <code>heroe.nivel</code>.',
+    mission: 'Reordena las reglas del CSS en orden jerárquico: .tarjeta -> .tarjeta-titulo -> .tarjeta-texto -> .tarjeta-btn -> .tarjeta-btn:hover.',
     steps: [
-      'Crea <code>const heroe = { nombre: \'Kael\', poder: \'Rayo Solar\', nivel: 12 };</code>.',
-      'En las líneas de pantalla, reemplaza <code>nombre</code> por <code>heroe.nombre</code>, <code>poder</code> por <code>heroe.poder</code> y <code>nivel</code> por <code>heroe.nivel</code>.',
-      'Comprueba que la ficha sigue luciendo perfecta.'
+      'Mueve la regla .tarjeta al inicio del CSS.',
+      'Ordena después .tarjeta-titulo, luego .tarjeta-texto y luego .tarjeta-btn.',
+      'Deja .tarjeta-btn:hover al final del archivo.'
     ],
     checks: [
-      { in: 'js', re: '\\bheroe\\s*=\\s*\\{[^}]*nombre\\s*:', hint: 'Crea el objeto heroe = { nombre: "...", poder: "...", nivel: 12 }' },
-      { in: 'js', re: 'heroe\\.nombre', hint: 'Lee el nombre usando notación de punto: heroe.nombre' },
-      { in: 'js', re: 'heroe\\.poder', hint: 'Lee el poder usando heroe.poder' }
+      {
+        in: 'css',
+        re: '\\.tarjeta\\s*\\{[\\s\\S]*\\.tarjeta-titulo\\s*\\{[\\s\\S]*\\.tarjeta-texto\\s*\\{[\\s\\S]*\\.tarjeta-btn\\s*\\{[\\s\\S]*\\.tarjeta-btn:hover\\s*\\{',
+        hint: 'Ordena las reglas así: .tarjeta, luego .tarjeta-titulo, luego .tarjeta-texto, luego .tarjeta-btn y al final .tarjeta-btn:hover'
+      }
     ],
     challenges: [
-      'Agrega una cuarta propiedad <code>icono: \'⚡\'</code> dentro de <code>heroe</code> y muéstrala en <code>.icono</code>.',
-      'Sube <code>heroe.nivel++</code> antes de mostrarlo en pantalla.'
+      'Agrega .tarjeta-btn:focus-visible justo debajo de .tarjeta-btn:hover manteniendo la sección de estados al final.',
+      'Verifica que cada bloque tiene una línea en blanco de separación.'
     ],
-    goldenRule: 'Usa objetos { clave: valor } para describir una cosa completa y léela con objeto.clave.',
+    goldenRule: 'Ordena tu CSS de afuera hacia adentro y de reposo hacia interacción.',
     libs: [],
-    html: `<div class="carta">
-  <div class="icono">⚡</div>
-  <div class="nombre">---</div>
-  <div class="poder">---</div>
-  <div class="nivel">Nv. 0</div>
-</div>`,
-    css: `.carta {
-  width: 270px;
-  padding: 26px 22px;
-  border-radius: 22px;
-  text-align: center;
-  background: linear-gradient(165deg, #1e2438, #121521);
-  border: 2px solid #facc15;
-  box-shadow: 0 20px 45px rgba(250, 204, 21, 0.16);
+    html: `<article class="tarjeta">
+  <h2 class="tarjeta-titulo">Módulo ordenado</h2>
+  <p class="tarjeta-texto">El orden del CSS sigue la jerarquía del HTML.</p>
+  <button class="tarjeta-btn">Probar estado</button>
+</article>`,
+    css: `.tarjeta-btn:hover {
+  background: #7dd3fc;
 }
-.icono {
-  font-size: 46px;
-  margin-bottom: 10px;
+
+.tarjeta-texto {
+  margin: 0 0 18px;
+  line-height: 1.5;
+  color: #94a3b8;
 }
-.nombre {
-  font-size: 26px;
-  font-weight: 900;
+
+.tarjeta-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tarjeta {
+  width: 320px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
+
+.tarjeta-titulo {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: #f8fafc;
+}`,
+    js: ``,
+    solution: {
+      css: `.tarjeta {
+  width: 320px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
+
+.tarjeta-titulo {
+  margin: 0 0 8px;
+  font-size: 20px;
   color: #f8fafc;
 }
-.poder {
-  font-size: 14px;
-  color: #38bdf8;
-  font-weight: 700;
-  margin: 6px 0 16px;
+
+.tarjeta-texto {
+  margin: 0 0 18px;
+  line-height: 1.5;
+  color: #94a3b8;
 }
-.nivel {
-  display: inline-block;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: #facc15;
-  color: #11131a;
-  font-weight: 900;
-  font-size: 13px;
-}`,
-    js: `// Variables sueltas: júntalas en un solo objeto llamado "heroe"
-const nombre = 'Kael';
-const poder = 'Rayo Solar';
-const nivel = 12;
 
-document.querySelector('.nombre').textContent = nombre;
-document.querySelector('.poder').textContent = poder;
-document.querySelector('.nivel').textContent = 'Nv. ' + nivel;`,
-    solution: {
-      js: `const heroe = {
-  nombre: 'Kael',
-  poder: 'Rayo Solar',
-  nivel: 12
-};
+.tarjeta-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 700;
+  cursor: pointer;
+}
 
-document.querySelector('.nombre').textContent = heroe.nombre;
-document.querySelector('.poder').textContent = heroe.poder;
-document.querySelector('.nivel').textContent = 'Nv. ' + heroe.nivel;`
+.tarjeta-btn:hover {
+  background: #7dd3fc;
+}`
     }
   },
 
   {
     id: 90,
     stage: 9,
-    title: 'JEFE: Generador de escuadrón en pantalla',
-    hook: 'Es hora de juntar todo: variables, objetos, listas, decisiones y funciones en una pantalla real.',
+    title: 'JEFE: Barra de Botones Ordenada sin Repetición',
+    vocab: { term: 'Segmented Button Bar', category: 'Componentes UI' },
+    hook: 'Combina display, combinadores, estados de interacción y orden limpio para armar una barra segmentada profesional.',
     concept: [
-      'En aplicaciones reales casi nunca dibujas tarjetas a mano: guardas un <b>array de objetos</b> <code>[ {...}, {...} ]</code> y lo recorres con <code>forEach</code>.',
-      'Con un <code>if / else</code> dentro del recorrido, cada tarjeta decide sola si merece una insignia especial de <b>Élite</b>.'
+      'Una barra segmentada agrupa opciones relacionadas dentro de un contenedor compacto con un único botón resaltado.',
+      'Aquí aplicas todo lo aprendido en la etapa: hijo directo (<code>&gt;</code>), <code>inline-block</code>, clases reutilizables y estados accesibles.'
     ],
-    analogy: 'Es como una imprenta automática de credenciales: metes la lista del equipo y la máquina imprime todas las tarjetas con su rango.',
+    analogy: 'Es como el selector de vista de una app profesional: una pastilla ordenada donde cada botón sabe cómo verse en reposo, al pasar el cursor y al seleccionarse.',
     observe: [
-      'En pantalla aparece solo la capitana Nova como ejemplo.',
-      'El ayudante <code>dibujarTarjeta(miembro, rango)</code> ya está conectado y listo para recibir cada objeto.'
+      'Los tres botones están apilados en vertical dentro de la cápsula.',
+      'Ningún botón cambia al pasar el mouse y "Vista" todavía no destaca aunque tiene la clase activo.'
     ],
-    mission: 'Crea un array de objetos llamado <code>escuadron</code> con al menos 3 personajes (<code>{ icono, nombre, rol, nivel }</code>), recórrelo con <code>escuadron.forEach(...)</code>, usa un <code>if</code> para dar el rango <code>"⭐ Élite"</code> si <code>nivel >= 10</code>, y llama a <code>dibujarTarjeta(miembro, rango)</code>.',
+    mission: 'Convierte .nav-list > li a display: inline-block; y completa los estados .btn:hover, .btn:focus-visible y .btn.activo en orden limpio.',
     steps: [
-      'Crea <code>const escuadron = [ { icono: \'🚀\', nombre: \'Nova\', rol: \'Piloto\', nivel: 12 }, ... ];</code> con 3 integrantes.',
-      'Recorre el array con <code>escuadron.forEach((miembro) => { ... });</code>.',
-      'Dentro, decide el rango con <code>if (miembro.nivel >= 10)</code> y llama a <code>dibujarTarjeta(miembro, rango)</code>.'
+      'Crea .nav-list > li con display: inline-block; para poner los botones en fila.',
+      'Completa .btn:hover con un color de fondo sutil para el hover.',
+      'Agrega .btn:focus-visible con outline visible.',
+      'Agrega .btn.activo con fondo #38bdf8 y texto #0f172a.'
     ],
     checks: [
-      { in: 'js', re: '\\bescuadron\\s*=\\s*\\[\\s*\\{', hint: 'Crea un array de objetos llamado escuadron = [ { ... }, { ... } ]' },
-      { in: 'js', re: 'escuadron\\.forEach\\s*\\(', hint: 'Recorre la lista completa con escuadron.forEach((miembro) => { ... })' },
-      { in: 'js', re: '\\bif\\s*\\(', hint: 'Usa if para decidir si el miembro es Élite según su nivel' }
+      {
+        in: 'css',
+        re: '\\.nav-list\\s*>\\s*li\\s*\\{[^}]*display\\s*:\\s*inline-block\\s*;',
+        hint: 'Agrega .nav-list > li con display: inline-block;'
+      },
+      {
+        in: 'css',
+        re: '\\.btn:hover\\s*\\{',
+        hint: 'Agrega la regla .btn:hover'
+      },
+      {
+        in: 'css',
+        re: '\\.btn:focus-visible\\s*\\{[^}]*outline\\s*:',
+        hint: 'Agrega .btn:focus-visible con outline'
+      },
+      {
+        in: 'css',
+        re: '\\.btn\\.activo\\s*\\{',
+        hint: 'Agrega .btn.activo para destacar el botón seleccionado'
+      }
     ],
     challenges: [
-      'Agrega un cuarto miembro al array <code>escuadron</code> y mira cómo se acomoda en el grid.',
-      'Muestra el total de integrantes en el título usando <code>escuadron.length</code> y un template string.'
+      'Mueve la clase activo en el HTML de "Vista" a "Código" para probar el cambio de pestaña.',
+      'Agrega .btn:active con transform: scale(0.96); para darle respuesta táctil.'
     ],
-    goldenRule: 'Array de objetos + forEach + if/else es la fórmula base para construir cualquier lista en la web.',
+    goldenRule: 'Un componente sólido nace de HTML semántico, selectores específicos sin excesos y estados completos.',
     libs: [],
-    html: `<div class="panel">
-  <div class="cabecera">ESCUADRÓN ESTELAR</div>
-  <div class="grid"></div>
-</div>`,
-    css: `.panel {
-  width: 500px;
-  text-align: center;
+    html: `<nav class="barra-seg">
+  <ul class="nav-list">
+    <li>
+      <button class="btn activo">Vista</button>
+    </li>
+    <li>
+      <button class="btn">Código</button>
+    </li>
+    <li>
+      <button class="btn">Ajustes</button>
+    </li>
+  </ul>
+</nav>`,
+    css: `.barra-seg {
+  padding: 6px;
+  border-radius: 14px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
 }
-.cabecera {
-  font-size: 13px;
-  letter-spacing: 0.2em;
-  color: #facc15;
-  font-weight: 900;
-  margin-bottom: 18px;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-.card {
-  padding: 18px 12px;
-  border-radius: 18px;
-  background: linear-gradient(165deg, #1b2235, #121623);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
-}
-.card.elite {
-  border-color: #facc15;
-  box-shadow: 0 14px 30px rgba(250, 204, 21, 0.18);
-}
-.ico { font-size: 36px; margin-bottom: 8px; }
-.nom { font-size: 17px; font-weight: 800; color: #f8fafc; }
-.rol { font-size: 12px; color: #94a3b8; margin: 4px 0 10px; }
-.badge {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 800;
-  background: rgba(56, 189, 248, 0.16);
-  color: #38bdf8;
-}
-.card.elite .badge {
-  background: rgba(250, 204, 21, 0.2);
-  color: #facc15;
-}`,
-    js: `// Por ahora solo dibujamos un personaje suelto.
-// Cámbialo por un array "escuadron" de 3 objetos, recórrelo y decide su rango:
-const ejemplo = { icono: '🚀', nombre: 'Nova', rol: 'Piloto', nivel: 12 };
-dibujarTarjeta(ejemplo, '⭐ Élite · Nv. ' + ejemplo.nivel);
 
-// --- Ayudante visual (no necesitas modificar esto) ---
-function dibujarTarjeta(miembro, textoRango) {
-  const card = document.createElement('div');
-  card.className = miembro.nivel >= 10 ? 'card elite' : 'card';
-  card.innerHTML = \`
-    <div class="ico">\${miembro.icono}</div>
-    <div class="nom">\${miembro.nombre}</div>
-    <div class="rol">\${miembro.rol}</div>
-    <div class="badge">\${textoRango}</div>
-  \`;
-  document.querySelector('.grid').appendChild(card);
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
 }`,
+    js: ``,
     solution: {
-      js: `const escuadron = [
-  { icono: '🚀', nombre: 'Nova', rol: 'Piloto', nivel: 12 },
-  { icono: '🛡️', nombre: 'Titan', rol: 'Defensa', nivel: 8 },
-  { icono: '⚡', nombre: 'Spark', rol: 'Ingeniera', nivel: 15 }
-];
+      css: `.barra-seg {
+  padding: 6px;
+  border-radius: 14px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
 
-escuadron.forEach((miembro) => {
-  let rango = '';
-  if (miembro.nivel >= 10) {
-    rango = \`⭐ Élite · Nv. \${miembro.nivel}\`;
-  } else {
-    rango = \`Recluta · Nv. \${miembro.nivel}\`;
-  }
-  dibujarTarjeta(miembro, rango);
-});
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 
-// --- Ayudante visual (no necesitas modificar esto) ---
-function dibujarTarjeta(miembro, textoRango) {
-  const card = document.createElement('div');
-  card.className = miembro.nivel >= 10 ? 'card elite' : 'card';
-  card.innerHTML = \`
-    <div class="ico">\${miembro.icono}</div>
-    <div class="nom">\${miembro.nombre}</div>
-    <div class="rol">\${miembro.rol}</div>
-    <div class="badge">\${textoRango}</div>
-  \`;
-  document.querySelector('.grid').appendChild(card);
+.nav-list > li {
+  display: inline-block;
+}
+
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #facc15;
+  outline-offset: 2px;
+}
+
+.btn.activo {
+  background: #38bdf8;
+  color: #0f172a;
 }`
     }
   }

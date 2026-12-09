@@ -1,1039 +1,901 @@
-// Etapa 8 · El Dibujo Vivo (SVG + CSS) — niveles 71-80
+// Etapa 8 · Modelo de Caja (Box Model) (Mundo 2: CSS) — niveles 71-80
 LAB.addLevels([
   {
     id: 71,
     stage: 8,
-    title: 'Tu primer dibujo vivo (SVG)',
-    hook: 'Un SVG no es una foto congelada: es código que CSS puede pintar y animar en vivo.',
+    title: 'Dimensiones exactas con width y height',
+    vocab: { term: 'Width & Height', category: 'Box Model' },
+    hook: 'Tu caja mide apenas lo que ocupa su texto. ¿Le damos un tamaño fijo en píxeles para que domine el espacio?',
     concept: [
-      'En HTML normal pintas con <code>background</code> y <code>border</code>. En <b>SVG</b> (dibujos hechos con código) pintas con <code>fill</code> (relleno) y <code>stroke</code> (contorno).',
-      'Lo mejor: puedes ponerles <code>transition</code> y <code>:hover</code> igual que a cualquier caja.'
+      'Todo elemento en HTML es una caja rectangular. Por defecto, muchas cajas se ajustan al tamaño mínimo de su contenido.',
+      'Con <code>width</code> fijas el ancho horizontal y con <code>height</code> fijas la altura vertical en píxeles (<code>px</code>).'
     ],
-    analogy: 'Imagina un dibujo para colorear hecho con tinta mágica: cuando acercas el dedo, el borde y el relleno cambian de color solos.',
+    analogy: 'Es como cortar un panel de vidrio a medida: tú decides exactamente cuántos píxeles mide de ancho y cuántos de alto.',
     observe: [
-      'Pasa el mouse sobre el escudo geométrico: crece un poco, pero sus colores siguen fríos.',
-      'Mira el HTML: el escudo es un <code>&lt;polygon&gt;</code> dentro de un <code>&lt;svg&gt;</code>.'
+      'En la vista previa, .modulo está apretado alrededor de las palabras "MÓDULO A1".',
+      'Fíjate cómo el contenedor crece al instante cuando escribes medidas explícitas.'
     ],
-    mission: 'Agrega <code>transition</code> a <code>.escudo</code> y cambia su <code>fill</code> y su <code>stroke</code> dentro de <code>.icono:hover .escudo</code>.',
+    mission: 'Agrega width: 240px; y height: 120px; dentro de .modulo.',
     steps: [
-      'En <code>.escudo</code>, agrega <code>transition: fill 0.35s ease, stroke 0.35s ease;</code>.',
-      'Crea la regla <code>.icono:hover .escudo</code> y dale un nuevo <code>fill</code> (ej. <code>#34d399</code>) y un nuevo <code>stroke</code> (ej. <code>#22d3ee</code>).'
+      'Ve a la pestaña CSS y haz clic dentro de .modulo { ... }.',
+      'Agrega la línea width: 240px;.',
+      'Agrega debajo la línea height: 120px;.'
     ],
     checks: [
-      { in: 'css', re: '\\.escudo[\\s\\S]*?transition\\s*:', hint: 'Agrega transition a .escudo para que el cambio de color sea suave' },
-      { in: 'css', re: ':hover[\\s\\S]*?fill\\s*:', hint: 'Cambia la propiedad fill al pasar el mouse (:hover)' },
-      { in: 'css', re: ':hover[\\s\\S]*?stroke\\s*:', hint: 'Cambia la propiedad stroke al pasar el mouse (:hover)' }
+      {
+        in: 'css',
+        re: '\\.modulo\\s*\\{[^}]*width\\s*:\\s*\\d+px',
+        hint: 'Agrega width: 240px; dentro de .modulo'
+      },
+      {
+        in: 'css',
+        re: '\\.modulo\\s*\\{[^}]*height\\s*:\\s*\\d+px',
+        hint: 'Agrega height: 120px; dentro de .modulo'
+      }
     ],
     challenges: [
-      'Cambia también <code>stroke-width: 8;</code> en <code>:hover</code> para engrosar el borde al tocarlo.',
-      'Anima el <code>fill</code> de <code>.nucleo</code> (el círculo central) al mismo tiempo.'
+      'Pon el mismo valor en width y height (por ejemplo 160px) para formar un cuadrado exacto.',
+      'Prueba width: 340px; y height: 56px; para convertir la caja en un banner alargado.'
     ],
-    goldenRule: 'En SVG, fill es el relleno y stroke es el borde; ambos se animan con CSS normal.',
+    goldenRule: 'width controla el ancho (eje X) y height controla el alto (eje Y) de la caja.',
     libs: [],
-    html: `<svg class="icono" viewBox="0 0 160 160" width="180" height="180">
-  <polygon class="escudo" points="80,14 140,44 128,116 80,146 32,116 20,44" />
-  <circle class="nucleo" cx="80" cy="80" r="20" />
-</svg>`,
-    css: `.icono {
-  cursor: pointer;
-  filter: drop-shadow(0 0 22px rgba(52, 211, 153, 0.35));
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.icono:hover {
-  transform: scale(1.12);
-}
-
-.escudo {
-  fill: #172030;
-  stroke: #34d399;
-  stroke-width: 5;
-  stroke-linejoin: round;
-}
-
-.nucleo {
-  fill: #34d399;
+    html: `<div class="modulo">MÓDULO A1</div>`,
+    css: `.modulo {
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background-color: #6366f1;
+  color: #f8fafc;
+  font-weight: 800;
+  letter-spacing: 1px;
 }`,
     js: ``,
     solution: {
-      css: `.icono {
-  cursor: pointer;
-  filter: drop-shadow(0 0 22px rgba(52, 211, 153, 0.35));
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.icono:hover {
-  transform: scale(1.12);
-}
-
-.escudo {
-  fill: #172030;
-  stroke: #34d399;
-  stroke-width: 5;
-  stroke-linejoin: round;
-  transition: fill 0.35s ease, stroke 0.35s ease;
-}
-
-.icono:hover .escudo {
-  fill: rgba(52, 211, 153, 0.25);
-  stroke: #22d3ee;
-}
-
-.nucleo {
-  fill: #34d399;
+      css: `.modulo {
+  width: 240px;
+  height: 120px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background-color: #6366f1;
+  color: #f8fafc;
+  font-weight: 800;
+  letter-spacing: 1px;
 }`
     }
   },
+
   {
     id: 72,
     stage: 8,
-    title: 'Mira láser con stroke-dasharray',
-    hook: 'Corta una línea sólida en pedazos y tendrás una mira futurista en dos líneas de CSS.',
+    title: 'Aire interior con padding uniforme',
+    vocab: { term: 'Inner Padding', category: 'Box Model' },
+    hook: 'El texto está pegado contra el borde como si no pudiera respirar. ¿Le abrimos un colchón interior?',
     concept: [
-      '<code>stroke-dasharray</code> parte cualquier trazo SVG en guiones y huecos. Por ejemplo, <code>stroke-dasharray: 22 14;</code> dibuja 22 unidades de línea y 14 de espacio.',
-      'Si cambias esos números en <code>:hover</code> con <code>transition</code>, los segmentos se estiran y se encogen como un escáner.'
+      '<code>padding</code> es el espacio interior entre el borde de la caja y el contenido que vive dentro.',
+      'Cuando pones un solo valor, como <code>padding: 24px;</code>, agregas exactamente el mismo aire arriba, abajo, a la izquierda y a la derecha.'
     ],
-    analogy: 'Es como cortar una cinta luminosa con tijeras: el primer número es el largo del trozo y el segundo es el hueco entre trozos.',
+    analogy: 'El padding es el relleno de espuma dentro de una caja de envío: protege el contenido para que no choque contra las paredes.',
     observe: [
-      'Mira la mira futurista: el aro exterior es una línea continua, algo aburrida.',
-      'El punto central ya pulsa esperando a que el aro se fragmente.'
+      'Mira cómo las letras de .aviso rozan el borde azul por los cuatro lados.',
+      'Observa cómo cambia la sensación de orden en cuanto le das aire interior.'
     ],
-    mission: 'Agrega <code>stroke-dasharray</code> a <code>.anillo</code> y cámbialo dentro de <code>.mira:hover .anillo</code> para que la mira se ajuste al pasar el mouse.',
+    mission: 'Agrega padding: 24px; dentro de .aviso para darle espacio interior uniforme.',
     steps: [
-      'En <code>.anillo</code>, agrega <code>stroke-dasharray: 24 14;</code>.',
-      'En <code>.mira:hover .anillo</code>, agrega <code>stroke-dasharray: 64 12;</code> y pasa el mouse encima.'
+      'Abre la pestaña CSS y entra en .aviso { ... }.',
+      'Agrega la propiedad padding: 24px; antes de cerrar la llave.'
     ],
     checks: [
-      { in: 'css', re: 'stroke-dasharray\\s*:', hint: 'Agrega stroke-dasharray a .anillo para convertir la línea en segmentos' },
-      { in: 'css', re: ':hover[\\s\\S]*?stroke-dasharray\\s*:', hint: 'Cambia stroke-dasharray dentro de :hover para animar el efecto de mira' }
+      {
+        in: 'css',
+        re: '\\.aviso\\s*\\{[^}]*padding\\s*:\\s*[1-9]\\d*px',
+        hint: 'Agrega padding: 24px; dentro de .aviso'
+      }
     ],
     challenges: [
-      'Prueba 3 números seguidos: <code>stroke-dasharray: 30 8 6 8;</code> (patrón código Morse).',
-      'Agrega <code>stroke-linecap: round;</code> para que cada segmento tenga puntas redondeadas.'
+      'Sube el valor a padding: 40px; para crear una tarjeta con mucho aire minimalista.',
+      'Bájalo a padding: 4px; y comprueba lo incómodo que se vuelve leer sin espacio interior.'
     ],
-    goldenRule: 'stroke-dasharray convierte cualquier borde SVG en guiones animables.',
+    goldenRule: 'padding crea aire por DENTRO de la caja, separando el contenido de su borde.',
     libs: [],
-    html: `<svg class="mira" viewBox="0 0 180 180" width="200" height="200">
-  <circle class="anillo" cx="90" cy="90" r="68" />
-  <circle class="centro" cx="90" cy="90" r="14" />
-</svg>`,
-    css: `.mira {
-  cursor: pointer;
-  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.5));
-}
-
-.anillo {
-  fill: none;
-  stroke: #34d399;
-  stroke-width: 7;
-  transition: stroke-dasharray 0.5s ease, stroke 0.4s ease;
-}
-
-.mira:hover .anillo {
-  stroke: #22d3ee;
-}
-
-.centro {
-  fill: #34d399;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: radar 1.4s ease-in-out infinite alternate;
-}
-
-@keyframes radar {
-  from { transform: scale(0.75); opacity: 0.6; }
-  to   { transform: scale(1.25); opacity: 1; }
+    html: `<div class="aviso">Sistema en línea y funcionando al 100%.</div>`,
+    css: `.aviso {
+  width: 280px;
+  border: 2px solid #38bdf8;
+  border-radius: 12px;
+  background-color: #1e293b;
+  color: #f8fafc;
+  line-height: 1.5;
 }`,
     js: ``,
     solution: {
-      css: `.mira {
-  cursor: pointer;
-  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.5));
-}
-
-.anillo {
-  fill: none;
-  stroke: #34d399;
-  stroke-width: 7;
-  stroke-dasharray: 24 14;
-  transition: stroke-dasharray 0.5s ease, stroke 0.4s ease;
-}
-
-.mira:hover .anillo {
-  stroke: #22d3ee;
-  stroke-dasharray: 64 12;
-}
-
-.centro {
-  fill: #34d399;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: radar 1.4s ease-in-out infinite alternate;
-}
-
-@keyframes radar {
-  from { transform: scale(0.75); opacity: 0.6; }
-  to   { transform: scale(1.25); opacity: 1; }
+      css: `.aviso {
+  width: 280px;
+  padding: 24px;
+  border: 2px solid #38bdf8;
+  border-radius: 12px;
+  background-color: #1e293b;
+  color: #f8fafc;
+  line-height: 1.5;
 }`
     }
   },
+
   {
     id: 73,
     stage: 8,
-    title: 'El lápiz fantasma',
-    hook: 'Este es el truco más famoso del SVG: hacer que una línea se dibuje sola en pantalla.',
+    title: 'padding abreviado: vertical y horizontal',
+    vocab: { term: 'Padding Shorthand', category: 'Box Model' },
+    hook: 'Un botón necesita más aire a los lados que arriba y abajo. ¿Cómo lo escribimos en una sola línea?',
     concept: [
-      'Pon <code>pathLength="100"</code> en el <code>&lt;path&gt;</code> para decirle al navegador que el trazo mide exactamente 100.',
-      'Luego usa <code>stroke-dasharray: 100</code> (un guion del tamaño total) y anima <code>stroke-dashoffset</code> de <code>100</code> (oculto) a <code>0</code> (visible).'
+      'Cuando escribes <b>dos valores</b> en <code>padding: 12px 28px;</code>, el primero manda arriba/abajo (vertical) y el segundo a izquierda/derecha (horizontal).',
+      'Este atajo evita escribir cuatro líneas separadas (<code>padding-top</code>, <code>padding-right</code>, etc.) y deja botones mucho más proporcionados.'
     ],
-    analogy: 'Es como esconder una cuerda de 100 cm dentro de una manga y jalarla hacia afuera poco a poco.',
+    analogy: 'Es como cortar un sándwich rectangular: poco borde arriba y abajo, pero buen espacio cómodo a los costados.',
     observe: [
-      'Mira el rayo de neón: ya tiene <code>pathLength="100"</code> en el HTML y <code>stroke-dasharray: 100</code> en el CSS.',
-      'Como todavía no animamos <code>stroke-dashoffset</code>, el rayo está quieto y completo.'
+      'El botón .pildora tiene padding: 6px; parejo, por eso se ve apretado en los extremos.',
+      'Con dos valores distintos se estirará lateralmente con elegancia.'
     ],
-    mission: 'Crea un <code>@keyframes</code> que anime <code>stroke-dashoffset</code> de <code>100</code> a <code>0</code> y aplícalo a <code>.rayo</code> con <code>animation</code>.',
+    mission: 'Cambia el padding de .pildora a dos valores: 12px vertical y 28px horizontal (padding: 12px 28px;).',
     steps: [
-      'En <code>.rayo</code>, agrega <code>stroke-dashoffset: 100;</code> y <code>animation: dibujar 2s ease-in-out infinite alternate;</code>.',
-      'Al final del CSS, define <code>@keyframes dibujar { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }</code>.'
+      'En CSS busca la regla .pildora { ... }.',
+      'Reemplaza padding: 6px; por padding: 12px 28px;.'
     ],
     checks: [
-      { in: 'css', re: 'stroke-dashoffset\\s*:', hint: 'Usa stroke-dashoffset para ocultar y revelar el trazo' },
-      { in: 'css', re: '@keyframes\\s+[\\w-]+', hint: 'Crea un @keyframes que lleve stroke-dashoffset de 100 a 0' },
-      { in: 'css', re: 'animation\\s*:', hint: 'Aplica la animación a .rayo usando la propiedad animation' }
+      {
+        in: 'css',
+        re: '\\.pildora\\s*\\{[^}]*padding\\s*:\\s*\\d+px\\s+\\d+px',
+        hint: 'Usa dos valores en .pildora, por ejemplo padding: 12px 28px;'
+      }
     ],
     challenges: [
-      'Cambia el <code>to</code> a <code>stroke-dashoffset: -100;</code>: el rayo entra por un lado y sale por el otro.',
-      'Cambia <code>stroke-dasharray: 100;</code> por <code>stroke-dasharray: 30 70;</code> para un pulso eléctrico que recorre el cable.'
+      'Prueba cuatro valores en sentido horario (arriba, derecha, abajo, izquierda): padding: 10px 32px 14px 32px;.',
+      'Prueba invertirlos: padding: 28px 12px; y observa por qué casi nunca se usa en botones.'
     ],
-    goldenRule: 'pathLength="100" + stroke-dasharray: 100 + stroke-dashoffset de 100 a 0 = cualquier trazo se dibuja solo.',
+    goldenRule: 'padding: V H; asigna aire vertical primero y horizontal después en una sola línea.',
     libs: [],
-    html: `<svg class="lienzo" viewBox="0 0 160 180" width="180" height="200">
-  <path class="sombra" d="M95 14 L38 98 L82 98 L64 166 L124 78 L80 78 Z" />
-  <path class="rayo" pathLength="100" d="M95 14 L38 98 L82 98 L64 166 L124 78 L80 78 Z" />
-</svg>`,
-    css: `.lienzo {
-  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.55));
-}
-
-.sombra {
-  fill: none;
-  stroke: rgba(52, 211, 153, 0.16);
-  stroke-width: 6;
-  stroke-linejoin: round;
-}
-
-.rayo {
-  fill: none;
-  stroke: #34d399;
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 100;
+    html: `<button class="pildora">Activar Escudo</button>`,
+    css: `.pildora {
+  padding: 6px;
+  border: none;
+  border-radius: 999px;
+  background-color: #22d3ee;
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
 }`,
     js: ``,
     solution: {
-      css: `.lienzo {
-  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.55));
-}
-
-.sombra {
-  fill: none;
-  stroke: rgba(52, 211, 153, 0.16);
-  stroke-width: 6;
-  stroke-linejoin: round;
-}
-
-.rayo {
-  fill: none;
-  stroke: #34d399;
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: dibujar 2s ease-in-out infinite alternate;
-}
-
-@keyframes dibujar {
-  from { stroke-dashoffset: 100; }
-  to   { stroke-dashoffset: 0; }
+      css: `.pildora {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 999px;
+  background-color: #22d3ee;
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
 }`
     }
   },
+
   {
     id: 74,
     stage: 8,
-    title: 'El check de pago aprobado',
-    hook: 'Esa palomita verde que te da paz mental cuando pagas en una app: hoy la construyes tú.',
+    title: 'Separar cajas vecinas con margin',
+    vocab: { term: 'Outer Margin', category: 'Box Model' },
+    hook: 'Estos tres elementos están pegados bloque contra bloque. ¿Les damos espacio personal por fuera?',
     concept: [
-      'Para dibujar dos piezas en orden, ambas usan el mismo truco (<code>pathLength="100"</code> + <code>stroke-dashoffset</code>), pero la segunda lleva un <b>delay</b>.',
-      'Con <code>forwards</code> ambas se quedan dibujadas al terminar, como una firma real.'
+      'Si <code>padding</code> empuja hacia adentro, <code>margin</code> empuja hacia afuera para separar una caja de sus vecinas.',
+      'Puedes usar <code>margin-bottom: 16px;</code> para separar hacia abajo, o <code>margin: 16px 0;</code> para dar espacio arriba y abajo.'
     ],
-    analogy: 'Es como firmar un documento: primero trazas el círculo y medio segundo después pones la palomita adentro.',
+    analogy: 'El margin es la distancia de seguridad entre coches estacionados: no cambia el tamaño del coche, solo evita que choquen entre sí.',
     observe: [
-      'Pulsa "Repetir": el círculo verde ya se dibuja solo, pero la palomita (<code>.check</code>) aparece desde el principio sin animarse.',
-      'Fíjate en <code>@keyframes trazo</code>: ya está listo para reutilizarlo.'
+      'Las tres tarjetas .item se tocan borde con borde formando un bloque pegado.',
+      'El espacio exterior es transparente: deja ver el fondo oscuro detrás.'
     ],
-    mission: 'Oculta <code>.check</code> con <code>stroke-dasharray: 100</code> y <code>stroke-dashoffset: 100</code>, y anímalo con <code>trazo</code> usando un retraso (ej. <code>0.5s</code>) y <code>forwards</code>.',
+    mission: 'Agrega margin-bottom: 16px; (o margin: 16px 0;) dentro de .item para separar los elementos.',
     steps: [
-      'En <code>.check</code>, agrega <code>stroke-dasharray: 100;</code> y <code>stroke-dashoffset: 100;</code>.',
-      'Agrega <code>animation: trazo 0.45s ease-out 0.55s forwards;</code> y pulsa "Repetir".'
+      'Ve a la pestaña CSS y entra en .item { ... }.',
+      'Agrega la línea margin-bottom: 16px;.'
     ],
     checks: [
-      { in: 'css', re: '\\.check[\\s\\S]*?stroke-dasharray\\s*:', hint: 'Agrega stroke-dasharray: 100 dentro de .check' },
-      { in: 'css', re: '\\.check[\\s\\S]*?stroke-dashoffset\\s*:', hint: 'Agrega stroke-dashoffset: 100 dentro de .check' },
-      { in: 'css', re: '\\.check[\\s\\S]*?animation\\s*:[^;]*forwards', hint: 'Anima .check con trazo y forwards para que se quede dibujado' }
+      {
+        in: 'css',
+        re: '\\.item\\s*\\{[^}]*margin(?:-bottom|-top)?\\s*:\\s*[1-9]\\d*px',
+        hint: 'Agrega margin-bottom: 16px; dentro de .item'
+      }
     ],
     challenges: [
-      'Haz que el círculo y el check se dibujen en <code>0.3s</code> total: ¡sensación instantánea!',
-      'Cambia el color del trazo a dorado (<code>#fbbf24</code>) para un sello VIP.'
+      'Prueba usar margin: 16px 24px; y observa cómo también se encogen respecto a los lados.',
+      'Usa .item:last-child { margin-bottom: 0; } para quitar el margen sobrante del último elemento.'
     ],
-    goldenRule: 'Reutiliza el mismo @keyframes de trazo y coordina piezas con animation-delay + forwards.',
+    goldenRule: 'padding separa por dentro; margin separa por fuera entre cajas vecinas.',
     libs: [],
-    html: `<div class="caja">
-  <svg id="badge" viewBox="0 0 120 120" width="150" height="150">
-    <circle class="aro" pathLength="100" cx="60" cy="60" r="46" />
-    <path class="check" pathLength="100" d="M36 62 L53 78 L86 44" />
-  </svg>
-  <button id="btn">↻ Repetir</button>
+    html: `<div class="lista">
+  <div class="item">Elemento 1 · Sensor térmico</div>
+  <div class="item">Elemento 2 · Escudo orbital</div>
+  <div class="item">Elemento 3 · Propulsor iónico</div>
 </div>`,
-    css: `.caja {
-  display: grid;
-  place-items: center;
-  gap: 22px;
+    css: `.lista {
+  width: 300px;
 }
 
-svg {
-  filter: drop-shadow(0 0 22px rgba(52, 211, 153, 0.5));
-}
-
-.aro {
-  fill: rgba(52, 211, 153, 0.08);
-  stroke: #34d399;
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: trazo 0.6s ease-out forwards;
-}
-
-.check {
-  fill: none;
-  stroke: #6ee7b7;
-  stroke-width: 8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-button {
-  padding: 10px 20px;
+.item {
+  padding: 14px 18px;
   border: 1px solid #334155;
-  border-radius: 999px;
-  background: #1a2030;
-  color: #e8e8f0;
+  border-radius: 10px;
+  background-color: #1e293b;
+  color: #e2e8f0;
   font-weight: 600;
-  cursor: pointer;
-}
-
-button:hover { background: #242d42; }
-
-@keyframes trazo {
-  to { stroke-dashoffset: 0; }
 }`,
-    js: `const svg = document.getElementById('badge');
-document.getElementById('btn').onclick = () => {
-  svg.querySelectorAll('.aro, .check').forEach(el => {
-    el.style.animation = 'none';
-    el.getBoundingClientRect();
-    el.style.animation = '';
-  });
-};`,
+    js: ``,
     solution: {
-      css: `.caja {
-  display: grid;
-  place-items: center;
-  gap: 22px;
+      css: `.lista {
+  width: 300px;
 }
 
-svg {
-  filter: drop-shadow(0 0 22px rgba(52, 211, 153, 0.5));
-}
-
-.aro {
-  fill: rgba(52, 211, 153, 0.08);
-  stroke: #34d399;
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: trazo 0.6s ease-out forwards;
-}
-
-.check {
-  fill: none;
-  stroke: #6ee7b7;
-  stroke-width: 8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: trazo 0.45s ease-out 0.55s forwards;
-}
-
-button {
-  padding: 10px 20px;
+.item {
+  padding: 14px 18px;
+  margin-bottom: 16px;
   border: 1px solid #334155;
-  border-radius: 999px;
-  background: #1a2030;
-  color: #e8e8f0;
+  border-radius: 10px;
+  background-color: #1e293b;
+  color: #e2e8f0;
   font-weight: 600;
-  cursor: pointer;
-}
-
-button:hover { background: #242d42; }
-
-@keyframes trazo {
-  to { stroke-dashoffset: 0; }
 }`
     }
   },
+
   {
     id: 75,
     stage: 8,
-    title: 'Engranajes que giran en su sitio',
-    hook: '¿Por qué cuando giras una pieza SVG sale volando como un péndulo loco?',
+    title: 'Centrado clásico con margin: 0 auto',
+    vocab: { term: 'Auto Centering', category: 'Box Model' },
+    hook: 'El bloque mide 220px dentro de una caja más ancha, pero está pegado a la izquierda. ¿Cómo lo centras sin Flexbox?',
     concept: [
-      'En SVG el eje de giro por defecto NO es el centro de la pieza: es la esquina superior izquierda <code>(0, 0)</code> de todo el lienzo.',
-      'El antídoto de oro son dos líneas: <code>transform-box: fill-box;</code> (usa el tamaño de la propia pieza) y <code>transform-origin: center;</code>.'
+      'Cuando una caja de bloque tiene un <code>width</code> definido menor que su contenedor, sobra espacio libre a la derecha.',
+      'Al escribir <code>margin: 0 auto;</code>, le dices al navegador: <code>0</code> arriba y abajo, y reparte automáticamente el espacio sobrante por igual a izquierda y derecha.'
     ],
-    analogy: 'Sin fill-box, la rueda gira atada a la esquina de la habitación; con fill-box, gira sobre su propio tornillo central.',
+    analogy: 'Es como colgar un cuadro de 50 cm en una pared de 1 metro calculando que quede exactamente el mismo margen vacío a ambos lados.',
     observe: [
-      'Mira los dos engranajes: se balancean locos saliendo del cuadro en vez de rotar en su lugar.',
-      'Ese es el error número 1 al animar SVG, y se arregla en 2 líneas.'
+      'Mira la caja punteada .contenedor: dentro vive .bloque con width: 220px; pegado a la izquierda.',
+      'Sin width definido, margin: 0 auto no tendría espacio sobrante que repartir.'
     ],
-    mission: 'Agrega <code>transform-box: fill-box;</code> y <code>transform-origin: center;</code> a <code>.engrane</code> para que ambos giren sobre su propio centro.',
+    mission: 'Agrega margin: 0 auto; dentro de .bloque para centrarlo horizontalmente.',
     steps: [
-      'Ubica la regla <code>.engrane</code> en el CSS.',
-      'Agrega <code>transform-box: fill-box;</code> y <code>transform-origin: center;</code>.'
+      'Abre la pestaña CSS y ubica .bloque { ... }.',
+      'Agrega la línea margin: 0 auto; dentro de .bloque.'
     ],
     checks: [
-      { in: 'css', re: 'transform-box\\s*:\\s*fill-box', hint: 'Agrega transform-box: fill-box; dentro de .engrane' },
-      { in: 'css', re: 'transform-origin\\s*:\\s*(center|50%\\s+50%)', hint: 'Agrega transform-origin: center; dentro de .engrane' }
+      {
+        in: 'css',
+        re: '\\.bloque\\s*\\{[^}]*margin\\s*:\\s*0(?:px)?\\s+auto\\b',
+        hint: 'Agrega margin: 0 auto; dentro de .bloque'
+      }
     ],
     challenges: [
-      'Acelera <code>.chico</code> a <code>2.4s</code> para que parezca un reloj mecánico real.',
-      'Cambia <code>linear</code> por <code>steps(8)</code> para que avance como un reloj de aguja.'
+      'Cambia margin: 0 auto; por margin: 24px auto; para centrar y además dar aire arriba y abajo.',
+      'Prueba quitar width: 220px; temporalmente para comprobar que sin ancho fijo no se centra.'
     ],
-    goldenRule: 'Siempre que rotes o escales una pieza dentro de un SVG, usa transform-box: fill-box + transform-origin: center.',
+    goldenRule: 'Un bloque con width fijo se centra horizontalmente en una línea con margin: 0 auto;.',
     libs: [],
-    html: `<svg viewBox="0 0 260 170" width="300" height="196">
-  <g class="engrane grande">
-    <circle cx="92" cy="88" r="42" fill="none" stroke="#34d399" stroke-width="14" stroke-dasharray="18 15" />
-    <circle cx="92" cy="88" r="24" fill="#172030" stroke="#34d399" stroke-width="5" />
-    <circle cx="92" cy="88" r="8" fill="#34d399" />
-  </g>
-  <g class="engrane chico">
-    <circle cx="176" cy="88" r="28" fill="none" stroke="#22d3ee" stroke-width="12" stroke-dasharray="14 11" />
-    <circle cx="176" cy="88" r="15" fill="#172030" stroke="#22d3ee" stroke-width="4" />
-    <circle cx="176" cy="88" r="5" fill="#22d3ee" />
-  </g>
-</svg>`,
-    css: `svg {
-  background: #161a26;
-  border-radius: 20px;
-  border: 1px solid #2a314a;
-  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.25));
+    html: `<div class="contenedor">
+  <div class="bloque">Centrado clásico</div>
+</div>`,
+    css: `.contenedor {
+  width: 420px;
+  padding: 24px;
+  border: 2px dashed #475569;
+  border-radius: 16px;
 }
 
-.engrane {
-  animation: girar 6s linear infinite;
-}
-
-.chico {
-  animation-direction: reverse;
-  animation-duration: 4s;
-}
-
-@keyframes girar {
-  to { transform: rotate(360deg); }
+.bloque {
+  width: 220px;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #6366f1;
+  color: #f8fafc;
+  font-weight: 800;
+  text-align: center;
 }`,
     js: ``,
     solution: {
-      css: `svg {
-  background: #161a26;
-  border-radius: 20px;
-  border: 1px solid #2a314a;
-  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.25));
+      css: `.contenedor {
+  width: 420px;
+  padding: 24px;
+  border: 2px dashed #475569;
+  border-radius: 16px;
 }
 
-.engrane {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: girar 6s linear infinite;
-}
-
-.chico {
-  animation-direction: reverse;
-  animation-duration: 4s;
-}
-
-@keyframes girar {
-  to { transform: rotate(360deg); }
+.bloque {
+  width: 220px;
+  padding: 16px;
+  margin: 0 auto;
+  border-radius: 12px;
+  background-color: #6366f1;
+  color: #f8fafc;
+  font-weight: 800;
+  text-align: center;
 }`
     }
   },
+
   {
     id: 76,
     stage: 8,
-    title: 'Neón líquido en SVG',
-    hook: 'Los degradados dentro de un SVG también respiran: puedes animar cada color por separado.',
+    title: 'Estilos de borde con border y border-left',
+    vocab: { term: 'Border Stroke', category: 'Box Model' },
+    hook: 'Tus tres cajas no tienen marco. ¿Probamos línea sólida, zona punteada y barra lateral de acento?',
     concept: [
-      'Un <code>&lt;linearGradient&gt;</code> en SVG se compone de paradas <code>&lt;stop&gt;</code>, y cada una tiene una propiedad CSS llamada <code>stop-color</code>.',
-      'Si animas <code>stop-color</code> con <code>@keyframes</code>, el degradado fluye como aurora boreal sin gastar casi CPU.'
+      '<code>border</code> lleva tres datos en orden: grosor, estilo y color (ejemplo: <code>2px solid #22d3ee</code>).',
+      'Además de <code>solid</code> (continuo), existen estilos como <code>dashed</code> (guiones), y puedes pintar un solo lado con <code>border-left</code>.'
     ],
-    analogy: 'Es como tener dos focos de colores apuntando a un cristal mientras alguien gira lentamente sus perillas de tono.',
+    analogy: 'Un borde puede ser un marco completo de cuadro, la línea punteada de un cupón recortable o una franja señalizadora en un solo costado.',
     observe: [
-      'Mira la insignia holográfica: flota suave, pero su degradado verde-cian está congelado.',
-      'En el HTML, las dos paradas del degradado ya tienen las clases <code>.s1</code> y <code>.s2</code>.'
+      'Las tres cajas tienen fondo y padding, pero todavía no muestran bordes.',
+      'Verás en vivo cómo un mismo Box Model cambia de propósito según el estilo de su borde.'
     ],
-    mission: 'Crea un <code>@keyframes</code> que cambie <code>stop-color</code> y aplícalo a <code>.s1</code> (y si quieres también a <code>.s2</code>) para que el degradado cobre vida.',
+    mission: 'Agrega border: 2px solid #22d3ee; a .caja-solida, border: 2px dashed #a855f7; a .caja-punteada y border-left: 5px solid #facc15; a .nota-acento.',
     steps: [
-      'Crea <code>@keyframes flujo1 { 0%, 100% { stop-color: #34d399; } 50% { stop-color: #a855f7; } }</code>.',
-      'Aplica <code>animation: flujo1 3s ease-in-out infinite;</code> dentro de <code>.s1</code> (y haz otro color para <code>.s2</code>).'
+      'En .caja-solida agrega border: 2px solid #22d3ee;.',
+      'En .caja-punteada agrega border: 2px dashed #a855f7;.',
+      'En .nota-acento agrega border-left: 5px solid #facc15;.'
     ],
     checks: [
-      { in: 'css', re: 'stop-color\\s*:', hint: 'Anima la propiedad stop-color dentro de un @keyframes' },
-      { in: 'css', re: '\\.s[12][\\s\\S]*?animation\\s*:', hint: 'Aplica animation a .s1 (y/o .s2)' }
+      {
+        in: 'css',
+        re: '\\.caja-solida\\s*\\{[^}]*border\\s*:\\s*\\d+px\\s+solid\\s+[^;\\s}]+',
+        hint: 'Agrega border: 2px solid #22d3ee; en .caja-solida'
+      },
+      {
+        in: 'css',
+        re: '\\.caja-punteada\\s*\\{[^}]*border\\s*:\\s*\\d+px\\s+dashed\\s+[^;\\s}]+',
+        hint: 'Agrega border: 2px dashed #a855f7; en .caja-punteada'
+      },
+      {
+        in: 'css',
+        re: '\\.nota-acento\\s*\\{[^}]*border-left\\s*:\\s*\\d+px\\s+solid\\s+[^;\\s}]+',
+        hint: 'Agrega border-left: 5px solid #facc15; en .nota-acento'
+      }
     ],
     challenges: [
-      'Agrega un tercer color al <code>50%</code> (ej. <code>#f472b6</code>) y acelera la duración a <code>1.8s</code>.',
-      'Cambia los atributos <code>x2="100%" y2="100%"</code> en el HTML por <code>x2="0%" y2="100%"</code> para un degradado vertical.'
+      'Prueba cambiar dashed por dotted en .caja-punteada para ver puntos redondos en lugar de guiones.',
+      'Cambia border-left en .nota-acento a 8px solid #34d399 y crea un aviso de éxito.'
     ],
-    goldenRule: 'En SVG, los <stop> de un degradado aceptan stop-color en CSS y se animan con @keyframes.',
+    goldenRule: 'border: grosor estilo color; dibuja marcos completos, o usa border-left para acentos laterales.',
     libs: [],
-    html: `<svg class="emblema" viewBox="0 0 200 200" width="210" height="210">
-  <defs>
-    <linearGradient id="neon" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop class="s1" offset="0%" stop-color="#34d399" />
-      <stop class="s2" offset="100%" stop-color="#22d3ee" />
-    </linearGradient>
-  </defs>
-  <path d="M100 18 L172 60 L172 140 L100 182 L28 140 L28 60 Z" fill="url(#neon)" />
-  <path d="M100 48 L146 75 L146 125 L100 152 L54 125 L54 75 Z" fill="#11131a" opacity="0.55" />
-  <circle cx="100" cy="100" r="22" fill="url(#neon)" />
-</svg>`,
-    css: `.emblema {
-  filter: drop-shadow(0 0 28px rgba(52, 211, 153, 0.45));
-  animation: flotar 3s ease-in-out infinite alternate;
+    html: `<div class="muro">
+  <div class="pieza caja-solida">Borde sólido 2px</div>
+  <div class="pieza caja-punteada">Zona punteada dashed</div>
+  <div class="pieza nota-acento">Aviso con barra lateral</div>
+</div>`,
+    css: `.muro {
+  width: 300px;
+  display: grid;
+  gap: 14px;
 }
 
-.s1 {
-  stop-color: #34d399;
+.pieza {
+  padding: 16px 20px;
+  background-color: #1e293b;
+  color: #f8fafc;
+  font-weight: 700;
 }
 
-.s2 {
-  stop-color: #22d3ee;
+.caja-solida {
+  border-radius: 10px;
 }
 
-@keyframes flotar {
-  from { transform: translateY(8px); }
-  to   { transform: translateY(-10px); }
+.caja-punteada {
+  border-radius: 10px;
+}
+
+.nota-acento {
+  border-radius: 6px;
 }`,
     js: ``,
     solution: {
-      css: `.emblema {
-  filter: drop-shadow(0 0 28px rgba(52, 211, 153, 0.45));
-  animation: flotar 3s ease-in-out infinite alternate;
+      css: `.muro {
+  width: 300px;
+  display: grid;
+  gap: 14px;
 }
 
-.s1 {
-  animation: flujo1 3.2s ease-in-out infinite;
+.pieza {
+  padding: 16px 20px;
+  background-color: #1e293b;
+  color: #f8fafc;
+  font-weight: 700;
 }
 
-.s2 {
-  animation: flujo2 3.2s ease-in-out infinite;
+.caja-solida {
+  border-radius: 10px;
+  border: 2px solid #22d3ee;
 }
 
-@keyframes flujo1 {
-  0%, 100% { stop-color: #34d399; }
-  50%      { stop-color: #f472b6; }
+.caja-punteada {
+  border-radius: 10px;
+  border: 2px dashed #a855f7;
 }
 
-@keyframes flujo2 {
-  0%, 100% { stop-color: #22d3ee; }
-  50%      { stop-color: #fbbf24; }
-}
-
-@keyframes flotar {
-  from { transform: translateY(8px); }
-  to   { transform: translateY(-10px); }
+.nota-acento {
+  border-radius: 6px;
+  border-left: 5px solid #facc15;
 }`
     }
   },
+
   {
     id: 77,
     stage: 8,
-    title: 'Anillo de progreso circular',
-    hook: 'Los anillos de salud de un smartwatch son solo un círculo SVG y una resta de primaria.',
+    title: 'Esquinas, píldoras y círculos con border-radius',
+    vocab: { term: 'Border Radius', category: 'Estética UI' },
+    hook: 'Todas las cajas nacen con esquinas de 90 grados. ¿Las transformamos en tarjeta suave, píldora y círculo perfecto?',
     concept: [
-      'Si el círculo tiene <code>pathLength="100"</code> y <code>stroke-dasharray: 100</code>, entonces para mostrar un <code>75%</code> solo ocultas lo que sobra: <code>100 - 75 = 25</code>.',
-      'Con la variable <code>--pct</code> y <code>stroke-dashoffset: calc(100 - var(--pct))</code>, el anillo se ajusta solo a cualquier porcentaje.'
+      '<code>border-radius</code> redondea las cuatro esquinas de una caja.',
+      'Con <code>16px</code> logras tarjetas modernas; con <code>999px</code> creas píldoras redondeadas; y con <code>50%</code> sobre un cuadrado exacto obtienes un círculo perfecto.'
     ],
-    analogy: 'Es como una pizza de 100 rebanadas: si quieres mostrar 75%, escondes 100 menos 75.',
+    analogy: 'Es como pasar una lija por las esquinas de una madera: un poco suaviza la punta, mucho la vuelve cápsula, y al 50% en un cuadrado hace una moneda.',
     observe: [
-      'Haz clic en los botones <b>25%</b>, <b>75%</b> y <b>100%</b>: el número del centro cambia, pero el anillo verde se queda siempre lleno al 100%.',
-      'Fíjate que <code>.progreso</code> ya tiene <code>transition: stroke-dashoffset 0.7s ease;</code> lista.'
+      'Las tres figuras tienen esquinas filosas ahora mismo.',
+      'Fíjate en .circulo: ya tiene width: 90px; y height: 90px; iguales para que 50% forme un círculo real.'
     ],
-    mission: 'Agrega <code>stroke-dashoffset: calc(100 - var(--pct));</code> dentro de <code>.progreso</code> para que el anillo obedezca a los botones.',
+    mission: 'Redondea .tarjeta con 16px, .pildora con 999px y .circulo con 50% usando border-radius.',
     steps: [
-      'Ubica la regla <code>.progreso</code> en el CSS.',
-      'Agrega <code>stroke-dashoffset: calc(100 - var(--pct));</code> y haz clic en 25%, 75% y 100%.'
+      'En .tarjeta agrega border-radius: 16px;.',
+      'En .pildora agrega border-radius: 999px;.',
+      'En .circulo agrega border-radius: 50%;.'
     ],
     checks: [
-      { in: 'css', re: 'stroke-dashoffset\\s*:\\s*calc\\s*\\(', hint: 'Agrega stroke-dashoffset: calc(...) dentro de .progreso' },
-      { in: 'css', re: 'var\\s*\\(\\s*--pct\\s*\\)', hint: 'Usa var(--pct) dentro de calc(100 - var(--pct))' }
+      {
+        in: 'css',
+        re: '\\.tarjeta\\s*\\{[^}]*border-radius\\s*:\\s*16px',
+        hint: 'Agrega border-radius: 16px; dentro de .tarjeta'
+      },
+      {
+        in: 'css',
+        re: '\\.pildora\\s*\\{[^}]*border-radius\\s*:\\s*999px',
+        hint: 'Agrega border-radius: 999px; dentro de .pildora'
+      },
+      {
+        in: 'css',
+        re: '\\.circulo\\s*\\{[^}]*border-radius\\s*:\\s*50%',
+        hint: 'Agrega border-radius: 50%; dentro de .circulo'
+      }
     ],
     challenges: [
-      'Cambia <code>transition</code> a <code>cubic-bezier(0.34, 1.56, 0.64, 1)</code> para que el anillo rebote al llegar.',
-      'Quita <code>transform: rotate(-90deg)</code> en <code>svg</code> para ver desde qué hora arranca realmente un círculo SVG (¡las 3 en punto!).'
+      'Cambia .tarjeta a border-radius: 28px 4px 28px 4px; para redondear solo dos esquinas opuestas.',
+      'Prueba cambiar el height de .circulo a 50px dejando 50% para ver cómo nace un óvalo.'
     ],
-    goldenRule: 'pathLength="100" + stroke-dashoffset: calc(100 - var(--pct)) = anillo de progreso exacto sin fórmulas de π.',
+    goldenRule: '16px = tarjeta amigable, 999px = píldora infinita, 50% en un cuadrado = círculo perfecto.',
     libs: [],
-    html: `<div class="panel" id="panel" style="--pct: 75">
-  <div class="ring">
-    <svg viewBox="0 0 120 120" width="160" height="160">
-      <circle class="fondo" cx="60" cy="60" r="50" />
-      <circle class="progreso" pathLength="100" cx="60" cy="60" r="50" />
-    </svg>
-    <span class="valor" id="val">75%</span>
-  </div>
-  <div class="botones">
-    <button data-p="25">25%</button>
-    <button data-p="75">75%</button>
-    <button data-p="100">100%</button>
-  </div>
+    html: `<div class="galeria">
+  <div class="tarjeta">Tarjeta 16px</div>
+  <div class="pildora">Píldora 999px</div>
+  <div class="circulo">50%</div>
 </div>`,
-    css: `.panel {
+    css: `.galeria {
   display: grid;
-  place-items: center;
-  gap: 22px;
+  justify-items: center;
+  gap: 16px;
 }
 
-.ring {
-  position: relative;
-  display: grid;
-  place-items: center;
+.tarjeta {
+  width: 240px;
+  padding: 18px;
+  background-color: #1e293b;
+  border: 2px solid #38bdf8;
+  color: #f8fafc;
+  font-weight: 700;
+  text-align: center;
 }
 
-svg {
-  transform: rotate(-90deg);
-  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.4));
-}
-
-.fondo {
-  fill: none;
-  stroke: #1f2638;
-  stroke-width: 10;
-}
-
-.progreso {
-  fill: none;
-  stroke: #34d399;
-  stroke-width: 10;
-  stroke-linecap: round;
-  stroke-dasharray: 100;
-  transition: stroke-dashoffset 0.7s ease;
-}
-
-.valor {
-  position: absolute;
-  font-size: 30px;
+.pildora {
+  padding: 10px 26px;
+  background-color: #a855f7;
+  color: #f8fafc;
   font-weight: 800;
-  color: #e8e8f0;
 }
 
-.botones {
-  display: flex;
-  gap: 10px;
-}
-
-button {
-  padding: 8px 16px;
-  border: 1px solid #334155;
-  border-radius: 999px;
-  background: #1a2030;
-  color: #e8e8f0;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-button:hover { border-color: #34d399; color: #34d399; }`,
-    js: `const panel = document.getElementById('panel');
-const val = document.getElementById('val');
-document.querySelectorAll('button[data-p]').forEach(btn => {
-  btn.onclick = () => {
-    const p = btn.dataset.p;
-    panel.style.setProperty('--pct', p);
-    val.textContent = p + '%';
-  };
-});`,
-    solution: {
-      css: `.panel {
+.circulo {
+  width: 90px;
+  height: 90px;
   display: grid;
   place-items: center;
-  gap: 22px;
-}
-
-.ring {
-  position: relative;
-  display: grid;
-  place-items: center;
-}
-
-svg {
-  transform: rotate(-90deg);
-  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.4));
-}
-
-.fondo {
-  fill: none;
-  stroke: #1f2638;
-  stroke-width: 10;
-}
-
-.progreso {
-  fill: none;
-  stroke: #34d399;
-  stroke-width: 10;
-  stroke-linecap: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: calc(100 - var(--pct));
-  transition: stroke-dashoffset 0.7s ease;
-}
-
-.valor {
-  position: absolute;
-  font-size: 30px;
-  font-weight: 800;
-  color: #e8e8f0;
-}
-
-.botones {
-  display: flex;
-  gap: 10px;
-}
-
-button {
-  padding: 8px 16px;
-  border: 1px solid #334155;
-  border-radius: 999px;
-  background: #1a2030;
-  color: #e8e8f0;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-button:hover { border-color: #34d399; color: #34d399; }`
-    }
-  },
-  {
-    id: 78,
-    stage: 8,
-    title: 'Metamorfosis con CSS d: path()',
-    hook: '¿Un círculo que se transforma en estrella con puro CSS, sin una sola línea de JavaScript?',
-    concept: [
-      'En navegadores modernos puedes cambiar el contorno de un <code>&lt;path&gt;</code> desde CSS usando <code>d: path("...")</code> y animarlo con <code>transition</code>.',
-      'El único requisito: ambas formas deben tener la <b>misma cantidad y tipo de puntos/curvas</b> para que el navegador sepa a dónde mover cada punto.'
-    ],
-    analogy: 'Es como moldear plastilina con 4 dedos: mientras uses los mismos 4 dedos, puedes pasar suavemente de esfera a estrella.',
-    observe: [
-      'Pasa el mouse sobre la esfera verde: cambia a color turquesa, pero su silueta sigue siendo redonda.',
-      'Mira el CSS: <code>.forma</code> ya tiene <code>transition: d 0.6s ...</code> esperando la nueva forma.'
-    ],
-    mission: 'Agrega <code>d: path("...")</code> dentro de <code>.lienzo:hover .forma</code> usando la ruta de estrella de 4 puntas para ver la metamorfosis.',
-    steps: [
-      'Dentro de <code>.lienzo:hover .forma</code>, agrega:',
-      '<code>d: path("M 50 8 C 58 38 62 42 92 50 C 62 58 58 62 50 92 C 42 62 38 58 8 50 C 38 42 42 38 50 8 Z");</code>',
-      'Pasa el mouse encima y observa cómo la esfera se estira en estrella con rebote.'
-    ],
-    checks: [
-      { in: 'css', re: ':hover[\\s\\S]*?d\\s*:\\s*path\\s*\\(', hint: 'Agrega d: path("...") dentro de .lienzo:hover .forma' }
-    ],
-    challenges: [
-      'Mueve un par de números de los <code>C</code> (por ejemplo cambia <code>58 38</code> por <code>90 10</code>) para inventar una criatura orgánica.',
-      'Anima <code>d: path(...)</code> dentro de un <code>@keyframes</code> infinito para que respire sola.'
-    ],
-    goldenRule: 'CSS anima d: path() suavemente siempre que la forma inicial y final tengan los mismos comandos.',
-    libs: [],
-    html: `<svg class="lienzo" viewBox="0 0 100 100" width="210" height="210">
-  <path class="forma" />
-</svg>`,
-    css: `.lienzo {
-  cursor: pointer;
-  filter: drop-shadow(0 0 24px rgba(52, 211, 153, 0.5));
-}
-
-.forma {
-  fill: #34d399;
-  d: path("M 50 15 C 72 15 85 28 85 50 C 85 72 72 85 50 85 C 28 85 15 72 15 50 C 15 28 28 15 50 15 Z");
-  transition: d 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.45s ease;
-}
-
-.lienzo:hover .forma {
-  fill: #22d3ee;
+  background-color: #22d3ee;
+  color: #0f172a;
+  font-weight: 900;
 }`,
     js: ``,
     solution: {
-      css: `.lienzo {
-  cursor: pointer;
-  filter: drop-shadow(0 0 24px rgba(52, 211, 153, 0.5));
+      css: `.galeria {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
 }
 
-.forma {
-  fill: #34d399;
-  d: path("M 50 15 C 72 15 85 28 85 50 C 85 72 72 85 50 85 C 28 85 15 72 15 50 C 15 28 28 15 50 15 Z");
-  transition: d 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.45s ease;
+.tarjeta {
+  width: 240px;
+  padding: 18px;
+  border-radius: 16px;
+  background-color: #1e293b;
+  border: 2px solid #38bdf8;
+  color: #f8fafc;
+  font-weight: 700;
+  text-align: center;
 }
 
-.lienzo:hover .forma {
-  fill: #22d3ee;
-  d: path("M 50 8 C 58 38 62 42 92 50 C 62 58 58 62 50 92 C 42 62 38 58 8 50 C 38 42 42 38 50 8 Z");
+.pildora {
+  padding: 10px 26px;
+  border-radius: 999px;
+  background-color: #a855f7;
+  color: #f8fafc;
+  font-weight: 800;
+}
+
+.circulo {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background-color: #22d3ee;
+  color: #0f172a;
+  font-weight: 900;
 }`
     }
   },
+
   {
-    id: 79,
+    id: 78,
     stage: 8,
-    title: 'Órbita sin CSS ni JS (SMIL)',
-    hook: 'SVG tiene su propio motor secreto adentro del HTML: puedes poner un cometa a seguir una curva en 3 líneas.',
+    title: 'Medidas fieles con box-sizing: border-box',
+    vocab: { term: 'Border-Box Sizing', category: 'Box Model' },
+    hook: 'Ambas cajas dicen medir 240px, pero la de abajo sobresale como si estuviera rota. ¿Quién la infló?',
     concept: [
-      '<b>SMIL</b> son etiquetas de animación que viven dentro del propio SVG: <code>&lt;animate&gt;</code> cambia un atributo (como el radio <code>r</code>) y <code>&lt;animateMotion&gt;</code> hace que un objeto viaje sobre un camino.',
-      'Solo conectas <code>&lt;mpath href="#ruta" /&gt;</code> y el elemento sigue la pista automáticamente.'
+      'Con el modo clásico <code>content-box</code>, el <code>padding</code> y el <code>border</code> se <b>suman por fuera</b> del <code>width</code>, agrandando tu caja sin avisar.',
+      'Con <code>box-sizing: border-box</code>, el padding y el borde crecen hacia adentro: si pides <code>240px</code>, medirá exactamente <code>240px</code> totales.'
     ],
-    analogy: 'Es como poner un carrito sobre las vías de un tren: tú dibujas la vía una vez y el tren la recorre solo.',
+    analogy: 'content-box es una maleta a la que le sumas el grosor de las ruedas por fuera; border-box es medir la maleta entera de borde a borde para que quepa en el estante.',
     observe: [
-      'Mira la pista en forma de infinito (<code>#ruta</code>) y la bolita luminosa en la esquina superior izquierda.',
-      'La bolita ya late gracias a <code>&lt;animate attributeName="r" ... /&gt;</code>, pero todavía no está montada en la pista.'
+      'La barra superior .regla mide exactamente 240px.',
+      'La caja .caja-exacta también dice width: 240px;, pero mide 300px reales porque tiene content-box + 24px de padding + 6px de borde por cada lado.'
     ],
-    mission: 'Agrega <code>&lt;animateMotion dur="3s" repeatCount="indefinite"&gt;&lt;mpath href="#ruta" /&gt;&lt;/animateMotion&gt;</code> dentro del círculo <code>.cometa</code> en el HTML.',
+    mission: 'Cambia box-sizing: content-box; por box-sizing: border-box; en .caja-exacta para alinearla exactamente a 240px.',
     steps: [
-      'En el HTML, busca la etiqueta <code>&lt;circle class="cometa" ...&gt;</code>.',
-      'Justo debajo de <code>&lt;animate ... /&gt;</code>, agrega <code>&lt;animateMotion dur="3s" repeatCount="indefinite"&gt;&lt;mpath href="#ruta" /&gt;&lt;/animateMotion&gt;</code>.'
+      'Ve a la pestaña CSS y busca .caja-exacta { ... }.',
+      'Reemplaza box-sizing: content-box; por box-sizing: border-box;.'
     ],
     checks: [
-      { in: 'html', re: '<animateMotion\\b', hint: 'Agrega la etiqueta <animateMotion> dentro del círculo .cometa' },
-      { in: 'html', re: '<mpath\\b[^>]*href\\s*=\\s*["\']#ruta["\']', hint: 'Agrega <mpath href="#ruta" /> dentro de <animateMotion>' },
-      { in: 'html', re: '<animateMotion[^>]*repeatCount\\s*=\\s*["\']indefinite["\']', hint: 'Pon repeatCount="indefinite" en <animateMotion> para que viaje sin parar' }
+      {
+        in: 'css',
+        re: '\\.caja-exacta\\s*\\{[^}]*box-sizing\\s*:\\s*content-box',
+        not: true,
+        hint: 'Quita content-box de .caja-exacta'
+      },
+      {
+        in: 'css',
+        re: '\\.caja-exacta\\s*\\{[^}]*box-sizing\\s*:\\s*border-box',
+        hint: 'Escribe box-sizing: border-box; dentro de .caja-exacta'
+      }
     ],
     challenges: [
-      'Cambia <code>dur="3s"</code> por <code>dur="1.2s"</code> para modo hipervelocidad.',
-      'Duplica el <code>&lt;circle class="cometa"&gt;</code> y agrega <code>begin="-1.5s"</code> en su <code>&lt;animateMotion&gt;</code> para tener dos cometas persiguiéndose.'
+      'Aumenta el padding de .caja-exacta a 36px y observa cómo sigue midiendo exactamente 240px de ancho.',
+      'Aumenta el border a 14px solid #f472b6 y comprueba que jamás se desborda de la regla.'
     ],
-    goldenRule: 'Con <animateMotion> + <mpath href="#id"> cualquier pieza SVG sigue una curva sin una línea de CSS ni JS.',
+    goldenRule: 'box-sizing: border-box hace que padding y border vivan DENTRO del width declarado.',
     libs: [],
-    html: `<svg viewBox="0 0 280 150" width="320" height="172">
-  <path id="ruta" class="pista"
-    d="M140 75 C185 15, 255 15, 255 75 C255 135, 185 135, 140 75 C95 15, 25 15, 25 75 C25 135, 95 135, 140 75 Z" />
-  <circle class="cometa" r="8">
-    <animate attributeName="r" values="7;11;7" dur="1s" repeatCount="indefinite" />
-  </circle>
-</svg>`,
-    css: `svg {
-  overflow: visible;
-  filter: drop-shadow(0 0 14px rgba(52, 211, 153, 0.45));
+    html: `<div class="medidor">
+  <div class="regla">Regla exacta: 240px</div>
+  <div class="caja-exacta">width: 240px + padding + border</div>
+</div>`,
+    css: `.medidor {
+  width: 320px;
+  display: grid;
+  gap: 14px;
 }
 
-.pista {
-  fill: none;
-  stroke: rgba(52, 211, 153, 0.35);
-  stroke-width: 4;
-  stroke-dasharray: 8 8;
+.regla {
+  box-sizing: border-box;
+  width: 240px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #22d3ee;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 800;
 }
 
-.cometa {
-  fill: #34d399;
-  filter: drop-shadow(0 0 12px #22d3ee);
+.caja-exacta {
+  box-sizing: content-box;
+  width: 240px;
+  padding: 24px;
+  border: 6px solid #f472b6;
+  border-radius: 12px;
+  background-color: #1e293b;
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 700;
 }`,
     js: ``,
     solution: {
-      html: `<svg viewBox="0 0 280 150" width="320" height="172">
-  <path id="ruta" class="pista"
-    d="M140 75 C185 15, 255 15, 255 75 C255 135, 185 135, 140 75 C95 15, 25 15, 25 75 C25 135, 95 135, 140 75 Z" />
-  <circle class="cometa" r="8">
-    <animate attributeName="r" values="7;11;7" dur="1s" repeatCount="indefinite" />
-    <animateMotion dur="3s" repeatCount="indefinite">
-      <mpath href="#ruta" />
-    </animateMotion>
-  </circle>
-</svg>`
+      css: `.medidor {
+  width: 320px;
+  display: grid;
+  gap: 14px;
+}
+
+.regla {
+  box-sizing: border-box;
+  width: 240px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #22d3ee;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.caja-exacta {
+  box-sizing: border-box;
+  width: 240px;
+  padding: 24px;
+  border: 6px solid #f472b6;
+  border-radius: 12px;
+  background-color: #1e293b;
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 700;
+}`
     }
   },
+
+  {
+    id: 79,
+    stage: 8,
+    title: 'Anillo externo sin empujar nada: outline',
+    vocab: { term: 'Focus Outline', category: 'Accesibilidad A11y' },
+    hook: 'Si agregas un borde grueso al seleccionar un botón, los vecinos saltan de lugar. ¿Cómo dibujamos un anillo de foco sin mover 1 píxel?',
+    concept: [
+      'A diferencia de <code>border</code>, la propiedad <code>outline</code> dibuja un contorno por fuera de la caja <b>sin ocupar espacio en el layout</b>.',
+      'Con <code>outline-offset</code> separas ese anillo unos píxeles hacia afuera: es la técnica ideal para estados de foco (<code>:focus-visible</code>) accesibles por teclado.'
+    ],
+    analogy: 'border engorda el cuerpo del botón y empuja a sus vecinos; outline es un halo de luz flotando alrededor sin tocar a nadie.',
+    observe: [
+      'Tienes dos botones lado a lado: .btn-activo representa el botón seleccionado por teclado.',
+      'Fíjate en el botón vecino: cuando añadas outline y outline-offset, el vecino no se moverá ni un milímetro.'
+    ],
+    mission: 'Agrega outline: 3px solid #facc15; y outline-offset: 4px; dentro de .btn-activo.',
+    steps: [
+      'En la pestaña CSS busca la regla .btn-activo { ... }.',
+      'Agrega la línea outline: 3px solid #facc15;.',
+      'Agrega debajo la línea outline-offset: 4px;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.btn-activo\\s*\\{[^}]*outline\\s*:\\s*\\d+px\\s+solid\\s+[^;\\s}]+',
+        hint: 'Agrega outline: 3px solid #facc15; dentro de .btn-activo'
+      },
+      {
+        in: 'css',
+        re: '\\.btn-activo\\s*\\{[^}]*outline-offset\\s*:\\s*\\d+px',
+        hint: 'Agrega outline-offset: 4px; dentro de .btn-activo'
+      }
+    ],
+    challenges: [
+      'Prueba poner outline-offset: -5px; (negativo) para meter el anillo luminoso por dentro del botón.',
+      'Cambia el color del outline a #38bdf8 y úsalo en una regla .btn:focus-visible en tus propios proyectos.'
+    ],
+    goldenRule: 'outline + outline-offset muestran dónde está el foco sin empujar ningún elemento vecino.',
+    libs: [],
+    html: `<div class="barra-botones">
+  <button class="btn btn-activo">Botón Enfoque</button>
+  <button class="btn">Botón Vecino</button>
+</div>`,
+    css: `.barra-botones {
+  display: flex;
+  gap: 16px;
+}
+
+.btn {
+  padding: 12px 20px;
+  border: 2px solid #38bdf8;
+  border-radius: 10px;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-activo {
+  background-color: #1e293b;
+}`,
+    js: ``,
+    solution: {
+      css: `.barra-botones {
+  display: flex;
+  gap: 16px;
+}
+
+.btn {
+  padding: 12px 20px;
+  border: 2px solid #38bdf8;
+  border-radius: 10px;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-activo {
+  background-color: #1e293b;
+  outline: 3px solid #facc15;
+  outline-offset: 4px;
+}`
+    }
+  },
+
   {
     id: 80,
     stage: 8,
-    title: 'JEFE: Logo que se dibuja y se rellena',
-    hook: 'El clásico intro de marca premium: primero el contorno se dibuja solo, luego la tinta lo inunda.',
+    title: 'JEFE: Tarjeta Box Model con Medidas Exactas',
+    vocab: { term: 'UI Card Component', category: 'Componentes UI' },
+    hook: '¡Jefe de la Etapa 8! Toma esta estructura sin forma y construye un componente tarjeta exacto al píxel.',
     concept: [
-      'Aquí juntas todo lo de la etapa: <code>pathLength="100"</code>, <code>stroke-dasharray</code>, <code>stroke-dashoffset</code>, <code>forwards</code> y <b>dos animaciones encadenadas con coma</b>.',
-      'Primero corre <code>dibujar</code> para trazar el borde; cuando termina, entra <code>rellenar</code> (con delay) para encender el color.'
+      'Todo componente UI profesional domina las cuatro capas del Box Model: contenido con <code>width</code>, aire con <code>padding</code>, marco con <code>border</code> + <code>border-radius</code> y separación con <code>margin</code>.',
+      'Si además sumas <code>box-sizing: border-box</code> y una sombra <code>box-shadow</code>, la tarjeta se mantendrá fiel a su ancho y despegará del fondo.'
     ],
-    analogy: 'Es como un artista de neón: primero dobla el tubo de vidrio con la forma del logo y al final enciende la corriente.',
+    analogy: 'Es ensamblar una vitrina de museo: medidas exactas (border-box + width), espacio interior cómodo (padding), cristal enmarcado (border + radius) y pedestal centrado (margin + box-shadow).',
     observe: [
-      'Pulsa "Repetir intro": el hexágono exterior ya se dibuja con elegancia, pero el rayo interior (<code>.emblema</code>) está estático y sin rellenar.',
-      'Los dos <code>@keyframes</code> (<code>dibujar</code> y <code>rellenar</code>) ya existen al final del CSS.'
+      '.card-pro empieza con box-sizing: content-box;, pegada a la izquierda y sin padding, borde ni sombra.',
+      'Cuando completes las propiedades dentro de .card-pro, quedará centrada dentro de .escena con medidas exactas.'
     ],
-    mission: 'En <code>.emblema</code>, prepara el trazo con <code>stroke-dasharray: 100</code> y <code>stroke-dashoffset: 100</code>, y encadena <code>dibujar</code> y <code>rellenar</code> en <code>animation</code> separados por coma.',
+    mission: 'En .card-pro aplica box-sizing: border-box;, width: 320px;, padding: 24px;, margin: 0 auto;, border: 2px solid #38bdf8;, border-radius: 20px; y box-shadow.',
     steps: [
-      'En <code>.emblema</code>, agrega <code>stroke-dasharray: 100;</code> y <code>stroke-dashoffset: 100;</code>.',
-      'Agrega <code>animation: dibujar 0.9s ease-out 0.5s forwards, rellenar 0.6s ease 1.3s forwards;</code>.',
-      'Pulsa "Repetir intro" y disfruta tu logo cobrar vida.'
+      'Cambia box-sizing: content-box; por box-sizing: border-box; y agrega width: 320px;.',
+      'Agrega padding: 24px; y margin: 0 auto; para darle aire interior y centrarla.',
+      'Agrega border: 2px solid #38bdf8;, border-radius: 20px; y box-shadow: 0 20px 45px rgba(56, 189, 248, 0.22);.'
     ],
     checks: [
-      { in: 'css', re: '\\.emblema[\\s\\S]*?stroke-dasharray\\s*:', hint: 'Agrega stroke-dasharray: 100 en .emblema' },
-      { in: 'css', re: '\\.emblema[\\s\\S]*?stroke-dashoffset\\s*:', hint: 'Oculta el trazo inicial de .emblema con stroke-dashoffset: 100' },
-      { in: 'css', re: '\\.emblema[\\s\\S]*?animation\\s*:[^;]+,[^;]+;', hint: 'Encadena dibujar y rellenar en animation separados por coma (,)' }
+      {
+        in: 'css',
+        re: '\\.card-pro\\s*\\{[^}]*box-sizing\\s*:\\s*border-box[^}]*width\\s*:\\s*320px',
+        hint: 'En .card-pro usa box-sizing: border-box; y width: 320px;'
+      },
+      {
+        in: 'css',
+        re: '\\.card-pro\\s*\\{[^}]*padding\\s*:\\s*24px[^}]*margin\\s*:\\s*0(?:px)?\\s+auto',
+        hint: 'Agrega padding: 24px; y margin: 0 auto; en .card-pro'
+      },
+      {
+        in: 'css',
+        re: '\\.card-pro\\s*\\{[^}]*border\\s*:\\s*2px\\s+solid\\s+#38bdf8[^}]*border-radius\\s*:\\s*20px',
+        hint: 'Agrega border: 2px solid #38bdf8; y border-radius: 20px; en .card-pro'
+      },
+      {
+        in: 'css',
+        re: '\\.card-pro\\s*\\{[^}]*box-shadow\\s*:\\s*[^;\\s}]+',
+        hint: 'Agrega una sombra box-shadow a .card-pro'
+      }
     ],
     challenges: [
-      'Anima también el <code>stop-color</code> del degradado <code>#marca</code> para que el logo rellenado cambie de tono suavemente.',
-      'Haz que el hexágono exterior gire <code>360deg</code> lento usando <code>transform-box: fill-box</code>.'
+      'Agrega outline: 2px solid rgba(56, 189, 248, 0.4); y outline-offset: 6px; para crear un doble marco flotante.',
+      'Prueba subir padding a 32px y comprueba que gracias a border-box el ancho total sigue siendo 320px exactos.'
     ],
-    goldenRule: 'Trazo primero + relleno con delay después = la intro de logo más satisfactoria de la web.',
+    goldenRule: 'border-box + width + padding + margin + border + border-radius + box-shadow = componente UI preciso.',
     libs: [],
-    html: `<div class="intro">
-  <svg id="logo" viewBox="0 0 180 180" width="180" height="180">
-    <defs>
-      <linearGradient id="marca" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#34d399" />
-        <stop offset="100%" stop-color="#22d3ee" />
-      </linearGradient>
-    </defs>
-    <polygon class="marco" pathLength="100" points="90,12 158,51 158,129 90,168 22,129 22,51" />
-    <path class="emblema" pathLength="100" d="M98 40 L58 96 L88 96 L78 140 L122 82 L92 82 Z" />
-  </svg>
-  <span class="titulo">VOLT LAB</span>
-  <button id="btn">↻ Repetir intro</button>
+    html: `<div class="escena">
+  <article class="card-pro">
+    <span class="tag">BOX MODEL</span>
+    <h2>Componente Maestro</h2>
+    <p>Medidas exactas, aire interior, borde sutil y sombra profunda.</p>
+    <button class="accion">Confirmar diseño</button>
+  </article>
 </div>`,
-    css: `.intro {
-  display: grid;
-  place-items: center;
-  gap: 18px;
+    css: `.escena {
+  width: 420px;
+  padding: 20px;
+  border: 1px dashed #334155;
+  border-radius: 24px;
 }
 
-svg {
-  filter: drop-shadow(0 0 24px rgba(52, 211, 153, 0.45));
+.card-pro {
+  box-sizing: content-box;
+  background-color: #1e293b;
 }
 
-.marco {
-  fill: rgba(52, 211, 153, 0.05);
-  stroke: url(#marca);
-  stroke-width: 5;
-  stroke-linejoin: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: dibujar 0.9s ease-out forwards;
-}
-
-.emblema {
-  fill: transparent;
-  stroke: #6ee7b7;
-  stroke-width: 4;
-  stroke-linejoin: round;
-}
-
-.titulo {
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: 6px;
-  color: #6ee7b7;
-}
-
-button {
-  padding: 9px 18px;
-  border: 1px solid #334155;
+.tag {
+  display: inline-block;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: #1a2030;
-  color: #e8e8f0;
-  font-weight: 600;
+  background-color: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.card-pro h2 {
+  margin: 12px 0 8px 0;
+  color: #f8fafc;
+  font-size: 22px;
+}
+
+.card-pro p {
+  margin: 0 0 18px 0;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.accion {
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background-color: #22d3ee;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 800;
   cursor: pointer;
-}
-
-button:hover { border-color: #34d399; color: #34d399; }
-
-@keyframes dibujar {
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes rellenar {
-  from { fill: transparent; }
-  to   { fill: url(#marca); }
 }`,
-    js: `const logo = document.getElementById('logo');
-document.getElementById('btn').onclick = () => {
-  logo.querySelectorAll('.marco, .emblema').forEach(el => {
-    el.style.animation = 'none';
-    el.getBoundingClientRect();
-    el.style.animation = '';
-  });
-};`,
+    js: ``,
     solution: {
-      css: `.intro {
-  display: grid;
-  place-items: center;
-  gap: 18px;
+      css: `.escena {
+  width: 420px;
+  padding: 20px;
+  border: 1px dashed #334155;
+  border-radius: 24px;
 }
 
-svg {
-  filter: drop-shadow(0 0 24px rgba(52, 211, 153, 0.45));
+.card-pro {
+  box-sizing: border-box;
+  width: 320px;
+  padding: 24px;
+  margin: 0 auto;
+  border: 2px solid #38bdf8;
+  border-radius: 20px;
+  background-color: #1e293b;
+  box-shadow: 0 20px 45px rgba(56, 189, 248, 0.22);
 }
 
-.marco {
-  fill: rgba(52, 211, 153, 0.05);
-  stroke: url(#marca);
-  stroke-width: 5;
-  stroke-linejoin: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: dibujar 0.9s ease-out forwards;
-}
-
-.emblema {
-  fill: transparent;
-  stroke: #6ee7b7;
-  stroke-width: 4;
-  stroke-linejoin: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation:
-    dibujar 0.9s ease-out 0.5s forwards,
-    rellenar 0.6s ease 1.3s forwards;
-}
-
-.titulo {
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: 6px;
-  color: #6ee7b7;
-}
-
-button {
-  padding: 9px 18px;
-  border: 1px solid #334155;
+.tag {
+  display: inline-block;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: #1a2030;
-  color: #e8e8f0;
-  font-weight: 600;
+  background-color: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.card-pro h2 {
+  margin: 12px 0 8px 0;
+  color: #f8fafc;
+  font-size: 22px;
+}
+
+.card-pro p {
+  margin: 0 0 18px 0;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.accion {
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background-color: #22d3ee;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 800;
   cursor: pointer;
-}
-
-button:hover { border-color: #34d399; color: #34d399; }
-
-@keyframes dibujar {
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes rellenar {
-  from { fill: transparent; }
-  to   { fill: url(#marca); }
 }`
     }
   }

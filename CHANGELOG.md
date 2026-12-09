@@ -2,6 +2,15 @@
 
 Todos los cambios importantes de **Lab Animaciones** se documentan aquí. El proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
+## [4.0.0] - 2026-12-09
+
+### Agregado
+- **300 niveles en 5 Mundos y 30 etapas:** 100 niveles nuevos ultra-básicos desde cero absoluto (Mundos 1 y 2: etiquetas HTML básicas y semánticas, textos, listas, formularios, tipografía, color/contraste, Box Model, display/selectores y diseño responsive), desplazando los 200 niveles previos a Mundos 3–5 (`101–300`).
+- **5 Mundos desbloqueables con evolución visual (`#worldBackdrop`):** cada mundo cambia la paleta de colores, el tema tipográfico y el escenario animado de fondo (Blueprint Digital → Estudio Neón → Nebulosa Cinética → Reactor Cuántico → Galaxia Legendaria) con modal celebratorio `#worldUnlockModal`.
+- **Código Limpio obligatorio de industria (`checkCleanCode`):** bloquea completar en Ronda 2 y Ronda 3 si faltan sangrías de 2 espacios, faltan `;` en CSS (incluso en la última propiedad), hay tabulaciones reales (`\t`) o se amontonan reglas/etiquetas en una sola línea, mostrando alerta explicativa en el escáner.
+- **Vocabulario Frontend Real (`LAB.vocab`):** cada nivel, modal post-ejercicio y carta del Grimorio enseña e identifica el nombre profesional del patrón en la industria (*Box Model*, *Navbar*, *Flexbox*, *Hero Typography*, *AABB Collision*, etc.).
+- **Grimorio de 300 hechizos y rangos hasta 900⭐** con migración automática de progreso desde `v3` y `v2`.
+
 ## [3.2.0] - 2026-12-09
 
 ### Corregido
