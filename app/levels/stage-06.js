@@ -90,5 +90,97 @@ LAB.addLevels([
     "solution": {
       "js": "const orbe = document.querySelector('.orbe');\nconst fps = document.querySelector('.fps');\n\nlet t = 0;\nlet frames = 0;\n\nfunction loop() {\n  frames++;\n  t += 0.05;\n  const x = Math.cos(t) * 140;\n  const y = Math.sin(t * 2) * 70;\n  orbe.style.transform = `translate(${x}px, ${y}px) rotate(${t * 90}deg)`;\n  fps.textContent = frames;\n\n  requestAnimationFrame(loop);\n}\n\nloop();"
     }
+  },
+  {
+    "id": 53,
+    "stage": 6,
+    "title": "Velocidad y rebote en paredes",
+    "hook": "¡Se escapó la pelota! ¿Cómo la encierras para que rebote como el logo de DVD?",
+    "concept": [
+      "Mover algo con velocidad es sumar <code>x += vx</code> y <code>y += vy</code> en cada frame.",
+      "Rebotar es aún más simple: cuando toca una pared, inviertes el signo de la velocidad con <code>vx *= -1</code> (horizontal) o <code>vy *= -1</code> (vertical)."
+    ],
+    "analogy": "Multiplicar por -1 es dar media vuelta perfecta: si ibas a +4 hacia la derecha, ahora vas a -4 hacia la izquierda.",
+    "observe": [
+      "Mira la pelota naranja en la cancha: avanza en línea recta y atraviesa la pared.",
+      "Pulsa \"↺ Reiniciar\" si se fue lejos para volver a verla salir."
+    ],
+    "mission": "Agrega las condiciones de rebote en <code>loop()</code> para invertir <code>vx *= -1</code> al tocar los bordes laterales y <code>vy *= -1</code> al tocar arriba o abajo.",
+    "steps": [
+      "En <code>loop()</code>, revisa si <code>x <= 0 || x >= ancho - size</code> y haz <code>vx *= -1</code>.",
+      "Revisa si <code>y <= 0 || y >= alto - size</code> y haz <code>vy *= -1</code>.",
+      "Observa cómo queda atrapada rebotando sin parar."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "vx\\s*(\\*=\\s*-1|=\\s*-\\s*vx)",
+        "hint": "Invierte la velocidad horizontal con vx *= -1 (o vx = -vx) al chocar con los lados"
+      },
+      {
+        "in": "js",
+        "re": "vy\\s*(\\*=\\s*-1|=\\s*-\\s*vy)",
+        "hint": "Invierte la velocidad vertical con vy *= -1 (o vy = -vy) al chocar arriba o abajo"
+      }
+    ],
+    "challenges": [
+      "Haz que cada vez que rebote cambie el color de la pelota con <code>hsl(...)</code>.",
+      "Sube la velocidad inicial a <code>vx = 7, vy = 6</code> para modo turbo.",
+      "Aumenta un contador de choques en pantalla cada vez que toca una pared."
+    ],
+    "goldenRule": "Posición += velocidad para mover; velocidad *= -1 para rebotar.",
+    "libs": [],
+    "html": "<div class=\"escena\">\n  <div class=\"cancha\">\n    <div class=\"pelota\"></div>\n  </div>\n  <button class=\"btn\">↺ Reiniciar</button>\n</div>",
+    "css": ".escena {\n  display: grid;\n  place-items: center;\n  gap: 14px;\n}\n.cancha {\n  width: 440px;\n  height: 290px;\n  border-radius: 18px;\n  background: #0b0e17;\n  border: 2px solid #fb923c;\n  position: relative;\n  overflow: hidden;\n  box-shadow: 0 0 30px rgba(251, 146, 60, 0.15);\n}\n.pelota {\n  width: 38px;\n  height: 38px;\n  border-radius: 50%;\n  background: radial-gradient(circle at 32% 32%, #fde047, #fb923c 55%, #ea580c);\n  box-shadow: 0 0 24px rgba(251, 146, 60, 0.85);\n  position: absolute;\n  top: 0;\n  left: 0;\n}\n.btn {\n  padding: 9px 18px;\n  border: 0;\n  border-radius: 999px;\n  background: #232a3e;\n  color: #e8e8f0;\n  font-weight: 700;\n  cursor: pointer;\n}",
+    "js": "const pelota = document.querySelector('.pelota');\nconst btn = document.querySelector('.btn');\n\nconst ancho = 440, alto = 290, size = 38;\nlet x = 60, y = 60;\nlet vx = 3.8, vy = 2.9;\n\nbtn.addEventListener('click', () => { x = 60; y = 60; });\n\nfunction loop() {\n  x += vx;\n  y += vy;\n\n  // Invierte la velocidad horizontal si toca los lados\n  // Invierte la velocidad vertical si toca techo o suelo\n\n  pelota.style.transform = `translate(${x}px, ${y}px)`;\n  requestAnimationFrame(loop);\n}\nloop();",
+    "solution": {
+      "js": "const pelota = document.querySelector('.pelota');\nconst btn = document.querySelector('.btn');\n\nconst ancho = 440, alto = 290, size = 38;\nlet x = 60, y = 60;\nlet vx = 3.8, vy = 2.9;\n\nbtn.addEventListener('click', () => { x = 60; y = 60; });\n\nfunction loop() {\n  x += vx;\n  y += vy;\n\n  if (x <= 0 || x >= ancho - size) {\n    vx *= -1;\n    x = Math.max(0, Math.min(ancho - size, x));\n  }\n  if (y <= 0 || y >= alto - size) {\n    vy *= -1;\n    y = Math.max(0, Math.min(alto - size, y));\n  }\n\n  pelota.style.transform = `translate(${x}px, ${y}px)`;\n  requestAnimationFrame(loop);\n}\nloop();"
+    }
+  },
+  {
+    "id": 54,
+    "stage": 6,
+    "title": "Gravedad y pérdida de energía",
+    "hook": "¿Por qué una pelota real bota cada vez más bajito hasta quedarse quieta?",
+    "concept": [
+      "La <b>gravedad</b> es solo una constante que se suma a la velocidad vertical en cada frame: <code>vy += gravedad</code>. Por eso cae cada vez más rápido.",
+      "Cuando choca con el suelo, rebota pero pierde energía multiplicando por <code>-rebote</code> (por ejemplo <code>-0.78</code>), así cada bote es más bajo."
+    ],
+    "analogy": "La gravedad empuja hacia abajo sin descansar; el suelo se queda con un 22% de la energía en cada golpe.",
+    "observe": [
+      "Haz clic en cualquier parte de la cancha para soltar la pelota.",
+      "Por ahora cae a velocidad constante sin acelerar y se queda pegada al suelo sin rebotar."
+    ],
+    "mission": "En <code>loop()</code>, suma la gravedad con <code>vy += gravedad</code> y, al tocar el suelo, rebota perdiendo energía con <code>vy *= -rebote</code>.",
+    "steps": [
+      "Antes de <code>y += vy</code>, escribe <code>vy += gravedad;</code>.",
+      "Dentro del <code>if (y >= suelo)</code>, reemplaza <code>vy = 0;</code> por <code>vy *= -rebote;</code>.",
+      "Haz clic en lo alto de la cancha y mira cómo bota con peso real."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "vy\\s*\\+=\\s*gravedad|vy\\s*=\\s*vy\\s*\\+\\s*gravedad",
+        "hint": "Acelera la caída sumando la gravedad en cada frame: vy += gravedad"
+      },
+      {
+        "in": "js",
+        "re": "vy\\s*\\*=\\s*-\\s*rebote|vy\\s*=\\s*-\\s*vy\\s*\\*\\s*rebote",
+        "hint": "Al tocar el suelo, invierte vy perdiendo energía: vy *= -rebote"
+      }
+    ],
+    "challenges": [
+      "Prueba <code>gravedad = 0.12</code> (gravedad de la Luna 🌙) y luego <code>1.4</code> (Júpiter).",
+      "Pon <code>rebote = 0.95</code> para una súper pelota de goma.",
+      "Aplasta la pelota ligeramente (<code>scale(1.25, 0.78)</code>) justo en el instante del choque."
+    ],
+    "goldenRule": "Gravedad es sumar a la velocidad; perder energía es multiplicar el rebote por menos de 1.",
+    "libs": [],
+    "html": "<div class=\"cancha\">\n  <div class=\"hint\">Haz clic en cualquier punto para soltarla 🏀</div>\n  <div class=\"pelota\"></div>\n  <div class=\"suelo\"></div>\n</div>",
+    "css": ".cancha {\n  width: 440px;\n  height: 330px;\n  border-radius: 20px;\n  background: linear-gradient(180deg, #0f172a, #0b0e17);\n  border: 1px solid #2a3148;\n  position: relative;\n  overflow: hidden;\n  cursor: pointer;\n}\n.hint {\n  position: absolute;\n  top: 12px;\n  width: 100%;\n  text-align: center;\n  font-size: 12px;\n  color: #94a3b8;\n  pointer-events: none;\n}\n.pelota {\n  width: 44px;\n  height: 44px;\n  border-radius: 50%;\n  background: radial-gradient(circle at 30% 30%, #fed7aa, #fb923c 55%, #c2410c);\n  box-shadow: 0 0 26px rgba(251, 146, 60, 0.6);\n  position: absolute;\n  top: 0;\n  left: 0;\n}\n.suelo {\n  position: absolute;\n  bottom: 0;\n  left: 0;\n  right: 0;\n  height: 8px;\n  background: linear-gradient(90deg, transparent, #fb923c, transparent);\n}",
+    "js": "const cancha = document.querySelector('.cancha');\nconst pelota = document.querySelector('.pelota');\n\nconst suelo = 330 - 44 - 8;\nconst gravedad = 0.55;\nconst rebote = 0.78;\n\nlet x = 198, y = 40;\nlet vy = 2;\n\ncancha.addEventListener('click', (e) => {\n  const r = cancha.getBoundingClientRect();\n  x = Math.max(0, Math.min(396, e.clientX - r.left - 22));\n  y = Math.max(0, Math.min(suelo, e.clientY - r.top - 22));\n  vy = 0;\n});\n\nfunction loop() {\n  // Suma aquí la gravedad a la velocidad vertical\n  y += vy;\n\n  if (y >= suelo) {\n    y = suelo;\n    // Cambia esto para rebotar perdiendo energía con rebote\n    vy = 0;\n  }\n\n  pelota.style.transform = `translate(${x}px, ${y}px)`;\n  requestAnimationFrame(loop);\n}\nloop();",
+    "solution": {
+      "js": "const cancha = document.querySelector('.cancha');\nconst pelota = document.querySelector('.pelota');\n\nconst suelo = 330 - 44 - 8;\nconst gravedad = 0.55;\nconst rebote = 0.78;\n\nlet x = 198, y = 40;\nlet vy = 0;\n\ncancha.addEventListener('click', (e) => {\n  const r = cancha.getBoundingClientRect();\n  x = Math.max(0, Math.min(396, e.clientX - r.left - 22));\n  y = Math.max(0, Math.min(suelo, e.clientY - r.top - 22));\n  vy = 0;\n});\n\nfunction loop() {\n  vy += gravedad;\n  y += vy;\n\n  if (y >= suelo) {\n    y = suelo;\n    vy *= -rebote;\n    if (Math.abs(vy) < 0.8) vy = 0;\n  }\n\n  pelota.style.transform = `translate(${x}px, ${y}px)`;\n  requestAnimationFrame(loop);\n}\nloop();"
+    }
   }
 ]);
