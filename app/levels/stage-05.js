@@ -305,5 +305,45 @@ LAB.addLevels([
     "solution": {
       "js": "const reactor = document.querySelector('.reactor');\nconst valor = document.querySelector('.valor');\nconst slider = document.querySelector('.slider');\n\nslider.addEventListener('input', () => {\n  valor.textContent = slider.value + '°';\n  reactor.style.setProperty('--hue', slider.value);\n});"
     }
+  },
+  {
+    "id": 48,
+    "stage": 5,
+    "title": "Efecto ola: cascada con setTimeout",
+    "hook": "¿Por qué 6 bloques saltando juntos aburren, pero con 90 ms de diferencia hipnotizan?",
+    "concept": [
+      "Cuando recorres varios elementos con <code>forEach((ficha, i) => ...)</code>, la variable <code>i</code> es su número de turno: 0, 1, 2, 3, 4, 5.",
+      "Si multiplicas ese turno por unos milisegundos dentro de <code>setTimeout(..., i * 90)</code>, creas una <b>cascada</b> automática sin escribir tiempos a mano."
+    ],
+    "analogy": "Es la ola en un estadio: cada persona se levanta un instante después que la de al lado.",
+    "observe": [
+      "Haz clic en \"🌊 Lanzar ola\": las 6 fichas saltan en bloque exactamente al mismo tiempo.",
+      "Se siente rígido y robótico porque todavía no tienen retraso escalonado."
+    ],
+    "mission": "Envuelve el salto de cada ficha en un <code>setTimeout</code> cuyo tiempo sea <code>i * 90</code> milisegundos.",
+    "steps": [
+      "Dentro del <code>fichas.forEach((ficha, i) => { ... })</code>, envuelve el código del salto en <code>setTimeout(() => { ... }, i * 90)</code>.",
+      "Pulsa \"🌊 Lanzar ola\" y mira cómo viaja el movimiento de izquierda a derecha."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "setTimeout\\s*\\([\\s\\S]*i\\s*\\*\\s*\\d+|setTimeout\\s*\\([\\s\\S]*\\d+\\s*\\*\\s*i",
+        "hint": "Envuelve el salto en un setTimeout cuyo retraso multiplique el índice i (ej. i * 90)"
+      }
+    ],
+    "challenges": [
+      "Invierte la ola usando <code>(fichas.length - 1 - i) * 90</code> para que viaje de derecha a izquierda.",
+      "Cambia <code>90</code> por <code>40</code> (ola veloz) y por <code>200</code> (ola lenta).",
+      "Haz que la ola salga desde el centro hacia los lados usando <code>Math.abs(i - 2.5) * 110</code>."
+    ],
+    "goldenRule": "Multiplicar el índice i por unos pocos milisegundos convierte un bloque aburrido en coreografía.",
+    "libs": [],
+    "html": "<div class=\"escena\">\n  <div class=\"fila\">\n    <div class=\"ficha\">1</div>\n    <div class=\"ficha\">2</div>\n    <div class=\"ficha\">3</div>\n    <div class=\"ficha\">4</div>\n    <div class=\"ficha\">5</div>\n    <div class=\"ficha\">6</div>\n  </div>\n  <button class=\"btn\">🌊 Lanzar ola</button>\n</div>",
+    "css": ".escena {\n  display: grid;\n  place-items: center;\n  gap: 32px;\n}\n.fila {\n  display: flex;\n  gap: 12px;\n}\n.ficha {\n  width: 56px;\n  height: 76px;\n  border-radius: 14px;\n  background: linear-gradient(160deg, #fbbf24, #f97316);\n  color: #11131a;\n  font-size: 22px;\n  font-weight: 900;\n  display: grid;\n  place-items: center;\n  box-shadow: 0 10px 24px rgba(251, 191, 36, 0.25);\n  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s;\n}\n.ficha.salto {\n  transform: translateY(-48px) scale(1.12);\n  background: linear-gradient(160deg, #22d3ee, #6366f1);\n  color: #fff;\n}\n.btn {\n  padding: 12px 24px;\n  border: 0;\n  border-radius: 999px;\n  background: #fbbf24;\n  color: #11131a;\n  font-weight: 800;\n  cursor: pointer;\n}",
+    "js": "const fichas = document.querySelectorAll('.ficha');\nconst btn = document.querySelector('.btn');\n\nbtn.addEventListener('click', () => {\n  fichas.forEach((ficha, i) => {\n    // Retrasa cada ficha multiplicando su turno por milisegundos para crear la ola\n    ficha.classList.add('salto');\n    setTimeout(() => ficha.classList.remove('salto'), 360);\n  });\n});",
+    "solution": {
+      "js": "const fichas = document.querySelectorAll('.ficha');\nconst btn = document.querySelector('.btn');\n\nbtn.addEventListener('click', () => {\n  fichas.forEach((ficha, i) => {\n    setTimeout(() => {\n      ficha.classList.add('salto');\n      setTimeout(() => ficha.classList.remove('salto'), 360);\n    }, i * 90);\n  });\n});"
+    }
   }
 ]);
