@@ -1,714 +1,837 @@
-// Etapa 4 · Capas y Estados (CSS · Posición y :hover) — niveles 31-40
+// Etapa 4 · Formularios e Inputs (Mundo 1: HTML Interacción) — niveles 31-40
 LAB.addLevels([
   {
     id: 31,
     stage: 4,
-    title: 'Ancla y satélite',
-    hook: '¿Cómo logran las apps clavar una insignia flotante justo en la esquina de una tarjeta?',
+    title: 'La caja del formulario',
+    vocab: { term: 'Form Container', category: 'Formularios HTML' },
+    hook: 'Cada vez que escribes tu usuario o envías un mensaje, todo vive dentro de una etiqueta <form>.',
     concept: [
-      '<code>position: absolute;</code> saca una pieza del flujo normal para ponerla en las coordenadas exactas que digas (<code>top</code>, <code>right</code>...).',
-      'Pero necesita un ancla: el padre debe tener <code>position: relative;</code> para que el hijo orbite dentro de él y no por toda la pantalla.'
+      '<code>&lt;form&gt;</code> es el sobre que agrupa campos y botones para enviar datos juntos.',
+      'Dentro del formulario, <code>&lt;button type="submit"&gt;</code> dispara el envío al hacer clic o presionar Enter.'
     ],
-    analogy: 'El padre con position: relative es un planeta; el hijo con position: absolute es su satélite midiendo distancia desde sus bordes.',
+    analogy: '<code>&lt;form&gt;</code> es el sobre postal y <code>&lt;button type="submit"&gt;</code> es echarlo al buzón.',
     observe: [
-      'La estrella .pin está encerrada dentro de .tarjeta debajo del texto.',
-      'Todavía no puede salirse a flotar sobre la esquina.'
+      'La tarjeta tiene un título, pero no hay ningún <form> ni botón de envío.',
+      'En JS interceptamos el envío con preventDefault() para probar sin recargar la página.'
     ],
-    mission: 'Agrega position: relative; en .tarjeta y position: absolute; top: -12px; right: -12px; en .pin.',
+    mission: 'Agrega un <form> debajo del <p> que contenga <button type="submit">Enviar</button>.',
     steps: [
-      'En .tarjeta, agrega position: relative;.',
-      'En .pin, agrega position: absolute; top: -12px; right: -12px;.',
-      'Mira cómo la estrella se clava en la esquina superior derecha.'
+      'Debajo de </p>, abre <form> y ciérralo con </form>.',
+      'Adentro escribe <button type="submit">Enviar</button>.'
     ],
     checks: [
       {
-        in: 'css',
-        re: '\\.tarjeta\\s*\\{[^}]*position\\s*:\\s*relative',
-        hint: 'Agrega position: relative; dentro de .tarjeta'
-      },
-      {
-        in: 'css',
-        re: '\\.pin\\s*\\{[^}]*position\\s*:\\s*absolute',
-        hint: 'Agrega position: absolute; dentro de .pin'
+        in: 'html',
+        re: '<form[^>]*>[\\s\\S]*<button[^>]*type=["\']submit["\'][^>]*>\\s*[^<\\s][^<]*</button>[\\s\\S]*</form>',
+        hint: 'Agrega <form> con <button type="submit">Enviar</button> adentro'
       }
     ],
     challenges: [
-      'Cambia top y right por bottom: -12px; left: -12px; para mover el satélite a otra esquina.',
-      'Borra position: relative; de .tarjeta y mira adónde escapa la estrella.'
+      'Cambia el texto del botón por "Confirmar pedido".',
+      'Haz clic en Enviar para comprobar que no recarga la vista.'
     ],
-    goldenRule: 'Padre relative + hijo absolute = libertad total dentro de una caja.',
+    goldenRule: 'Todo formulario vive dentro de <code>&lt;form&gt;</code> y se envía con <code>&lt;button type="submit"&gt;</code>.',
     libs: [],
     html: `<div class="tarjeta">
-  <h3>MISIÓN ESTELAR</h3>
-  <div class="pin">★</div>
+  <h2>Acceso rápido</h2>
+  <p>Listo para enviar tu solicitud.</p>
 </div>`,
     css: `.tarjeta {
-  width: 220px;
-  padding: 28px 20px;
-  border-radius: 18px;
-  background: #1b1f2e;
-  border: 2px solid #f472b6;
+  width: 280px;
+  padding: 22px;
+  border-radius: 16px;
+  background: #1a1f2e;
+  border: 1px solid #334155;
   text-align: center;
 }
-.pin {
-  width: 36px; height: 36px;
-  display: grid; place-items: center;
-  border-radius: 50%;
-  background: #f472b6;
-  color: #11131a;
+form {
+  margin-top: 14px;
+}
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #0f172a;
   font-weight: 800;
+  cursor: pointer;
 }`,
-    js: ``,
+    js: `document.addEventListener('submit', (e) => {
+  e.preventDefault();
+});`,
     solution: {
-      css: `.tarjeta {
-  position: relative;
-  width: 220px;
-  padding: 28px 20px;
-  border-radius: 18px;
-  background: #1b1f2e;
-  border: 2px solid #f472b6;
-  text-align: center;
-}
-.pin {
-  position: absolute; top: -12px; right: -12px;
-  width: 36px; height: 36px;
-  display: grid; place-items: center;
-  border-radius: 50%;
-  background: #f472b6;
-  color: #11131a;
-  font-weight: 800;
-}`
+      html: `<div class="tarjeta">
+  <h2>Acceso rápido</h2>
+  <p>Listo para enviar tu solicitud.</p>
+  <form>
+    <button type="submit">Enviar</button>
+  </form>
+</div>`
     }
   },
 
   {
     id: 32,
     stage: 4,
-    title: 'Quién va encima',
-    hook: 'Dos tarjetas se cruzan y la azul tapa a la rosa. Decide quién manda en la profundidad.',
+    title: 'Etiquetas conectadas por id',
+    vocab: { term: 'Form Label Binding', category: 'Accesibilidad A11y' },
+    hook: '¿Has tocado el texto "Nombre" en una web y el cursor saltó directo al cuadro? Eso es magia de accesibilidad.',
     concept: [
-      'Cuando dos capas posicionadas se enciman, la que aparece después en el HTML gana y tapa a la anterior.',
-      'Con <code>z-index</code> le das un piso numérico: el número más alto siempre queda arriba.'
+      '<code>&lt;label&gt;</code> describe qué debe escribir la persona en un campo.',
+      'Si el <code>for="nombre"</code> de la etiqueta coincide con el <code>id="nombre"</code> del <code>&lt;input&gt;</code>, ambos quedan conectados.'
     ],
-    analogy: 'Es como un mazo de cartas sobre la mesa: z-index es el número de piso donde pones cada carta.',
+    analogy: 'Es como unir dos enchufes gemelos: for="nombre" busca al input que tenga id="nombre".',
     observe: [
-      'La capa azul (2) está tapando parcialmente a la capa rosa (1).',
-      'Ambas usan position: absolute; dentro de .escena.'
+      'Ahora solo ves el cuadro de texto sin título arriba.',
+      'Prueba hacer clic sobre el texto del label cuando lo agregues: enfocará el input solo.'
     ],
-    mission: 'Agrega z-index: 2; dentro de .a para traer la tarjeta rosa al frente.',
+    mission: 'Agrega <label for="nombre">Nombre</label> arriba del input y ponle id="nombre" al <input>.',
     steps: [
-      'Busca la regla .a en el editor CSS.',
-      'Agrega z-index: 2; antes de cerrar la llave }.',
-      'Observa cómo la tarjeta 1 salta por encima de la 2.'
+      'En una línea arriba del <input>, escribe <label for="nombre">Nombre</label>.',
+      'Agrega id="nombre" dentro de la etiqueta <input>.'
     ],
     checks: [
       {
-        in: 'css',
-        re: '\\.a\\s*\\{[^}]*z-index\\s*:\\s*[1-9]\\d*',
-        hint: 'Agrega z-index: 2; dentro de .a'
+        in: 'html',
+        re: '<label[^>]*for=["\']nombre["\'][^>]*>\\s*[^<\\s][^<]*</label>',
+        hint: 'Agrega <label for="nombre">Nombre</label> arriba del input'
+      },
+      {
+        in: 'html',
+        re: '<input[^>]*id=["\']nombre["\'][^>]*>',
+        hint: 'Agrega id="nombre" dentro del <input>'
       }
     ],
     challenges: [
-      'Pon z-index: 5; en .b para volver a poner la azul arriba sin borrar nada de .a.',
-      'Prueba z-index: -1; en .a para mandarla detrás incluso del fondo de .escena.'
+      'Haz clic sobre la palabra "Nombre" para ver cómo se ilumina el borde del input.',
+      'Cambia el texto del placeholder del input.'
     ],
-    goldenRule: 'z-index solo funciona en elementos con position (relative, absolute, etc.) y gana el número mayor.',
+    goldenRule: 'Conecta siempre <code>&lt;label for="x"&gt;</code> con <code>&lt;input id="x"&gt;</code> para accesibilidad real.',
     libs: [],
-    html: `<div class="escena">
-  <div class="capa a">1</div>
-  <div class="capa b">2</div>
-</div>`,
-    css: `.escena {
-  position: relative;
-  width: 190px;
-  height: 150px;
+    html: `<form class="caja-form">
+  <input type="text" placeholder="Escribe tu nombre">
+</form>`,
+    css: `.caja-form {
+  width: 280px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #1a1f2e;
+  border: 1px solid #334155;
+  display: grid;
+  gap: 8px;
 }
-.capa {
-  position: absolute;
-  width: 110px; height: 110px;
-  display: grid; place-items: center;
-  border-radius: 18px;
-  font-size: 28px; font-weight: 800; color: #11131a;
+label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #cbd5e1;
+  cursor: pointer;
 }
-.a { top: 0; left: 0; background: #f472b6; }
-.b { top: 36px; left: 56px; background: #38bdf8; }`,
-    js: ``,
+input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 2px solid #334155;
+  background: #0f172a;
+  color: #f8fafc;
+}
+input:focus {
+  outline: none;
+  border-color: #38bdf8;
+}`,
+    js: `document.addEventListener('submit', (e) => {
+  e.preventDefault();
+});`,
     solution: {
-      css: `.escena {
-  position: relative;
-  width: 190px;
-  height: 150px;
-}
-.capa {
-  position: absolute;
-  width: 110px; height: 110px;
-  display: grid; place-items: center;
-  border-radius: 18px;
-  font-size: 28px; font-weight: 800; color: #11131a;
-}
-.a { top: 0; left: 0; background: #f472b6; z-index: 2; }
-.b { top: 36px; left: 56px; background: #38bdf8; }`
+      html: `<form class="caja-form">
+  <label for="nombre">Nombre</label>
+  <input id="nombre" type="text" placeholder="Escribe tu nombre">
+</form>`
     }
   },
 
   {
     id: 33,
     stage: 4,
-    title: 'Tijera invisible',
-    hook: 'El brillo circular se escapa fuera de los bordes de la tarjeta. Recórtalo al instante.',
+    title: 'Correo y validación nativa',
+    vocab: { term: 'Input Validation', category: 'Formularios HTML' },
+    hook: 'El navegador puede revisar correos vacíos o sin arroba por ti, sin escribir ni una línea de JavaScript.',
     concept: [
-      'Todo lo que sobresale de una caja sigue viéndose por defecto, rompiendo tus esquinas redondeadas.',
-      'Con <code>overflow: hidden;</code> en el padre, todo lo que salga de su marco queda cortado como con tijera.'
+      'Cambiar a <code>type="email"</code> obliga a que el texto parezca un correo válido y muestra teclado de email en móviles.',
+      'El atributo <code>required</code> impide enviar si el campo está vacío, y <code>placeholder</code> da un ejemplo gris adentro.'
     ],
-    analogy: 'Es como mirar por la ventana de un tren: el paisaje es enorme, pero solo ves el trozo que cabe en el marco.',
+    analogy: 'Es un portero automático: si falta el @ o dejaste el campo en blanco, te avisa antes de pasar.',
     observe: [
-      'El círculo naranja-rosa .orbe sobresale por arriba y la derecha de .ventana.',
-      'El resultado se ve desordenado fuera de la tarjeta.'
+      'El campo actual es type="text": deja enviar cualquier palabra o incluso vacío.',
+      'En CSS usamos :invalid y :valid para pintar el borde rojo o verde según escribas.'
     ],
-    mission: 'Agrega overflow: hidden; dentro de .ventana para recortar el orbe exactamente en el borde.',
+    mission: 'Cambia el input a type="email", agrega placeholder="tu@correo.com" y el atributo required.',
     steps: [
-      'Ubica .ventana en el CSS.',
-      'Agrega overflow: hidden; debajo de border-radius: 20px;.',
-      'Mira cómo el círculo se recorta siguiendo la curva exacta de la esquina.'
+      'Cambia type="text" por type="email".',
+      'Agrega placeholder="tu@correo.com" y required dentro del <input>.'
     ],
     checks: [
       {
-        in: 'css',
-        re: '\\.ventana\\s*\\{[^}]*overflow\\s*:\\s*hidden',
-        hint: 'Agrega overflow: hidden; dentro de .ventana'
+        in: 'html',
+        re: '<input[^>]*type=["\']email["\'][^>]*>',
+        hint: 'Cambia type="text" por type="email"'
+      },
+      {
+        in: 'html',
+        re: '<input[^>]*placeholder=["\'][^"\']+["\'][^>]*>',
+        hint: 'Agrega placeholder="tu@correo.com" al input'
+      },
+      {
+        in: 'html',
+        re: '<input[^>]*\\brequired\\b[^>]*>',
+        hint: 'Agrega el atributo required para hacerlo obligatorio'
       }
     ],
     challenges: [
-      'Mueve .orbe a top: -50px; right: -50px; para convertirlo en un reflejo sutil en la esquina.',
-      'Cambia border-radius de .ventana a 99px y mira cómo el recorte se adapta solo.'
+      'Presiona Suscribirme sin escribir nada para ver la alerta nativa del navegador.',
+      'Escribe "hola" sin @ y luego "hola@web.dev" para ver cambiar el color del borde.'
     ],
-    goldenRule: 'overflow: hidden en el padre recorta brillos, imágenes y adornos exactamente al borde.',
+    goldenRule: 'Combina <code>type="email"</code> y <code>required</code> para validar correos gratis desde HTML.',
     libs: [],
-    html: `<div class="ventana">
-  <div class="orbe"></div>
-  <span>VENTANA</span>
-</div>`,
-    css: `.ventana {
-  position: relative;
-  width: 230px; height: 120px;
-  display: grid; place-items: center;
-  border-radius: 20px;
-  background: #1b1f2e;
-  border: 2px solid #334155;
-  font-weight: 800;
+    html: `<form class="caja-form">
+  <label for="correo">Correo</label>
+  <input id="correo" type="text">
+  <button type="submit">Suscribirme</button>
+</form>`,
+    css: `.caja-form {
+  width: 280px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #1a1f2e;
+  border: 1px solid #334155;
+  display: grid;
+  gap: 10px;
 }
-.orbe {
-  position: absolute; top: -30px; right: -30px;
-  width: 110px; height: 110px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #f472b6, #fb923c);
+input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 2px solid #475569;
+  background: #0f172a;
+  color: #f8fafc;
+}
+input:valid {
+  border-color: #22c55e;
+}
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #6366f1;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
 }`,
-    js: ``,
+    js: `document.addEventListener('submit', (e) => {
+  e.preventDefault();
+});`,
     solution: {
-      css: `.ventana {
-  position: relative;
-  overflow: hidden;
-  width: 230px; height: 120px;
-  display: grid; place-items: center;
-  border-radius: 20px;
-  background: #1b1f2e;
-  border: 2px solid #334155;
-  font-weight: 800;
-}
-.orbe {
-  position: absolute; top: -30px; right: -30px;
-  width: 110px; height: 110px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #f472b6, #fb923c);
-}`
+      html: `<form class="caja-form">
+  <label for="correo">Correo</label>
+  <input id="correo" type="email" placeholder="tu@correo.com" required>
+  <button type="submit">Suscribirme</button>
+</form>`
     }
   },
 
   {
     id: 34,
     stage: 4,
-    title: 'Reaccionar al mouse',
-    hook: 'Este botón está dormido: pasas el mouse por encima y ni se entera.',
+    title: 'Campo secreto de contraseña',
+    vocab: { term: 'Password Field', category: 'Formularios HTML' },
+    hook: 'Si alguien mira tu pantalla mientras escribes tu clave, un input normal la delata letra por letra.',
     concept: [
-      'El selector <code>:hover</code> aplica estilos extra únicamente mientras el puntero está encima del elemento.',
-      'Al quitar el mouse, el botón vuelve solo a su diseño original (en la próxima etapa aprenderás a hacerlo suave).'
+      'Con <code>type="password"</code>, el navegador oculta cada carácter tras puntos o asteriscos.',
+      'El atributo <code>minlength="6"</code> exige un mínimo de 6 caracteres antes de permitir el envío.'
     ],
-    analogy: 'Es como un sensor de luz en un pasillo: se enciende en cuanto entras y se apaga al salir.',
+    analogy: 'Es como cubrir el teclado del cajero automático con la mano y exigir un PIN de al menos 6 dígitos.',
     observe: [
-      'Pasa el mouse sobre el botón rosa.',
-      'No cambia de color ni da ninguna señal de estar vivo.'
+      'Ahora mismo si escribes en "Contraseña", el texto se ve completamente legible.',
+      'Prueba enviar una clave corta después de agregar minlength="6".'
     ],
-    mission: 'Crea la regla .btn:hover al final del CSS y cambia su background a #22d3ee;.',
+    mission: 'Cambia el input a type="password" y agrega minlength="6".',
     steps: [
-      'Sitúate al final del archivo CSS, debajo de .btn.',
-      'Escribe .btn:hover { background: #22d3ee; color: #11131a; }.',
-      'Pasa el mouse encima del botón para verlo encenderse.'
+      'Cambia type="text" por type="password".',
+      'Agrega minlength="6" antes de cerrar >.'
     ],
     checks: [
       {
-        in: 'css',
-        re: '\\.btn:hover\\s*\\{[^}]*background',
-        hint: 'Crea una regla .btn:hover y cambia la propiedad background'
+        in: 'html',
+        re: '<input[^>]*type=["\']password["\'][^>]*>',
+        hint: 'Cambia type="text" por type="password"'
+      },
+      {
+        in: 'html',
+        re: '<input[^>]*minlength=["\']6["\'][^>]*>',
+        hint: 'Agrega minlength="6" al campo de contraseña'
       }
     ],
     challenges: [
-      'Agrega transform: scale(1.08); dentro de .btn:hover para que también crezca.',
-      'Cambia border-radius a 99px dentro de :hover.'
+      'Escribe "123" y presiona Entrar para ver el aviso del mínimo de 6 caracteres.',
+      'Agrega también required para impedir envíos vacíos.'
     ],
-    goldenRule: ':hover despierta cualquier elemento al instante cuando el usuario se acerca con el mouse.',
+    goldenRule: 'Usa siempre <code>type="password"</code> y <code>minlength</code> en campos de clave.',
     libs: [],
-    html: `<button class="btn">
-  ¡Pasa el mouse!
-</button>`,
-    css: `.btn {
-  padding: 14px 28px;
-  border: none;
+    html: `<form class="caja-form">
+  <label for="clave">Contraseña</label>
+  <input id="clave" type="text" placeholder="Mínimo 6 caracteres">
+  <button type="submit">Entrar</button>
+</form>`,
+    css: `.caja-form {
+  width: 280px;
+  padding: 20px;
   border-radius: 14px;
-  background: #f472b6;
-  color: #11131a;
-  font-size: 16px;
-  font-weight: 800;
-}`,
-    js: ``,
-    solution: {
-      css: `.btn {
-  padding: 14px 28px;
-  border: none;
-  border-radius: 14px;
-  background: #f472b6;
-  color: #11131a;
-  font-size: 16px;
-  font-weight: 800;
+  background: #1a1f2e;
+  border: 1px solid #334155;
+  display: grid;
+  gap: 10px;
 }
-.btn:hover {
-  background: #22d3ee;
-}`
+input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 2px solid #475569;
+  background: #0f172a;
+  color: #f8fafc;
+}
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #f472b6;
+  color: #0f172a;
+  font-weight: 800;
+  cursor: pointer;
+}`,
+    js: `document.addEventListener('submit', (e) => {
+  e.preventDefault();
+});`,
+    solution: {
+      html: `<form class="caja-form">
+  <label for="clave">Contraseña</label>
+  <input id="clave" type="password" minlength="6" placeholder="Mínimo 6 caracteres">
+  <button type="submit">Entrar</button>
+</form>`
     }
   },
 
   {
     id: 35,
     stage: 4,
-    title: 'Sensación física',
-    hook: 'Un buen botón no solo cambia de color: muestra la manita y se hunde cuando lo presionas.',
+    title: 'Números exactos y deslizador',
+    vocab: { term: 'Range Slider', category: 'Formularios HTML' },
+    hook: 'No todo se escribe con letras: para cantidades o volumen existen controles hechos a la medida.',
     concept: [
-      '<code>cursor: pointer;</code> cambia la flecha por una mano para avisar que se puede hacer clic.',
-      'Y el estado <code>:active</code> se activa durante el instante exacto en que mantienes presionado el botón.'
+      '<code>type="number"</code> muestra flechas para subir o bajar números dentro de un rango <code>min</code> y <code>max</code>.',
+      '<code>type="range"</code> dibuja una barra deslizante visual ideal para brillo, volumen o velocidad.'
     ],
-    analogy: 'Es la tecla de un teclado mecánico: primero invitas a tocarla y al pulsarla baja unos milímetros.',
+    analogy: '<code>number</code> es el contador digital del microondas; <code>range</code> es la perilla deslizante de una consola de audio.',
     observe: [
-      'Al pasar el mouse sobre .tecla sigue apareciendo la flecha normal.',
-      'Si haces clic, el botón no se hunde hacia su sombra inferior.'
+      'Arriba ves un campo de texto simple con "3" y abajo una etiqueta "Energía" sin control.',
+      'En CSS ya pintamos el color acento de la barra deslizante.'
     ],
-    mission: 'Agrega cursor: pointer; en .tecla y crea .tecla:active con transform: translateY(4px); y box-shadow: 0 2px 0 #9d174d;.',
+    mission: 'Convierte #cantidad en type="number" con min="1" y max="10", y agrega un <input id="energia" type="range">.',
     steps: [
-      'Dentro de .tecla, agrega cursor: pointer;.',
-      'Al final del CSS escribe .tecla:active { transform: translateY(4px); box-shadow: 0 2px 0 #9d174d; }.',
-      'Haz clic y siente cómo se hunde físicamente.'
+      'En el primer input cambia type="text" por type="number" y agrega min="1" max="10".',
+      'Debajo del label "Energía", agrega <input id="energia" type="range" min="0" max="100">.'
     ],
     checks: [
       {
-        in: 'css',
-        re: '\\.tecla\\s*\\{[^}]*cursor\\s*:\\s*pointer',
-        hint: 'Agrega cursor: pointer; dentro de .tecla'
+        in: 'html',
+        re: '<input[^>]*type=["\']number["\'][^>]*>',
+        hint: 'Cambia el primer input a type="number"'
       },
       {
-        in: 'css',
-        re: '\\.tecla:active\\s*\\{[^}]*(transform|box-shadow)',
-        hint: 'Crea .tecla:active con transform: translateY(4px);'
+        in: 'html',
+        re: '<input[^>]*min=["\']1["\'][^>]*max=["\']10["\']|<input[^>]*max=["\']10["\'][^>]*min=["\']1["\']',
+        hint: 'Agrega min="1" y max="10" al input numérico'
+      },
+      {
+        in: 'html',
+        re: '<input[^>]*type=["\']range["\'][^>]*>',
+        hint: 'Agrega un segundo <input type="range"> debajo de Energía'
       }
     ],
     challenges: [
-      'En :active cambia también background a #f9a8d4 para un destello al pulsar.',
-      'Prueba translateY(6px) con box-shadow: none para hundirlo hasta el fondo.'
+      'Intenta bajar el número por debajo de 1 con las flechas del input.',
+      'Agrega step="10" al input range para que brinque de 10 en 10.'
     ],
-    goldenRule: 'cursor: pointer invita al clic; :active recompensa la presión en el momento exacto.',
+    goldenRule: 'Elige <code>type="number"</code> para cifras exactas y <code>type="range"</code> para ajustes visuales rápidos.',
     libs: [],
-    html: `<button class="tecla">
-  PRESIONA
-</button>`,
-    css: `.tecla {
-  padding: 14px 30px;
-  border: none;
+    html: `<form class="caja-form">
+  <label for="cantidad">Cantidad (1-10)</label>
+  <input id="cantidad" type="text" value="3">
+  <label for="energia">Energía</label>
+</form>`,
+    css: `.caja-form {
+  width: 280px;
+  padding: 20px;
   border-radius: 14px;
-  background: #ec4899;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 800;
-  box-shadow: 0 6px 0 #9d174d;
+  background: #1a1f2e;
+  border: 1px solid #334155;
+  display: grid;
+  gap: 10px;
+}
+input[type="number"],
+input[type="text"] {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 2px solid #475569;
+  background: #0f172a;
+  color: #f8fafc;
+}
+input[type="range"] {
+  accent-color: #22d3ee;
+  cursor: pointer;
 }`,
     js: ``,
     solution: {
-      css: `.tecla {
-  cursor: pointer;
-  padding: 14px 30px;
-  border: none;
-  border-radius: 14px;
-  background: #ec4899;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 800;
-  box-shadow: 0 6px 0 #9d174d;
-}
-.tecla:active {
-  transform: translateY(4px);
-  box-shadow: 0 2px 0 #9d174d;
-}`
+      html: `<form class="caja-form">
+  <label for="cantidad">Cantidad (1-10)</label>
+  <input id="cantidad" type="number" min="1" max="10" value="3">
+  <label for="energia">Energía</label>
+  <input id="energia" type="range" min="0" max="100">
+</form>`
     }
   },
 
   {
     id: 36,
     stage: 4,
-    title: 'Variables CSS',
-    hook: '¿Cansado de cambiar el mismo color en diez sitios distintos? Guárdalo en un solo nombre.',
+    title: 'Casilla de verificación clickable',
+    vocab: { term: 'Checkbox Control', category: 'Interacción UI' },
+    hook: 'Un cuadrito minúsculo es difícil de atinar con el dedo. Si lo metes dentro de su <label>, toda la fila se vuelve clickable.',
     concept: [
-      'Una <b>variable CSS</b> empieza con doble guion, por ejemplo <code>--color: #22d3ee;</code>.',
-      'Luego la reutilizas en cualquier regla con <code>var(--color)</code>. Si cambias la variable una vez, todo el diseño cambia a la vez.'
+      '<code>&lt;input type="checkbox"&gt;</code> crea una casilla de marcar o desmarcar (sí/no).',
+      'Al envolver el checkbox y su texto dentro de un mismo <code>&lt;label&gt;</code>, ya no necesitas <code>for</code> ni <code>id</code> para conectarlos.'
     ],
-    analogy: 'Es como guardar un número en los contactos del teléfono: cambias el contacto una vez y sirve en todas partes.',
+    analogy: 'Es como hacer que toda la tarjeta de una opción funcione como botón gigante para marcar la casilla.',
     observe: [
-      'Tanto el borde de .ficha como el fondo del botón repiten el color #f472b6 a mano.',
-      'Si quieres cambiar de tema, hoy tendrías que editar dos líneas.'
+      'La fila muestra el texto "Acepto recibir novedades", pero sin casilla.',
+      'El CSS ya alinea la casilla al lado del texto y la pinta de verde al marcarla.'
     ],
-    mission: 'Define --color: #22d3ee; dentro de .ficha y úsalo con var(--color) en el border de .ficha y el background del botón.',
+    mission: 'Agrega <input type="checkbox"> dentro de <label class="fila-check"> antes del texto.',
     steps: [
-      'Agrega --color: #22d3ee; al inicio de .ficha.',
-      'Reemplaza #f472b6 por var(--color) en border y en .ficha button.',
-      'Cambia #22d3ee por otro color y mira cómo todo obedece a la vez.'
+      'Abre una línea dentro de <label class="fila-check">.',
+      'Escribe <input type="checkbox"> antes de "Acepto recibir novedades".'
     ],
     checks: [
       {
-        in: 'css',
-        re: '--color\\s*:\\s*[^;]+',
-        hint: 'Declara la variable --color: #22d3ee; en .ficha'
-      },
-      {
-        in: 'css',
-        re: 'var\\(\\s*--color\\s*\\)',
-        hint: 'Usa var(--color) en el borde y el botón'
+        in: 'html',
+        re: '<label[^>]*>[\\s\\S]*<input[^>]*type=["\']checkbox["\'][^>]*>[\\s\\S]*</label>',
+        hint: 'Coloca <input type="checkbox"> dentro de la etiqueta <label>'
       }
     ],
     challenges: [
-      'Cambia --color a #facc15 y comprueba que borde y botón se vuelven amarillos juntos.',
-      'Crea una segunda variable --radio: 16px; y úsala con var(--radio).'
+      'Haz clic en el borde derecho del texto para comprobar que también marca la casilla.',
+      'Agrega el atributo checked al input para que aparezca marcado desde el inicio.'
     ],
-    goldenRule: 'Guarda tus colores principales en --variables para cambiar el tema entero desde una sola línea.',
+    goldenRule: 'Envuelve <code>&lt;input type="checkbox"&gt;</code> dentro de <code>&lt;label&gt;</code> para ampliar el área clickable.',
     libs: [],
-    html: `<div class="ficha">
-  <h3>TEMA DINÁMICO</h3>
-  <button>Activar</button>
-</div>`,
-    css: `.ficha {
-  padding: 22px;
-  border-radius: 18px;
-  background: #1b1f2e;
-  border: 2px solid #f472b6;
-  text-align: center;
+    html: `<form class="caja-form">
+  <h2>Preferencias</h2>
+  <label class="fila-check">
+    Acepto recibir novedades
+  </label>
+</form>`,
+    css: `.caja-form {
+  width: 280px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #1a1f2e;
+  border: 1px solid #334155;
+  display: grid;
+  gap: 12px;
 }
-.ficha button {
-  padding: 8px 18px; border: none; border-radius: 10px;
-  background: #f472b6; color: #11131a; font-weight: 800;
+h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.fila-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #0f172a;
+  cursor: pointer;
+}
+input[type="checkbox"] {
+  accent-color: #22c55e;
+  width: 18px;
+  height: 18px;
 }`,
     js: ``,
     solution: {
-      css: `.ficha {
-  --color: #22d3ee;
-  padding: 22px;
-  border-radius: 18px;
-  background: #1b1f2e;
-  border: 2px solid var(--color);
-  text-align: center;
-}
-.ficha button {
-  padding: 8px 18px; border: none; border-radius: 10px;
-  background: var(--color); color: #11131a; font-weight: 800;
-}`
+      html: `<form class="caja-form">
+  <h2>Preferencias</h2>
+  <label class="fila-check">
+    <input type="checkbox">
+    Acepto recibir novedades
+  </label>
+</form>`
     }
   },
 
   {
     id: 37,
     stage: 4,
-    title: 'Adornos fantasma',
-    hook: '¿Puedes dibujar estrellas decorativas antes y después de un título sin tocar el HTML?',
+    title: 'Opciones excluyentes con radio',
+    vocab: { term: 'Radio Group', category: 'Interacción UI' },
+    hook: 'Prueba hacer clic en "Gratis" y luego en "Pro": ¡se marcan los dos a la vez! ¿Cómo hacemos que solo pueda elegirse uno?',
     concept: [
-      'Los pseudoelementos <code>::before</code> y <code>::after</code> fabrican cajas fantasma desde CSS al principio o al final de un elemento.',
-      'Regla obligatoria: si no escribes <code>content: "...";</code> (aunque sea vacío <code>""</code>), el fantasma nunca aparece.'
+      '<code>&lt;input type="radio"&gt;</code> sirve para elegir UNA sola opción entre varias.',
+      'El secreto es darles a todos el mismo atributo <code>name="plan"</code>: así el navegador sabe que pertenecen al mismo grupo.'
     ],
-    analogy: 'Son como comillas o destellos que pintas alrededor de un letrero sin volver a imprimir la madera.',
+    analogy: 'Son como los botones viejos de la radio del auto: al hundir una estación, salta la anterior.',
     observe: [
-      'El título "PODER CSS" está limpio dentro de su caja.',
-      'El HTML no tiene iconos ni spans extra.'
+      'Haz clic en ambos círculos ahora: sin atributo name se quedan los dos encendidos.',
+      'Cuando agregues name="plan" a ambos, cambiar de plan desmarcará el otro.'
     ],
-    mission: 'Agrega .titulo::before con content: "✦ "; y color: #f472b6; para insertar una estrella brillante sin editar el HTML.',
+    mission: 'Agrega name="plan" a los dos <input type="radio"> para conectarlos como grupo.',
     steps: [
-      'Debajo de .titulo, escribe la regla .titulo::before { ... }.',
-      'Pon dentro content: "✦ "; y color: #f472b6;.',
-      'Agrega también .titulo::after si quieres cerrar el marco con otra estrella.'
+      'En el primer <input type="radio">, agrega name="plan".',
+      'En el segundo <input type="radio">, agrega exactamente el mismo name="plan".'
     ],
     checks: [
       {
-        in: 'css',
-        re: '\\.titulo::?(before|after)\\s*\\{[^}]*content\\s*:',
-        hint: 'Crea .titulo::before con la propiedad content: "✦ ";'
+        in: 'html',
+        re: '(<input[^>]*type=["\']radio["\'][^>]*name=["\']plan["\'][^>]*>|<input[^>]*name=["\']plan["\'][^>]*type=["\']radio["\'][^>]*>)[\\s\\S]*(<input[^>]*type=["\']radio["\'][^>]*name=["\']plan["\'][^>]*>|<input[^>]*name=["\']plan["\'][^>]*type=["\']radio["\'][^>]*>)',
+        hint: 'Agrega name="plan" en ambos <input type="radio">'
       }
     ],
     challenges: [
-      'Agrega .titulo::after { content: " ✦"; color: #22d3ee; } para tener brillo bicolor.',
-      'Haz una barra decorativa con content: ""; display: block; height: 3px; background: #f472b6;.'
+      'Agrega una tercera opción "Equipo" con name="plan" y comprueba que sigue eligiendo solo una.',
+      'Pon checked en la opción que prefieras por defecto.'
     ],
-    goldenRule: '::before y ::after crean adornos puros en CSS, pero siempre necesitan content.',
+    goldenRule: 'Para que un grupo <code>radio</code> sea excluyente, todos deben compartir exactamente el mismo <code>name</code>.',
     libs: [],
-    html: `<h2 class="titulo">
-  PODER CSS
-</h2>`,
-    css: `.titulo {
-  padding: 14px 24px;
+    html: `<form class="caja-form">
+  <h2>Elige tu plan</h2>
+  <label class="fila-check">
+    <input type="radio" value="gratis"> Gratis
+  </label>
+  <label class="fila-check">
+    <input type="radio" value="pro"> Pro
+  </label>
+</form>`,
+    css: `.caja-form {
+  width: 260px;
+  padding: 20px;
   border-radius: 14px;
-  background: #1b1f2e;
+  background: #1a1f2e;
   border: 1px solid #334155;
-  letter-spacing: 2px;
+  display: grid;
+  gap: 10px;
+}
+h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+.fila-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #0f172a;
+  cursor: pointer;
+}
+input[type="radio"] {
+  accent-color: #a78bfa;
 }`,
     js: ``,
     solution: {
-      css: `.titulo {
-  padding: 14px 24px;
-  border-radius: 14px;
-  background: #1b1f2e;
-  border: 1px solid #334155;
-  letter-spacing: 2px;
-}
-.titulo::before {
-  content: "✦ ";
-  color: #f472b6;
-}
-.titulo::after {
-  content: " ✦";
-  color: #22d3ee;
-}`
+      html: `<form class="caja-form">
+  <h2>Elige tu plan</h2>
+  <label class="fila-check">
+    <input type="radio" name="plan" value="gratis"> Gratis
+  </label>
+  <label class="fila-check">
+    <input type="radio" name="plan" value="pro"> Pro
+  </label>
+</form>`
     }
   },
 
   {
     id: 38,
     stage: 4,
-    title: 'Filtros visuales',
-    hook: 'Igual que en un editor de fotos, CSS puede desenfocar cajas o proyectar brillos con la silueta exacta.',
+    title: 'Área de texto multilínea',
+    vocab: { term: 'Textarea', category: 'Formularios HTML' },
+    hook: 'Un input normal solo aguanta una línea apretada. Para reseñas o comentarios necesitas varias filas de altura.',
     concept: [
-      '<code>filter: blur(5px);</code> vuelve borroso cualquier elemento completo, texto incluido.',
-      '<code>filter: drop-shadow(0 0 12px color);</code> ilumina la forma real (ideal para iconos o estrellas, no solo un rectángulo).'
+      'A diferencia de <code>&lt;input&gt;</code>, la etiqueta <code>&lt;textarea&gt;...&lt;/textarea&gt;</code> sí lleva etiqueta de cierre.',
+      'Con <code>rows="3"</code> defines cuántas líneas de alto muestra desde el arranque.'
     ],
-    analogy: 'box-shadow dibuja la sombra de la caja cuadrada; drop-shadow dibuja la sombra de las puntas reales de la estrella.',
+    analogy: 'Si <code>&lt;input&gt;</code> es una línea para firmar tu nombre, <code>&lt;textarea&gt;</code> es una hoja de notas completa.',
     observe: [
-      'La estrella amarilla se ve plana sin aura.',
-      'La etiqueta "SECRETO" se lee perfectamente nítida.'
+      'El formulario tiene la etiqueta "Tu comentario" y el botón, pero falta la caja donde escribir.',
+      'El CSS ya le da fondo oscuro, esquinas suaves y ancho completo.'
     ],
-    mission: 'Agrega filter: drop-shadow(0 0 14px #facc15); en .estrella y filter: blur(5px); en .niebla.',
+    mission: 'Agrega <textarea id="mensaje" rows="3" placeholder="Escribe tu comentario..."></textarea> entre label y button.',
     steps: [
-      'En .estrella, agrega filter: drop-shadow(0 0 14px #facc15);.',
-      'En .niebla, agrega filter: blur(5px);.',
-      'Opcional: crea .niebla:hover { filter: blur(0); } para revelarlo al pasar el mouse.'
+      'Entre <label> y <button>, abre <textarea id="mensaje" rows="3" placeholder="Escribe tu comentario...">.',
+      'Cierra inmediatamente con </textarea>.'
     ],
     checks: [
       {
-        in: 'css',
-        re: '\\.estrella\\s*\\{[^}]*filter\\s*:\\s*[^;]*drop-shadow\\(',
-        hint: 'Agrega filter: drop-shadow(0 0 14px #facc15); en .estrella'
+        in: 'html',
+        re: '<textarea[^>]*>[^<]*</textarea>',
+        hint: 'Agrega <textarea ...></textarea> con su etiqueta de cierre'
       },
       {
-        in: 'css',
-        re: '\\.niebla\\s*\\{[^}]*filter\\s*:\\s*[^;]*blur\\(',
-        hint: 'Agrega filter: blur(5px); en .niebla'
+        in: 'html',
+        re: '<textarea[^>]*rows=["\']3["\'][^>]*>',
+        hint: 'Agrega rows="3" dentro de <textarea>'
+      },
+      {
+        in: 'html',
+        re: '<textarea[^>]*placeholder=["\'][^"\']+["\'][^>]*>',
+        hint: 'Agrega un atributo placeholder="..." en <textarea>'
       }
     ],
     challenges: [
-      'Agrega .niebla:hover { filter: blur(0); } para revelar el texto secreto al pasar el mouse.',
-      'Prueba hue-rotate(90deg) dentro de filter para cambiar la paleta al instante.'
+      'Escribe varias líneas presionando Enter dentro del cuadro.',
+      'Arrastra la esquina inferior derecha del textarea para agrandarlo en vivo.'
     ],
-    goldenRule: 'Usa filter: drop-shadow() para iluminar iconos con forma irregular y blur() para desenfocar.',
+    goldenRule: 'Usa <code>&lt;textarea rows="3"&gt;&lt;/textarea&gt;</code> (con cierre) para textos de varias líneas.',
     libs: [],
-    html: `<div class="duo">
-  <div class="estrella">★</div>
-  <div class="niebla">SECRETO</div>
-</div>`,
-    css: `.duo {
-  display: flex; gap: 28px; align-items: center;
+    html: `<form class="caja-form">
+  <label for="mensaje">Tu comentario</label>
+  <button type="submit">Publicar</button>
+</form>`,
+    css: `.caja-form {
+  width: 300px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #1a1f2e;
+  border: 1px solid #334155;
+  display: grid;
+  gap: 10px;
 }
-.estrella {
-  font-size: 64px; color: #facc15;
+textarea {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 2px solid #475569;
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: inherit;
 }
-.niebla {
-  padding: 14px 22px; border-radius: 14px;
-  background: #ec4899; font-weight: 800;
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 800;
+  cursor: pointer;
 }`,
-    js: ``,
+    js: `document.addEventListener('submit', (e) => {
+  e.preventDefault();
+});`,
     solution: {
-      css: `.duo {
-  display: flex; gap: 28px; align-items: center;
-}
-.estrella {
-  font-size: 64px; color: #facc15;
-  filter: drop-shadow(0 0 14px #facc15);
-}
-.niebla {
-  padding: 14px 22px; border-radius: 14px;
-  background: #ec4899; font-weight: 800;
-  filter: blur(5px);
-}`
+      html: `<form class="caja-form">
+  <label for="mensaje">Tu comentario</label>
+  <textarea id="mensaje" rows="3" placeholder="Escribe tu comentario..."></textarea>
+  <button type="submit">Publicar</button>
+</form>`
     }
   },
 
   {
     id: 39,
     stage: 4,
-    title: 'Selectores inteligentes',
-    hook: 'Toca la caja grande y haz que sus hijos reaccionen sin ponerles clases extra.',
+    title: 'Menú desplegable y grupo de campos',
+    vocab: { term: 'Select Dropdown', category: 'Formularios HTML' },
+    hook: 'Cuando hay diez países o roles posibles, una lista desplegable ahorra espacio y ordena el formulario.',
     concept: [
-      'Un selector compuesto como <code>.padre:hover .hijo</code> significa: "cuando el mouse entre en el padre, cambia a los hijos".',
-      'Y <code>:nth-child(2)</code> elige por posición al segundo hermano de la lista sin inventar otra clase.'
+      '<code>&lt;select&gt;</code> crea un menú desplegable y cada alternativa interior es un <code>&lt;option value="..."&gt;</code>.',
+      '<code>&lt;fieldset&gt;</code> agrupa campos relacionados dentro de un marco, y <code>&lt;legend&gt;</code> le pone título a ese marco.'
     ],
-    analogy: 'Es como dar una orden por radio: "cuando toquen el edificio (.padre:hover), enciendan las ventanas (.hijo)".',
+    analogy: '<code>&lt;fieldset&gt;</code> y <code>&lt;legend&gt;</code> son una sección con letrero; <code>&lt;select&gt;</code> es un cajón con opciones plegables.',
     observe: [
-      'Hay tres cubos numerados 1, 2 y 3 dentro de .padre.',
-      'Al pasar el mouse por la caja contenedora no ocurre nada.'
+      'Ves un formulario con una etiqueta "Tu rol", pero sin marco de grupo ni selector.',
+      'En CSS ya estilamos el borde del fieldset y el color del legend.'
     ],
-    mission: 'Agrega .padre:hover .hijo para pintarlos de #f472b6, y .hijo:nth-child(2) para resaltar el número 2 en #22d3ee.',
+    mission: 'Envuelve el contenido en <fieldset> con <legend>Perfil</legend> y agrega un <select id="rol"> con al menos 2 <option>.',
     steps: [
-      'Crea .padre:hover .hijo { background: #f472b6; color: #11131a; }.',
-      'Debajo escribe .hijo:nth-child(2) { background: #22d3ee; color: #11131a; }.',
-      'Pasa el mouse por el contenedor y fíjate cómo el segundo vuelve a mandar.'
+      'Dentro de <form>, envuelve todo en <fieldset> y agrega <legend>Perfil</legend> arriba.',
+      'Debajo del <label>, agrega <select id="rol"> con dos o tres <option value="...">...</option>.'
     ],
     checks: [
       {
-        in: 'css',
-        re: '\\.padre:hover\\s+\\.hijo\\s*\\{',
-        hint: 'Escribe la regla .padre:hover .hijo { ... }'
+        in: 'html',
+        re: '<fieldset[^>]*>[\\s\\S]*<legend[^>]*>\\s*[^<\\s][^<]*</legend>[\\s\\S]*</fieldset>',
+        hint: 'Envuelve los campos en <fieldset> con un <legend> adentro'
       },
       {
-        in: 'css',
-        re: '\\.hijo:nth-child\\(\\s*\\d+\\s*\\)\\s*\\{',
-        hint: 'Escribe la regla .hijo:nth-child(2) { ... }'
+        in: 'html',
+        re: '<select[^>]*>[\\s\\S]*<option[^>]*>[\\s\\S]*<option[^>]*>[\\s\\S]*</select>',
+        hint: 'Agrega un <select> con al menos dos etiquetas <option>'
       }
     ],
     challenges: [
-      'Cambia :nth-child(2) por :nth-child(odd) para pintar solo los impares (1 y 3).',
-      'Prueba .padre:hover .hijo:nth-child(2) para mover solo al segundo cuando entras al padre.'
+      'Agrega una tercera opción dentro del <select>.',
+      'Prueba abrir el menú desplegable y elegir con las flechas del teclado.'
     ],
-    goldenRule: '.padre:hover .hijo conecta cajas entre sí; :nth-child() apunta por número de orden.',
+    goldenRule: 'Agrupa secciones con <code>&lt;fieldset&gt;/&lt;legend&gt;</code> y ofrece listas compactas con <code>&lt;select&gt;/&lt;option&gt;</code>.',
     libs: [],
-    html: `<div class="padre">
-  <div class="hijo">1</div>
-  <div class="hijo">2</div>
-  <div class="hijo">3</div>
-</div>`,
-    css: `.padre {
-  display: flex; gap: 12px; padding: 20px;
-  border-radius: 18px; background: #1b1f2e;
-  cursor: pointer;
+    html: `<form class="caja-form">
+  <label for="rol">Tu rol</label>
+</form>`,
+    css: `.caja-form {
+  width: 280px;
 }
-.hijo {
-  width: 56px; height: 56px;
-  display: grid; place-items: center;
-  border-radius: 12px; background: #334155;
+fieldset {
+  padding: 18px;
+  border-radius: 14px;
+  border: 2px solid #334155;
+  background: #1a1f2e;
+  display: grid;
+  gap: 10px;
+}
+legend {
+  padding: 0 8px;
+  color: #38bdf8;
   font-weight: 800;
+}
+select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid #475569;
+  background: #0f172a;
+  color: #f8fafc;
 }`,
     js: ``,
     solution: {
-      css: `.padre {
-  display: flex; gap: 12px; padding: 20px;
-  border-radius: 18px; background: #1b1f2e;
-  cursor: pointer;
-}
-.hijo {
-  width: 56px; height: 56px;
-  display: grid; place-items: center;
-  border-radius: 12px; background: #334155;
-  font-weight: 800;
-}
-.padre:hover .hijo { background: #f472b6; color: #11131a; }
-.hijo:nth-child(2) { background: #22d3ee; color: #11131a; }`
+      html: `<form class="caja-form">
+  <fieldset>
+    <legend>Perfil</legend>
+    <label for="rol">Tu rol</label>
+    <select id="rol">
+      <option value="diseno">Diseño</option>
+      <option value="codigo">Código</option>
+      <option value="producto">Producto</option>
+    </select>
+  </fieldset>
+</form>`
     }
   },
 
   {
     id: 40,
     stage: 4,
-    title: 'JEFE: Tarjeta con medalla flotante',
-    hook: '¡Jefe de Capas y Estados! Flota la medalla en la esquina y enciende toda la tarjeta al pasar el mouse.',
+    title: 'JEFE: Formulario de Registro Accesible',
+    vocab: { term: 'Signup Form Pattern', category: 'Componentes UI' },
+    hook: '¡Jefe de la etapa! Combina todo lo aprendido en un formulario real de registro listo para producción.',
     concept: [
-      'Aquí juntas todo el bloque: variable <code>--acento</code>, ancla <code>relative</code> + satélite <code>absolute</code> con <code>z-index</code> y reacción con <code>:hover</code>.',
-      'Además combinamos <code>.card:hover .medalla</code> para que el brillo del sello responda cuando tocas cualquier parte de la tarjeta.'
+      'Un registro accesible une <code>&lt;form&gt;</code>, <code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code>, etiquetas <code>&lt;label&gt;</code> conectadas, campos <code>text</code>/<code>email</code>, un <code>&lt;select&gt;</code>, un <code>checkbox</code> y un <code>&lt;button type="submit"&gt;</code>.',
+      'Cada pieza aporta orden, validación nativa del navegador y claridad para cualquier usuario.'
     ],
-    analogy: 'Una insignia de coleccionista: la placa flota sobre el marco y todo el conjunto brilla cuando la tomas.',
+    analogy: 'Es como armar el mostrador de bienvenida de una app: pide solo los datos justos, valida errores y guía paso a paso.',
     observe: [
-      'La medalla ★ PRO está metida dentro del flujo normal arriba del título.',
-      'Pasar el mouse sobre la tarjeta todavía no enciende ningún brillo.'
+      'El formulario ya tiene el marco <fieldset> y su <legend>Crear cuenta</legend>.',
+      'En CSS ya diseñamos todos los campos, el checkbox y el botón degradado.'
     ],
-    mission: 'Ancla .card con position: relative;, flota .medalla en la esquina con position: absolute; y z-index: 2;, y añade .card:hover más .card:hover .medalla.',
+    mission: 'Completa el formulario con label+input text, label+input email required, select con option, checkbox en label y button type="submit".',
     steps: [
-      'Agrega position: relative; dentro de .card.',
-      'En .medalla añade position: absolute; top: -12px; right: 16px; z-index: 2;.',
-      'Al final crea .card:hover { box-shadow: 0 0 30px var(--acento); } y .card:hover .medalla { filter: drop-shadow(0 0 10px #fff); }.'
+      'Agrega <label for="user">Usuario</label> con <input id="user" type="text" required>.',
+      'Agrega <label for="mail">Correo</label> con <input id="mail" type="email" required>.',
+      'Agrega un <select> con 2 <option>, un <label><input type="checkbox" required> Acepto términos</label> y <button type="submit">Registrarme</button>.'
     ],
     checks: [
       {
-        in: 'css',
-        re: '\\.card\\s*\\{[^}]*position\\s*:\\s*relative',
-        hint: 'Agrega position: relative; dentro de .card'
+        in: 'html',
+        re: '<form[^>]*>[\\s\\S]*<fieldset[^>]*>[\\s\\S]*<legend[^>]*>',
+        hint: 'Conserva <form>, <fieldset> y <legend>'
       },
       {
-        in: 'css',
-        re: '\\.medalla\\s*\\{[^}]*position\\s*:\\s*absolute',
-        hint: 'Agrega position: absolute; dentro de .medalla'
+        in: 'html',
+        re: '<label[^>]*for=["\'][^"\']+["\'][^>]*>[\\s\\S]*<input[^>]*type=["\']text["\'][^>]*>[\\s\\S]*<input[^>]*type=["\']email["\'][^>]*>',
+        hint: 'Incluye un campo type="text" y otro type="email" con sus <label for="..."> conectados'
       },
       {
-        in: 'css',
-        re: '\\.card:hover',
-        hint: 'Agrega la regla .card:hover para iluminar la tarjeta al pasar el mouse'
+        in: 'html',
+        re: '<select[^>]*>[\\s\\S]*<option[^>]*>[\\s\\S]*</select>[\\s\\S]*<input[^>]*type=["\']checkbox["\'][^>]*>[\\s\\S]*<button[^>]*type=["\']submit["\'][^>]*>',
+        hint: 'Agrega <select> con <option>, un <input type="checkbox"> y <button type="submit">'
       }
     ],
     challenges: [
-      'Cambia --acento a #22d3ee o #facc15: ¡toda la tarjeta y la medalla cambian de facción!',
-      'Agrega .card:active { transform: translateY(3px); } para que también se hunda al clic.'
+      'Prueba enviar el formulario vacío para ver cómo te guía campo por campo.',
+      'Agrega un campo extra de contraseña con type="password" minlength="6".'
     ],
-    goldenRule: 'Capas precisas + variables + :hover convierten código simple en componentes vivos de interfaz.',
+    goldenRule: 'Un buen formulario usa etiquetas semánticas, <code>label</code> vinculados y validación nativa antes de tocar JS.',
     libs: [],
-    html: `<div class="card">
-  <span class="medalla">★ PRO</span>
-  <h3>NIVEL 40</h3>
-  <p>Maestro de capas</p>
-</div>`,
-    css: `.card {
-  --acento: #f472b6;
-  width: 230px; padding: 26px 22px;
-  border-radius: 20px; background: #1c2133;
-  border: 2px solid var(--acento);
-  cursor: pointer;
+    html: `<form class="registro">
+  <fieldset>
+    <legend>Crear cuenta</legend>
+  </fieldset>
+</form>`,
+    css: `.registro {
+  width: 310px;
 }
-.medalla {
-  background: var(--acento); color: #11131a;
-  padding: 4px 12px; border-radius: 99px;
-  font-weight: 800; font-size: 13px;
+fieldset {
+  padding: 18px;
+  border-radius: 16px;
+  border: 2px solid #334155;
+  background: #1a1f2e;
+  display: grid;
+  gap: 8px;
+}
+legend {
+  padding: 0 8px;
+  color: #38bdf8;
+  font-weight: 800;
+}
+input[type="text"],
+input[type="email"],
+select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: #f8fafc;
+}
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+}
+button {
+  margin-top: 6px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  color: #0f172a;
+  font-weight: 800;
+  cursor: pointer;
 }`,
-    js: ``,
+    js: `document.addEventListener('submit', (e) => {
+  e.preventDefault();
+});`,
     solution: {
-      css: `.card {
-  --acento: #f472b6;
-  position: relative;
-  width: 230px; padding: 26px 22px;
-  border-radius: 20px; background: #1c2133;
-  border: 2px solid var(--acento);
-  cursor: pointer;
-}
-.medalla {
-  position: absolute; top: -12px; right: 16px; z-index: 2;
-  background: var(--acento); color: #11131a;
-  padding: 4px 12px; border-radius: 99px;
-  font-weight: 800; font-size: 13px;
-}
-.card:hover { box-shadow: 0 0 30px var(--acento); }
-.card:hover .medalla { filter: drop-shadow(0 0 10px #fff); }`
+      html: `<form class="registro">
+  <fieldset>
+    <legend>Crear cuenta</legend>
+    <label for="user">Usuario</label>
+    <input id="user" type="text" required>
+    <label for="mail">Correo</label>
+    <input id="mail" type="email" required>
+    <label for="nivel">Nivel</label>
+    <select id="nivel">
+      <option value="inicio">Principiante</option>
+      <option value="pro">Intermedio</option>
+    </select>
+    <label class="check"><input type="checkbox" required> Acepto términos</label>
+    <button type="submit">Registrarme</button>
+  </fieldset>
+</form>`
     }
   }
 ]);
