@@ -87,5 +87,94 @@ LAB.addLevels([
     "solution": {
       "js": "const canvas = document.getElementById('lienzo');\nconst ctx = canvas.getContext('2d');\n\nlet x = 120, y = 120;\nlet vx = 4, vy = 3.2;\nconst radio = 22;\n\nfunction dibujar() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n  x += vx;\n  y += vy;\n  if (x + radio > canvas.width || x - radio < 0) vx *= -1;\n  if (y + radio > canvas.height || y - radio < 0) vy *= -1;\n\n  ctx.shadowBlur = 20;\n  ctx.shadowColor = '#fb7185';\n  ctx.fillStyle = '#fb7185';\n  ctx.beginPath();\n  ctx.arc(x, y, radio, 0, Math.PI * 2);\n  ctx.fill();\n\n  requestAnimationFrame(dibujar);\n}\n\ndibujar();"
     }
+  },
+  {
+    "id": 63,
+    "stage": 7,
+    "title": "Enjambre de cien luciérnagas",
+    "hook": "Mover 1 punto es fácil. ¿Qué tal mover 80 a la vez sin escribir 80 variables?",
+    "concept": [
+      "En lugar de crear <code>x1, x2, x3...</code>, guardamos cada luciérnaga como un objeto <code>{ x, y, vx, vy, r }</code> dentro de un <b>array</b>.",
+      "Con un bucle <code>for</code> creamos decenas en 5 líneas, y en cada frame recorremos la lista para mover y pintar todas."
+    ],
+    "analogy": "Un array es una caja de huevos: en vez de cargar un huevo por mano, mueves toda la caja de un solo viaje.",
+    "observe": [
+      "Ahora solo flotan 3 luciérnagas solitarias porque se escribieron a mano.",
+      "Fíjate cómo el bucle dentro de <code>animar()</code> ya sabe dibujar todas las que estén en el array <code>bichos</code>."
+    ],
+    "mission": "Usa un bucle <code>for</code> y <code>bichos.push(...)</code> para agregar 60 luciérnagas aleatorias al enjambre.",
+    "steps": [
+      "Debajo del array <code>bichos</code>, abre un bucle <code>for (let i = 0; i &lt; 60; i++)</code>.",
+      "Dentro, llama a <code>bichos.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 2.5, vy: (Math.random() - 0.5) * 2.5, r: 2 + Math.random() * 4 })</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "for\\s*\\([^)]*;|Array\\.from",
+        "hint": "Usa un bucle for (let i = 0; i < 60; i++) para generar muchas luciérnagas"
+      },
+      {
+        "in": "js",
+        "re": "\\.push\\s*\\(",
+        "hint": "Agrega cada luciérnaga nueva al array con bichos.push({...})"
+      }
+    ],
+    "challenges": [
+      "Sube el bucle a 250 luciérnagas y comprueba lo suave que sigue corriendo Canvas.",
+      "Dale a cada luciérnaga su propia propiedad <code>color</code> elegida al azar entre amarillo, cyan y coral."
+    ],
+    "goldenRule": "Un objeto describe a un personaje; un array + un bucle crea un ejército.",
+    "libs": [],
+    "html": "<canvas id=\"lienzo\" width=\"520\" height=\"350\"></canvas>",
+    "css": "canvas {\n  background: radial-gradient(circle at 50% 80%, #16222a, #090c14);\n  border: 1px solid #263147;\n  border-radius: 16px;\n  max-width: 100%;\n}",
+    "js": "const canvas = document.getElementById('lienzo');\nconst ctx = canvas.getContext('2d');\n\nconst bichos = [\n  { x: 140, y: 120, vx: 1.5, vy: 1.1, r: 4 },\n  { x: 260, y: 200, vx: -1.2, vy: 1.4, r: 5 },\n  { x: 380, y: 150, vx: 1.1, vy: -1.6, r: 3.5 }\n];\n\n// TU TURNO: llena el array con 60 luciérnagas aleatorias usando un bucle\n\nfunction animar() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n  for (const b of bichos) {\n    b.x += b.vx;\n    b.y += b.vy;\n    if (b.x < 0 || b.x > canvas.width) b.vx *= -1;\n    if (b.y < 0 || b.y > canvas.height) b.vy *= -1;\n\n    ctx.shadowBlur = 14;\n    ctx.shadowColor = '#fde047';\n    ctx.fillStyle = '#fef08a';\n    ctx.beginPath();\n    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);\n    ctx.fill();\n  }\n\n  requestAnimationFrame(animar);\n}\n\nanimar();",
+    "solution": {
+      "js": "const canvas = document.getElementById('lienzo');\nconst ctx = canvas.getContext('2d');\n\nconst bichos = [];\nfor (let i = 0; i < 60; i++) {\n  bichos.push({\n    x: Math.random() * canvas.width,\n    y: Math.random() * canvas.height,\n    vx: (Math.random() - 0.5) * 2.6,\n    vy: (Math.random() - 0.5) * 2.6,\n    r: 2 + Math.random() * 4\n  });\n}\n\nfunction animar() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n  for (const b of bichos) {\n    b.x += b.vx;\n    b.y += b.vy;\n    if (b.x < 0 || b.x > canvas.width) b.vx *= -1;\n    if (b.y < 0 || b.y > canvas.height) b.vy *= -1;\n\n    ctx.shadowBlur = 14;\n    ctx.shadowColor = '#fde047';\n    ctx.fillStyle = '#fef08a';\n    ctx.beginPath();\n    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);\n    ctx.fill();\n  }\n\n  requestAnimationFrame(animar);\n}\n\nanimar();"
+    }
+  },
+  {
+    "id": 64,
+    "stage": 7,
+    "title": "Chispas con fecha de caducidad",
+    "hook": "Si creas chispas sin parar y nunca mueren, tu navegador explota. ¿Cómo las apagamos con estilo?",
+    "concept": [
+      "Cada partícula nace con <code>vida = 1</code> (100% visible) y en cada frame le restamos un poquito.",
+      "Usamos <code>ctx.globalAlpha = p.vida</code> para que se vuelva transparente al envejecer, y sacamos del array las que llegan a <code>0</code>."
+    ],
+    "analogy": "Son como las chispas de una bengala: salen brillantes, se apagan despacio en el aire y desaparecen sin dejar basura.",
+    "observe": [
+      "La fuente central dispara chispas hacia arriba con gravedad.",
+      "Fíjate que nunca se desvanecen y el contador de partículas sigue subiendo sin control."
+    ],
+    "mission": "Haz que cada partícula pierda vida en cada cuadro, aplícala a <code>ctx.globalAlpha</code> y elimina las muertas con <code>filter()</code> o <code>splice()</code>.",
+    "steps": [
+      "Dentro del bucle, resta vida: <code>p.vida -= 0.015;</code>.",
+      "Antes de dibujar el círculo, aplica <code>ctx.globalAlpha = Math.max(0, p.vida);</code> (y vuelve a <code>1</code> al terminar).",
+      "Al final del bucle, limpia el array: <code>particulas = particulas.filter(p =&gt; p.vida &gt; 0);</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "globalAlpha",
+        "hint": "Usa ctx.globalAlpha = p.vida para desvanecer cada chispa"
+      },
+      {
+        "in": "js",
+        "re": "\\.(filter|splice)\\s*\\(",
+        "hint": "Elimina las partículas con vida <= 0 usando .filter() o .splice()"
+      }
+    ],
+    "challenges": [
+      "Haz que el radio también se encoja según su vida: <code>p.r * p.vida</code>.",
+      "Cambia la gravedad a negativa (<code>p.vy -= 0.05</code>) para convertir la fuente en humo que sube."
+    ],
+    "goldenRule": "Toda partícula tiene ciclo de vida: nacer, envejecer, desvanecerse y limpiarse de memoria.",
+    "libs": [],
+    "html": "<canvas id=\"lienzo\" width=\"520\" height=\"350\"></canvas>",
+    "css": "canvas {\n  background: #0b0e17;\n  border: 1px solid #2b324a;\n  border-radius: 16px;\n  max-width: 100%;\n}",
+    "js": "const canvas = document.getElementById('lienzo');\nconst ctx = canvas.getContext('2d');\nconst colores = ['#f87171', '#fb923c', '#facc15', '#38bdf8'];\nlet particulas = [];\n\nfunction crearChispa() {\n  particulas.push({\n    x: canvas.width / 2,\n    y: canvas.height - 40,\n    vx: (Math.random() - 0.5) * 5,\n    vy: -4 - Math.random() * 5,\n    r: 3 + Math.random() * 4,\n    color: colores[Math.floor(Math.random() * colores.length)],\n    vida: 1\n  });\n}\n\nfunction animar() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n  // Nacen 3 chispas por frame\n  for (let i = 0; i < 3; i++) crearChispa();\n\n  for (const p of particulas) {\n    p.x += p.vx;\n    p.y += p.vy;\n    p.vy += 0.14; // gravedad\n\n    // TU TURNO: resta vida a cada chispa y aplica transparencia al pincel\n\n    ctx.fillStyle = p.color;\n    ctx.beginPath();\n    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);\n    ctx.fill();\n  }\n\n  // TU TURNO: elimina las partículas muertas del array\n\n  ctx.fillStyle = '#94a3b8';\n  ctx.font = '13px system-ui';\n  ctx.fillText('Partículas activas: ' + particulas.length, 16, 26);\n\n  requestAnimationFrame(animar);\n}\n\nanimar();",
+    "solution": {
+      "js": "const canvas = document.getElementById('lienzo');\nconst ctx = canvas.getContext('2d');\nconst colores = ['#f87171', '#fb923c', '#facc15', '#38bdf8'];\nlet particulas = [];\n\nfunction crearChispa() {\n  particulas.push({\n    x: canvas.width / 2,\n    y: canvas.height - 40,\n    vx: (Math.random() - 0.5) * 5,\n    vy: -4 - Math.random() * 5,\n    r: 3 + Math.random() * 4,\n    color: colores[Math.floor(Math.random() * colores.length)],\n    vida: 1\n  });\n}\n\nfunction animar() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n  for (let i = 0; i < 3; i++) crearChispa();\n\n  for (const p of particulas) {\n    p.x += p.vx;\n    p.y += p.vy;\n    p.vy += 0.14;\n    p.vida -= 0.015;\n\n    ctx.globalAlpha = Math.max(0, p.vida);\n    ctx.fillStyle = p.color;\n    ctx.beginPath();\n    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);\n    ctx.fill();\n  }\n\n  ctx.globalAlpha = 1;\n  particulas = particulas.filter(p => p.vida > 0);\n\n  ctx.fillStyle = '#94a3b8';\n  ctx.font = '13px system-ui';\n  ctx.fillText('Partículas activas: ' + particulas.length, 16, 26);\n\n  requestAnimationFrame(animar);\n}\n\nanimar();"
+    }
   }
 ]);
