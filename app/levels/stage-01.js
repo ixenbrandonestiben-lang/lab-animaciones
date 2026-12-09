@@ -295,5 +295,124 @@ hr {
 <h2>Acto II: La Fuga</h2>
 <p>Sonó la alarma en todo el sector.</p>`
     }
+  },
+
+  {
+    id: 6,
+    stage: 1,
+    vocab: { term: 'Container Div', category: 'Estructura HTML' },
+    title: 'La caja invisible que agrupa',
+    hook: 'Un título y un párrafo sueltos flotan sin hogar. ¿Qué pasa si los metes juntos dentro de una caja?',
+    concept: [
+      '<code>&lt;div&gt;</code> es un contenedor genérico (de <i>division</i>) que agrupa varias etiquetas en un solo bloque.',
+      'Por sí sola es invisible, pero permite que CSS la pinte como una tarjeta, botón gigante o panel.'
+    ],
+    analogy: 'Es como una caja organizadora transparente: juntas varias cosas adentro para moverlas o decorarlas de golpe.',
+    observe: [
+      'El título y el párrafo flotan sobre el fondo oscuro.',
+      'En CSS ya le dimos fondo, borde neón y sombra a cualquier <div>.'
+    ],
+    mission: 'Envuelve el <h2> y el <p> dentro de una etiqueta <div>...</div> con 2 espacios de sangría.',
+    steps: [
+      'Escribe <div> en la primera línea antes del <h2>.',
+      'Indenta el <h2> y el <p> con 2 espacios cada uno.',
+      'Cierra con </div> al final.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<div[^>]*>[\\s\\S]*<h2[^>]*>[\\s\\S]*<p[^>]*>[\\s\\S]*</div>',
+        hint: 'Envuelve el <h2> y el <p> dentro de <div>...</div>'
+      }
+    ],
+    challenges: [
+      'Agrega un <hr> dentro del <div> entre el título y la descripción.',
+      'Cambia el color del border en CSS para transformar la tarjeta.'
+    ],
+    goldenRule: 'Usa <div> para agrupar elementos relacionados y darles forma como una sola pieza.',
+    libs: [],
+    html: `<h2>Llave Maestra</h2>
+<p>Abre cualquier puerta nivel 3.</p>`,
+    css: `body {
+  place-content: center;
+}
+div {
+  padding: 20px 24px;
+  background: #1e2436;
+  border: 2px solid #38bdf8;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.2);
+}
+h2 {
+  color: #38bdf8;
+  margin: 0 0 6px;
+}`,
+    js: ``,
+    solution: {
+      html: `<div>
+  <h2>Llave Maestra</h2>
+  <p>Abre cualquier puerta nivel 3.</p>
+</div>`
+    }
+  },
+
+  {
+    id: 7,
+    stage: 1,
+    vocab: { term: 'Atributo Class', category: 'Selectores HTML' },
+    title: 'Ponle un apodo con class',
+    hook: 'Si tienes diez cajas div en tu web, ¿cómo le dices a CSS que pinte de rojo solo las alertas?',
+    concept: [
+      'El atributo <code>class="..."</code> le da un apodo reutilizable a cualquier etiqueta HTML.',
+      'En CSS, ese apodo se escribe con un punto adelante (por ejemplo <code>.tarjeta-alerta</code>) para aplicar estilos solo a quienes lo lleven.'
+    ],
+    analogy: 'Es como la camiseta de un equipo: todos los elementos que lleven la misma class reciben el mismo uniforme.',
+    observe: [
+      'La caja se ve sin fondo ni color aunque el CSS ya tiene reglas para .tarjeta-alerta.',
+      'Fíjate cómo en la etiqueta de apertura puedes escribir atributos como class="...".'
+    ],
+    mission: 'Agrega class="tarjeta-alerta" a la etiqueta <div> para encender la alerta roja.',
+    steps: [
+      'Haz clic dentro de la etiqueta de apertura <div>.',
+      'Escríbela así: <div class="tarjeta-alerta">.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<div[^>]*class=["\'][^"\']*\\btarjeta-alerta\\b[^"\']*["\'][^>]*>',
+        hint: 'Agrega class="tarjeta-alerta" a la etiqueta <div>'
+      }
+    ],
+    challenges: [
+      'Duplica todo el <div class="tarjeta-alerta">...</div> debajo y comprueba que el estilo se reutiliza.',
+      'Cambia el mensaje a una alerta de batería baja.'
+    ],
+    goldenRule: 'Usa class="..." para dar un apodo reutilizable que conecte tu HTML con CSS.',
+    libs: [],
+    html: `<div>
+  <h2>Alerta de Escudo</h2>
+  <p>Energía al 15%</p>
+</div>`,
+    css: `.tarjeta-alerta {
+  padding: 20px 24px;
+  background: #2b1624;
+  border: 2px solid #fb7185;
+  border-radius: 14px;
+  box-shadow: 0 0 28px rgba(251, 113, 133, 0.28);
+}
+.tarjeta-alerta h2 {
+  color: #fb7185;
+  margin: 0 0 6px;
+}
+.tarjeta-alerta p {
+  margin: 0;
+}`,
+    js: ``,
+    solution: {
+      html: `<div class="tarjeta-alerta">
+  <h2>Alerta de Escudo</h2>
+  <p>Energía al 15%</p>
+</div>`
+    }
   }
 ]);
