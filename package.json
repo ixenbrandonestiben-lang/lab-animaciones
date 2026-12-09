@@ -1,6 +1,6 @@
 {
   "name": "lab-animaciones",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Juego offline con 200 niveles desde cero absoluto, Calco Fantasma, voz y Grimorio",
   "main": "main.js",
   "scripts": {
@@ -8,7 +8,8 @@
     "validate": "node tools/validate.js",
     "icono": "node scripts/generar-icono.mjs",
     "instalar:windows": "powershell -ExecutionPolicy Bypass -File scripts/instalar-windows.ps1",
-    "validate:v2": "node tools/validate-v2.js"
+    "validate:v2": "node tools/validate-v2.js",
+    "validate:v3": "node tools/validate-v3-fix.js"
   },
   "keywords": [],
   "author": "ixenbrandonestiben-lang",
