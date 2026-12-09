@@ -1,0 +1,38 @@
+# Changelog
+
+Todos los cambios importantes de **Lab Animaciones** se documentan aquí. El proyecto usa [versionado semántico](https://semver.org/lang/es/).
+
+## [1.0.0] - 2026-12-08
+
+### Agregado
+- **Etapa 8 (niveles 71–80):** atajos de movimiento, `stagger`, `keyframes` y `timeline` con **anime.js v5** local.
+- **Etapa 9 (niveles 81–90):** dirección de escena, `fromTo`, `quickTo` y timelines con **GSAP 3.15** local.
+- **Etapa 10 (niveles 91–100):** `ScrollTrigger`, `SplitText`, `Draggable`, `Flip`, `MotionPath`, `DrawSVG`, `MorphSVG` y proyecto final.
+- Script `npm run icono` para regenerar `icon.png` / `icon.ico`.
+- Script `npm run instalar:windows` y lanzador `iniciar.ps1` para abrir como app independiente en el Escritorio sin internet.
+- Documentación completa (`README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`).
+
+## [0.3.0] - 2026-12-08
+
+### Agregado
+- **Etapa 5 (niveles 41–50):** eventos del DOM, `classList.toggle`, teclado y Web Animations API.
+- **Etapa 6 (niveles 51–60):** seguimiento del mouse, `requestAnimationFrame`, gravedad, `lerp`, resortes e `IntersectionObserver`.
+- **Etapa 7 (niveles 61–70):** lienzo `<canvas>`, partículas, estelas, constelaciones y fuegos artificiales.
+
+## [0.2.0] - 2026-12-08
+
+### Agregado
+- Esquema pedagógico (`SCHEMA.md`), temario (`TEMARIO.md`) y catálogo de etapas (`stages.js`).
+- **Etapa 1 (niveles 1–10):** transiciones CSS, tiempos, curvas `cubic-bezier` y pseudoelementos.
+- **Etapa 2 (niveles 11–20):** transformaciones 2D/3D, `perspective` y tarjetas giratorias.
+- **Etapa 3 (niveles 21–30):** `@keyframes`, bucles, `steps()` y variables CSS.
+- **Etapa 4 (niveles 31–40):** dibujo vivo en SVG (`stroke-dasharray`, `stroke-dashoffset`, morfosis y SMIL).
+
+## [0.1.0] - 2026-12-08
+
+### Agregado
+- Ventana de escritorio offline en Electron con bloqueo de navegación externa.
+- Interfaz de 3 paneles: lección corta, editor CodeMirror (HTML/CSS/JS) y vista previa en `iframe` aislado.
+- Temporizador de sprints de 20 minutos (5 min mirar + 15 min romper código).
+- Sistema de XP, racha diaria, sonidos Web Audio sin conexión y validador de misiones en tiempo real.
+- Librerías locales incluidas: `CodeMirror 5`, `anime.js v5` y `GSAP 3.15` con sus plugins.
