@@ -14,20 +14,20 @@
   <aside id="sidebar">
     <button class="brand" id="goHome" title="Inicio">
       <span class="brand-logo"><i></i><i></i><i></i></span>
-      <span class="brand-text">LAB<b>ANIM</b> <small class="ver-badge">v2</small></span>
+      <span class="brand-text">LAB<b>ANIM</b> <small class="ver-badge">v3</small></span>
     </button>
 
     <div class="rank-pill" id="rankBadge">🌱 Novato</div>
 
     <div class="stats">
       <div class="stat"><span id="statXP">0</span><small>XP</small></div>
-      <div class="stat"><span id="statStars">0</span><small>/300 ⭐</small></div>
+      <div class="stat"><span id="statStars">0</span><small id="statStarsMax">/600 ⭐</small></div>
       <div class="stat"><span id="statStreak">0</span><small>racha 🔥</small></div>
     </div>
     <div class="progress"><div id="progressBar"></div></div>
 
     <div class="side-tools">
-      <button class="side-tool" id="openGrimorioSide">📖 Grimorio <b id="sideSpellCount">0/100</b></button>
+      <button class="side-tool" id="openGrimorioSide">📖 Grimorio <b id="sideSpellCount">0/200</b></button>
       <button class="side-tool" id="openArenaSide">🧪 Arena Libre</button>
     </div>
 
@@ -35,7 +35,7 @@
 
     <div class="sidebar-foot">
       <button class="ghost small" id="openSettings">⚙ Ajustes</button>
-      <span class="done-mini" id="statDoneMini">0/100</span>
+      <span class="done-mini" id="statDoneMini">0/200</span>
     </div>
   </aside>
 
@@ -43,8 +43,8 @@
   <main id="home" class="view">
     <section class="hero">
       <p class="eyebrow" id="greeting">Hola 👋</p>
-      <h1>Aprende animación <span class="grad">escribiendo desde cero</span>.</h1>
-      <p class="lead">Un juego práctico 100% offline. Sin código regalado que solo lees: primero tocas, luego construyes línea por línea desde cero y al final demuestras que lo dominas sin red.</p>
+      <h1>Aprende desde <span class="grad">cero absoluto</span> hasta maestría total.</h1>
+      <p class="lead">200 niveles prácticos 100% offline. Al principio copias sobre un <b>calco fantasma</b> de fondo para ganar velocidad; poco a poco el calco desaparece hasta que programas solo.</p>
       <div class="hero-actions">
         <button class="primary big" id="continueBtn">▶ Empezar misión de hoy</button>
         <button class="ghost" id="homeGrimorioBtn">📖 Mi Grimorio</button>
@@ -57,22 +57,22 @@
       <div class="method-card">
         <div class="num">1<small>👀</small></div>
         <h3>Ronda 1 · Descubrir</h3>
-        <p>Mueve controles en vivo sobre la vista previa para entender la magia en 30 segundos.</p>
+        <p>Tocas la vista previa con controles en vivo para entender el efecto en 30 segundos.</p>
       </div>
       <div class="method-card">
-        <div class="num">2<small>🧱</small></div>
-        <h3>Ronda 2 · Construir</h3>
-        <p>Editor 100% en blanco. Creas el HTML, pintas en CSS y animas paso a paso en vivo.</p>
+        <div class="num">2<small>👻</small></div>
+        <h3>Ronda 2 · Calco en Vivo</h3>
+        <p>Escribes HTML, CSS y JS desde cero sobre una guía fantasma que sube de dificultad por etapa.</p>
       </div>
       <div class="method-card">
         <div class="num">3<small>⚔️</small></div>
         <h3>Ronda 3 · Sin Red</h3>
-        <p>Solo tú, tu Grimorio y la meta fantasma. Gana las 3 estrellas y sube tu combo.</p>
+        <p>Sin calco y sin guía. Solo tú, tu Grimorio y sensores reales en pantalla por las 3⭐.</p>
       </div>
     </section>
 
     <section>
-      <h2 class="section-title">Tu mapa de 100 niveles</h2>
+      <h2 class="section-title" id="mapTitle">Tu mapa de 200 niveles</h2>
       <div id="stageGrid" class="stage-grid"></div>
     </section>
   </main>
@@ -88,7 +88,7 @@
 
       <div class="round-stepper" id="roundStepper">
         <button data-round="1" class="active" title="Ronda 1: Toca y descubre">1 👀</button>
-        <button data-round="2" title="Ronda 2: Construye desde cero">2 🧱</button>
+        <button data-round="2" title="Ronda 2: Construye con calco">2 🧱</button>
         <button data-round="3" title="Ronda 3: Reto sin red">3 ⚔️</button>
       </div>
 
@@ -131,7 +131,7 @@
               <strong>Mentor</strong>
               <button class="ghost tiny" id="mentorRepeatBtn" title="Escuchar de nuevo">🔊 Repetir</button>
             </div>
-            <p id="mentorText">¡Listo para crear movimiento desde cero!</p>
+            <p id="mentorText">¡Listo para escribir desde cero!</p>
           </div>
         </div>
 
@@ -141,25 +141,30 @@
             <p class="hook" id="lvHook"></p>
             <div id="lvConcept" class="concept"></div>
             <div class="analogy"><span>🧠 Imagínalo así</span><p id="lvAnalogy"></p></div>
-            <h4>🎛️ Juega en vivo antes de programar</h4>
+            <h4>🎛️ Juega en vivo antes de escribir</h4>
             <p class="r1-prompt" id="r1Prompt"></p>
             <div class="r1-controls" id="r1Controls"></div>
-            <button class="primary full" id="goR2Btn">🧱 Ir a Ronda 2: Construir desde cero →</button>
+            <button class="primary full" id="goR2Btn">🧱 Ir a Ronda 2: Escribir desde cero →</button>
           </div>
 
-          <!-- RONDA 2: CONSTRUIR DESDE CERO -->
+          <!-- RONDA 2: CONSTRUIR CON CALCO -->
           <div id="paneR2" class="pane">
             <div class="r2-prog-head">
-              <span id="r2StepBadge" class="pill">Paso 1 de 4</span>
+              <span id="r2StepBadge" class="pill">Paso 1 de 3</span>
               <span id="r2TabHint" class="tab-pill">Pestaña: HTML</span>
             </div>
             <div class="r2-bar"><div id="r2BarFill"></div></div>
+
+            <div class="calco-info-box" id="calcoInfoBox">
+              <span id="calcoInfoBadge" class="ghost-diff-badge tier-full">🟢 Calco Completo</span>
+              <p id="calcoInfoDesc">Copia el código fantasma que ves de fondo en el editor. Nunca se borra mientras escribes encima.</p>
+            </div>
 
             <div class="step-card" id="r2CurrentCard">
               <h3 id="r2StepTitle"></h3>
               <p id="r2StepInstr"></p>
               <div class="step-actions">
-                <button class="ghost small" id="r2HintBtn">💡 Pista de este paso</button>
+                <button class="ghost small" id="r2HintBtn">💡 Ver código en panel</button>
                 <button class="ghost small hidden" id="r2ScaffoldBtn">🧱 Cargar escenario base</button>
               </div>
               <pre class="step-snippet hidden" id="r2Snippet"><code></code></pre>
@@ -175,13 +180,13 @@
 
           <!-- RONDA 3: SIN RED -->
           <div id="paneR3" class="pane">
-            <div class="mission-box"><span>⚔️ Reto Sin Red (desde cero)</span><p id="r3Goal"></p></div>
+            <div class="mission-box"><span>⚔️ Reto Sin Red (sin calco)</span><p id="r3Goal"></p></div>
 
             <h4>📡 Sensores reales en vivo</h4>
             <ul class="checks" id="r3Probes">
               <li id="probeDom"><span class="ic">·</span><span>Estructura HTML detectada en pantalla</span></li>
               <li id="probeVis"><span class="ic">·</span><span>Elementos con tamaño o forma visible</span></li>
-              <li id="probeChecks"><span class="ic">·</span><span>Lógica de animación y movimiento activa</span></li>
+              <li id="probeChecks"><span class="ic">·</span><span>Lógica de animación y código activa</span></li>
               <li id="probeErr"><span class="ic">✓</span><span>Sin errores de ejecución</span></li>
             </ul>
 
@@ -208,6 +213,9 @@
           <button data-code="css" class="active">CSS</button>
           <button data-code="js">JS</button>
           <span class="tabs-spacer"></span>
+          <span class="ghost-diff-badge tier-full hidden" id="ghostDiffBadge">🟢 Calco</span>
+          <span class="ghost-pct hidden" id="ghostPct">0%</span>
+          <button class="ghost tiny active hidden" id="codeGhostBtn" title="Mostrar u ocultar código fantasma de fondo">👻 Calco</button>
           <label class="toggle" title="Actualizar vista previa al escribir"><input type="checkbox" id="autoRun" checked><span>auto</span></label>
           <button class="run" id="runBtn" title="Ejecutar (Ctrl+Enter)">▶ Ejecutar</button>
         </div>
@@ -318,12 +326,12 @@
       <div class="grimorio-head">
         <div>
           <h2>📖 Grimorio de Hechizos</h2>
-          <p class="muted" id="grimorioCount">0 / 100 hechizos</p>
+          <p class="muted" id="grimorioCount">0 / 200 hechizos</p>
         </div>
         <button class="ghost small" data-close>✕ Cerrar</button>
       </div>
       <div class="grimorio-filters">
-        <input type="search" id="grimorioSearch" placeholder="Buscar hechizo o propiedad (ej. cubic-bezier, gsap)...">
+        <input type="search" id="grimorioSearch" placeholder="Buscar hechizo o propiedad (ej. flex, cubic-bezier, gsap)...">
         <select id="grimorioStageFilter"></select>
         <select id="grimorioStateFilter">
           <option value="all">Todos</option>
@@ -347,6 +355,7 @@
   <div class="modal hidden" id="settingsModal">
     <div class="modal-card left">
       <h2>⚙ Ajustes</h2>
+      <label class="row"><input type="checkbox" id="optGhost" checked> Calco Fantasma automático según dificultad</label>
       <label class="row"><input type="checkbox" id="optVoice" checked> Voz del Mentor al hablar (offline)</label>
       <label class="row">Voz preferida
         <select id="optVoiceName"><option value="">Automática (español)</option></select>
@@ -396,7 +405,7 @@
   <script src="vendor/codemirror/addon/edit/matchbrackets.js"></script>
   <script src="vendor/codemirror/addon/selection/active-line.js"></script>
 
-  <!-- Registro de contenido -->
+  <!-- Registro de contenido (20 etapas · 200 niveles) -->
   <script>
     window.LAB = { stages: [], levels: [],
       addStages(s) { this.stages.push(...s); },
@@ -413,11 +422,22 @@
   <script src="levels/stage-08.js"></script>
   <script src="levels/stage-09.js"></script>
   <script src="levels/stage-10.js"></script>
+  <script src="levels/stage-11.js"></script>
+  <script src="levels/stage-12.js"></script>
+  <script src="levels/stage-13.js"></script>
+  <script src="levels/stage-14.js"></script>
+  <script src="levels/stage-15.js"></script>
+  <script src="levels/stage-16.js"></script>
+  <script src="levels/stage-17.js"></script>
+  <script src="levels/stage-18.js"></script>
+  <script src="levels/stage-19.js"></script>
+  <script src="levels/stage-20.js"></script>
 
-  <!-- Módulos de juego v2 -->
+  <!-- Módulos de juego v3 -->
   <script src="game/voice.js"></script>
   <script src="game/grimorio-data.js"></script>
   <script src="game/grimorio.js"></script>
+  <script src="game/ghost-code.js"></script>
   <script src="game/steps-generator.js"></script>
   <script src="game/arena.js"></script>
 

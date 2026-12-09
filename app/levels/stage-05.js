@@ -1,1128 +1,1129 @@
-// Etapa 5 · El Cerebro y los Reflejos (JS + CSS) — niveles 41-50
+// Etapa 5 · El Engaño Visual (CSS Transiciones) — niveles 41-50
 LAB.addLevels([
   {
     id: 41,
     stage: 5,
-    title: 'El primer reflejo: click + estilo',
-    hook: '¿Puedes encender un reactor nuclear con una sola línea de JavaScript?',
+    title: 'La caja que respira',
+    hook: '¿Por qué este cuadrado se teletransporta en vez de moverse? Arréglalo con UNA sola línea.',
     concept: [
-      'Hasta ahora solo usabas <code>:hover</code>. Pero CSS no sabe si hiciste clic en otro botón ni qué pasó antes.',
-      '<b>JavaScript es el cerebro</b>: busca un elemento con <code>document.querySelector()</code>, escucha un <code>click</code> y le cambia el <code>.style</code>. CSS solo hace la transición suave.'
+      'Una <b>transición</b> es el viaje entre un estado A y un estado B cuando pasa algo (como pasar el mouse).',
+      'Sin <code>transition</code>, el navegador salta de golpe. Con <code>transition</code>, rellena todos los pasos intermedios por ti.'
     ],
-    analogy: 'JavaScript es tu dedo apretando el interruptor; CSS es la lámpara que se enciende poco a poco.',
+    analogy: 'Es como pasar de un interruptor de luz (clac: apagado/encendido) a un regulador que sube el brillo poco a poco.',
     observe: [
-      'Mira el núcleo dorado latiendo suavemente en el centro.',
-      'Haz clic en el botón "⚡ Sobrecargar": todavía no pasa nada porque el cable de JS no está conectado.'
+      'Pasa el mouse por encima de la caja cyan: crece y gira, pero de golpe.',
+      'Quita el mouse: regresa con el mismo salto brusco.'
     ],
-    mission: 'Conecta el botón con <code>addEventListener("click", ...)</code> para que al hacer clic cambie el <code>transform</code> y el <code>background</code> de <code>.nucleo</code>.',
+    mission: 'Agrega la propiedad transition: 0.4s; dentro de .caja para que el movimiento sea suave.',
     steps: [
-      'El código ya tiene seleccionados <code>btn</code> y <code>nucleo</code> con <code>querySelector</code>.',
-      'Agrega <code>btn.addEventListener(\'click\', () => { ... })</code>.',
-      'Dentro, cambia <code>nucleo.style.transform = \'scale(1.35) rotate(180deg)\'</code> y <code>nucleo.style.background = \'#22d3ee\'</code>.'
+      'Busca la regla .caja en el editor de CSS.',
+      'Agrega una línea nueva con transition: 0.4s; antes de cerrar la llave }.',
+      'Vuelve a pasar el mouse sobre la caja y siente la diferencia.'
     ],
     checks: [
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]click[\'"`]', hint: 'Escucha el evento click con addEventListener("click", ...)' },
-      { in: 'js', re: '\\.style\\.(transform|background|boxShadow|filter)\\s*=', hint: 'Modifica una propiedad en nucleo.style (como transform o background)' }
+      {
+        in: 'css',
+        re: '\\.caja\\s*\\{[^}]*transition\\s*:\\s*[^;]*(?:\\d|\\.)\\s*m?s',
+        hint: 'Agrega transition con un tiempo (por ejemplo transition: 0.4s;) dentro de .caja'
+      }
     ],
     challenges: [
-      'Cambia también <code>nucleo.style.boxShadow</code> por un resplandor gigante cian.',
-      'Haz que el texto del botón cambie a <code>"⚡ ¡ACTIVO!"</code> usando <code>btn.textContent</code>.',
-      'Agrega un segundo clic que lo devuelva al tamaño original con una variable booleana.'
+      'Cambia 0.4s por 2s: ahora la caja parece moverse debajo del agua.',
+      'Pon 0.08s: se vuelve hiperactiva y nerviosa.',
+      'En .caja:hover sube scale(1.25) a scale(1.5) y gira 45deg.'
     ],
-    goldenRule: 'JavaScript decide CUÁNDO ocurre el cambio; CSS decide CÓMO de suave se ve.',
+    goldenRule: 'Siempre pon transition en el estado normal (.caja), nunca solo en :hover, para que también regrese suave.',
     libs: [],
-    html: `<div class="escena">
-  <div class="nucleo">⚡</div>
-  <button class="btn">⚡ Sobrecargar</button>
-</div>`,
-    css: `.escena {
+    html: `<div class="caja"><span>Tócame</span></div>`,
+    css: `.caja {
+  width: 150px;
+  height: 150px;
+  border-radius: 26px;
   display: grid;
   place-items: center;
-  gap: 28px;
-}
-.nucleo {
-  width: 110px;
-  height: 110px;
-  border-radius: 28px;
-  display: grid;
-  place-items: center;
-  font-size: 42px;
-  background: linear-gradient(135deg, #fbbf24, #f97316);
-  box-shadow: 0 0 32px rgba(251, 191, 36, 0.45);
-  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
-              background 0.4s ease,
-              box-shadow 0.4s ease;
-}
-.btn {
-  padding: 12px 24px;
-  border: 0;
-  border-radius: 999px;
-  background: #fbbf24;
-  color: #11131a;
-  font-weight: 800;
-  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #08121a;
+  background: linear-gradient(135deg, #22d3ee, #38bdf8);
+  box-shadow: 0 12px 35px rgba(34, 211, 238, 0.35);
   cursor: pointer;
-  transition: transform 0.15s ease;
+  /* 👇 Escribe tu transición aquí */
 }
-.btn:active {
-  transform: scale(0.94);
+
+.caja:hover {
+  transform: scale(1.22) rotate(12deg);
+  border-radius: 44px;
+  background: linear-gradient(135deg, #67e8f9, #818cf8);
+  box-shadow: 0 20px 50px rgba(129, 140, 248, 0.5);
 }`,
-    js: `const nucleo = document.querySelector('.nucleo');
-const btn = document.querySelector('.btn');
-
-// Conecta aquí el click del botón para transformar .nucleo
-`,
+    js: ``,
     solution: {
-      js: `const nucleo = document.querySelector('.nucleo');
-const btn = document.querySelector('.btn');
+      css: `.caja {
+  width: 150px;
+  height: 150px;
+  border-radius: 26px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #08121a;
+  background: linear-gradient(135deg, #22d3ee, #38bdf8);
+  box-shadow: 0 12px 35px rgba(34, 211, 238, 0.35);
+  cursor: pointer;
+  transition: 0.4s;
+}
 
-btn.addEventListener('click', () => {
-  nucleo.style.transform = 'scale(1.35) rotate(180deg)';
-  nucleo.style.background = 'linear-gradient(135deg, #22d3ee, #6366f1)';
-  nucleo.style.boxShadow = '0 0 55px rgba(34, 211, 238, 0.85)';
-  btn.textContent = '⚡ ¡SOBRECARGADO!';
-});`
+.caja:hover {
+  transform: scale(1.22) rotate(12deg);
+  border-radius: 44px;
+  background: linear-gradient(135deg, #67e8f9, #818cf8);
+  box-shadow: 0 20px 50px rgba(129, 140, 248, 0.5);
+}`
     }
   },
 
   {
     id: 42,
     stage: 5,
-    title: 'Dispara el cohete: classList.add',
-    hook: '¿Por qué escribir 5 líneas de .style cuando una sola clase lo hace todo?',
+    title: 'El tiempo es emoción',
+    hook: 'Dos esferas idénticas, el mismo recorrido... ¿puede el tiempo cambiar cómo se sienten?',
     concept: [
-      'Cambiar estilos uno por uno en JS ensucia el código muy rápido.',
-      'El truco profesional: diseñas el estado final en CSS dentro de una clase (como <code>.despegar</code>) y desde JS solo la pegas con <code>classList.add()</code>.'
+      'En animación, la <b>duración</b> decide la emoción: un cambio de <code>0.12s</code> se siente eléctrico y urgente; uno de <code>2s</code> se siente calmado o pesado.',
+      'Puedes escribir el tiempo en segundos (<code>1.5s</code>) o milisegundos (<code>1500ms</code>).'
     ],
-    analogy: 'En vez de vestir a un actor prenda por prenda en escena, le pones el disfraz completo de un solo golpe.',
+    analogy: 'Cerrar una puerta en 0.1s es un portazo furioso; cerrarla en 2s es entrar de puntitas para no despertar a nadie.',
     observe: [
-      'Mira la pestaña CSS: la clase <code>.cohete.despegar</code> ya existe y tiene toda la animación preparada.',
-      'Haz clic en "🚀 Despegar": la consola avisa, pero el cohete sigue en tierra.'
+      'Pasa el mouse por la pista oscura para mover las dos esferas al mismo tiempo.',
+      'Ahora mismo ambas cruzan a la misma velocidad nerviosa (0.12s).'
     ],
-    mission: 'Dentro del evento <code>click</code>, agrega la clase <code>despegar</code> al cohete usando <code>cohete.classList.add("despegar")</code>.',
+    mission: 'Cambia la duración de .perezosa a 2s (o cualquier valor de 1s en adelante) para sentir el contraste contra la esfera nerviosa.',
     steps: [
-      'Ubica el <code>btn.addEventListener(\'click\', ...)</code> en el archivo JS.',
-      'Escribe <code>cohete.classList.add(\'despegar\')</code> dentro de las llaves.',
-      'Presiona el botón y mira el despegue.'
+      'Ubica la regla .perezosa en el CSS.',
+      'Cambia transition: 0.12s; por transition: 2s;.',
+      'Pasa el mouse por la pista y compara la energía de cada esfera.'
     ],
     checks: [
-      { in: 'js', re: 'classList\\.add\\s*\\(\\s*[\'"`]despegar[\'"`]\\s*\\)', hint: 'Agrega la clase "despegar" con cohete.classList.add("despegar")' }
+      {
+        in: 'css',
+        re: '\\.perezosa\\s*\\{[^}]*transition\\s*:\\s*[^;]*(?<![0-9.])(?:[1-9]\\d*(?:\\.\\d+)?s|[1-9]\\d{3,}ms)',
+        hint: 'En .perezosa cambia la duración de transition a 1s o más (por ejemplo 2s)'
+      }
     ],
     challenges: [
-      'Agrega también la clase <code>encendida</code> a <code>.plataforma</code> para que brille el fuego al despegar.',
-      'Cambia la curva en CSS por <code>cubic-bezier(0.55, 0.06, 0.68, 0.19)</code> para que acelere como un cohete real.',
-      'Agrega un botón "Aterrizar" que use <code>classList.remove("despegar")</code>.'
+      'Prueba 5s en .perezosa y quita el mouse a mitad de camino: ¡mira cómo da la vuelta sin saltar!',
+      'Pon 0.05s en .nerviosa: casi parece un parpadeo.'
     ],
-    goldenRule: 'Deja los estilos en CSS y usa JS solo para poner o quitar clases.',
+    goldenRule: 'Botones y micro-interacciones viven entre 0.15s y 0.35s; movimientos grandes y dramáticos piden más tiempo.',
     libs: [],
-    html: `<div class="escena">
-  <div class="cielo">
-    <div class="cohete">🚀</div>
-    <div class="plataforma"></div>
+    html: `<div class="pista">
+  <div class="carril">
+    <span class="label">⚡ Nerviosa (0.12s)</span>
+    <div class="bola nerviosa"></div>
   </div>
-  <button class="btn">🚀 Despegar</button>
+  <div class="carril">
+    <span class="label">🌙 Perezosa</span>
+    <div class="bola perezosa"></div>
+  </div>
+  <p class="tip">Pasa el mouse por aquí</p>
 </div>`,
-    css: `.escena {
+    css: `.pista {
+  width: 440px;
+  padding: 26px;
+  border-radius: 22px;
+  background: #181c28;
+  border: 1px solid #2b3248;
   display: grid;
-  place-items: center;
   gap: 20px;
-}
-.cielo {
-  width: 280px;
-  height: 280px;
-  border-radius: 24px;
-  background: radial-gradient(circle at 50% 85%, #1e293b, #0b0e17 75%);
-  border: 1px solid #2a3148;
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  place-items: end center;
-  padding-bottom: 24px;
-}
-.cohete {
-  font-size: 56px;
-  transform: translateY(0) rotate(-45deg);
-  transition: transform 1.1s cubic-bezier(0.5, 0, 0.75, 0),
-              filter 0.4s ease;
-  z-index: 2;
-}
-.cohete.despegar {
-  transform: translateY(-290px) rotate(-45deg) scale(1.15);
-  filter: drop-shadow(0 18px 16px #fb923c);
-}
-.plataforma {
-  position: absolute;
-  bottom: 14px;
-  width: 110px;
-  height: 10px;
-  border-radius: 999px;
-  background: #334155;
-  transition: background 0.3s, box-shadow 0.3s;
-}
-.plataforma.encendida {
-  background: #fbbf24;
-  box-shadow: 0 0 28px #fb923c;
-}
-.btn {
-  padding: 12px 24px;
-  border: 0;
-  border-radius: 999px;
-  background: #fbbf24;
-  color: #11131a;
-  font-weight: 800;
   cursor: pointer;
+}
+
+.carril {
+  display: grid;
+  gap: 8px;
+}
+
+.label {
+  font-size: 13px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.bola {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+
+.nerviosa {
+  background: linear-gradient(135deg, #facc15, #f97316);
+  box-shadow: 0 0 24px rgba(250, 204, 21, 0.45);
+  transition: 0.12s;
+}
+
+.perezosa {
+  background: linear-gradient(135deg, #38bdf8, #a78bfa);
+  box-shadow: 0 0 24px rgba(167, 139, 250, 0.45);
+  transition: 0.12s; /* 👈 Hazla lenta aquí */
+}
+
+.pista:hover .bola {
+  transform: translateX(330px) scale(1.1);
+}
+
+.tip {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #64748b;
 }`,
-    js: `const cohete = document.querySelector('.cohete');
-const plataforma = document.querySelector('.plataforma');
-const btn = document.querySelector('.btn');
-
-btn.addEventListener('click', () => {
-  console.log('Motores listos...');
-  // Agrega aquí la clase "despegar" al cohete
-});`,
+    js: ``,
     solution: {
-      js: `const cohete = document.querySelector('.cohete');
-const plataforma = document.querySelector('.plataforma');
-const btn = document.querySelector('.btn');
+      css: `.pista {
+  width: 440px;
+  padding: 26px;
+  border-radius: 22px;
+  background: #181c28;
+  border: 1px solid #2b3248;
+  display: grid;
+  gap: 20px;
+  cursor: pointer;
+}
 
-btn.addEventListener('click', () => {
-  cohete.classList.add('despegar');
-  plataforma.classList.add('encendida');
-  btn.textContent = '✨ En órbita';
-});`
+.carril {
+  display: grid;
+  gap: 8px;
+}
+
+.label {
+  font-size: 13px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.bola {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+
+.nerviosa {
+  background: linear-gradient(135deg, #facc15, #f97316);
+  box-shadow: 0 0 24px rgba(250, 204, 21, 0.45);
+  transition: 0.12s;
+}
+
+.perezosa {
+  background: linear-gradient(135deg, #38bdf8, #a78bfa);
+  box-shadow: 0 0 24px rgba(167, 139, 250, 0.45);
+  transition: 2s;
+}
+
+.pista:hover .bola {
+  transform: translateX(330px) scale(1.1);
+}
+
+.tip {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #64748b;
+}`
     }
   },
 
   {
     id: 43,
     stage: 5,
-    title: 'Ida y vuelta: classList.toggle',
-    hook: 'Haz clic en la tarjeta: se voltea una vez… ¿y por qué ya no regresa?',
+    title: 'Personalidad del movimiento',
+    hook: 'Las tres naves tardan exactamente 1.2s en cruzar... pero pueden sentirse totalmente distintas.',
     concept: [
-      '<code>classList.add()</code> solo pone la clase una vez. Si vuelves a hacer clic, la clase ya está ahí y no pasa nada.',
-      '<code>classList.toggle()</code> es un interruptor inteligente: si la clase no existe la pone; si ya existe, la quita.'
+      'La <b>curva de aceleración</b> (timing function) decide cómo reparte el tiempo una animación.',
+      '<code>linear</code> va a velocidad constante (robótico). <code>ease-in</code> arranca lento y acelera (despegue). <code>ease-out</code> arranca rápido y frena suave (aterrizaje).'
     ],
-    analogy: 'Como el botón de un bolígrafo: un clic saca la punta, otro clic la guarda.',
+    analogy: 'Un ascensor viejo va en linear; un cohete despega en ease-in; un coche frenando en un semáforo hace ease-out.',
     observe: [
-      'Haz clic en la tarjeta dorada para revelar el código secreto.',
-      'Vuelve a hacer clic: está atascada en el reverso porque el código usa <code>add</code>.'
+      'Pasa el mouse sobre la pista: las 3 cápsulas salen y llegan exactamente juntas.',
+      'Nota lo artificial y plano que se ve linear cuando todo se mueve igual.'
     ],
-    mission: 'Cambia <code>classList.add("volteada")</code> por <code>classList.toggle("volteada")</code> para que la tarjeta gire 180° ida y vuelta en cada clic.',
+    mission: 'Cambia la curva de .cohete a ease-in y la de .freno a ease-out para ver cómo se adelantan y alcanzan en el camino.',
     steps: [
-      'Mira la línea dentro del <code>click</code> en JS.',
-      'Reemplaza <code>add</code> por <code>toggle</code>.',
-      'Haz varios clics seguidos sobre la tarjeta para comprobarlo.'
+      'En .cohete cambia linear por ease-in.',
+      'En .freno cambia linear por ease-out.',
+      'Pasa el mouse sobre la pista y observa quién sale primero y cómo llegan al final.'
     ],
     checks: [
-      { in: 'js', re: 'classList\\.toggle\\s*\\(\\s*[\'"`]volteada[\'"`]\\s*\\)', hint: 'Usa tarjeta.classList.toggle("volteada") en lugar de add' }
+      {
+        in: 'css',
+        re: '\\.cohete\\s*\\{[^}]*ease-in(?!-out)',
+        hint: 'En .cohete cambia linear por ease-in'
+      },
+      {
+        in: 'css',
+        re: '\\.freno\\s*\\{[^}]*ease-out',
+        hint: 'En .freno cambia linear por ease-out'
+      }
     ],
     challenges: [
-      'Cambia <code>rotateY(180deg)</code> en CSS por <code>rotateX(180deg)</code> para voltearla en vertical.',
-      'Agrega un contador de vueltas en el reverso cada vez que se gira.',
-      'Haz que también gire cuando presionas la tecla Espacio.'
+      'Cambia .robot a ease-in-out: arranca suave, acelera en medio y frena suave.',
+      'Baja la duración de las tres a 0.5s: ¿cuál se siente más natural para un menú que aparece?'
     ],
-    goldenRule: 'Siempre que algo tenga estado abierto/cerrado o encendido/apagado, usa classList.toggle.',
+    goldenRule: 'En interfaces reales casi nunca uses linear para mover cosas: ease-out hace que todo responda al instante y frene con elegancia.',
     libs: [],
-    html: `<div class="escena">
-  <div class="tarjeta">
-    <div class="cara frente">
-      <span class="badge">TOCA PARA VOLTEAR</span>
-      <strong>❓</strong>
-      <small>Tarjeta Secreta</small>
-    </div>
-    <div class="cara reverso">
-      <span class="badge">DESBLOQUEADO</span>
-      <strong>🏆</strong>
-      <small>CLAVE: LAB-43</small>
-    </div>
+    html: `<div class="pista">
+  <div class="fila">
+    <span class="tag">linear</span>
+    <div class="nave robot">🤖</div>
+  </div>
+  <div class="fila">
+    <span class="tag">ease-in</span>
+    <div class="nave cohete">🚀</div>
+  </div>
+  <div class="fila">
+    <span class="tag">ease-out</span>
+    <div class="nave freno">🛸</div>
   </div>
 </div>`,
-    css: `.escena {
-  perspective: 900px;
-}
-.tarjeta {
-  width: 210px;
-  height: 280px;
-  position: relative;
-  transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    css: `.pista {
+  width: 460px;
+  padding: 24px;
+  border-radius: 22px;
+  background: #171b27;
+  border: 1px solid #2a3147;
+  display: grid;
+  gap: 18px;
   cursor: pointer;
 }
-.tarjeta.volteada {
-  transform: rotateY(180deg);
+
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
-.cara {
-  position: absolute;
-  inset: 0;
-  border-radius: 22px;
-  backface-visibility: hidden;
+
+.tag {
+  width: 72px;
+  font-size: 12px;
+  font-family: monospace;
+  color: #94a3b8;
+}
+
+.nave {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
   display: grid;
   place-items: center;
-  align-content: center;
-  gap: 14px;
-  padding: 20px;
-  border: 2px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+  font-size: 22px;
 }
-.frente {
-  background: linear-gradient(145deg, #1e293b, #0f172a);
+
+.robot {
+  background: #334155;
+  transition: transform 1.2s linear;
 }
-.reverso {
-  background: linear-gradient(145deg, #fbbf24, #ea580c);
-  color: #11131a;
-  transform: rotateY(180deg);
+
+.cohete {
+  background: linear-gradient(135deg, #f43f5e, #fb923c);
+  transition: transform 1.2s linear; /* 👈 Cambia la curva de despegue */
 }
-.cara strong {
-  font-size: 62px;
+
+.freno {
+  background: linear-gradient(135deg, #22d3ee, #34d399);
+  transition: transform 1.2s linear; /* 👈 Cambia la curva de aterrizaje */
 }
-.badge {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-}
-.reverso .badge {
-  background: rgba(17, 19, 26, 0.18);
+
+.pista:hover .nave {
+  transform: translateX(280px);
 }`,
-    js: `const tarjeta = document.querySelector('.tarjeta');
-
-tarjeta.addEventListener('click', () => {
-  // Esto solo funciona una vez... cámbialo por toggle
-  tarjeta.classList.add('volteada');
-});`,
+    js: ``,
     solution: {
-      js: `const tarjeta = document.querySelector('.tarjeta');
+      css: `.pista {
+  width: 460px;
+  padding: 24px;
+  border-radius: 22px;
+  background: #171b27;
+  border: 1px solid #2a3147;
+  display: grid;
+  gap: 18px;
+  cursor: pointer;
+}
 
-tarjeta.addEventListener('click', () => {
-  tarjeta.classList.toggle('volteada');
-});`
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tag {
+  width: 72px;
+  font-size: 12px;
+  font-family: monospace;
+  color: #94a3b8;
+}
+
+.nave {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.robot {
+  background: #334155;
+  transition: transform 1.2s linear;
+}
+
+.cohete {
+  background: linear-gradient(135deg, #f43f5e, #fb923c);
+  transition: transform 1.2s ease-in;
+}
+
+.freno {
+  background: linear-gradient(135deg, #22d3ee, #34d399);
+  transition: transform 1.2s ease-out;
+}
+
+.pista:hover .nave {
+  transform: translateX(280px);
+}`
     }
   },
 
   {
     id: 44,
     stage: 5,
-    title: 'Controla al héroe con el teclado',
-    hook: '¿Cuántas líneas hacen falta para convertir una web en un videojuego?',
+    title: 'Rompe la física',
+    hook: '¿Y si le dices al navegador que se pase de la meta y luego regrese rebotando como gelatina?',
     concept: [
-      'Con <code>window.addEventListener("keydown", e => ...)</code> tu página siente cada tecla que presionas.',
-      '<code>e.key</code> te dice exactamente cuál tecla fue: <code>"ArrowRight"</code>, <code>"ArrowLeft"</code>, <code>"ArrowUp"</code> o <code>"ArrowDown"</code>. Solo sumas o restas a <code>x</code> e <code>y</code>.'
+      '<code>cubic-bezier(x1, y1, x2, y2)</code> te deja inventar tu propia curva de velocidad con 4 números.',
+      'El truco secreto: si <code>y1</code> es negativo (ej. <code>-0.55</code>) coge impulso hacia atrás; si <code>y2</code> pasa de <code>1</code> (ej. <code>1.55</code>) se pasa de largo y rebota.'
     ],
-    analogy: 'Es el control de una consola: cada flecha manda una orden de pasos al personaje.',
+    analogy: 'Es como estirar una liga antes de soltarla: primero retrocede un poquito y al llegar rebota antes de quedarse quieta.',
     observe: [
-      'Mira la arena espacial: puedes hacer clic en el botón "Paso →" para ver cómo se mueve el robot.',
-      'Ahora presiona las flechas de tu teclado: todavía no obedecen.'
+      'Pasa el mouse sobre el botón BOOM: sube y crece, pero frena muy serio con ease.',
+      'Fíjate que todavía no tiene vida ni elasticidad.'
     ],
-    mission: 'Agrega <code>window.addEventListener("keydown", ...)</code> para mover al personaje con las flechas (<code>ArrowRight</code>, <code>ArrowLeft</code>, <code>ArrowUp</code>, <code>ArrowDown</code>) llamando a <code>dibujar()</code>.',
+    mission: 'Reemplaza ease en .gelatina por cubic-bezier(0.68, -0.55, 0.27, 1.55) para darle un rebote elástico.',
     steps: [
-      'Haz clic dentro de la vista previa antes de probar el teclado (para darle foco).',
-      'Escucha <code>keydown</code> en <code>window</code>.',
-      'Si <code>e.key === "ArrowRight"</code> suma <code>paso</code> a <code>x</code> (y lo mismo para las demás flechas), luego llama a <code>dibujar()</code>.'
+      'Encuentra transition: transform 0.6s ease; dentro de .gelatina.',
+      'Sustituye ease por cubic-bezier(0.68, -0.55, 0.27, 1.55).',
+      'Pasa y quita el mouse varias veces: siente el tirón elástico.'
     ],
     checks: [
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]keydown[\'"`]', hint: 'Escucha el teclado con window.addEventListener("keydown", ...)' },
-      { in: 'js', re: 'Arrow(Right|Left|Up|Down)', hint: 'Comprueba e.key con las flechas (ej. "ArrowRight", "ArrowUp")' }
+      {
+        in: 'css',
+        re: 'cubic-bezier\\s*\\([^)]+\\)',
+        hint: 'Usa la función cubic-bezier(...) dentro de transition en .gelatina'
+      },
+      {
+        in: 'css',
+        re: 'cubic-bezier\\s*\\([^)]*(?:-[0-9.]+|[1-9]\\.[0-9]+|[2-9])',
+        hint: 'Usa al menos un número fuera del rango 0 a 1 (negativo o mayor que 1, como -0.55 o 1.55)'
+      }
     ],
     challenges: [
-      'Agrega límites con <code>Math.max</code> y <code>Math.min</code> para que el robot no se salga de la arena.',
-      'Haz que la tecla <code>" "</code> (Espacio) le dé un salto con <code>scale(1.4)</code>.',
-      'Voltea al robot horizontalmente (<code>scaleX(-1)</code>) cuando camina hacia la izquierda.'
+      'Sube 1.55 a 2.1: ¡rebote de caricatura!',
+      'Prueba cubic-bezier(0.34, 1.56, 0.64, 1): sin retroceso al inicio, solo rebote al final (súper limpio para botones reales).'
     ],
-    goldenRule: 'Guarda la posición en variables (x, y) y actualiza el transform cada vez que cambien.',
+    goldenRule: 'Un valor mayor a 1 en cubic-bezier crea el efecto "overshoot": pasarse un poco y volver hace que el objeto parezca vivo.',
     libs: [],
-    html: `<div class="arena" tabindex="0">
-  <div class="hud">Haz clic aquí y usa las flechas ⬆️⬇️⬅️➡️</div>
-  <div class="heroe">🤖</div>
-  <button class="demo-btn">Paso →</button>
-</div>`,
-    css: `.arena {
-  width: 460px;
-  height: 320px;
-  border-radius: 20px;
-  position: relative;
-  overflow: hidden;
-  outline: none;
-  background:
-    linear-gradient(rgba(251, 191, 36, 0.07) 1px, transparent 1px) 0 0 / 32px 32px,
-    linear-gradient(90deg, rgba(251, 191, 36, 0.07) 1px, transparent 1px) 0 0 / 32px 32px,
-    #0b0e17;
-  border: 2px solid #2a3148;
-  display: grid;
-  place-items: center;
-}
-.arena:focus {
-  border-color: #fbbf24;
-  box-shadow: 0 0 24px rgba(251, 191, 36, 0.2);
-}
-.hud {
-  position: absolute;
-  top: 12px;
-  font-size: 12px;
-  color: #94a3b8;
-  background: rgba(15, 23, 42, 0.8);
-  padding: 5px 12px;
-  border-radius: 999px;
-}
-.heroe {
-  font-size: 46px;
-  filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.6));
-  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.demo-btn {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  padding: 7px 14px;
+    html: `<button class="gelatina">💥 BOOM</button>`,
+    css: `.gelatina {
   border: 0;
-  border-radius: 10px;
-  background: #fbbf24;
-  color: #11131a;
+  padding: 22px 44px;
+  border-radius: 999px;
+  font-size: 22px;
   font-weight: 800;
+  letter-spacing: 1px;
+  color: #fff;
+  background: linear-gradient(135deg, #ec4899, #f97316);
+  box-shadow: 0 14px 35px rgba(236, 72, 153, 0.45);
   cursor: pointer;
+  transition: transform 0.6s ease; /* 👈 Reemplaza ease por cubic-bezier */
+}
+
+.gelatina:hover {
+  transform: translateY(-14px) scale(1.25);
 }`,
-    js: `const arena = document.querySelector('.arena');
-const heroe = document.querySelector('.heroe');
-const demoBtn = document.querySelector('.demo-btn');
-
-let x = 0;
-let y = 0;
-const paso = 32;
-
-function dibujar() {
-  heroe.style.transform = \`translate(\${x}px, \${y}px)\`;
-}
-
-arena.addEventListener('click', () => arena.focus());
-demoBtn.addEventListener('click', () => {
-  x = x > 140 ? -140 : x + paso;
-  dibujar();
-});
-
-// Escucha aquí el teclado en window para mover al héroe con las flechas
-`,
+    js: ``,
     solution: {
-      js: `const arena = document.querySelector('.arena');
-const heroe = document.querySelector('.heroe');
-const demoBtn = document.querySelector('.demo-btn');
-
-let x = 0;
-let y = 0;
-const paso = 32;
-
-function dibujar() {
-  x = Math.max(-190, Math.min(190, x));
-  y = Math.max(-110, Math.min(110, y));
-  heroe.style.transform = \`translate(\${x}px, \${y}px)\`;
+      css: `.gelatina {
+  border: 0;
+  padding: 22px 44px;
+  border-radius: 999px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #fff;
+  background: linear-gradient(135deg, #ec4899, #f97316);
+  box-shadow: 0 14px 35px rgba(236, 72, 153, 0.45);
+  cursor: pointer;
+  transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
 }
 
-arena.addEventListener('click', () => arena.focus());
-demoBtn.addEventListener('click', () => {
-  x += paso;
-  dibujar();
-});
-
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowRight') x += paso;
-  else if (e.key === 'ArrowLeft') x -= paso;
-  else if (e.key === 'ArrowUp') y -= paso;
-  else if (e.key === 'ArrowDown') y += paso;
-  else return;
-  e.preventDefault();
-  dibujar();
-});`
+.gelatina:hover {
+  transform: translateY(-14px) scale(1.25);
+}`
     }
   },
 
   {
     id: 45,
     stage: 5,
-    title: 'Encadenar escenas: transitionend',
-    hook: '¿Cómo sabes el instante EXACTO en que terminó una animación sin adivinar milisegundos?',
+    title: 'Cada cosa a su ritmo',
+    hook: '¿Por qué el color tiene que tardar lo mismo que el tamaño? Sepáralos y el diseño sube de nivel al instante.',
     concept: [
-      'Adivinar tiempos con <code>setTimeout</code> falla en cuanto cambias la duración en CSS.',
-      'El navegador te avisa solo: el evento <code>transitionend</code> (y <code>animationend</code> para keyframes) se dispara justo cuando termina el movimiento.'
+      'Escribir <code>transition: all 0.5s;</code> obliga a todas las propiedades a ir al mismo ritmo.',
+      'Puedes separar cada propiedad con una coma: por ejemplo, <code>background</code> súper rápido y <code>transform</code> lento y elástico.'
     ],
-    analogy: 'Es una carrera de relevos: el segundo corredor sale justo cuando le entregan el bastón, no mirando el reloj.',
+    analogy: 'Cuando enciendes un coche, las luces prenden al instante (0.15s), pero el motor tarda un segundo en acelerar.',
     observe: [
-      'Haz clic en "🔓 Abrir cápsula". La compuerta se desliza y el texto dice "Abriendo...".',
-      'Fíjate que el tesoro nunca aparece porque nadie está avisando cuándo terminó de abrirse.'
+      'Pasa el mouse sobre el portal: el color y la forma cambian a la misma velocidad.',
+      'Cuando el color tarda mucho se siente lento, pero si el tamaño es muy rápido pierde elegancia.'
     ],
-    mission: 'Escucha <code>transitionend</code> en <code>compuerta</code> para agregar la clase <code>visible</code> a <code>premio</code> justo al terminar.',
+    mission: 'Quita "all" en .portal y anima background rápido (0.15s) y transform lento (0.8s) separados por coma.',
     steps: [
-      'Agrega <code>compuerta.addEventListener(\'transitionend\', () => { ... })</code>.',
-      'Dentro, escribe <code>premio.classList.add(\'visible\')</code>.',
-      'Opcional: cambia <code>estado.textContent = "¡Tesoro revelado!"</code>.'
+      'Localiza transition: all 0.5s ease; en .portal.',
+      'Reemplázala por: transition: background 0.15s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);.',
+      'Pasa el mouse y nota cómo el color reacciona al instante mientras la forma crece con calma.'
     ],
     checks: [
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`](transitionend|animationend)[\'"`]', hint: 'Escucha transitionend (o animationend) con addEventListener' },
-      { in: 'js', re: 'premio\\.classList\\.add\\s*\\(\\s*[\'"`]visible[\'"`]\\s*\\)', hint: 'Agrega la clase "visible" a premio cuando termine la transición' }
+      {
+        in: 'css',
+        re: 'transition\\s*:[^;]*background[^;]*,[^;]*transform|transition\\s*:[^;]*transform[^;]*,[^;]*background',
+        hint: 'Escribe background y transform separados por una coma dentro de transition'
+      },
+      {
+        in: 'css',
+        re: 'transition\\s*:[^;]*\\ball\\b',
+        not: true,
+        hint: 'Elimina la palabra all de transition para controlar cada propiedad por separado'
+      }
     ],
     challenges: [
-      'Cambia la duración de <code>.compuerta</code> en CSS a <code>1.8s</code>: ¡el premio sigue saliendo en el instante exacto!',
-      'Haz que al volver a pulsar el botón se cierre todo y se reinicie el texto.',
-      'Agrega una tercera fase: cuando <code>premio</code> termine su transición, cambia el color del borde de la cápsula.'
+      'Agrega una tercera coma para border-radius 0.9s ease y mira cómo se redondea después de cambiar de color.',
+      'Invierte los tiempos: background en 1.2s y transform en 0.15s. ¿Cuál se siente mejor?'
     ],
-    goldenRule: 'No adivines cuándo termina una transición: escucha transitionend y deja que el navegador te avise.',
+    goldenRule: 'Evita transition: all en proyectos reales; nombrar cada propiedad te da control fino y mejor rendimiento.',
     libs: [],
-    html: `<div class="escena">
-  <div class="capsula">
-    <div class="premio">💎</div>
-    <div class="compuerta">🔒</div>
-  </div>
-  <p class="estado">Cápsula sellada</p>
-  <button class="btn">🔓 Abrir cápsula</button>
-</div>`,
-    css: `.escena {
-  display: grid;
-  place-items: center;
-  gap: 16px;
-}
-.capsula {
+    html: `<div class="portal">PORTAL</div>`,
+    css: `.portal {
   width: 170px;
-  height: 170px;
-  border-radius: 26px;
-  background: radial-gradient(circle, #1e293b, #0b0e17);
-  border: 2px solid #334155;
-  position: relative;
-  overflow: hidden;
+  height: 110px;
+  border-radius: 20px;
   display: grid;
   place-items: center;
-}
-.compuerta {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #334155, #1e293b);
-  display: grid;
-  place-items: center;
-  font-size: 46px;
-  transition: transform 0.85s cubic-bezier(0.7, 0, 0.3, 1);
-}
-.compuerta.abierta {
-  transform: translateY(-100%);
-}
-.premio {
-  font-size: 64px;
-  opacity: 0;
-  transform: scale(0.3) rotate(-30deg);
-  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s;
-}
-.premio.visible {
-  opacity: 1;
-  transform: scale(1) rotate(0deg);
-  filter: drop-shadow(0 0 24px #38bdf8);
-}
-.estado {
-  margin: 0;
-  font-size: 14px;
-  color: #fbbf24;
-  font-weight: 600;
-}
-.btn {
-  padding: 11px 22px;
-  border: 0;
-  border-radius: 999px;
-  background: #fbbf24;
-  color: #11131a;
   font-weight: 800;
+  letter-spacing: 2px;
+  color: #e2e8f0;
+  background: #1e293b;
+  border: 2px solid #22d3ee;
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.25);
   cursor: pointer;
+  transition: all 0.5s ease; /* 👈 Separa background y transform */
+}
+
+.portal:hover {
+  background: #06b6d4;
+  color: #08121a;
+  border-radius: 60px;
+  transform: scale(1.28) rotate(-4deg);
+  box-shadow: 0 0 45px rgba(34, 211, 238, 0.65);
 }`,
-    js: `const compuerta = document.querySelector('.compuerta');
-const premio = document.querySelector('.premio');
-const estado = document.querySelector('.estado');
-const btn = document.querySelector('.btn');
-
-btn.addEventListener('click', () => {
-  estado.textContent = 'Abriendo compuerta...';
-  compuerta.classList.add('abierta');
-});
-
-// Escucha 'transitionend' en compuerta para mostrar el premio
-`,
+    js: ``,
     solution: {
-      js: `const compuerta = document.querySelector('.compuerta');
-const premio = document.querySelector('.premio');
-const estado = document.querySelector('.estado');
-const btn = document.querySelector('.btn');
+      css: `.portal {
+  width: 170px;
+  height: 110px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #e2e8f0;
+  background: #1e293b;
+  border: 2px solid #22d3ee;
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.25);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.8s ease;
+}
 
-btn.addEventListener('click', () => {
-  estado.textContent = 'Abriendo compuerta...';
-  compuerta.classList.add('abierta');
-});
-
-compuerta.addEventListener('transitionend', () => {
-  premio.classList.add('visible');
-  estado.textContent = '¡Tesoro revelado!';
-});`
+.portal:hover {
+  background: #06b6d4;
+  color: #08121a;
+  border-radius: 60px;
+  transform: scale(1.28) rotate(-4deg);
+  box-shadow: 0 0 45px rgba(34, 211, 238, 0.65);
+}`
     }
   },
 
   {
     id: 46,
     stage: 5,
-    title: 'El truco del reflow: reiniciar animación',
-    hook: '¿Por qué tu animación funciona la primera vez… y luego muere para siempre?',
+    title: 'Efecto dominó',
+    hook: 'Cinco barras moviéndose juntas aburren. Cinco barras con 0.08s de diferencia hipnotizan.',
     concept: [
-      'Si quitas y pones una clase en dos líneas seguidas, el navegador es "demasiado listo": las agrupa y piensa que nunca cambió nada.',
-      'El truco secreto es leer <code>void elemento.offsetWidth;</code> en medio. Eso obliga al navegador a recalcular la pantalla (<b>reflow</b>) y reiniciar la animación desde cero.'
+      '<code>transition-delay</code> le dice a un elemento cuántos segundos esperar antes de arrancar.',
+      'Si das un retraso un poquito mayor a cada elemento (<code>0.08s</code>, <code>0.16s</code>, <code>0.24s</code>...), creas una <b>ola en cascada</b>.'
     ],
-    analogy: 'Es como parpadear entre dos fotos: si no cierras los ojos un instante, no notas el corte.',
+    analogy: 'Es la ola en un estadio: nadie hace nada complicado, solo se levanta una fracción de segundo después del vecino.',
     observe: [
-      'Haz clic en "💥 Golpear escudo": el primer golpe se sacude brutal.',
-      'Haz clic una segunda y tercera vez: el contador sube, pero el escudo ni se inmuta.'
+      'Pasa el mouse sobre el ecualizador: las 5 barras suben como un bloque rígido.',
+      'Imagina lo genial que se vería si subieran una detrás de otra.'
     ],
-    mission: 'Antes de volver a agregar <code>golpe</code>, quítala con <code>escudo.classList.remove("golpe")</code> y fuerza el reflow leyendo <code>void escudo.offsetWidth;</code>.',
+    mission: 'Agrega transition-delay escalonado a .barra:nth-child(2), (3), (4) y (5) para crear una ola.',
     steps: [
-      'Dentro del <code>click</code>, antes de <code>classList.add(\'golpe\')</code>, escribe <code>escudo.classList.remove(\'golpe\')</code>.',
-      'Justo en la línea siguiente escribe <code>void escudo.offsetWidth;</code>.',
-      'Haz 5 clics seguidos rápido y disfruta el impacto repetible.'
+      'Al final del CSS, agrega reglas para .barra:nth-child(2), .barra:nth-child(3), .barra:nth-child(4) y .barra:nth-child(5).',
+      'Pon transition-delay: 0.08s; en la 2, 0.16s en la 3, 0.24s en la 4 y 0.32s en la 5.',
+      'Pasa el mouse sobre el bloque y disfruta la ola.'
     ],
     checks: [
-      { in: 'js', re: 'classList\\.remove\\s*\\(\\s*[\'"`]golpe[\'"`]\\s*\\)', hint: 'Quita primero la clase "golpe" con escudo.classList.remove("golpe")' },
-      { in: 'js', re: 'offsetWidth|offsetHeight|getBoundingClientRect\\s*\\(', hint: 'Fuerza el reflow leyendo escudo.offsetWidth entre remove y add' }
+      {
+        in: 'css',
+        re: 'transition-delay\\s*:',
+        hint: 'Usa la propiedad transition-delay en las barras'
+      },
+      {
+        in: 'css',
+        re: ':nth-child\\s*\\(\\s*2\\s*\\)[^{]*\\{[^}]*transition-delay',
+        hint: 'Agrega transition-delay dentro de .barra:nth-child(2)'
+      },
+      {
+        in: 'css',
+        re: ':nth-child\\s*\\(\\s*3\\s*\\)[^{]*\\{[^}]*transition-delay',
+        hint: 'Agrega transition-delay dentro de .barra:nth-child(3) (y sigue con la 4 y 5)'
+      }
     ],
     challenges: [
-      'Prueba comentar la línea de <code>offsetWidth</code> y verifica que vuelve a romperse.',
-      'Haz que cada golpe muestre "+100" saltando o cambie el color del borde.',
-      'Cambia la duración de <code>@keyframes sacudir</code> a <code>0.22s</code> para combos ultrarrápidos.'
+      'Invierte los delays (la 1 con 0.32s y la 5 con 0s): la ola ahora corre de derecha a izquierda.',
+      'Pon el delay más pequeño en la barra 3 (el centro) y más grande en los extremos: ¡ola desde el centro!'
     ],
-    goldenRule: 'Quitar clase + leer offsetWidth + poner clase = animación CSS reiniciable infinitas veces.',
+    goldenRule: 'Pequeños retrasos de 0.05s a 0.1s entre elementos transforman una animación simple en coreografía.',
     libs: [],
-    html: `<div class="escena">
-  <div class="escudo">🛡️</div>
-  <div class="cuenta">Golpes: <b>0</b></div>
-  <button class="btn">💥 Golpear escudo</button>
+    html: `<div class="ecualizador">
+  <div class="barra"></div>
+  <div class="barra"></div>
+  <div class="barra"></div>
+  <div class="barra"></div>
+  <div class="barra"></div>
 </div>`,
-    css: `.escena {
-  display: grid;
-  place-items: center;
-  gap: 18px;
-}
-.escudo {
-  width: 120px;
-  height: 120px;
-  border-radius: 30px;
-  background: linear-gradient(145deg, #1e293b, #0f172a);
-  border: 3px solid #fbbf24;
-  display: grid;
-  place-items: center;
-  font-size: 56px;
-  box-shadow: 0 0 30px rgba(251, 191, 36, 0.25);
-}
-.escudo.golpe {
-  animation: sacudir 0.4s ease;
-}
-@keyframes sacudir {
-  0%   { transform: translateX(0) scale(1); border-color: #ef4444; box-shadow: 0 0 42px #ef4444; }
-  20%  { transform: translateX(-16px) rotate(-10deg) scale(0.92); }
-  45%  { transform: translateX(14px) rotate(8deg) scale(1.06); }
-  70%  { transform: translateX(-8px) rotate(-4deg); }
-  100% { transform: translateX(0) rotate(0) scale(1); }
-}
-.cuenta {
-  font-size: 14px;
-  color: #94a3b8;
-}
-.cuenta b {
-  color: #fbbf24;
-}
-.btn {
-  padding: 12px 24px;
-  border: 0;
-  border-radius: 999px;
-  background: #ef4444;
-  color: #fff;
-  font-weight: 800;
+    css: `.ecualizador {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  height: 180px;
+  padding: 28px 34px;
+  border-radius: 24px;
+  background: #171b27;
+  border: 1px solid #2a3147;
   cursor: pointer;
-}`,
-    js: `const escudo = document.querySelector('.escudo');
-const num = document.querySelector('.cuenta b');
-const btn = document.querySelector('.btn');
-let golpes = 0;
+}
 
-btn.addEventListener('click', () => {
-  golpes++;
-  num.textContent = golpes;
-  // Quita 'golpe' y fuerza reflow antes de volver a agregarla
-  escudo.classList.add('golpe');
-});`,
+.barra {
+  width: 28px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #22d3ee, #6366f1);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+}
+
+.ecualizador:hover .barra {
+  transform: scaleY(2.6);
+  transform-origin: bottom;
+  background: linear-gradient(180deg, #f472b6, #22d3ee);
+}
+
+/* 👇 Agrega aquí .barra:nth-child(2), (3), (4), (5) con transition-delay */`,
+    js: ``,
     solution: {
-      js: `const escudo = document.querySelector('.escudo');
-const num = document.querySelector('.cuenta b');
-const btn = document.querySelector('.btn');
-let golpes = 0;
+      css: `.ecualizador {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  height: 180px;
+  padding: 28px 34px;
+  border-radius: 24px;
+  background: #171b27;
+  border: 1px solid #2a3147;
+  cursor: pointer;
+}
 
-btn.addEventListener('click', () => {
-  golpes++;
-  num.textContent = golpes;
-  escudo.classList.remove('golpe');
-  void escudo.offsetWidth;
-  escudo.classList.add('golpe');
-});`
+.barra {
+  width: 28px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #22d3ee, #6366f1);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+}
+
+.ecualizador:hover .barra {
+  transform: scaleY(2.6);
+  transform-origin: bottom;
+  background: linear-gradient(180deg, #f472b6, #22d3ee);
+}
+
+.barra:nth-child(2) { transition-delay: 0.08s; }
+.barra:nth-child(3) { transition-delay: 0.16s; }
+.barra:nth-child(4) { transition-delay: 0.24s; }
+.barra:nth-child(5) { transition-delay: 0.32s; }`
     }
   },
 
   {
     id: 47,
     stage: 5,
-    title: 'Puente directo: variables CSS desde JS',
-    hook: '¿Y si un deslizador pudiera controlar el color y tamaño de toda una escena en tiempo real?',
+    title: 'El botón que se hunde',
+    hook: 'Un buen botón no solo brilla al tocarlo: se siente físico cuando haces click y respeta a quien navega con teclado.',
     concept: [
-      'Las variables CSS (como <code>--hue</code>) no son fijas: JavaScript puede actualizarlas al instante con <code>elemento.style.setProperty("--hue", valor)</code>.',
-      'Así un solo dato de JS puede mover colores, sombras, bordes y rotaciones en CSS sin tocar ninguna clase.'
+      '<code>:active</code> se activa justo en el instante en que mantienes presionado el click.',
+      '<code>:focus-visible</code> aparece solo cuando alguien llega al botón usando la tecla <b>Tab</b>, sin ensuciar el click con mouse.'
     ],
-    analogy: 'Es una mesa de mezclas de DJ: mueves una perilla en JS y todos los instrumentos en CSS responden juntos.',
+    analogy: 'Es una tecla mecánica: al acercar el dedo la ves (:hover), al aplastarla baja físicamente (:active) y si vas a oscuras se ilumina su borde (:focus-visible).',
     observe: [
-      'Arrastra el deslizador de abajo: el número en grados cambia en vivo.',
-      'El anillo de plasma aún no cambia de color porque falta enviar el valor a la variable <code>--hue</code>.'
+      'Pasa el mouse sobre el botón PLAY: se ilumina ligeramente.',
+      'Haz click y mantén presionado: ¡todavía no se hunde! Y si pulsas Tab, no ves ningún contorno claro.'
     ],
-    mission: 'Dentro del evento <code>input</code> del slider, actualiza la variable CSS <code>--hue</code> usando <code>reactor.style.setProperty("--hue", slider.value)</code>.',
+    mission: 'Agrega .btn:active para hundir el botón con transform y .btn:focus-visible con un outline brillante.',
     steps: [
-      'Busca <code>slider.addEventListener(\'input\', ...)</code> en el JS.',
-      'Agrega <code>reactor.style.setProperty(\'--hue\', slider.value)</code>.',
-      'Desliza de 0° a 360° y observa cómo cambian color, brillo y rotación.'
+      'Crea la regla .btn:active con transform: translateY(6px); y una sombra más baja (box-shadow: 0 2px 0 #0e7490;).',
+      'Crea la regla .btn:focus-visible con outline: 3px solid #facc15; y outline-offset: 5px;.',
+      'Prueba hacer click sostenido y luego presiona la tecla Tab dentro de la vista previa.'
     ],
     checks: [
-      { in: 'js', re: 'style\\.setProperty\\s*\\(\\s*[\'"`]--hue[\'"`]', hint: 'Usa .style.setProperty("--hue", slider.value) dentro del evento input' }
+      {
+        in: 'css',
+        re: ':active\\s*\\{[^}]*transform\\s*:',
+        hint: 'Agrega una regla .btn:active con transform (ej. translateY(6px)) para hundirlo al hacer click'
+      },
+      {
+        in: 'css',
+        re: ':focus-visible\\s*\\{[^}]*(?:outline|box-shadow)',
+        hint: 'Agrega una regla .btn:focus-visible con outline o box-shadow para teclado'
+      }
     ],
     challenges: [
-      'Usa <code>--hue</code> también para rotar el anillo en CSS: <code>transform: rotate(calc(var(--hue) * 1deg))</code>.',
-      'Agrega un segundo slider para controlar <code>--tamano</code> entre 0.6 y 1.5.',
-      'Haz un botón "🎲 Aleatorio" que ponga un número al azar entre 0 y 360.'
+      'En .btn:active agrega también scale(0.97) para que se sienta aún más gomoso.',
+      'Cambia la duración de .btn a 0.08s: ¿se siente más rápido el click?'
     ],
-    goldenRule: 'style.setProperty("--var", valor) es el cable de alta velocidad entre JavaScript y CSS.',
+    goldenRule: 'Hover invita, active confirma el golpe, y focus-visible hace tu botón usable con teclado.',
     libs: [],
-    html: `<div class="escena">
-  <div class="reactor">
-    <div class="anillo"></div>
-    <span class="valor">45°</span>
-  </div>
-  <input class="slider" type="range" min="0" max="360" value="45">
-</div>`,
-    css: `.escena {
-  display: grid;
-  place-items: center;
-  gap: 28px;
-}
-.reactor {
-  --hue: 45;
-  width: 170px;
-  height: 170px;
-  border-radius: 50%;
-  position: relative;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle, hsla(var(--hue), 95%, 60%, 0.25), #0b0e17 70%);
-  box-shadow: 0 0 45px hsla(var(--hue), 95%, 55%, 0.45);
-}
-.anillo {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 6px solid transparent;
-  border-top-color: hsl(var(--hue), 95%, 60%);
-  border-right-color: hsl(calc(var(--hue) + 40), 95%, 60%);
-  transform: rotate(calc(var(--hue) * 1deg));
-}
-.valor {
-  font-size: 28px;
+    html: `<button class="btn">▶ PLAY</button>`,
+    css: `.btn {
+  border: 0;
+  padding: 18px 46px;
+  border-radius: 18px;
+  font-size: 20px;
   font-weight: 800;
-  color: hsl(var(--hue), 95%, 72%);
-}
-.slider {
-  width: 240px;
-  accent-color: #fbbf24;
+  letter-spacing: 1.5px;
+  color: #08121a;
+  background: linear-gradient(180deg, #67e8f9, #22d3ee);
+  box-shadow: 0 8px 0 #0e7490, 0 14px 28px rgba(34, 211, 238, 0.35);
   cursor: pointer;
-}`,
-    js: `const reactor = document.querySelector('.reactor');
-const valor = document.querySelector('.valor');
-const slider = document.querySelector('.slider');
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
 
-slider.addEventListener('input', () => {
-  valor.textContent = slider.value + '°';
-  // Actualiza aquí la variable CSS --hue en reactor
-});`,
+.btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 0 #0e7490, 0 18px 34px rgba(34, 211, 238, 0.5);
+}
+
+/* 👇 Agrega aquí .btn:active y .btn:focus-visible */`,
+    js: ``,
     solution: {
-      js: `const reactor = document.querySelector('.reactor');
-const valor = document.querySelector('.valor');
-const slider = document.querySelector('.slider');
+      css: `.btn {
+  border: 0;
+  padding: 18px 46px;
+  border-radius: 18px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #08121a;
+  background: linear-gradient(180deg, #67e8f9, #22d3ee);
+  box-shadow: 0 8px 0 #0e7490, 0 14px 28px rgba(34, 211, 238, 0.35);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
 
-slider.addEventListener('input', () => {
-  valor.textContent = slider.value + '°';
-  reactor.style.setProperty('--hue', slider.value);
-});`
+.btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 0 #0e7490, 0 18px 34px rgba(34, 211, 238, 0.5);
+}
+
+.btn:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 #0e7490, 0 4px 12px rgba(34, 211, 238, 0.3);
+}
+
+.btn:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 5px;
+}`
     }
   },
 
   {
     id: 48,
     stage: 5,
-    title: 'Efecto ola: cascada con setTimeout',
-    hook: '¿Por qué 6 bloques saltando juntos aburren, pero con 90 ms de diferencia hipnotizan?',
+    title: 'El padre manda',
+    hook: '¿Puedes tocar una tarjeta en la esquina y hacer que el cohete de adentro despegue solo?',
     concept: [
-      'Cuando recorres varios elementos con <code>forEach((ficha, i) => ...)</code>, la variable <code>i</code> es su número de turno: 0, 1, 2, 3, 4, 5.',
-      'Si multiplicas ese turno por unos milisegundos dentro de <code>setTimeout(..., i * 90)</code>, creas una <b>cascada</b> automática sin escribir tiempos a mano.'
+      'Con el selector <code>.card:hover .cohete</code>, el hover ocurre en el <b>padre</b> (<code>.card</code>), pero el que se mueve es el <b>hijo</b> (<code>.cohete</code>).',
+      'Así puedes coordinar varios elementos dentro de una tarjeta con un solo gesto del mouse.'
     ],
-    analogy: 'Es la ola en un estadio: cada persona se levanta un instante después que la de al lado.',
+    analogy: 'Es como abrir la puerta de una tienda: tú empujas la puerta (el padre), pero la campanita de arriba es la que suena (el hijo).',
     observe: [
-      'Haz clic en "🌊 Lanzar ola": las 6 fichas saltan en bloque exactamente al mismo tiempo.',
-      'Se siente rígido y robótico porque todavía no tienen retraso escalonado.'
+      'Pasa el mouse sobre la tarjeta: el borde se ilumina y sube ligeramente.',
+      'El cohete y la flecha todavía están congelados esperando órdenes del padre.'
     ],
-    mission: 'Envuelve el salto de cada ficha en un <code>setTimeout</code> cuyo tiempo sea <code>i * 90</code> milisegundos.',
+    mission: 'Crea la regla .card:hover .cohete y muévelo con transform (por ejemplo translateY(-14px) rotate(-12deg) scale(1.2)).',
     steps: [
-      'Dentro del <code>fichas.forEach((ficha, i) => { ... })</code>, envuelve el código del salto en <code>setTimeout(() => { ... }, i * 90)</code>.',
-      'Pulsa "🌊 Lanzar ola" y mira cómo viaja el movimiento de izquierda a derecha.'
+      'Al final del CSS escribe .card:hover .cohete { ... }.',
+      'Dentro, agrega transform: translateY(-14px) rotate(-12deg) scale(1.2);.',
+      'Pasa el mouse por cualquier rincón de la tarjeta y mira despegar el cohete.'
     ],
     checks: [
-      { in: 'js', re: 'setTimeout\\s*\\([\\s\\S]*i\\s*\\*\\s*\\d+|setTimeout\\s*\\([\\s\\S]*\\d+\\s*\\*\\s*i', hint: 'Envuelve el salto en un setTimeout cuyo retraso multiplique el índice i (ej. i * 90)' }
+      {
+        in: 'css',
+        re: '\\.card:hover\\s+\\.cohete\\s*\\{[^}]*transform\\s*:',
+        hint: 'Escribe .card:hover .cohete con una propiedad transform dentro'
+      }
     ],
     challenges: [
-      'Invierte la ola usando <code>(fichas.length - 1 - i) * 90</code> para que viaje de derecha a izquierda.',
-      'Cambia <code>90</code> por <code>40</code> (ola veloz) y por <code>200</code> (ola lenta).',
-      'Haz que la ola salga desde el centro hacia los lados usando <code>Math.abs(i - 2.5) * 110</code>.'
+      'Agrega también .card:hover .flecha { transform: translateX(8px); } para que la flecha te invite a entrar.',
+      'Pon un transition-delay: 0.08s; en .flecha para que reaccione justo después del cohete.'
     ],
-    goldenRule: 'Multiplicar el índice i por unos pocos milisegundos convierte un bloque aburrido en coreografía.',
+    goldenRule: 'Escucha el :hover en el contenedor padre y anima a sus hijos: evitarás saltos incómodos cuando el objeto se mueve lejos del cursor.',
     libs: [],
-    html: `<div class="escena">
-  <div class="fila">
-    <div class="ficha">1</div>
-    <div class="ficha">2</div>
-    <div class="ficha">3</div>
-    <div class="ficha">4</div>
-    <div class="ficha">5</div>
-    <div class="ficha">6</div>
+    html: `<div class="card">
+  <div class="cohete">🚀</div>
+  <div>
+    <h3>Misión Órbita</h3>
+    <p>Pasa el mouse por la tarjeta</p>
   </div>
-  <button class="btn">🌊 Lanzar ola</button>
+  <span class="flecha">→</span>
 </div>`,
-    css: `.escena {
-  display: grid;
-  place-items: center;
-  gap: 32px;
-}
-.fila {
+    css: `.card {
+  width: 340px;
+  padding: 22px 24px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #1b2132, #141824);
+  border: 1px solid #2c3550;
   display: flex;
-  gap: 12px;
+  align-items: center;
+  gap: 18px;
+  cursor: pointer;
+  transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.35s ease;
 }
-.ficha {
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #22d3ee;
+  box-shadow: 0 18px 40px rgba(34, 211, 238, 0.2);
+}
+
+.cohete {
   width: 56px;
-  height: 76px;
-  border-radius: 14px;
-  background: linear-gradient(160deg, #fbbf24, #f97316);
-  color: #11131a;
-  font-size: 22px;
-  font-weight: 900;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(34, 211, 238, 0.14);
   display: grid;
   place-items: center;
-  box-shadow: 0 10px 24px rgba(251, 191, 36, 0.25);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s;
+  font-size: 28px;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.ficha.salto {
-  transform: translateY(-48px) scale(1.12);
-  background: linear-gradient(160deg, #22d3ee, #6366f1);
-  color: #fff;
-}
-.btn {
-  padding: 12px 24px;
-  border: 0;
-  border-radius: 999px;
-  background: #fbbf24;
-  color: #11131a;
-  font-weight: 800;
-  cursor: pointer;
-}`,
-    js: `const fichas = document.querySelectorAll('.ficha');
-const btn = document.querySelector('.btn');
 
-btn.addEventListener('click', () => {
-  fichas.forEach((ficha, i) => {
-    // Retrasa cada ficha multiplicando su turno por milisegundos para crear la ola
-    ficha.classList.add('salto');
-    setTimeout(() => ficha.classList.remove('salto'), 360);
-  });
-});`,
+h3 { margin: 0 0 4px; font-size: 18px; }
+p  { margin: 0; font-size: 13px; color: #94a3b8; }
+
+.flecha {
+  margin-left: auto;
+  font-size: 22px;
+  color: #22d3ee;
+  transition: transform 0.3s ease;
+}
+
+/* 👇 Haz que .card:hover mueva a .cohete */`,
+    js: ``,
     solution: {
-      js: `const fichas = document.querySelectorAll('.ficha');
-const btn = document.querySelector('.btn');
+      css: `.card {
+  width: 340px;
+  padding: 22px 24px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #1b2132, #141824);
+  border: 1px solid #2c3550;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  cursor: pointer;
+  transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.35s ease;
+}
 
-btn.addEventListener('click', () => {
-  fichas.forEach((ficha, i) => {
-    setTimeout(() => {
-      ficha.classList.add('salto');
-      setTimeout(() => ficha.classList.remove('salto'), 360);
-    }, i * 90);
-  });
-});`
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #22d3ee;
+  box-shadow: 0 18px 40px rgba(34, 211, 238, 0.2);
+}
+
+.cohete {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(34, 211, 238, 0.14);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+h3 { margin: 0 0 4px; font-size: 18px; }
+p  { margin: 0; font-size: 13px; color: #94a3b8; }
+
+.flecha {
+  margin-left: auto;
+  font-size: 22px;
+  color: #22d3ee;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .cohete {
+  transform: translateY(-14px) rotate(-12deg) scale(1.2);
+}
+
+.card:hover .flecha {
+  transform: translateX(8px);
+}`
     }
   },
 
   {
     id: 49,
     stage: 5,
-    title: 'Animar directo en JS: element.animate()',
-    hook: '¿Sabías que los navegadores traen su propio motor de animación en JS sin instalar nada?',
+    title: 'Magia invisible',
+    hook: '¿Cómo crear un subrayado animado que nace desde el centro sin agregar ni una sola etiqueta extra al HTML?',
     concept: [
-      'La <b>Web Animations API</b> te permite animar cualquier elemento llamando a <code>elemento.animate(keyframes, opciones)</code>.',
-      'Le pasas una lista de pasos (como un <code>@keyframes</code> en JS) y un objeto con <code>duration</code> y <code>easing</code>. Además, ¡se reinicia sola en cada clic sin reflow!'
+      '<code>::before</code> y <code>::after</code> crean elementos fantasma dentro de un elemento usando solo CSS. Siempre necesitan <code>content: ""</code> para existir.',
+      'Si dibujas una línea con <code>transform: scaleX(0)</code> y en hover la pasas a <code>scaleX(1)</code>, crece suavemente desde el centro.'
     ],
-    analogy: 'Es como tener @keyframes de bolsillo directamente dentro de JavaScript.',
+    analogy: 'Son como bolsillos ocultos en una chaqueta: por fuera el HTML se ve limpio, pero guardas un truco listo para salir.',
     observe: [
-      'Mira la estrella neón flotando en el centro.',
-      'Haz clic en "✨ Impulso": el contador aumenta, pero falta llamar a <code>estrella.animate(...)</code>.'
+      'Mira el HTML: solo hay un enlace limpio sin divs extra.',
+      'Pasa el mouse sobre el texto: hoy solo cambia de color, sin línea luminosa debajo.'
     ],
-    mission: 'Dentro del <code>click</code>, llama a <code>estrella.animate([...], { duration: 750, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" })</code> con al menos 2 keyframes de <code>transform</code>.',
+    mission: 'Crea .link::after con content: "", escóndelo con transform: scaleX(0) y despliégalo en .link:hover::after con transform: scaleX(1).',
     steps: [
-      'Dentro del <code>btn.addEventListener(\'click\', ...)</code> escribe <code>estrella.animate([ ... ], { duration: 750 })</code>.',
-      'En el array de keyframes pon el inicio, un punto medio (por ejemplo subir y girar 180°) y el regreso.',
-      'Haz varios clics seguidos y nota que nunca se traba.'
+      'Agrega .link::after con content: "", position: absolute, left: 0, bottom: 0, width: 100%, height: 4px, background: #22d3ee y transform: scaleX(0).',
+      'Añade transition: transform 0.35s ease; dentro de .link::after.',
+      'Agrega .link:hover::after con transform: scaleX(1);.'
     ],
     checks: [
-      { in: 'js', re: '\\.animate\\s*\\(\\s*\\[', hint: 'Llama a estrella.animate([...], { ... }) pasando un array de keyframes' },
-      { in: 'js', re: 'duration\\s*:\\s*\\d+', hint: 'Define la duración en milisegundos dentro de las opciones (ej. duration: 750)' }
+      {
+        in: 'css',
+        re: '\\.link::?(?:after|before)\\s*\\{[^}]*content\\s*:',
+        hint: 'Crea .link::after con la propiedad content: ""'
+      },
+      {
+        in: 'css',
+        re: 'scaleX\\s*\\(\\s*0\\s*\\)',
+        hint: 'Esconde la línea inicialmente con transform: scaleX(0)'
+      },
+      {
+        in: 'css',
+        re: '\\.link:hover::?(?:after|before)\\s*\\{[^}]*scaleX\\s*\\(\\s*1\\s*\\)',
+        hint: 'En .link:hover::after cambia a transform: scaleX(1)'
+      }
     ],
     challenges: [
-      'Agrega <code>iterations: 2</code> en las opciones para que haga doble pirueta.',
-      'Anima también <code>filter: "hue-rotate(180deg)"</code> en el keyframe del medio.',
-      'Guarda <code>const anim = estrella.animate(...)</code> y cambia su velocidad con <code>anim.playbackRate = 2</code>.'
+      'Agrega transform-origin: left; en .link::after: ahora la línea barre de izquierda a derecha.',
+      'Cambia background por linear-gradient(90deg, #22d3ee, #f472b6) para un subrayado neón.'
     ],
-    goldenRule: 'element.animate() te da el poder de @keyframes con el control total de JavaScript.',
+    goldenRule: 'Sin content: "" un ::before o ::after no existe; con position: absolute y scaleX haces subrayados y brillos sin ensuciar el HTML.',
     libs: [],
-    html: `<div class="escena">
-  <div class="estrella">⭐</div>
-  <small class="info">Impulsos: <b>0</b></small>
-  <button class="btn">✨ Impulso</button>
-</div>`,
-    css: `.escena {
-  display: grid;
-  place-items: center;
-  gap: 20px;
-}
-.estrella {
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(251, 191, 36, 0.3), rgba(251, 191, 36, 0.04));
-  border: 2px solid rgba(251, 191, 36, 0.5);
-  display: grid;
-  place-items: center;
-  font-size: 52px;
-  box-shadow: 0 0 36px rgba(251, 191, 36, 0.35);
-}
-.info {
-  color: #94a3b8;
-  font-size: 13px;
-}
-.info b {
-  color: #fbbf24;
-}
-.btn {
-  padding: 12px 24px;
-  border: 0;
-  border-radius: 999px;
-  background: #fbbf24;
-  color: #11131a;
+    html: `<a class="link" href="#" onclick="return false">Explorar el futuro</a>`,
+    css: `.link {
+  position: relative;
+  display: inline-block;
+  padding: 10px 4px;
+  font-size: 32px;
   font-weight: 800;
-  cursor: pointer;
-}`,
-    js: `const estrella = document.querySelector('.estrella');
-const contador = document.querySelector('.info b');
-const btn = document.querySelector('.btn');
-let n = 0;
+  text-decoration: none;
+  color: #e2e8f0;
+  transition: color 0.25s ease;
+}
 
-btn.addEventListener('click', () => {
-  n++;
-  contador.textContent = n;
-  // Anima aquí la estrella con la Web Animations API
-});`,
+.link:hover {
+  color: #67e8f9;
+}
+
+/* 👇 Crea aquí .link::after y .link:hover::after */`,
+    js: ``,
     solution: {
-      js: `const estrella = document.querySelector('.estrella');
-const contador = document.querySelector('.info b');
-const btn = document.querySelector('.btn');
-let n = 0;
+      css: `.link {
+  position: relative;
+  display: inline-block;
+  padding: 10px 4px;
+  font-size: 32px;
+  font-weight: 800;
+  text-decoration: none;
+  color: #e2e8f0;
+  transition: color 0.25s ease;
+}
 
-btn.addEventListener('click', () => {
-  n++;
-  contador.textContent = n;
-  estrella.animate([
-    { transform: 'translateY(0) rotate(0deg) scale(1)' },
-    { transform: 'translateY(-70px) rotate(180deg) scale(1.35)', offset: 0.45 },
-    { transform: 'translateY(0) rotate(360deg) scale(1)' }
-  ], {
-    duration: 750,
-    easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)'
-  });
-});`
+.link:hover {
+  color: #67e8f9;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #22d3ee, #a78bfa);
+  transform: scaleX(0);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.link:hover::after {
+  transform: scaleX(1);
+}`
     }
   },
 
   {
     id: 50,
     stage: 5,
-    title: 'JEFE: Menú hamburguesa que se vuelve X',
-    hook: 'Es hora del jefe de etapa: convierte 3 simples rayitas en un menú de app profesional.',
+    title: 'JEFE: El botón premium',
+    hook: 'Hora del jefe final de la Etapa 1: construye un botón nivel agencia con relleno deslizante, rebote y click físico.',
     concept: [
-      'Un menú hamburguesa real junta todo lo de la etapa 5: <code>click</code>, <code>classList.toggle()</code> y retraso escalonado para que las opciones entren en cascada.',
-      'El CSS ya sabe cómo girar la rayita superior y la inferior para formar una <b>X</b> y esconder la del medio. Tu cerebro de JS dirige la escena.'
+      'Vas a combinar todo lo aprendido: <b>transiciones</b> con <code>cubic-bezier</code>, un telón oculto con <code>::before</code>, <code>overflow: hidden</code> para recortarlo y <code>:active</code> para el golpe al hacer click.',
+      'El texto va dentro de un <code>&lt;span&gt;</code> con <code>z-index: 1</code> para quedar siempre encima del relleno deslizante.'
     ],
-    analogy: 'Eres el director de teatro: levantas el telón, transformas el ícono y haces entrar a los actores uno tras otro.',
+    analogy: 'Es como una cortina luminosa que cruza por detrás del vidrio de un letrero justo cuando acercas la mano.',
     observe: [
-      'Mira la barra superior de la mini app y el botón de 3 líneas a la derecha.',
-      'Haz clic en el botón: todavía no se transforma ni abre las opciones.'
+      'El botón ya tiene su forma, borde neón y brillo base, pero al pasar el mouse y hacer click aún no cobra vida.',
+      'Fíjate que .pro-btn ya tiene position: relative y overflow: hidden listos para el telón ::before.'
     ],
-    mission: 'Al hacer clic en <code>.burger</code>, alterna la clase <code>abierto</code> en <code>burger</code> y <code>menu</code> con <code>classList.toggle("abierto")</code>, y escalona la entrada de cada <code>.item</code> usando <code>transitionDelay</code> (o <code>setTimeout</code>).',
+    mission: 'Completa el botón: 1) agrega transition con cubic-bezier elástico, 2) anima el telón .pro-btn:hover::before con transform, y 3) hunde el botón en .pro-btn:active.',
     steps: [
-      'Agrega <code>burger.addEventListener(\'click\', () => { ... })</code>.',
-      'Haz <code>burger.classList.toggle(\'abierto\')</code> y <code>menu.classList.toggle(\'abierto\')</code>.',
-      'Recorre <code>items</code> con <code>forEach((item, i) => ...)</code> y asigna <code>item.style.transitionDelay = (i * 65) + \'ms\'</code> (o usa <code>setTimeout</code>).'
+      'En .pro-btn agrega transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, color 0.25s ease;.',
+      'Agrega .pro-btn:hover::before { transform: translateX(0); } para deslizar el relleno.',
+      'Agrega .pro-btn:active { transform: translateY(2px) scale(0.96); } para el golpe táctil.'
     ],
     checks: [
-      { in: 'js', re: 'addEventListener\\s*\\(\\s*[\'"`]click[\'"`]', hint: 'Escucha el evento click en el botón hamburguesa' },
-      { in: 'js', re: 'classList\\.toggle\\s*\\(\\s*[\'"`]abierto[\'"`]\\s*\\)', hint: 'Usa classList.toggle("abierto") en burger y menu' },
-      { in: 'js', re: 'transitionDelay|setTimeout\\s*\\(|setProperty\\s*\\(', hint: 'Escala la entrada de los ítems con transitionDelay, setTimeout o setProperty' }
+      {
+        in: 'css',
+        re: '\\.pro-btn\\s*\\{[^}]*cubic-bezier\\s*\\(',
+        hint: 'Agrega transition con cubic-bezier(...) dentro de .pro-btn para darle rebote elástico'
+      },
+      {
+        in: 'css',
+        re: ':hover::?(?:before|after)\\s*\\{[^}]*transform\\s*:',
+        hint: 'Desliza el relleno en .pro-btn:hover::before usando transform'
+      },
+      {
+        in: 'css',
+        re: ':active\\s*\\{[^}]*transform\\s*:',
+        hint: 'Agrega .pro-btn:active con transform para que el botón se hunda al hacer click'
+      }
     ],
     challenges: [
-      'Haz que al hacer clic en cualquier opción del menú, éste se cierre automáticamente.',
-      'Permite cerrar el menú presionando la tecla <code>Escape</code>.',
-      'Cambia el retraso cuando se cierra a <code>0ms</code> para que desaparezca al instante.'
+      'Cambia translateX(-100%) por translateY(100%) en ::before: ahora el líquido llena el botón desde abajo.',
+      'Inclina el telón con skewX(-20deg) para un barrido diagonal tipo videojuego.'
     ],
-    goldenRule: 'Las mejores interfaces no hacen magia: combinan toggle de clases con micro-retrasos precisos.',
+    goldenRule: 'Un botón memorable junta tres momentos: anticipación suave (hover), sorpresa visual (::before) y respuesta firme (active).',
     libs: [],
-    html: `<div class="app">
-  <header class="barra">
-    <span class="logo">⚡ NOVA</span>
-    <button class="burger" aria-label="Menú">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-  </header>
-  <nav class="menu">
-    <a class="item" href="#">🏠 Inicio</a>
-    <a class="item" href="#">🚀 Proyectos</a>
-    <a class="item" href="#">🎨 Laboratorio</a>
-    <a class="item" href="#">⚡ Contacto</a>
-  </nav>
-</div>`,
-    css: `.app {
-  width: 340px;
-  height: 360px;
-  border-radius: 24px;
-  background: #161b29;
-  border: 1px solid #2a3148;
+    html: `<button class="pro-btn"><span>⚡ Desbloquear</span></button>`,
+    css: `.pro-btn {
+  position: relative;
   overflow: hidden;
-  position: relative;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-}
-.barra {
-  height: 64px;
-  padding: 0 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #252c40;
-  position: relative;
-  z-index: 5;
-  background: #161b29;
-}
-.logo {
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  color: #fbbf24;
-}
-.burger {
-  width: 42px;
-  height: 42px;
-  border: 0;
-  border-radius: 12px;
-  background: #232a3e;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 5px;
+  border: 2px solid #22d3ee;
+  padding: 18px 44px;
+  border-radius: 16px;
+  background: #141926;
+  color: #67e8f9;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
   cursor: pointer;
+  box-shadow: 0 10px 28px rgba(34, 211, 238, 0.2);
+  /* 👇 1. Agrega aquí transition con cubic-bezier */
 }
-.burger span {
-  width: 20px;
-  height: 2.5px;
-  border-radius: 99px;
-  background: #e8e8f0;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s;
+
+.pro-btn span {
+  position: relative;
+  z-index: 1;
 }
-.burger.abierto span:nth-child(1) {
-  transform: translateY(7.5px) rotate(45deg);
-  background: #fbbf24;
-}
-.burger.abierto span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0);
-}
-.burger.abierto span:nth-child(3) {
-  transform: translateY(-7.5px) rotate(-45deg);
-  background: #fbbf24;
-}
-.menu {
+
+.pro-btn::before {
+  content: "";
   position: absolute;
-  inset: 64px 0 0 0;
-  padding: 20px;
-  display: grid;
-  align-content: start;
-  gap: 12px;
-  background: rgba(15, 20, 34, 0.96);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(-14px);
-  transition: opacity 0.3s ease, transform 0.35s ease;
+  inset: 0;
+  background: linear-gradient(135deg, #22d3ee, #818cf8);
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.menu.abierto {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
+
+.pro-btn:hover {
+  color: #08121a;
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 18px 42px rgba(34, 211, 238, 0.5);
 }
-.item {
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: #22293e;
-  color: #e8e8f0;
-  text-decoration: none;
-  font-weight: 700;
-  opacity: 0;
-  transform: translateX(-22px);
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease, background 0.2s;
+
+/* 👇 2. Desliza el telón con .pro-btn:hover::before */
+
+/* 👇 3. Hunde el botón con .pro-btn:active */`,
+    js: ``,
+    solution: {
+      css: `.pro-btn {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #22d3ee;
+  padding: 18px 44px;
+  border-radius: 16px;
+  background: #141926;
+  color: #67e8f9;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(34, 211, 238, 0.2);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, color 0.25s ease;
 }
-.menu.abierto .item {
-  opacity: 1;
+
+.pro-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+.pro-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #22d3ee, #818cf8);
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pro-btn:hover {
+  color: #08121a;
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 18px 42px rgba(34, 211, 238, 0.5);
+}
+
+.pro-btn:hover::before {
   transform: translateX(0);
 }
-.item:hover {
-  background: #fbbf24;
-  color: #11131a;
-}`,
-    js: `const burger = document.querySelector('.burger');
-const menu = document.querySelector('.menu');
-const items = document.querySelectorAll('.item');
 
-// Conecta el clic en burger para alternar 'abierto' y escalonar los ítems
-`,
-    solution: {
-      js: `const burger = document.querySelector('.burger');
-const menu = document.querySelector('.menu');
-const items = document.querySelectorAll('.item');
-
-burger.addEventListener('click', () => {
-  const estaAbierto = burger.classList.toggle('abierto');
-  menu.classList.toggle('abierto', estaAbierto);
-  items.forEach((item, i) => {
-    item.style.transitionDelay = estaAbierto ? \`\${i * 65}ms\` : '0ms';
-  });
-});
-
-items.forEach((item) => {
-  item.addEventListener('click', (e) => {
-    e.preventDefault();
-    burger.classList.remove('abierto');
-    menu.classList.remove('abierto');
-  });
-});`
+.pro-btn:active {
+  transform: translateY(2px) scale(0.96);
+  box-shadow: 0 6px 18px rgba(34, 211, 238, 0.35);
+}`
     }
   }
 ]);

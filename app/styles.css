@@ -331,10 +331,42 @@ code { background: var(--bg3); border: 1px solid var(--line); padding: 1px 6px; 
 
 /* Editor */
 .editor-host { flex: 1; min-height: 0; position: relative; }
-.editor-host .CodeMirror { position: absolute; inset: 0; height: 100%; font-size: 14.5px; font-family: ui-monospace, "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", monospace; background: var(--bg2); }
+.editor-host .CodeMirror { position: absolute; inset: 0; height: 100%; font-size: 14.5px; line-height: 1.45; font-family: ui-monospace, "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", monospace; background: var(--bg2); }
 .cm-s-material-darker.CodeMirror { background: var(--bg2); }
 .cm-s-material-darker .CodeMirror-gutters { background: var(--bg2); border-right: 1px solid var(--line); }
 .cm-s-material-darker .CodeMirror-activeline-background { background: rgba(255,255,255,.04); }
+.CodeMirror-code { position: relative; z-index: 2; }
+
+/* Calco Fantasma en vivo */
+.cm-ghost-overlay {
+  position: absolute; top: 0; left: 0; right: 0;
+  pointer-events: none; z-index: 1; user-select: none;
+}
+.cm-ghost-line {
+  margin: 0; border: 0; padding: 0 4px; background: transparent;
+  font: inherit; white-space: pre; overflow: visible;
+}
+.gh-ok { color: transparent; }
+.gh-todo { color: rgba(148, 163, 184, 0.36); }
+.gh-err { color: rgba(248, 113, 113, 0.55); text-decoration: underline wavy rgba(248, 113, 113, 0.5); }
+.gh-comment { color: rgba(56, 189, 248, 0.42); }
+
+.ghost-diff-badge {
+  font-size: .72rem; font-weight: 800; padding: 3px 8px; border-radius: 99px;
+  background: var(--bg3); border: 1px solid var(--line); white-space: nowrap;
+}
+.ghost-diff-badge.tier-full { color: #34d399; border-color: color-mix(in srgb, #34d399 40%, var(--line)); }
+.ghost-diff-badge.tier-partial { color: #fbbf24; border-color: color-mix(in srgb, #fbbf24 40%, var(--line)); }
+.ghost-diff-badge.tier-comments { color: #fb923c; border-color: color-mix(in srgb, #fb923c 40%, var(--line)); }
+.ghost-diff-badge.tier-master { color: #f87171; border-color: color-mix(in srgb, #f87171 40%, var(--line)); }
+.ghost-pct { font-size: .74rem; font-weight: 800; color: var(--stage); font-variant-numeric: tabular-nums; margin-right: 2px; }
+
+.calco-info-box {
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg3));
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--line));
+  border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
+}
+.calco-info-box p { margin: 6px 0 0; font-size: .82rem; color: var(--muted); line-height: 1.4; }
 
 /* Boss HP Bar & Preview */
 .boss-bar { padding: 8px 12px; background: linear-gradient(90deg, #2a121b, #1d1424); border-bottom: 1px solid #4c1d30; }
