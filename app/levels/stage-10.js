@@ -244,5 +244,103 @@ LAB.addLevels([
     "solution": {
       "js": "gsap.registerPlugin(Draggable, InertiaPlugin);\n\nDraggable.create('.disco', {\n  bounds: '.mesa',\n  inertia: true\n});"
     }
+  },
+  {
+    "id": 96,
+    "stage": 10,
+    "title": "Teletransportación suave",
+    "hook": "Cambiar el orden de una cuadrícula CSS suele provocar un salto feo. ¿Cómo lo vuelve fluido Flip?",
+    "concept": [
+      "<b>Flip</b> hace un truco de tres pasos: toma una \"foto\" de dónde estaba cada caja (<code>Flip.getState</code>), tú cambias el HTML o las clases CSS, y luego <code>Flip.from(state)</code> anima el viaje desde las posiciones viejas hasta las nuevas.",
+      "Sirve para reordenar tarjetas, filtrar galerías o pasar un elemento de una cuadrícula a una lista sin calcular un solo pixel."
+    ],
+    "analogy": "Es como fotografiar las piezas de ajedrez, moverlas en el tablero y pedirle a GSAP que grabe cómo volaron hasta su nueva casilla.",
+    "observe": [
+      "Pulsa \"Mezclar tarjetas\": las 6 cartas cambian de orden de golpe, teletransportándose.",
+      "Con <code>Flip.getState()</code> y <code>Flip.from()</code> se deslizarán cruzándose con estilo."
+    ],
+    "mission": "Antes de mezclar el DOM, guarda el estado con <code>const state = Flip.getState('.carta')</code> y después anima el cambio con <code>Flip.from(state, { ... })</code>.",
+    "steps": [
+      "Al inicio de <code>mezclar()</code>, guarda <code>const state = Flip.getState('.carta');</code>.",
+      "Deja el bucle que reordena las cartas en el contenedor.",
+      "Al final de <code>mezclar()</code>, llama a <code>Flip.from(state, { duration: 0.65, ease: 'power2.inOut', stagger: 0.04 });</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "Flip\\.getState\\s*\\(",
+        "hint": "Captura las posiciones iniciales con Flip.getState(\".carta\")"
+      },
+      {
+        "in": "js",
+        "re": "Flip\\.from\\s*\\(",
+        "hint": "Anima hacia el nuevo layout con Flip.from(state, { ... })"
+      }
+    ],
+    "challenges": [
+      "Agrega absolute: true en Flip.from() y mira cómo cambia cuando las tarjetas cambian de tamaño.",
+      "Añade un segundo botón que alterne una clase .lista en .grid (1 columna vs 3 columnas) usando el mismo Flip.",
+      "Cambia ease a \"back.out(1.2)\" para que cada carta rebote al caer en su nuevo hueco."
+    ],
+    "goldenRule": "Foto antes (getState) → cambia el DOM/CSS → anima el salto (Flip.from).",
+    "libs": [
+      "gsap",
+      "Flip"
+    ],
+    "html": "<div class=\"wrap\">\n  <div class=\"grid\">\n    <div class=\"carta c1\">01</div>\n    <div class=\"carta c2\">02</div>\n    <div class=\"carta c3\">03</div>\n    <div class=\"carta c4\">04</div>\n    <div class=\"carta c5\">05</div>\n    <div class=\"carta c6\">06</div>\n  </div>\n  <button id=\"mix\">🔀 Mezclar tarjetas</button>\n</div>",
+    "css": ".wrap { display: grid; gap: 22px; place-items: center; }\n.grid { display: grid; grid-template-columns: repeat(3, 108px); gap: 14px; }\n.carta {\n  height: 92px; border-radius: 18px; display: grid; place-items: center;\n  font-size: 26px; font-weight: 900; color: #0b1020;\n  box-shadow: 0 12px 24px rgba(0,0,0,.35);\n}\n.c1 { background: #22d3ee; } .c2 { background: #a78bfa; } .c3 { background: #f472b6; }\n.c4 { background: #34d399; } .c5 { background: #fbbf24; } .c6 { background: #fb923c; }\nbutton {\n  padding: 10px 22px; border: 0; border-radius: 999px; cursor: pointer;\n  font-weight: 700; background: #e8e8f0; color: #11131a;\n}",
+    "js": "gsap.registerPlugin(Flip);\nconst grid = document.querySelector('.grid');\n\nfunction mezclar() {\n  // 1. Toma la foto de posiciones antes de mover el DOM\n\n  const cartas = gsap.utils.toArray('.carta');\n  gsap.utils.shuffle(cartas).forEach((c) => grid.appendChild(c));\n\n  // 2. Anima el viaje desde la foto anterior\n}\n\ndocument.getElementById('mix').addEventListener('click', mezclar);",
+    "solution": {
+      "js": "gsap.registerPlugin(Flip);\nconst grid = document.querySelector('.grid');\n\nfunction mezclar() {\n  const state = Flip.getState('.carta');\n\n  const cartas = gsap.utils.toArray('.carta');\n  gsap.utils.shuffle(cartas).forEach((c) => grid.appendChild(c));\n\n  Flip.from(state, {\n    duration: 0.65,\n    ease: 'power2.inOut',\n    stagger: 0.04\n  });\n}\n\ndocument.getElementById('mix').addEventListener('click', mezclar);"
+    }
+  },
+  {
+    "id": 97,
+    "stage": 10,
+    "title": "Volar sobre rieles invisibles",
+    "hook": "Mover algo en línea recta es fácil. ¿Y hacer que un avión siga una montaña rusa girando en cada curva?",
+    "concept": [
+      "<b>MotionPathPlugin</b> obliga a cualquier elemento HTML o SVG a viajar pegado a un <code>&lt;path&gt;</code> SVG.",
+      "Con <code>align: \"#ruta\"</code> lo coloca sobre la línea y con <code>autoRotate: true</code> inclina su nariz automáticamente en cada curva."
+    ],
+    "analogy": "Es poner un carrito de montaña rusa sobre las vías: tú solo dibujas la vía y él se inclina solo.",
+    "observe": [
+      "Hay una pista curva brillante dibujada en SVG, pero la nave ignora la curva y cruza en línea recta.",
+      "Con <code>motionPath</code> seguirá el circuito exacto."
+    ],
+    "mission": "Reemplaza el movimiento recto por <code>motionPath: { path: '#ruta', align: '#ruta', alignOrigin: [0.5, 0.5], autoRotate: true }</code>.",
+    "steps": [
+      "Registra el plugin con <code>gsap.registerPlugin(MotionPathPlugin);</code>.",
+      "Dentro de <code>gsap.to('.nave', { ... })</code>, quita <code>x: 360</code>.",
+      "Agrega <code>motionPath: { path: '#ruta', align: '#ruta', alignOrigin: [0.5, 0.5], autoRotate: true }</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "motionPath\\s*:\\s*\\{",
+        "hint": "Usa la propiedad motionPath: { ... } en gsap.to()"
+      },
+      {
+        "in": "js",
+        "re": "autoRotate\\s*:\\s*true",
+        "hint": "Activa autoRotate: true para que la nave gire con la curva"
+      }
+    ],
+    "challenges": [
+      "Prueba start: 0.15, end: 0.85 dentro de motionPath para volar solo en el tramo central.",
+      "Agrega yoyo: true para que la nave haga ida y vuelta por la pista.",
+      "Cambia autoRotate: true por autoRotate: 90 si quieres girar la orientación base."
+    ],
+    "goldenRule": "MotionPathPlugin convierte cualquier trazo SVG en una autopista para tus elementos.",
+    "libs": [
+      "gsap",
+      "MotionPathPlugin"
+    ],
+    "html": "<div class=\"escena\">\n  <svg viewBox=\"0 0 460 260\" width=\"460\" height=\"260\">\n    <path id=\"ruta\" d=\"M 40,200 C 110,30 220,30 230,130 C 240,230 360,230 420,60\"\n      fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-dasharray=\"8 8\" />\n  </svg>\n  <div class=\"nave\">➤</div>\n</div>",
+    "css": ".escena { position: relative; width: 460px; height: 260px; }\nsvg { display: block; overflow: visible; }\n.nave {\n  position: absolute; top: 0; left: 0;\n  width: 44px; height: 44px; border-radius: 50%;\n  display: grid; place-items: center; font-size: 22px;\n  background: linear-gradient(135deg, #22d3ee, #e879f9);\n  color: #0b1020; box-shadow: 0 0 24px rgba(34,211,238,.65);\n}",
+    "js": "gsap.registerPlugin(MotionPathPlugin);\n\ngsap.to('.nave', {\n  x: 360,\n  duration: 3.2,\n  repeat: -1,\n  ease: 'power1.inOut'\n});",
+    "solution": {
+      "js": "gsap.registerPlugin(MotionPathPlugin);\n\ngsap.to('.nave', {\n  duration: 3.2,\n  repeat: -1,\n  ease: 'power1.inOut',\n  motionPath: {\n    path: '#ruta',\n    align: '#ruta',\n    alignOrigin: [0.5, 0.5],\n    autoRotate: true\n  }\n});"
+    }
   }
 ]);
