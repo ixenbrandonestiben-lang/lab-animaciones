@@ -150,6 +150,8 @@
   const sfxWin = () => beep([[523, 0, 0.14], [659, 0.09, 0.14], [784, 0.18, 0.16], [1046, 0.28, 0.35]]);
   const sfxPhase = () => beep([[440, 0, 0.18], [554, 0.15, 0.22]]);
   const sfxEnd = () => beep([[587, 0, 0.18], [523, 0.18, 0.18], [659, 0.36, 0.35]]);
+  const sfxScanTick = () => beep([[680, 0, 0.045, 'sine', 0.05]]);
+  const sfxScanError = () => beep([[240, 0, 0.14, 'sawtooth', 0.11], [180, 0.11, 0.22, 'sawtooth', 0.11]]);
 
   // ---------- Helpers DOM ----------
   const $ = (s, r = document) => r.querySelector(s);
@@ -339,7 +341,12 @@
   }
 
   function showView(name) {
-    if (name !== 'level') LAB.voice.stop();
+    if (name !== 'level') {
+      LAB.voice.stop();
+      LAB.scanner.cancel();
+      clearTimeout(autoScanTimer);
+      hideScanErrorCard();
+    }
     byId('home').classList.toggle('hidden', name !== 'home');
     byId('level').classList.toggle('hidden', name !== 'level');
     byId('arena').classList.toggle('hidden', name !== 'arena');
@@ -366,7 +373,8 @@
   let suppressChange = false;
   let runDebounce = null;
   let evalDebounce = null;
-  let winDelayTimer = null;
+  let autoScanTimer = null;
+  let lastRuntimeErr = '';
   let lastProbe = { domCount: 0, hasVisible: false, hasMotion: false, errCount: 0 };
   let showGhostPreview = false;
 
@@ -442,6 +450,10 @@
     });
     cm.on('change', () => {
       if (suppressChange || !currentLevel) return;
+      LAB.scanner.cancel();
+      clearTimeout(autoScanTimer);
+      hideScanErrorCard();
+      byId('scanBtn')?.classList.remove('scan-ready');
       workingCode[activeLang] = cm.getValue();
       if (currentRound === 2 || currentRound === 3) {
         const key = currentRound === 2 ? 'r2' : 'r3';
@@ -614,6 +626,7 @@ ${safeJs}
     if (!currentLevel) return;
     if (clearConsole) {
       byId('console').innerHTML = '';
+      lastRuntimeErr = '';
       lastProbe = { domCount: 0, hasVisible: false, hasMotion: false, errCount: 0 };
     }
     const xray = currentRound !== 1 && byId('xrayToggle').checked;
@@ -631,6 +644,7 @@ ${safeJs}
       const line = document.createElement('div');
       line.className = e.data.kind === 'err' ? 'err' : 'log';
       line.textContent = (e.data.kind === 'err' ? '⚠ ' : '› ') + e.data.msg;
+      if (e.data.kind === 'err' && !lastRuntimeErr) lastRuntimeErr = e.data.msg;
       con.appendChild(line);
       con.scrollTop = con.scrollHeight;
     } else if (e.data.type === 'lab-probe') {
@@ -773,6 +787,100 @@ ${safeJs}
     }
   }
 
+  // ---------- Escaner visual linea por linea ----------
+  function hideScanErrorCard() {
+    byId('scanErrorCard')?.classList.add('hidden');
+  }
+
+  function showScanErrorCard(err) {
+    const card = byId('scanErrorCard');
+    if (!card || !err) return;
+    byId('scanErrTitle').textContent = `❌ ${err.title}`;
+    byId('scanErrLoc').textContent = `${err.lang.toUpperCase()} · Línea ${err.line + 1}`;
+    byId('scanErrCode').textContent = err.codeLine || '';
+    byId('scanErrWhat').textContent = err.what || '';
+    byId('scanErrFix').textContent = `👉 Cómo corregirlo: ${err.fix || ''}`;
+    byId('scanErrSpeakBtn').onclick = () => {
+      LAB.voice.speak(`Error en ${err.lang}, línea ${err.line + 1}. ${err.what} ${err.fix}`, { force: true });
+    };
+    byId('scanErrGotoBtn').onclick = () => {
+      hideScanErrorCard();
+      setCodeTab(err.lang);
+      if (cm) {
+        cm.focus();
+        cm.setCursor({ line: err.line, ch: (cm.getLine(err.line) || '').length });
+      }
+    };
+    card.classList.remove('hidden');
+  }
+
+  function triggerCodeScan(autoFinish = false) {
+    if (!currentLevel || !cm) return;
+    if (currentRound === 1) {
+      toast('Pasa a Ronda 2 o 3 para revisar tu código línea por línea.');
+      return;
+    }
+    clearTimeout(autoScanTimer);
+    hideScanErrorCard();
+    byId('scanBtn')?.classList.remove('scan-ready');
+
+    const bar = byId('editorStatusBar');
+    const msg = byId('edStatusMsg');
+    bar?.classList.remove('hidden', 'err', 'ok');
+
+    LAB.scanner.runScan({
+      cm,
+      level: currentLevel,
+      workingCode,
+      setCodeTab,
+      runtimeErr: lastRuntimeErr,
+      onStatus(text, kind) {
+        if (!bar || !msg) return;
+        bar.classList.remove('hidden', 'err', 'ok');
+        if (kind === 'err') bar.classList.add('err');
+        else if (kind === 'ok') bar.classList.add('ok');
+        msg.textContent = text;
+      },
+      onTickSound: sfxScanTick,
+      onErrorSound: sfxScanError,
+      onError(err) {
+        showScanErrorCard(err);
+      },
+      onSuccess() {
+        if (currentRound === 2 && !r2Finished) {
+          const tier = LAB.ghost.getDifficulty(currentLevel.id);
+          const fullEval = LAB.validator.evaluateRound2Complete(currentLevel, workingCode, tier.mode, lastProbe.errCount);
+          if (fullEval.allDone) {
+            r2Finished = true;
+            byId('r2BarFill').style.width = '100%';
+            renderRound2Step();
+            runPreview(false);
+            completeRound2();
+            return;
+          }
+        }
+        if (currentRound === 3 && !r3Finished) {
+          r3Finished = true;
+          if (currentPlan.isBoss) updateBossBar(0, true);
+          const earnedStars = r3UsedHint ? 2 : 3;
+          const prevStars = state.stars[currentLevel.id] || 0;
+          state.stars[currentLevel.id] = Math.max(prevStars, earnedStars);
+          if (!state.done.includes(currentLevel.id)) state.done.push(currentLevel.id);
+          if (!state.unlockedSpells.includes(currentLevel.id)) state.unlockedSpells.push(currentLevel.id);
+          const xpGain = (currentLevel.id % 10 === 0 ? 250 : 150) + combo * 15;
+          state.xp += xpGain;
+          touchStreak();
+          save();
+          renderSidebar();
+          runPreview(false);
+          showWinModal({ stars: earnedStars, xpGain, spell: null, fromRound: 3 });
+          return;
+        }
+        if (!autoFinish) toast('✅ Revisión limpia: sin errores.');
+      },
+    });
+  }
+
   function evaluateRound2() {
     if (!currentPlan || r2Finished) return;
     const steps = currentPlan.round2;
@@ -780,45 +888,42 @@ ${safeJs}
     const fullEval = LAB.validator.evaluateRound2Complete(currentLevel, workingCode, tier.mode, lastProbe.errCount);
     updateEditorStatusBar(fullEval);
 
-    if (r2StepIdx >= steps.length) return;
-    let advanced = false;
-    while (r2StepIdx < steps.length && steps[r2StepIdx].test(workingCode)) {
-      // No permitir completar el ultimo paso si fullEval.allDone es false
-      if (r2StepIdx === steps.length - 1 && !fullEval.allDone) break;
-      r2StepIdx++;
-      advanced = true;
-      if (!r2UsedHint) {
-        bumpCombo(true);
-        state.xp += 15 * combo;
-      } else {
-        state.xp += 10;
+    if (r2StepIdx < steps.length) {
+      let advanced = false;
+      while (r2StepIdx < steps.length && steps[r2StepIdx].test(workingCode)) {
+        if (r2StepIdx === steps.length - 1 && !fullEval.allDone) break;
+        r2StepIdx++;
+        advanced = true;
+        if (!r2UsedHint) {
+          bumpCombo(true);
+          state.xp += 15 * combo;
+        } else {
+          state.xp += 10;
+        }
+      }
+      if (advanced) {
+        sfxCheck();
+        if (currentPlan.isBoss) {
+          const hp = r2StepIdx >= steps.length ? 15 : 100 - (r2StepIdx / steps.length) * 85;
+          updateBossBar(hp, true);
+          sfxHit();
+        }
+        renderRound2Step();
+        renderStats();
+        save();
+        if (r2StepIdx < steps.length) {
+          const nextStep = steps[r2StepIdx];
+          mentorSay(`¡Bien! ${nextStep.instruction}`, nextStep.voiceLine);
+        }
       }
     }
 
-    if (!advanced) return;
-    sfxCheck();
-
-    if (currentPlan.isBoss) {
-      const hp = r2StepIdx >= steps.length ? 15 : 100 - (r2StepIdx / steps.length) * 85;
-      updateBossBar(hp, true);
-      sfxHit();
-    }
-
     if (r2StepIdx >= steps.length && fullEval.allDone) {
-      r2Finished = true;
-      byId('r2BarFill').style.width = '100%';
-      renderRound2Step();
-      runPreview(false);
-      clearTimeout(winDelayTimer);
-      winDelayTimer = setTimeout(() => completeRound2(), 500);
-      return;
+      byId('scanBtn')?.classList.add('scan-ready');
+      byId('edStatusMsg').textContent = '🔍 Código completo. Revisando línea por línea...';
+      clearTimeout(autoScanTimer);
+      autoScanTimer = setTimeout(() => triggerCodeScan(true), 950);
     }
-
-    const nextStep = steps[r2StepIdx];
-    renderRound2Step();
-    renderStats();
-    save();
-    mentorSay(`¡Bien! ${nextStep.instruction}`, nextStep.voiceLine);
   }
 
   function completeRound2() {
@@ -916,28 +1021,19 @@ ${safeJs}
     setProbeState('probeErr', errOk);
 
     if (domOk && visOk && checksOk && errOk && !r3Finished) {
-      r3Finished = true;
-      if (currentPlan.isBoss) updateBossBar(0, true);
-      const earnedStars = r3UsedHint ? 2 : 3;
-      const prevStars = state.stars[currentLevel.id] || 0;
-      state.stars[currentLevel.id] = Math.max(prevStars, earnedStars);
-      if (!state.done.includes(currentLevel.id)) state.done.push(currentLevel.id);
-      if (!state.unlockedSpells.includes(currentLevel.id)) state.unlockedSpells.push(currentLevel.id);
-
-      const xpGain = (currentLevel.id % 10 === 0 ? 250 : 150) + combo * 15;
-      state.xp += xpGain;
-      touchStreak();
-      save();
-      renderSidebar();
-      runPreview(false);
-      clearTimeout(winDelayTimer);
-      winDelayTimer = setTimeout(() => showWinModal({ stars: earnedStars, xpGain, spell: null, fromRound: 3 }), 500);
+      byId('scanBtn')?.classList.add('scan-ready');
+      clearTimeout(autoScanTimer);
+      autoScanTimer = setTimeout(() => triggerCodeScan(true), 950);
     }
   }
 
   // ---------- Cambiar de Ronda ----------
   function setRound(roundNum, speak = true) {
     if (!currentLevel || !currentPlan) return;
+    LAB.scanner.cancel();
+    clearTimeout(autoScanTimer);
+    hideScanErrorCard();
+    byId('scanBtn')?.classList.remove('scan-ready');
     currentRound = roundNum;
 
     $$('#roundStepper button').forEach(b => {
@@ -1254,6 +1350,8 @@ ${safeJs}
   function bindEvents() {
     byId('goHome').onclick = () => showView('home');
     byId('sprintBtn').onclick = toggleSprint;
+    byId('scanBtn').onclick = () => triggerCodeScan(false);
+    byId('scanErrClose').onclick = hideScanErrorCard;
     byId('runBtn').onclick = () => runPreview(true);
     byId('replayBtn').onclick = () => runPreview(true);
 
