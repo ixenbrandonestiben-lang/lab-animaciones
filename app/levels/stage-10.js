@@ -774,5 +774,104 @@ LAB.addLevels([
   }
 }`
     }
+  },
+
+  {
+    id: 99,
+    stage: 10,
+    title: 'Escudo contra textos interminables',
+    vocab: { term: 'Overflow Guard', category: 'Layout CSS' },
+    hook: 'Una sola palabra sin espacios puede romper toda tu versión móvil. Aprende a cortarla o partirla con elegancia.',
+    concept: [
+      '<code>overflow-x: hidden</code> evita que un contenedor cree desbordamiento horizontal.',
+      '<code>word-break: break-all</code> parte palabras largas en la línea siguiente, mientras que <code>text-overflow: ellipsis</code> (con <code>overflow: hidden</code> y <code>white-space: nowrap</code>) recorta en una sola línea con <code>...</code>.'
+    ],
+    analogy: 'word-break dobla un cable largo en varias vueltas; ellipsis corta la etiqueta sobrante y pone puntos suspensivos.',
+    observe: [
+      'Ambos textos largos se salen por el borde derecho de la tarjeta de 280px.',
+      'La primera línea necesita partirse; la segunda necesita puntos suspensivos.'
+    ],
+    mission: 'Protege .tarjeta-segura con overflow-x: hidden;, parte .ruta-larga con word-break: break-all; y recorta .enlace-cortado con overflow: hidden; y text-overflow: ellipsis;.',
+    steps: [
+      'Agrega overflow-x: hidden; en .tarjeta-segura.',
+      'Agrega word-break: break-all; en .ruta-larga.',
+      'En .enlace-cortado, agrega overflow: hidden; y text-overflow: ellipsis;.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.tarjeta-segura\\s*\\{[^}]*overflow-x\\s*:\\s*hidden\\s*;',
+        hint: 'Agrega overflow-x: hidden; a .tarjeta-segura'
+      },
+      {
+        in: 'css',
+        re: '\\.ruta-larga\\s*\\{[^}]*word-break\\s*:\\s*(break-all|break-word)\\s*;',
+        hint: 'Agrega word-break: break-all; en .ruta-larga'
+      },
+      {
+        in: 'css',
+        re: '\\.enlace-cortado\\s*\\{[^}]*text-overflow\\s*:\\s*ellipsis\\s*;',
+        hint: 'Agrega overflow: hidden; y text-overflow: ellipsis; en .enlace-cortado'
+      }
+    ],
+    challenges: [
+      'Cambia break-all por overflow-wrap: anywhere; en tu mente o pruébalo para comparar cómo corta las palabras.',
+      'Reduce el width de .tarjeta-segura a 220px para ver que nada se sale.'
+    ],
+    goldenRule: 'Ninguna cadena larga sin espacios debe romper tu layout: usa word-break o text-overflow: ellipsis.',
+    libs: [],
+    html: `<article class="tarjeta-segura">
+  <p class="ruta-larga">usuario_super_largo_sin_espacios_que_rompe_el_movil_2026_final</p>
+  <p class="enlace-cortado">Informe_mensual_de_metricas_responsive_para_produccion</p>
+</article>`,
+    css: `.tarjeta-segura {
+  width: 280px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+}
+
+.ruta-larga {
+  margin: 0 0 14px;
+  color: #38bdf8;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.enlace-cortado {
+  margin: 0;
+  white-space: nowrap;
+  color: #cbd5e1;
+  font-size: 14px;
+}`,
+    js: ``,
+    solution: {
+      css: `.tarjeta-segura {
+  width: 280px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #1a1e2e;
+  border: 1px solid #2d344d;
+  overflow-x: hidden;
+}
+
+.ruta-larga {
+  margin: 0 0 14px;
+  color: #38bdf8;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+.enlace-cortado {
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #cbd5e1;
+  font-size: 14px;
+}`
+    }
   }
 ]);
