@@ -1,895 +1,1040 @@
-// Etapa 18 · Nivel Leyenda (GSAP Pro + Proyectos) — niveles 171-180
+// Etapa 8 · El Dibujo Vivo (SVG + CSS) — niveles 71-80
 LAB.addLevels([
   {
     id: 171,
     stage: 18,
-    title: 'Despertar al hacer scroll',
-    hook: '¿Por qué animar una tarjeta que el usuario todavía no ve? Haz que cobre vida justo al aparecer.',
+    title: 'Tu primer dibujo vivo (SVG)',
+    hook: 'Un SVG no es una foto congelada: es código que CSS puede pintar y animar en vivo.',
     concept: [
-      '<b>ScrollTrigger</b> es el plugin de GSAP que dispara animaciones cuando un elemento entra en pantalla.',
-      'Primero lo registras con <code>gsap.registerPlugin(ScrollTrigger)</code> y luego agregas <code>scrollTrigger: { trigger, start }</code> a tu animación.'
+      'En HTML normal pintas con <code>background</code> y <code>border</code>. En <b>SVG</b> (dibujos hechos con código) pintas con <code>fill</code> (relleno) y <code>stroke</code> (contorno).',
+      'Lo mejor: puedes ponerles <code>transition</code> y <code>:hover</code> igual que a cualquier caja.'
     ],
-    analogy: 'Es una luz con sensor de movimiento en un pasillo: solo se enciende cuando llegas a ese tramo.',
+    analogy: 'Imagina un dibujo para colorear hecho con tinta mágica: cuando acercas el dedo, el borde y el relleno cambian de color solos.',
     observe: [
-      'Haz scroll hacia abajo en la vista previa: la flecha de arriba rebota, pero las 3 tarjetas de abajo ya están quietas.',
-      'Con <code>ScrollTrigger</code>, cada tarjeta saltará en escena justo al acercarte.'
+      'Pasa el mouse sobre el escudo geométrico: crece un poco, pero sus colores siguen fríos.',
+      'Mira el HTML: el escudo es un <code>&lt;polygon&gt;</code> dentro de un <code>&lt;svg&gt;</code>.'
     ],
-    mission: 'Anima cada <code>.tarjeta</code> con <code>scrollTrigger: { trigger: card, start: \'top 85%\' }</code> para que aparezcan al bajar.',
+    mission: 'Agrega <code>transition</code> a <code>.escudo</code> y cambia su <code>fill</code> y su <code>stroke</code> dentro de <code>.icono:hover .escudo</code>.',
     steps: [
-      'Recorre las tarjetas con <code>gsap.utils.toArray(\'.tarjeta\').forEach(card => { ... })</code>.',
-      'Dentro, usa <code>gsap.from(card, { y: 40, opacity: 0, duration: 0.7, scrollTrigger: { trigger: card, start: \'top 85%\' } })</code>.',
-      'Haz scroll arriba y abajo para comprobar el disparo.'
+      'En <code>.escudo</code>, agrega <code>transition: fill 0.35s ease, stroke 0.35s ease;</code>.',
+      'Crea la regla <code>.icono:hover .escudo</code> y dale un nuevo <code>fill</code> (ej. <code>#34d399</code>) y un nuevo <code>stroke</code> (ej. <code>#22d3ee</code>).'
     ],
     checks: [
-      { in: 'js', re: 'registerPlugin\\s*\\([^)]*ScrollTrigger', hint: 'Registra el plugin con gsap.registerPlugin(ScrollTrigger)' },
-      { in: 'js', re: 'scrollTrigger\\s*:\\s*\\{', hint: 'Agrega un objeto scrollTrigger: { ... } a la animación' },
-      { in: 'js', re: 'start\\s*:', hint: 'Define cuándo arranca con start: "top 85%"' }
+      { in: 'css', re: '\\.escudo[\\s\\S]*?transition\\s*:', hint: 'Agrega transition a .escudo para que el cambio de color sea suave' },
+      { in: 'css', re: ':hover[\\s\\S]*?fill\\s*:', hint: 'Cambia la propiedad fill al pasar el mouse (:hover)' },
+      { in: 'css', re: ':hover[\\s\\S]*?stroke\\s*:', hint: 'Cambia la propiedad stroke al pasar el mouse (:hover)' }
     ],
     challenges: [
-      'Agrega toggleActions: "play none none reverse" para que se oculten al volver a subir.',
-      'Cambia start a "top 65%" para disparar más tarde, cuando la tarjeta ya esté bien dentro.',
-      'Agrega markers: true temporalmente para ver las líneas guía de ScrollTrigger.'
+      'Cambia también <code>stroke-width: 8;</code> en <code>:hover</code> para engrosar el borde al tocarlo.',
+      'Anima el <code>fill</code> de <code>.nucleo</code> (el círculo central) al mismo tiempo.'
     ],
-    goldenRule: 'ScrollTrigger conecta cualquier animación de GSAP con la posición real del scroll.',
-    libs: ['gsap', 'ScrollTrigger'],
-    html: `<section class="intro">
-  <span class="tag">ETAPA 10 · NIVEL LEYENDA</span>
-  <h2>Desliza hacia abajo</h2>
-  <div class="flecha">↓</div>
-</section>
-<section class="lista">
-  <article class="tarjeta"><span>01</span><h3>Sensor de entrada</h3><p>Despierta justo cuando el ojo llega.</p></article>
-  <article class="tarjeta"><span>02</span><h3>Cero cálculos</h3><p>GSAP mide el scroll y la pantalla por ti.</p></article>
-  <article class="tarjeta"><span>03</span><h3>Suave a 60 fps</h3><p>Sin eventos scroll pesados a mano.</p></article>
-</section>`,
-    css: `body { display: block; padding: 24px; }
-.intro {
-  height: 380px; display: grid; place-items: center; align-content: center; gap: 10px;
-  text-align: center;
+    goldenRule: 'En SVG, fill es el relleno y stroke es el borde; ambos se animan con CSS normal.',
+    libs: [],
+    html: `<svg class="icono" viewBox="0 0 160 160" width="180" height="180">
+  <polygon class="escudo" points="80,14 140,44 128,116 80,146 32,116 20,44" />
+  <circle class="nucleo" cx="80" cy="80" r="20" />
+</svg>`,
+    css: `.icono {
+  cursor: pointer;
+  filter: drop-shadow(0 0 22px rgba(52, 211, 153, 0.35));
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.tag {
-  font-size: 11px; font-weight: 800; letter-spacing: .16em;
-  color: #e879f9; background: #e879f922; padding: 5px 12px; border-radius: 999px;
-}
-.intro h2 { margin: 0; font-size: 28px; }
-.flecha { font-size: 28px; color: #e879f9; }
-.lista { display: grid; gap: 28px; max-width: 440px; margin: 0 auto 140px; }
-.tarjeta {
-  padding: 22px; border-radius: 20px;
-  background: linear-gradient(145deg, #1b2036, #14182a);
-  border: 1px solid #353f66;
-}
-.tarjeta span { font-size: 12px; font-weight: 800; color: #e879f9; }
-.tarjeta h3 { margin: 6px 0 4px; font-size: 20px; }
-.tarjeta p { margin: 0; font-size: 13px; color: #94a3b8; }`,
-    js: `gsap.registerPlugin(ScrollTrigger);
 
-gsap.to('.flecha', { y: 10, duration: 0.7, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+.icono:hover {
+  transform: scale(1.12);
+}
 
-// Anima cada .tarjeta con ScrollTrigger al entrar en pantalla`,
+.escudo {
+  fill: #172030;
+  stroke: #34d399;
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.nucleo {
+  fill: #34d399;
+}`,
+    js: ``,
     solution: {
-      js: `gsap.registerPlugin(ScrollTrigger);
+      css: `.icono {
+  cursor: pointer;
+  filter: drop-shadow(0 0 22px rgba(52, 211, 153, 0.35));
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
 
-gsap.to('.flecha', { y: 10, duration: 0.7, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+.icono:hover {
+  transform: scale(1.12);
+}
 
-gsap.utils.toArray('.tarjeta').forEach((card) => {
-  gsap.from(card, {
-    y: 44,
-    opacity: 0,
-    duration: 0.7,
-    ease: 'power3.out',
-    scrollTrigger: {
-      trigger: card,
-      start: 'top 85%'
-    }
-  });
-});`
+.escudo {
+  fill: #172030;
+  stroke: #34d399;
+  stroke-width: 5;
+  stroke-linejoin: round;
+  transition: fill 0.35s ease, stroke 0.35s ease;
+}
+
+.icono:hover .escudo {
+  fill: rgba(52, 211, 153, 0.25);
+  stroke: #22d3ee;
+}
+
+.nucleo {
+  fill: #34d399;
+}`
     }
   },
-
   {
     id: 172,
     stage: 18,
-    title: 'El dedo controla el tiempo',
-    hook: '¿Y si la animación no corriera con el reloj, sino con la rueda de tu mouse?',
+    title: 'Mira láser con stroke-dasharray',
+    hook: 'Corta una línea sólida en pedazos y tendrás una mira futurista en dos líneas de CSS.',
     concept: [
-      '<code>scrub: true</code> ata el progreso de la animación directamente al scroll: si bajas lento, avanza lento; si subes, retrocede.',
-      'Si pones un número como <code>scrub: 1</code>, GSAP le añade 1 segundo de inercia sedosa para que se sienta como mantequilla.'
+      '<code>stroke-dasharray</code> parte cualquier trazo SVG en guiones y huecos. Por ejemplo, <code>stroke-dasharray: 22 14;</code> dibuja 22 unidades de línea y 14 de espacio.',
+      'Si cambias esos números en <code>:hover</code> con <code>transition</code>, los segmentos se estiran y se encogen como un escáner.'
     ],
-    analogy: 'Es arrastrar la barra de tiempo de un video con el dedo: tú decides la velocidad y la dirección.',
+    analogy: 'Es como cortar una cinta luminosa con tijeras: el primer número es el largo del trozo y el segundo es el hueco entre trozos.',
     observe: [
-      'Baja por la página: el cubo neón arranca solo a velocidad fija y ya no te hace caso aunque subas.',
-      'Le falta <code>scrub</code> para obedecer tu scroll.'
+      'Mira la mira futurista: el aro exterior es una línea continua, algo aburrida.',
+      'El punto central ya pulsa esperando a que el aro se fragmente.'
     ],
-    mission: 'Agrega <code>scrub: 1</code> (o <code>scrub: true</code>) dentro de <code>scrollTrigger</code> en la animación de <code>.satelite</code>.',
+    mission: 'Agrega <code>stroke-dasharray</code> a <code>.anillo</code> y cámbialo dentro de <code>.mira:hover .anillo</code> para que la mira se ajuste al pasar el mouse.',
     steps: [
-      'Busca el bloque <code>scrollTrigger: { ... }</code> en la pestaña JS.',
-      'Añade la línea <code>scrub: 1</code>.',
-      'Baja y sube despacio: mira cómo el satélite y la barra obedecen tu ritmo exacto.'
+      'En <code>.anillo</code>, agrega <code>stroke-dasharray: 24 14;</code>.',
+      'En <code>.mira:hover .anillo</code>, agrega <code>stroke-dasharray: 64 12;</code> y pasa el mouse encima.'
     ],
     checks: [
-      { in: 'js', re: 'scrub\\s*:\\s*(true|\\d*\\.?\\d+)', hint: 'Agrega scrub: 1 o scrub: true dentro de scrollTrigger' }
+      { in: 'css', re: 'stroke-dasharray\\s*:', hint: 'Agrega stroke-dasharray a .anillo para convertir la línea en segmentos' },
+      { in: 'css', re: ':hover[\\s\\S]*?stroke-dasharray\\s*:', hint: 'Cambia stroke-dasharray dentro de :hover para animar el efecto de mira' }
     ],
     challenges: [
-      'Compara scrub: true (instantáneo) contra scrub: 1.5 (súper suave y elástico).',
-      'Agrega scale: 1.4 al satélite para que crezca mientras gira.',
-      'Anima también .barra con scaleX: 1 y scrub: true para una barra de progreso real.'
+      'Prueba 3 números seguidos: <code>stroke-dasharray: 30 8 6 8;</code> (patrón código Morse).',
+      'Agrega <code>stroke-linecap: round;</code> para que cada segmento tenga puntas redondeadas.'
     ],
-    goldenRule: 'scrub convierte el scroll del usuario en el volante directo de tu animación.',
-    libs: ['gsap', 'ScrollTrigger'],
-    html: `<div class="barra"></div>
-<section class="bloque">
-  <h2>Baja despacio ↓</h2>
-  <p>El satélite aún ignora tu velocidad de scroll.</p>
-</section>
-<section class="pista">
-  <div class="satelite">🛰️</div>
-</section>
-<section class="bloque">
-  <h2>¡Meta alcanzada!</h2>
-  <p>Prueba subir y bajar varias veces.</p>
-</section>`,
-    css: `body { display: block; }
-.barra {
-  position: fixed; top: 0; left: 0; right: 0; height: 4px;
-  background: linear-gradient(90deg, #22d3ee, #e879f9);
-  transform-origin: left center; transform: scaleX(0.15); z-index: 10;
+    goldenRule: 'stroke-dasharray convierte cualquier borde SVG en guiones animables.',
+    libs: [],
+    html: `<svg class="mira" viewBox="0 0 180 180" width="200" height="200">
+  <circle class="anillo" cx="90" cy="90" r="68" />
+  <circle class="centro" cx="90" cy="90" r="14" />
+</svg>`,
+    css: `.mira {
+  cursor: pointer;
+  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.5));
 }
-.bloque {
-  height: 320px; display: grid; place-items: center; align-content: center;
-  text-align: center; padding: 24px;
+
+.anillo {
+  fill: none;
+  stroke: #34d399;
+  stroke-width: 7;
+  transition: stroke-dasharray 0.5s ease, stroke 0.4s ease;
 }
-.bloque h2 { margin: 0 0 6px; font-size: 26px; }
-.bloque p { margin: 0; color: #94a3b8; font-size: 14px; }
-.pista {
-  height: 460px; display: flex; align-items: center; padding: 0 40px;
-  background: radial-gradient(circle at center, #1c223c, #11131a);
-  border-block: 1px solid #2a3354;
+
+.mira:hover .anillo {
+  stroke: #22d3ee;
 }
-.satelite {
-  width: 82px; height: 82px; border-radius: 22px;
-  display: grid; place-items: center; font-size: 38px;
-  background: linear-gradient(135deg, #e879f9, #38bdf8);
-  box-shadow: 0 0 32px rgba(232,121,249,.5);
+
+.centro {
+  fill: #34d399;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radar 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes radar {
+  from { transform: scale(0.75); opacity: 0.6; }
+  to   { transform: scale(1.25); opacity: 1; }
 }`,
-    js: `gsap.registerPlugin(ScrollTrigger);
-
-gsap.to('.satelite', {
-  x: 340,
-  rotation: 360,
-  ease: 'none',
-  scrollTrigger: {
-    trigger: '.pista',
-    start: 'top 75%',
-    end: 'bottom 25%'
-    // Agrega scrub aquí
-  }
-});`,
+    js: ``,
     solution: {
-      js: `gsap.registerPlugin(ScrollTrigger);
+      css: `.mira {
+  cursor: pointer;
+  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.5));
+}
 
-gsap.to('.satelite', {
-  x: 340,
-  rotation: 360,
-  ease: 'none',
-  scrollTrigger: {
-    trigger: '.pista',
-    start: 'top 75%',
-    end: 'bottom 25%',
-    scrub: 1
-  }
-});`
+.anillo {
+  fill: none;
+  stroke: #34d399;
+  stroke-width: 7;
+  stroke-dasharray: 24 14;
+  transition: stroke-dasharray 0.5s ease, stroke 0.4s ease;
+}
+
+.mira:hover .anillo {
+  stroke: #22d3ee;
+  stroke-dasharray: 64 12;
+}
+
+.centro {
+  fill: #34d399;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radar 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes radar {
+  from { transform: scale(0.75); opacity: 0.6; }
+  to   { transform: scale(1.25); opacity: 1; }
+}`
     }
   },
-
   {
     id: 173,
     stage: 18,
-    title: 'Escenario congelado',
-    hook: '¿Cómo hacen las webs de Apple para congelar un producto en pantalla mientras todo cambia a tu alrededor?',
+    title: 'El lápiz fantasma',
+    hook: 'Este es el truco más famoso del SVG: hacer que una línea se dibuje sola en pantalla.',
     concept: [
-      '<code>pin: true</code> clava una sección en su sitio mientras el usuario sigue haciendo scroll durante la distancia que tú definas (por ejemplo <code>end: "+=500"</code>).',
-      'Cuando termina la animación de la timeline, la sección se suelta y la página sigue bajando con normalidad.'
+      'Pon <code>pathLength="100"</code> en el <code>&lt;path&gt;</code> para decirle al navegador que el trazo mide exactamente 100.',
+      'Luego usa <code>stroke-dasharray: 100</code> (un guion del tamaño total) y anima <code>stroke-dashoffset</code> de <code>100</code> (oculto) a <code>0</code> (visible).'
     ],
-    analogy: 'Es como clavar un lienzo en un caballete: pintas toda la escena en el mismo lugar y solo cuando acabas pasas a la siguiente sala.',
+    analogy: 'Es como esconder una cuerda de 100 cm dentro de una manga y jalarla hacia afuera poco a poco.',
     observe: [
-      'Baja despacio: el portal morado se transforma, pero se escapa por arriba de la pantalla antes de que puedas verlo completo.',
-      'Necesita <code>pin: true</code> para quedarse fijo frente a ti.'
+      'Mira el rayo de neón: ya tiene <code>pathLength="100"</code> en el HTML y <code>stroke-dasharray: 100</code> en el CSS.',
+      'Como todavía no animamos <code>stroke-dashoffset</code>, el rayo está quieto y completo.'
     ],
-    mission: 'Agrega <code>pin: true</code> dentro de <code>scrollTrigger</code> para clavar <code>.escenario</code> mientras ocurre toda la transformación.',
+    mission: 'Crea un <code>@keyframes</code> que anime <code>stroke-dashoffset</code> de <code>100</code> a <code>0</code> y aplícalo a <code>.rayo</code> con <code>animation</code>.',
     steps: [
-      'Localiza <code>scrollTrigger: { ... }</code> en la timeline de la pestaña JS.',
-      'Agrega <code>pin: true</code> debajo de <code>scrub: 1</code>.',
-      'Haz scroll hacia abajo y mira cómo la escena queda clavada hasta completar el giro y el zoom.'
+      'En <code>.rayo</code>, agrega <code>stroke-dashoffset: 100;</code> y <code>animation: dibujar 2s ease-in-out infinite alternate;</code>.',
+      'Al final del CSS, define <code>@keyframes dibujar { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }</code>.'
     ],
     checks: [
-      { in: 'js', re: 'pin\\s*:\\s*true', hint: 'Agrega pin: true dentro de scrollTrigger' }
+      { in: 'css', re: 'stroke-dashoffset\\s*:', hint: 'Usa stroke-dashoffset para ocultar y revelar el trazo' },
+      { in: 'css', re: '@keyframes\\s+[\\w-]+', hint: 'Crea un @keyframes que lleve stroke-dashoffset de 100 a 0' },
+      { in: 'css', re: 'animation\\s*:', hint: 'Aplica la animación a .rayo usando la propiedad animation' }
     ],
     challenges: [
-      'Cambia end a "+=900" para alargar la historia y hacerla más cinematográfica.',
-      'Agrega un paso extra en la timeline que cambie el borde del portal a "#22d3ee".',
-      'Anima .etiqueta para que aparezca con scale: 1 justo al final de la timeline.'
+      'Cambia el <code>to</code> a <code>stroke-dashoffset: -100;</code>: el rayo entra por un lado y sale por el otro.',
+      'Cambia <code>stroke-dasharray: 100;</code> por <code>stroke-dasharray: 30 70;</code> para un pulso eléctrico que recorre el cable.'
     ],
-    goldenRule: 'pin: true + scrub: 1 + timeline es la fórmula secreta del storytelling de scroll.',
-    libs: ['gsap', 'ScrollTrigger'],
-    html: `<section class="tapa">
-  <h2>Baja para fijar el escenario ↓</h2>
-</section>
-<section class="escenario">
-  <div class="portal">
-    <div class="nucleo">🌀</div>
-  </div>
-  <h3 class="etiqueta">PORTAL ABIERTO</h3>
-</section>
-<section class="tapa">
-  <h2>¡Escena liberada!</h2>
-</section>`,
-    css: `body { display: block; }
-.tapa {
-  height: 300px; display: grid; place-items: center; text-align: center;
-  color: #94a3b8;
+    goldenRule: 'pathLength="100" + stroke-dasharray: 100 + stroke-dashoffset de 100 a 0 = cualquier trazo se dibuja solo.',
+    libs: [],
+    html: `<svg class="lienzo" viewBox="0 0 160 180" width="180" height="200">
+  <path class="sombra" d="M95 14 L38 98 L82 98 L64 166 L124 78 L80 78 Z" />
+  <path class="rayo" pathLength="100" d="M95 14 L38 98 L82 98 L64 166 L124 78 L80 78 Z" />
+</svg>`,
+    css: `.lienzo {
+  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.55));
 }
-.escenario {
-  height: 460px; display: grid; place-items: center; align-content: center; gap: 20px;
-  background: radial-gradient(circle, #24193d, #11131a 72%);
-  border-block: 1px solid #3c2a63;
+
+.sombra {
+  fill: none;
+  stroke: rgba(52, 211, 153, 0.16);
+  stroke-width: 6;
+  stroke-linejoin: round;
 }
-.portal {
-  width: 130px; height: 130px; border-radius: 32px;
-  display: grid; place-items: center; font-size: 54px;
-  background: linear-gradient(135deg, #e879f9, #6366f1);
-  box-shadow: 0 0 42px rgba(232,121,249,.55);
-}
-.etiqueta {
-  margin: 0; font-size: 22px; letter-spacing: .2em; color: #e879f9; opacity: 0;
+
+.rayo {
+  fill: none;
+  stroke: #34d399;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
 }`,
-    js: `gsap.registerPlugin(ScrollTrigger);
-
-const tl = gsap.timeline({
-  scrollTrigger: {
-    trigger: '.escenario',
-    start: 'top top',
-    end: '+=550',
-    scrub: 1
-    // Fija esta sección en pantalla aquí
-  }
-});
-
-tl.to('.portal', { rotation: 360, scale: 1.5, borderRadius: '50%' })
-  .to('.etiqueta', { opacity: 1, y: -6 });`,
+    js: ``,
     solution: {
-      js: `gsap.registerPlugin(ScrollTrigger);
+      css: `.lienzo {
+  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.55));
+}
 
-const tl = gsap.timeline({
-  scrollTrigger: {
-    trigger: '.escenario',
-    start: 'top top',
-    end: '+=550',
-    scrub: 1,
-    pin: true
-  }
-});
+.sombra {
+  fill: none;
+  stroke: rgba(52, 211, 153, 0.16);
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
 
-tl.to('.portal', { rotation: 360, scale: 1.5, borderRadius: '50%' })
-  .to('.etiqueta', { opacity: 1, y: -6 });`
+.rayo {
+  fill: none;
+  stroke: #34d399;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: dibujar 2s ease-in-out infinite alternate;
+}
+
+@keyframes dibujar {
+  from { stroke-dashoffset: 100; }
+  to   { stroke-dashoffset: 0; }
+}`
     }
   },
-
   {
     id: 174,
     stage: 18,
-    title: 'Romper palabras en chispas',
-    hook: '¿Alguna vez viste un titular donde cada letra salta como si tuviera vida propia? No necesitas escribir 20 spans a mano.',
+    title: 'El check de pago aprobado',
+    hook: 'Esa palomita verde que te da paz mental cuando pagas en una app: hoy la construyes tú.',
     concept: [
-      '<b>SplitText</b> parte cualquier texto en letras (<code>chars</code>), palabras (<code>words</code>) o líneas (<code>lines</code>) automáticamente.',
-      'Solo llamas a <code>const split = SplitText.create(".titulo", { type: "chars" })</code> y luego animas <code>split.chars</code> con <code>stagger</code>.'
+      'Para dibujar dos piezas en orden, ambas usan el mismo truco (<code>pathLength="100"</code> + <code>stroke-dashoffset</code>), pero la segunda lleva un <b>delay</b>.',
+      'Con <code>forwards</code> ambas se quedan dibujadas al terminar, como una firma real.'
     ],
-    analogy: 'Es como desarmar un collar de perlas en un segundo para poder lanzar cada perla por separado.',
+    analogy: 'Es como firmar un documento: primero trazas el círculo y medio segundo después pones la palomita adentro.',
     observe: [
-      'Ahora mismo el titular aparece entero como una sola foto plana.',
-      'Pulsa "Repetir" y nota lo diferente que será cuando cada letra entre por su cuenta.'
+      'Pulsa "Repetir": el círculo verde ya se dibuja solo, pero la palomita (<code>.check</code>) aparece desde el principio sin animarse.',
+      'Fíjate en <code>@keyframes trazo</code>: ya está listo para reutilizarlo.'
     ],
-    mission: 'Divide <code>.titulo</code> con <code>SplitText.create(\'.titulo\', { type: \'chars\' })</code> y anima <code>split.chars</code> con <code>stagger</code>.',
+    mission: 'Oculta <code>.check</code> con <code>stroke-dasharray: 100</code> y <code>stroke-dashoffset: 100</code>, y anímalo con <code>trazo</code> usando un retraso (ej. <code>0.5s</code>) y <code>forwards</code>.',
     steps: [
-      'Registra el plugin arriba con <code>gsap.registerPlugin(SplitText)</code>.',
-      'Crea <code>const split = SplitText.create(\'.titulo\', { type: \'chars\' });</code>.',
-      'Anima <code>split.chars</code> con <code>gsap.from(split.chars, { y: 40, opacity: 0, stagger: 0.04, ease: \'back.out(1.8)\' })</code>.'
+      'En <code>.check</code>, agrega <code>stroke-dasharray: 100;</code> y <code>stroke-dashoffset: 100;</code>.',
+      'Agrega <code>animation: trazo 0.45s ease-out 0.55s forwards;</code> y pulsa "Repetir".'
     ],
     checks: [
-      { in: 'js', re: 'registerPlugin\\s*\\([^)]*SplitText', hint: 'Registra SplitText con gsap.registerPlugin(SplitText)' },
-      { in: 'js', re: '(SplitText\\.create|new\\s+SplitText)\\s*\\(', hint: 'Usa SplitText.create() o new SplitText() sobre .titulo' },
-      { in: 'js', re: '\\.chars', hint: 'Anima las letras usando split.chars' }
+      { in: 'css', re: '\\.check[\\s\\S]*?stroke-dasharray\\s*:', hint: 'Agrega stroke-dasharray: 100 dentro de .check' },
+      { in: 'css', re: '\\.check[\\s\\S]*?stroke-dashoffset\\s*:', hint: 'Agrega stroke-dashoffset: 100 dentro de .check' },
+      { in: 'css', re: '\\.check[\\s\\S]*?animation\\s*:[^;]*forwards', hint: 'Anima .check con trazo y forwards para que se quede dibujado' }
     ],
     challenges: [
-      'Agrega rotationX: -90 en gsap.from(split.chars, ...) para un giro 3D letra por letra.',
-      'Cambia stagger a { each: 0.04, from: "random" } para una entrada estilo hacker.',
-      'Prueba type: "words" y anima split.words para un efecto más sobrio y editorial.'
+      'Haz que el círculo y el check se dibujen en <code>0.3s</code> total: ¡sensación instantánea!',
+      'Cambia el color del trazo a dorado (<code>#fbbf24</code>) para un sello VIP.'
     ],
-    goldenRule: 'SplitText convierte cualquier frase plana en decenas de piezas animables en dos líneas.',
-    libs: ['gsap', 'SplitText'],
-    html: `<div class="escena">
-  <span class="sub">TIPOGRAFÍA CINÉTICA</span>
-  <h1 class="titulo">NIVEL LEYENDA</h1>
-  <button id="replay">↻ Repetir letras</button>
+    goldenRule: 'Reutiliza el mismo @keyframes de trazo y coordina piezas con animation-delay + forwards.',
+    libs: [],
+    html: `<div class="caja">
+  <svg id="badge" viewBox="0 0 120 120" width="150" height="150">
+    <circle class="aro" pathLength="100" cx="60" cy="60" r="46" />
+    <path class="check" pathLength="100" d="M36 62 L53 78 L86 44" />
+  </svg>
+  <button id="btn">↻ Repetir</button>
 </div>`,
-    css: `.escena { display: grid; gap: 18px; place-items: center; text-align: center; }
-.sub { font-size: 11px; letter-spacing: .24em; color: #e879f9; font-weight: 800; }
-.titulo {
-  margin: 0; font-size: 46px; font-weight: 900; letter-spacing: .04em;
-  color: #f8fafc; text-shadow: 0 0 28px rgba(232,121,249,.4);
+    css: `.caja {
+  display: grid;
+  place-items: center;
+  gap: 22px;
 }
+
+svg {
+  filter: drop-shadow(0 0 22px rgba(52, 211, 153, 0.5));
+}
+
+.aro {
+  fill: rgba(52, 211, 153, 0.08);
+  stroke: #34d399;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: trazo 0.6s ease-out forwards;
+}
+
+.check {
+  fill: none;
+  stroke: #6ee7b7;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 button {
-  padding: 10px 22px; border: 0; border-radius: 999px; cursor: pointer;
-  font-weight: 700; background: #e879f9; color: #16091f;
+  padding: 10px 20px;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  background: #1a2030;
+  color: #e8e8f0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover { background: #242d42; }
+
+@keyframes trazo {
+  to { stroke-dashoffset: 0; }
 }`,
-    js: `gsap.registerPlugin(SplitText);
-
-function animar() {
-  // Ahora anima todo el bloque junto. Cámbialo para usar SplitText y animar .chars
-  gsap.fromTo('.titulo', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 });
-}
-
-animar();
-document.getElementById('replay').addEventListener('click', animar);`,
+    js: `const svg = document.getElementById('badge');
+document.getElementById('btn').onclick = () => {
+  svg.querySelectorAll('.aro, .check').forEach(el => {
+    el.style.animation = 'none';
+    el.getBoundingClientRect();
+    el.style.animation = '';
+  });
+};`,
     solution: {
-      js: `gsap.registerPlugin(SplitText);
-
-const split = SplitText.create('.titulo', { type: 'chars' });
-
-function animar() {
-  gsap.fromTo(split.chars,
-    { y: 42, opacity: 0, scale: 0.7 },
-    { y: 0, opacity: 1, scale: 1, duration: 0.6, stagger: 0.04, ease: 'back.out(1.8)' }
-  );
+      css: `.caja {
+  display: grid;
+  place-items: center;
+  gap: 22px;
 }
 
-animar();
-document.getElementById('replay').addEventListener('click', animar);`
+svg {
+  filter: drop-shadow(0 0 22px rgba(52, 211, 153, 0.5));
+}
+
+.aro {
+  fill: rgba(52, 211, 153, 0.08);
+  stroke: #34d399;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: trazo 0.6s ease-out forwards;
+}
+
+.check {
+  fill: none;
+  stroke: #6ee7b7;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: trazo 0.45s ease-out 0.55s forwards;
+}
+
+button {
+  padding: 10px 20px;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  background: #1a2030;
+  color: #e8e8f0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover { background: #242d42; }
+
+@keyframes trazo {
+  to { stroke-dashoffset: 0; }
+}`
     }
   },
-
   {
     id: 175,
     stage: 18,
-    title: 'Agarrar y lanzar con peso',
-    hook: 'Arrastrar algo que se frena en seco se siente de plástico. ¿Puedes darle física de mesa de air hockey?',
+    title: 'Engranajes que giran en su sitio',
+    hook: '¿Por qué cuando giras una pieza SVG sale volando como un péndulo loco?',
     concept: [
-      '<b>Draggable</b> permite agarrar y mover cualquier elemento con mouse o dedo dentro de unos límites (<code>bounds</code>).',
-      'Si sumas <b>InertiaPlugin</b> y activas <code>inertia: true</code>, al soltar el objeto sigue deslizándose con su propia velocidad y rebota suave en las paredes.'
+      'En SVG el eje de giro por defecto NO es el centro de la pieza: es la esquina superior izquierda <code>(0, 0)</code> de todo el lienzo.',
+      'El antídoto de oro son dos líneas: <code>transform-box: fill-box;</code> (usa el tamaño de la propia pieza) y <code>transform-origin: center;</code>.'
     ],
-    analogy: 'Sin inercia es empujar un ladrillo sobre lija; con inercia es lanzar un disco sobre hielo.',
+    analogy: 'Sin fill-box, la rueda gira atada a la esquina de la habitación; con fill-box, gira sobre su propio tornillo central.',
     observe: [
-      'Agarra el disco brillante y lánzalo fuerte: en cuanto sueltas el clic, se clava en seco.',
-      'Con <code>InertiaPlugin</code>, el lanzamiento cobrará peso real.'
+      'Mira los dos engranajes: se balancean locos saliendo del cuadro en vez de rotar en su lugar.',
+      'Ese es el error número 1 al animar SVG, y se arregla en 2 líneas.'
     ],
-    mission: 'Registra <code>InertiaPlugin</code> junto a <code>Draggable</code> y añade <code>inertia: true</code> dentro de <code>Draggable.create()</code>.',
+    mission: 'Agrega <code>transform-box: fill-box;</code> y <code>transform-origin: center;</code> a <code>.engrane</code> para que ambos giren sobre su propio centro.',
     steps: [
-      'Actualiza el registro a <code>gsap.registerPlugin(Draggable, InertiaPlugin);</code>.',
-      'Agrega <code>inertia: true</code> en el objeto de opciones de <code>Draggable.create()</code>.',
-      'Lanza el disco contra los bordes de la mesa para sentir la física.'
+      'Ubica la regla <code>.engrane</code> en el CSS.',
+      'Agrega <code>transform-box: fill-box;</code> y <code>transform-origin: center;</code>.'
     ],
     checks: [
-      { in: 'js', re: 'InertiaPlugin', hint: 'Registra InertiaPlugin con gsap.registerPlugin(Draggable, InertiaPlugin)' },
-      { in: 'js', re: 'inertia\\s*:\\s*true', hint: 'Activa inertia: true dentro de Draggable.create()' }
+      { in: 'css', re: 'transform-box\\s*:\\s*fill-box', hint: 'Agrega transform-box: fill-box; dentro de .engrane' },
+      { in: 'css', re: 'transform-origin\\s*:\\s*(center|50%\\s+50%)', hint: 'Agrega transform-origin: center; dentro de .engrane' }
     ],
     challenges: [
-      'Agrega edgeResistance: 0.85 para que las paredes se sientan más elásticas al chocar.',
-      'Agrega type: "rotation" en un segundo experimento para crear una ruleta giratoria con inercia.',
-      'Añade onDragStart() que agrande el disco a scale: 1.12 y onDragEnd() que lo devuelva a 1.'
+      'Acelera <code>.chico</code> a <code>2.4s</code> para que parezca un reloj mecánico real.',
+      'Cambia <code>linear</code> por <code>steps(8)</code> para que avance como un reloj de aguja.'
     ],
-    goldenRule: 'Draggable te da el agarre; InertiaPlugin te da el tacto de objeto real.',
-    libs: ['gsap', 'Draggable', 'InertiaPlugin'],
-    html: `<div class="mesa">
-  <span class="ayuda">Agarra y lanza el disco</span>
-  <div class="disco">🛸</div>
-</div>`,
-    css: `.mesa {
-  position: relative; width: 480px; height: 320px; border-radius: 26px;
-  display: grid; place-items: center; overflow: hidden;
-  background: radial-gradient(circle at center, #1c2440, #0f1322);
-  border: 2px solid #35416b; box-shadow: inset 0 0 40px rgba(34,211,238,.12);
+    goldenRule: 'Siempre que rotes o escales una pieza dentro de un SVG, usa transform-box: fill-box + transform-origin: center.',
+    libs: [],
+    html: `<svg viewBox="0 0 260 170" width="300" height="196">
+  <g class="engrane grande">
+    <circle cx="92" cy="88" r="42" fill="none" stroke="#34d399" stroke-width="14" stroke-dasharray="18 15" />
+    <circle cx="92" cy="88" r="24" fill="#172030" stroke="#34d399" stroke-width="5" />
+    <circle cx="92" cy="88" r="8" fill="#34d399" />
+  </g>
+  <g class="engrane chico">
+    <circle cx="176" cy="88" r="28" fill="none" stroke="#22d3ee" stroke-width="12" stroke-dasharray="14 11" />
+    <circle cx="176" cy="88" r="15" fill="#172030" stroke="#22d3ee" stroke-width="4" />
+    <circle cx="176" cy="88" r="5" fill="#22d3ee" />
+  </g>
+</svg>`,
+    css: `svg {
+  background: #161a26;
+  border-radius: 20px;
+  border: 1px solid #2a314a;
+  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.25));
 }
-.ayuda {
-  position: absolute; bottom: 14px; font-size: 12px; color: #64748b;
-  pointer-events: none; user-select: none;
-}
-.disco {
-  width: 78px; height: 78px; border-radius: 50%; cursor: grab;
-  display: grid; place-items: center; font-size: 34px; user-select: none;
-  background: linear-gradient(135deg, #e879f9, #22d3ee);
-  box-shadow: 0 0 30px rgba(34,211,238,.55);
-}
-.disco:active { cursor: grabbing; }`,
-    js: `gsap.registerPlugin(Draggable);
 
-Draggable.create('.disco', {
-  bounds: '.mesa'
-  // Activa el deslizamiento con peso aquí (y registra el plugin de inercia arriba)
-});`,
+.engrane {
+  animation: girar 6s linear infinite;
+}
+
+.chico {
+  animation-direction: reverse;
+  animation-duration: 4s;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}`,
+    js: ``,
     solution: {
-      js: `gsap.registerPlugin(Draggable, InertiaPlugin);
+      css: `svg {
+  background: #161a26;
+  border-radius: 20px;
+  border: 1px solid #2a314a;
+  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.25));
+}
 
-Draggable.create('.disco', {
-  bounds: '.mesa',
-  inertia: true
-});`
+.engrane {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: girar 6s linear infinite;
+}
+
+.chico {
+  animation-direction: reverse;
+  animation-duration: 4s;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}`
     }
   },
-
   {
     id: 176,
     stage: 18,
-    title: 'Teletransportación suave',
-    hook: 'Cambiar el orden de una cuadrícula CSS suele provocar un salto feo. ¿Cómo lo vuelve fluido Flip?',
+    title: 'Neón líquido en SVG',
+    hook: 'Los degradados dentro de un SVG también respiran: puedes animar cada color por separado.',
     concept: [
-      '<b>Flip</b> hace un truco de tres pasos: toma una "foto" de dónde estaba cada caja (<code>Flip.getState</code>), tú cambias el HTML o las clases CSS, y luego <code>Flip.from(state)</code> anima el viaje desde las posiciones viejas hasta las nuevas.',
-      'Sirve para reordenar tarjetas, filtrar galerías o pasar un elemento de una cuadrícula a una lista sin calcular un solo pixel.'
+      'Un <code>&lt;linearGradient&gt;</code> en SVG se compone de paradas <code>&lt;stop&gt;</code>, y cada una tiene una propiedad CSS llamada <code>stop-color</code>.',
+      'Si animas <code>stop-color</code> con <code>@keyframes</code>, el degradado fluye como aurora boreal sin gastar casi CPU.'
     ],
-    analogy: 'Es como fotografiar las piezas de ajedrez, moverlas en el tablero y pedirle a GSAP que grabe cómo volaron hasta su nueva casilla.',
+    analogy: 'Es como tener dos focos de colores apuntando a un cristal mientras alguien gira lentamente sus perillas de tono.',
     observe: [
-      'Pulsa "Mezclar tarjetas": las 6 cartas cambian de orden de golpe, teletransportándose.',
-      'Con <code>Flip.getState()</code> y <code>Flip.from()</code> se deslizarán cruzándose con estilo.'
+      'Mira la insignia holográfica: flota suave, pero su degradado verde-cian está congelado.',
+      'En el HTML, las dos paradas del degradado ya tienen las clases <code>.s1</code> y <code>.s2</code>.'
     ],
-    mission: 'Antes de mezclar el DOM, guarda el estado con <code>const state = Flip.getState(\'.carta\')</code> y después anima el cambio con <code>Flip.from(state, { ... })</code>.',
+    mission: 'Crea un <code>@keyframes</code> que cambie <code>stop-color</code> y aplícalo a <code>.s1</code> (y si quieres también a <code>.s2</code>) para que el degradado cobre vida.',
     steps: [
-      'Al inicio de <code>mezclar()</code>, guarda <code>const state = Flip.getState(\'.carta\');</code>.',
-      'Deja el bucle que reordena las cartas en el contenedor.',
-      'Al final de <code>mezclar()</code>, llama a <code>Flip.from(state, { duration: 0.65, ease: \'power2.inOut\', stagger: 0.04 });</code>.'
+      'Crea <code>@keyframes flujo1 { 0%, 100% { stop-color: #34d399; } 50% { stop-color: #a855f7; } }</code>.',
+      'Aplica <code>animation: flujo1 3s ease-in-out infinite;</code> dentro de <code>.s1</code> (y haz otro color para <code>.s2</code>).'
     ],
     checks: [
-      { in: 'js', re: 'Flip\\.getState\\s*\\(', hint: 'Captura las posiciones iniciales con Flip.getState(".carta")' },
-      { in: 'js', re: 'Flip\\.from\\s*\\(', hint: 'Anima hacia el nuevo layout con Flip.from(state, { ... })' }
+      { in: 'css', re: 'stop-color\\s*:', hint: 'Anima la propiedad stop-color dentro de un @keyframes' },
+      { in: 'css', re: '\\.s[12][\\s\\S]*?animation\\s*:', hint: 'Aplica animation a .s1 (y/o .s2)' }
     ],
     challenges: [
-      'Agrega absolute: true en Flip.from() y mira cómo cambia cuando las tarjetas cambian de tamaño.',
-      'Añade un segundo botón que alterne una clase .lista en .grid (1 columna vs 3 columnas) usando el mismo Flip.',
-      'Cambia ease a "back.out(1.2)" para que cada carta rebote al caer en su nuevo hueco.'
+      'Agrega un tercer color al <code>50%</code> (ej. <code>#f472b6</code>) y acelera la duración a <code>1.8s</code>.',
+      'Cambia los atributos <code>x2="100%" y2="100%"</code> en el HTML por <code>x2="0%" y2="100%"</code> para un degradado vertical.'
     ],
-    goldenRule: 'Foto antes (getState) → cambia el DOM/CSS → anima el salto (Flip.from).',
-    libs: ['gsap', 'Flip'],
-    html: `<div class="wrap">
-  <div class="grid">
-    <div class="carta c1">01</div>
-    <div class="carta c2">02</div>
-    <div class="carta c3">03</div>
-    <div class="carta c4">04</div>
-    <div class="carta c5">05</div>
-    <div class="carta c6">06</div>
-  </div>
-  <button id="mix">🔀 Mezclar tarjetas</button>
-</div>`,
-    css: `.wrap { display: grid; gap: 22px; place-items: center; }
-.grid { display: grid; grid-template-columns: repeat(3, 108px); gap: 14px; }
-.carta {
-  height: 92px; border-radius: 18px; display: grid; place-items: center;
-  font-size: 26px; font-weight: 900; color: #0b1020;
-  box-shadow: 0 12px 24px rgba(0,0,0,.35);
+    goldenRule: 'En SVG, los <stop> de un degradado aceptan stop-color en CSS y se animan con @keyframes.',
+    libs: [],
+    html: `<svg class="emblema" viewBox="0 0 200 200" width="210" height="210">
+  <defs>
+    <linearGradient id="neon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop class="s1" offset="0%" stop-color="#34d399" />
+      <stop class="s2" offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+  </defs>
+  <path d="M100 18 L172 60 L172 140 L100 182 L28 140 L28 60 Z" fill="url(#neon)" />
+  <path d="M100 48 L146 75 L146 125 L100 152 L54 125 L54 75 Z" fill="#11131a" opacity="0.55" />
+  <circle cx="100" cy="100" r="22" fill="url(#neon)" />
+</svg>`,
+    css: `.emblema {
+  filter: drop-shadow(0 0 28px rgba(52, 211, 153, 0.45));
+  animation: flotar 3s ease-in-out infinite alternate;
 }
-.c1 { background: #22d3ee; } .c2 { background: #a78bfa; } .c3 { background: #f472b6; }
-.c4 { background: #34d399; } .c5 { background: #fbbf24; } .c6 { background: #fb923c; }
-button {
-  padding: 10px 22px; border: 0; border-radius: 999px; cursor: pointer;
-  font-weight: 700; background: #e8e8f0; color: #11131a;
+
+.s1 {
+  stop-color: #34d399;
+}
+
+.s2 {
+  stop-color: #22d3ee;
+}
+
+@keyframes flotar {
+  from { transform: translateY(8px); }
+  to   { transform: translateY(-10px); }
 }`,
-    js: `gsap.registerPlugin(Flip);
-const grid = document.querySelector('.grid');
-
-function mezclar() {
-  // 1. Toma la foto de posiciones antes de mover el DOM
-
-  const cartas = gsap.utils.toArray('.carta');
-  gsap.utils.shuffle(cartas).forEach((c) => grid.appendChild(c));
-
-  // 2. Anima el viaje desde la foto anterior
-}
-
-document.getElementById('mix').addEventListener('click', mezclar);`,
+    js: ``,
     solution: {
-      js: `gsap.registerPlugin(Flip);
-const grid = document.querySelector('.grid');
-
-function mezclar() {
-  const state = Flip.getState('.carta');
-
-  const cartas = gsap.utils.toArray('.carta');
-  gsap.utils.shuffle(cartas).forEach((c) => grid.appendChild(c));
-
-  Flip.from(state, {
-    duration: 0.65,
-    ease: 'power2.inOut',
-    stagger: 0.04
-  });
+      css: `.emblema {
+  filter: drop-shadow(0 0 28px rgba(52, 211, 153, 0.45));
+  animation: flotar 3s ease-in-out infinite alternate;
 }
 
-document.getElementById('mix').addEventListener('click', mezclar);`
+.s1 {
+  animation: flujo1 3.2s ease-in-out infinite;
+}
+
+.s2 {
+  animation: flujo2 3.2s ease-in-out infinite;
+}
+
+@keyframes flujo1 {
+  0%, 100% { stop-color: #34d399; }
+  50%      { stop-color: #f472b6; }
+}
+
+@keyframes flujo2 {
+  0%, 100% { stop-color: #22d3ee; }
+  50%      { stop-color: #fbbf24; }
+}
+
+@keyframes flotar {
+  from { transform: translateY(8px); }
+  to   { transform: translateY(-10px); }
+}`
     }
   },
-
   {
     id: 177,
     stage: 18,
-    title: 'Volar sobre rieles invisibles',
-    hook: 'Mover algo en línea recta es fácil. ¿Y hacer que un avión siga una montaña rusa girando en cada curva?',
+    title: 'Anillo de progreso circular',
+    hook: 'Los anillos de salud de un smartwatch son solo un círculo SVG y una resta de primaria.',
     concept: [
-      '<b>MotionPathPlugin</b> obliga a cualquier elemento HTML o SVG a viajar pegado a un <code>&lt;path&gt;</code> SVG.',
-      'Con <code>align: "#ruta"</code> lo coloca sobre la línea y con <code>autoRotate: true</code> inclina su nariz automáticamente en cada curva.'
+      'Si el círculo tiene <code>pathLength="100"</code> y <code>stroke-dasharray: 100</code>, entonces para mostrar un <code>75%</code> solo ocultas lo que sobra: <code>100 - 75 = 25</code>.',
+      'Con la variable <code>--pct</code> y <code>stroke-dashoffset: calc(100 - var(--pct))</code>, el anillo se ajusta solo a cualquier porcentaje.'
     ],
-    analogy: 'Es poner un carrito de montaña rusa sobre las vías: tú solo dibujas la vía y él se inclina solo.',
+    analogy: 'Es como una pizza de 100 rebanadas: si quieres mostrar 75%, escondes 100 menos 75.',
     observe: [
-      'Hay una pista curva brillante dibujada en SVG, pero la nave ignora la curva y cruza en línea recta.',
-      'Con <code>motionPath</code> seguirá el circuito exacto.'
+      'Haz clic en los botones <b>25%</b>, <b>75%</b> y <b>100%</b>: el número del centro cambia, pero el anillo verde se queda siempre lleno al 100%.',
+      'Fíjate que <code>.progreso</code> ya tiene <code>transition: stroke-dashoffset 0.7s ease;</code> lista.'
     ],
-    mission: 'Reemplaza el movimiento recto por <code>motionPath: { path: \'#ruta\', align: \'#ruta\', alignOrigin: [0.5, 0.5], autoRotate: true }</code>.',
+    mission: 'Agrega <code>stroke-dashoffset: calc(100 - var(--pct));</code> dentro de <code>.progreso</code> para que el anillo obedezca a los botones.',
     steps: [
-      'Registra el plugin con <code>gsap.registerPlugin(MotionPathPlugin);</code>.',
-      'Dentro de <code>gsap.to(\'.nave\', { ... })</code>, quita <code>x: 360</code>.',
-      'Agrega <code>motionPath: { path: \'#ruta\', align: \'#ruta\', alignOrigin: [0.5, 0.5], autoRotate: true }</code>.'
+      'Ubica la regla <code>.progreso</code> en el CSS.',
+      'Agrega <code>stroke-dashoffset: calc(100 - var(--pct));</code> y haz clic en 25%, 75% y 100%.'
     ],
     checks: [
-      { in: 'js', re: 'motionPath\\s*:\\s*\\{', hint: 'Usa la propiedad motionPath: { ... } en gsap.to()' },
-      { in: 'js', re: 'autoRotate\\s*:\\s*true', hint: 'Activa autoRotate: true para que la nave gire con la curva' }
+      { in: 'css', re: 'stroke-dashoffset\\s*:\\s*calc\\s*\\(', hint: 'Agrega stroke-dashoffset: calc(...) dentro de .progreso' },
+      { in: 'css', re: 'var\\s*\\(\\s*--pct\\s*\\)', hint: 'Usa var(--pct) dentro de calc(100 - var(--pct))' }
     ],
     challenges: [
-      'Prueba start: 0.15, end: 0.85 dentro de motionPath para volar solo en el tramo central.',
-      'Agrega yoyo: true para que la nave haga ida y vuelta por la pista.',
-      'Cambia autoRotate: true por autoRotate: 90 si quieres girar la orientación base.'
+      'Cambia <code>transition</code> a <code>cubic-bezier(0.34, 1.56, 0.64, 1)</code> para que el anillo rebote al llegar.',
+      'Quita <code>transform: rotate(-90deg)</code> en <code>svg</code> para ver desde qué hora arranca realmente un círculo SVG (¡las 3 en punto!).'
     ],
-    goldenRule: 'MotionPathPlugin convierte cualquier trazo SVG en una autopista para tus elementos.',
-    libs: ['gsap', 'MotionPathPlugin'],
-    html: `<div class="escena">
-  <svg viewBox="0 0 460 260" width="460" height="260">
-    <path id="ruta" d="M 40,200 C 110,30 220,30 230,130 C 240,230 360,230 420,60"
-      fill="none" stroke="#334155" stroke-width="4" stroke-dasharray="8 8" />
-  </svg>
-  <div class="nave">➤</div>
+    goldenRule: 'pathLength="100" + stroke-dashoffset: calc(100 - var(--pct)) = anillo de progreso exacto sin fórmulas de π.',
+    libs: [],
+    html: `<div class="panel" id="panel" style="--pct: 75">
+  <div class="ring">
+    <svg viewBox="0 0 120 120" width="160" height="160">
+      <circle class="fondo" cx="60" cy="60" r="50" />
+      <circle class="progreso" pathLength="100" cx="60" cy="60" r="50" />
+    </svg>
+    <span class="valor" id="val">75%</span>
+  </div>
+  <div class="botones">
+    <button data-p="25">25%</button>
+    <button data-p="75">75%</button>
+    <button data-p="100">100%</button>
+  </div>
 </div>`,
-    css: `.escena { position: relative; width: 460px; height: 260px; }
-svg { display: block; overflow: visible; }
-.nave {
-  position: absolute; top: 0; left: 0;
-  width: 44px; height: 44px; border-radius: 50%;
-  display: grid; place-items: center; font-size: 22px;
-  background: linear-gradient(135deg, #22d3ee, #e879f9);
-  color: #0b1020; box-shadow: 0 0 24px rgba(34,211,238,.65);
-}`,
-    js: `gsap.registerPlugin(MotionPathPlugin);
+    css: `.panel {
+  display: grid;
+  place-items: center;
+  gap: 22px;
+}
 
-gsap.to('.nave', {
-  x: 360,
-  duration: 3.2,
-  repeat: -1,
-  ease: 'power1.inOut'
+.ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+svg {
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.4));
+}
+
+.fondo {
+  fill: none;
+  stroke: #1f2638;
+  stroke-width: 10;
+}
+
+.progreso {
+  fill: none;
+  stroke: #34d399;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  transition: stroke-dashoffset 0.7s ease;
+}
+
+.valor {
+  position: absolute;
+  font-size: 30px;
+  font-weight: 800;
+  color: #e8e8f0;
+}
+
+.botones {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  padding: 8px 16px;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  background: #1a2030;
+  color: #e8e8f0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover { border-color: #34d399; color: #34d399; }`,
+    js: `const panel = document.getElementById('panel');
+const val = document.getElementById('val');
+document.querySelectorAll('button[data-p]').forEach(btn => {
+  btn.onclick = () => {
+    const p = btn.dataset.p;
+    panel.style.setProperty('--pct', p);
+    val.textContent = p + '%';
+  };
 });`,
     solution: {
-      js: `gsap.registerPlugin(MotionPathPlugin);
+      css: `.panel {
+  display: grid;
+  place-items: center;
+  gap: 22px;
+}
 
-gsap.to('.nave', {
-  duration: 3.2,
-  repeat: -1,
-  ease: 'power1.inOut',
-  motionPath: {
-    path: '#ruta',
-    align: '#ruta',
-    alignOrigin: [0.5, 0.5],
-    autoRotate: true
-  }
-});`
+.ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+svg {
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.4));
+}
+
+.fondo {
+  fill: none;
+  stroke: #1f2638;
+  stroke-width: 10;
+}
+
+.progreso {
+  fill: none;
+  stroke: #34d399;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--pct));
+  transition: stroke-dashoffset 0.7s ease;
+}
+
+.valor {
+  position: absolute;
+  font-size: 30px;
+  font-weight: 800;
+  color: #e8e8f0;
+}
+
+.botones {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  padding: 8px 16px;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  background: #1a2030;
+  color: #e8e8f0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover { border-color: #34d399; color: #34d399; }`
     }
   },
-
   {
     id: 178,
     stage: 18,
-    title: 'Dibujar y mutar vectores',
-    hook: 'Antes calculabas stroke-dasharray a mano y rezabas para que coincidieran los puntos. GSAP borra ese dolor.',
+    title: 'Metamorfosis con CSS d: path()',
+    hook: '¿Un círculo que se transforma en estrella con puro CSS, sin una sola línea de JavaScript?',
     concept: [
-      '<b>DrawSVGPlugin</b> dibuja cualquier línea SVG con una sola propiedad: <code>drawSVG: 0</code> (o <code>"0% 100%"</code>), sin medir longitudes.',
-      '<b>MorphSVGPlugin</b> transforma un <code>&lt;path&gt;</code> en otro completamente distinto (<code>morphSVG: "#estrella"</code>), aunque tengan distinta cantidad de puntos.'
+      'En navegadores modernos puedes cambiar el contorno de un <code>&lt;path&gt;</code> desde CSS usando <code>d: path("...")</code> y animarlo con <code>transition</code>.',
+      'El único requisito: ambas formas deben tener la <b>misma cantidad y tipo de puntos/curvas</b> para que el navegador sepa a dónde mover cada punto.'
     ],
-    analogy: 'DrawSVG es un lápiz fantasma que traza el contorno; MorphSVG es plastilina digital que cambia de figura sin cortes.',
+    analogy: 'Es como moldear plastilina con 4 dedos: mientras uses los mismos 4 dedos, puedes pasar suavemente de esfera a estrella.',
     observe: [
-      'El anillo exterior ya se dibuja solo gracias a <code>DrawSVGPlugin</code>.',
-      'El rayo del centro sigue quieto: pulsa "Mutar figura" cuando conectes <code>MorphSVGPlugin</code>.'
+      'Pasa el mouse sobre la esfera verde: cambia a color turquesa, pero su silueta sigue siendo redonda.',
+      'Mira el CSS: <code>.forma</code> ya tiene <code>transition: d 0.6s ...</code> esperando la nueva forma.'
     ],
-    mission: 'Registra <code>MorphSVGPlugin</code> y usa <code>morphSVG: \'#estrella\'</code> para transformar <code>#forma</code> en una estrella.',
+    mission: 'Agrega <code>d: path("...")</code> dentro de <code>.lienzo:hover .forma</code> usando la ruta de estrella de 4 puntas para ver la metamorfosis.',
     steps: [
-      'Registra ambos plugins: <code>gsap.registerPlugin(DrawSVGPlugin, MorphSVGPlugin);</code>.',
-      'Dentro de <code>mutar()</code>, anima <code>#forma</code> con <code>gsap.to(\'#forma\', { morphSVG: \'#estrella\', duration: 0.9, ease: \'elastic.out(1, 0.5)\' })</code>.',
-      'Pulsa el botón para alternar entre rayo y estrella.'
+      'Dentro de <code>.lienzo:hover .forma</code>, agrega:',
+      '<code>d: path("M 50 8 C 58 38 62 42 92 50 C 62 58 58 62 50 92 C 42 62 38 58 8 50 C 38 42 42 38 50 8 Z");</code>',
+      'Pasa el mouse encima y observa cómo la esfera se estira en estrella con rebote.'
     ],
     checks: [
-      { in: 'js', re: 'MorphSVGPlugin', hint: 'Registra MorphSVGPlugin con gsap.registerPlugin(DrawSVGPlugin, MorphSVGPlugin)' },
-      { in: 'js', re: 'morphSVG\\s*:', hint: 'Usa la propiedad morphSVG: "#estrella" en gsap.to()' }
+      { in: 'css', re: ':hover[\\s\\S]*?d\\s*:\\s*path\\s*\\(', hint: 'Agrega d: path("...") dentro de .lienzo:hover .forma' }
     ],
     challenges: [
-      'Cambia drawSVG: 0 por drawSVG: "50% 50%" para que el anillo se dibuje abriéndose desde arriba.',
-      'Anima también fill: "#fbbf24" durante el morph para que la estrella brille en dorado.',
-      'Prueba morphSVG: { shape: "#estrella", type: "rotational" } para una mutación más orgánica.'
+      'Mueve un par de números de los <code>C</code> (por ejemplo cambia <code>58 38</code> por <code>90 10</code>) para inventar una criatura orgánica.',
+      'Anima <code>d: path(...)</code> dentro de un <code>@keyframes</code> infinito para que respire sola.'
     ],
-    goldenRule: 'DrawSVG traza cualquier línea en una línea de código; MorphSVG derrite cualquier forma en otra.',
-    libs: ['gsap', 'DrawSVGPlugin', 'MorphSVGPlugin'],
-    html: `<div class="escena">
-  <svg viewBox="0 0 200 200" width="210" height="210">
-    <circle id="marco" cx="100" cy="100" r="84" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linecap="round" />
-    <path id="forma" fill="#e879f9" d="M112 36 L62 108 L98 108 L86 164 L138 92 L102 92 Z" />
-    <path id="estrella" visibility="hidden" d="M100 34 L119 76 L165 81 L130 112 L140 158 L100 134 L60 158 L70 112 L35 81 L81 76 Z" />
-  </svg>
-  <button id="toggle">✨ Mutar figura</button>
-</div>`,
-    css: `.escena { display: grid; gap: 18px; place-items: center; }
-svg { filter: drop-shadow(0 0 22px rgba(232,121,249,.35)); }
-button {
-  padding: 10px 22px; border: 0; border-radius: 999px; cursor: pointer;
-  font-weight: 700; background: #e879f9; color: #16091f;
+    goldenRule: 'CSS anima d: path() suavemente siempre que la forma inicial y final tengan los mismos comandos.',
+    libs: [],
+    html: `<svg class="lienzo" viewBox="0 0 100 100" width="210" height="210">
+  <path class="forma" />
+</svg>`,
+    css: `.lienzo {
+  cursor: pointer;
+  filter: drop-shadow(0 0 24px rgba(52, 211, 153, 0.5));
+}
+
+.forma {
+  fill: #34d399;
+  d: path("M 50 15 C 72 15 85 28 85 50 C 85 72 72 85 50 85 C 28 85 15 72 15 50 C 15 28 28 15 50 15 Z");
+  transition: d 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.45s ease;
+}
+
+.lienzo:hover .forma {
+  fill: #22d3ee;
 }`,
-    js: `gsap.registerPlugin(DrawSVGPlugin);
-
-// El anillo se dibuja solo con DrawSVG
-gsap.from('#marco', { drawSVG: 0, duration: 1.2, ease: 'power2.inOut' });
-
-let esEstrella = false;
-const rayoOriginal = document.querySelector('#forma').getAttribute('d');
-
-function mutar() {
-  esEstrella = !esEstrella;
-  // Registra el plugin de morfosis arriba y transforma #forma en #estrella aquí
-  gsap.to('#forma', {
-    fill: esEstrella ? '#fbbf24' : '#e879f9',
-    duration: 0.8
-  });
-}
-
-document.getElementById('toggle').addEventListener('click', mutar);`,
+    js: ``,
     solution: {
-      js: `gsap.registerPlugin(DrawSVGPlugin, MorphSVGPlugin);
-
-gsap.from('#marco', { drawSVG: 0, duration: 1.2, ease: 'power2.inOut' });
-
-let esEstrella = false;
-const rayoOriginal = document.querySelector('#forma').getAttribute('d');
-
-function mutar() {
-  esEstrella = !esEstrella;
-  gsap.to('#forma', {
-    morphSVG: esEstrella ? '#estrella' : rayoOriginal,
-    fill: esEstrella ? '#fbbf24' : '#e879f9',
-    duration: 0.9,
-    ease: 'elastic.out(1, 0.55)'
-  });
+      css: `.lienzo {
+  cursor: pointer;
+  filter: drop-shadow(0 0 24px rgba(52, 211, 153, 0.5));
 }
 
-document.getElementById('toggle').addEventListener('click', mutar);`
+.forma {
+  fill: #34d399;
+  d: path("M 50 15 C 72 15 85 28 85 50 C 85 72 72 85 50 85 C 28 85 15 72 15 50 C 15 28 28 15 50 15 Z");
+  transition: d 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.45s ease;
+}
+
+.lienzo:hover .forma {
+  fill: #22d3ee;
+  d: path("M 50 8 C 58 38 62 42 92 50 C 62 58 58 62 50 92 C 42 62 38 58 8 50 C 38 42 42 38 50 8 Z");
+}`
     }
   },
-
   {
     id: 179,
     stage: 18,
-    title: 'Animar con respeto y 60 fps',
-    hook: 'Una animación que marea a personas sensibles o traba celulares baratos NO es profesional.',
+    title: 'Órbita sin CSS ni JS (SMIL)',
+    hook: 'SVG tiene su propio motor secreto adentro del HTML: puedes poner un cometa a seguir una curva en 3 líneas.',
     concept: [
-      'Regla de rendimiento: anima siempre <code>x</code>, <code>y</code>, <code>scale</code> y <code>opacity</code> (corren en la tarjeta gráfica). Evita animar <code>left</code> o <code>top</code> porque obligan al navegador a recalcular toda la página en cada cuadro.',
-      'Regla de accesibilidad: usa <code>gsap.matchMedia()</code> con <code>(prefers-reduced-motion: no-preference)</code> para respetar a quien desactivó animaciones en su sistema.'
+      '<b>SMIL</b> son etiquetas de animación que viven dentro del propio SVG: <code>&lt;animate&gt;</code> cambia un atributo (como el radio <code>r</code>) y <code>&lt;animateMotion&gt;</code> hace que un objeto viaje sobre un camino.',
+      'Solo conectas <code>&lt;mpath href="#ruta" /&gt;</code> y el elemento sigue la pista automáticamente.'
     ],
-    analogy: 'Es como poner rampa junto a las escaleras y usar neumáticos buenos: todos llegan cómodos y sin tirones.',
+    analogy: 'Es como poner un carrito sobre las vías de un tren: tú dibujas la vía una vez y el tren la recorre solo.',
     observe: [
-      'El disco se mueve usando <code>left</code> (propiedad lenta) y sin consultar las preferencias de movimiento del usuario.',
-      'Al cambiar <code>left</code> por <code>x</code> y envolverlo en <code>gsap.matchMedia()</code>, el código pasa a nivel producción.'
+      'Mira la pista en forma de infinito (<code>#ruta</code>) y la bolita luminosa en la esquina superior izquierda.',
+      'La bolita ya late gracias a <code>&lt;animate attributeName="r" ... /&gt;</code>, pero todavía no está montada en la pista.'
     ],
-    mission: 'Envuelve la animación en <code>gsap.matchMedia()</code> comprobando <code>prefers-reduced-motion</code> y cambia <code>left</code> por <code>x</code>.',
+    mission: 'Agrega <code>&lt;animateMotion dur="3s" repeatCount="indefinite"&gt;&lt;mpath href="#ruta" /&gt;&lt;/animateMotion&gt;</code> dentro del círculo <code>.cometa</code> en el HTML.',
     steps: [
-      'Crea <code>const mm = gsap.matchMedia();</code>.',
-      'Agrega <code>mm.add(\'(prefers-reduced-motion: no-preference)\', () => { ... });</code>.',
-      'Dentro, reemplaza <code>left: 240</code> por <code>x: 240</code> (sin dejar ningún <code>left:</code> en JS).'
+      'En el HTML, busca la etiqueta <code>&lt;circle class="cometa" ...&gt;</code>.',
+      'Justo debajo de <code>&lt;animate ... /&gt;</code>, agrega <code>&lt;animateMotion dur="3s" repeatCount="indefinite"&gt;&lt;mpath href="#ruta" /&gt;&lt;/animateMotion&gt;</code>.'
     ],
     checks: [
-      { in: 'js', re: 'gsap\\.matchMedia\\s*\\(', hint: 'Usa gsap.matchMedia() para respetar las preferencias del usuario' },
-      { in: 'js', re: 'prefers-reduced-motion', hint: 'Comprueba la media query prefers-reduced-motion' },
-      { in: 'js', re: '\\bleft\\s*:', not: true, hint: 'Reemplaza left: por x: para animar con transform en GPU' }
+      { in: 'html', re: '<animateMotion\\b', hint: 'Agrega la etiqueta <animateMotion> dentro del círculo .cometa' },
+      { in: 'html', re: '<mpath\\b[^>]*href\\s*=\\s*["\']#ruta["\']', hint: 'Agrega <mpath href="#ruta" /> dentro de <animateMotion>' },
+      { in: 'html', re: '<animateMotion[^>]*repeatCount\\s*=\\s*["\']indefinite["\']', hint: 'Pon repeatCount="indefinite" en <animateMotion> para que viaje sin parar' }
     ],
     challenges: [
-      'Agrega una rama mm.add("(prefers-reduced-motion: reduce)", ...) que solo haga un fade suave de opacity.',
-      'Combina pantallas grandes y movimiento: "(min-width: 500px) and (prefers-reduced-motion: no-preference)".',
-      'Comprueba en el badge cómo el código queda limpio y listo para cualquier proyecto real.'
+      'Cambia <code>dur="3s"</code> por <code>dur="1.2s"</code> para modo hipervelocidad.',
+      'Duplica el <code>&lt;circle class="cometa"&gt;</code> y agrega <code>begin="-1.5s"</code> en su <code>&lt;animateMotion&gt;</code> para tener dos cometas persiguiéndose.'
     ],
-    goldenRule: 'Anima transform y opacity para 60 fps, y respeta prefers-reduced-motion con gsap.matchMedia().',
-    libs: ['gsap'],
-    html: `<div class="panel">
-  <div class="pista">
-    <div class="capsula">⚡ 60 FPS</div>
-  </div>
-  <p class="nota">GPU (x / opacity) + respeto al usuario = nivel pro</p>
-</div>`,
-    css: `.panel { display: grid; gap: 18px; place-items: center; }
+    goldenRule: 'Con <animateMotion> + <mpath href="#id"> cualquier pieza SVG sigue una curva sin una línea de CSS ni JS.',
+    libs: [],
+    html: `<svg viewBox="0 0 280 150" width="320" height="172">
+  <path id="ruta" class="pista"
+    d="M140 75 C185 15, 255 15, 255 75 C255 135, 185 135, 140 75 C95 15, 25 15, 25 75 C25 135, 95 135, 140 75 Z" />
+  <circle class="cometa" r="8">
+    <animate attributeName="r" values="7;11;7" dur="1s" repeatCount="indefinite" />
+  </circle>
+</svg>`,
+    css: `svg {
+  overflow: visible;
+  filter: drop-shadow(0 0 14px rgba(52, 211, 153, 0.45));
+}
+
 .pista {
-  position: relative; width: 420px; height: 96px; padding: 14px;
-  border-radius: 20px; background: #161b2e; border: 1px solid #2f3b61;
-  display: flex; align-items: center;
+  fill: none;
+  stroke: rgba(52, 211, 153, 0.35);
+  stroke-width: 4;
+  stroke-dasharray: 8 8;
 }
-.capsula {
-  position: relative; padding: 14px 22px; border-radius: 14px;
-  font-weight: 800; font-size: 15px; color: #09131c;
-  background: linear-gradient(135deg, #34d399, #22d3ee);
-  box-shadow: 0 0 24px rgba(52,211,153,.45);
-}
-.nota { margin: 0; font-size: 13px; color: #94a3b8; }`,
-    js: `// Mejora esto: evita mover la posición horizontal con diseño lento y respeta reduced-motion
-gsap.to('.capsula', {
-  left: 240,
-  duration: 1.4,
-  ease: 'sine.inOut',
-  repeat: -1,
-  yoyo: true
-});`,
+
+.cometa {
+  fill: #34d399;
+  filter: drop-shadow(0 0 12px #22d3ee);
+}`,
+    js: ``,
     solution: {
-      js: `const mm = gsap.matchMedia();
-
-mm.add('(prefers-reduced-motion: no-preference)', () => {
-  gsap.to('.capsula', {
-    x: 240,
-    duration: 1.4,
-    ease: 'sine.inOut',
-    repeat: -1,
-    yoyo: true
-  });
-});
-
-mm.add('(prefers-reduced-motion: reduce)', () => {
-  gsap.from('.capsula', { opacity: 0.4, duration: 0.6 });
-});`
+      html: `<svg viewBox="0 0 280 150" width="320" height="172">
+  <path id="ruta" class="pista"
+    d="M140 75 C185 15, 255 15, 255 75 C255 135, 185 135, 140 75 C95 15, 25 15, 25 75 C25 135, 95 135, 140 75 Z" />
+  <circle class="cometa" r="8">
+    <animate attributeName="r" values="7;11;7" dur="1s" repeatCount="indefinite" />
+    <animateMotion dur="3s" repeatCount="indefinite">
+      <mpath href="#ruta" />
+    </animateMotion>
+  </circle>
+</svg>`
     }
   },
-
   {
     id: 180,
     stage: 18,
-    title: 'JEFE: Scroll story final',
-    hook: 'Nivel 100 de 100. Todo lo que aprendiste converge en una sola experiencia interactiva. ¡Haz historia!',
+    title: 'JEFE: Logo que se dibuja y se rellena',
+    hook: 'El clásico intro de marca premium: primero el contorno se dibuja solo, luego la tinta lo inunda.',
     concept: [
-      'Una <b>scroll story</b> profesional une tres actos: un titular de apertura con <code>SplitText</code>, un acto central fijado en pantalla con <code>ScrollTrigger</code> (<code>pin: true</code> + <code>scrub</code>), y un cierre que premia al visitante al llegar al fondo.',
-      'Cuando completes este jefe habrás dominado desde tu primera transición CSS hasta el stack real de los estudios web.'
+      'Aquí juntas todo lo de la etapa: <code>pathLength="100"</code>, <code>stroke-dasharray</code>, <code>stroke-dashoffset</code>, <code>forwards</code> y <b>dos animaciones encadenadas con coma</b>.',
+      'Primero corre <code>dibujar</code> para trazar el borde; cuando termina, entra <code>rellenar</code> (con delay) para encender el color.'
     ],
-    analogy: 'No es una página web: es un cortometraje interactivo donde el espectador avanza la historia con su dedo.',
+    analogy: 'Es como un artista de neón: primero dobla el tubo de vidrio con la forma del logo y al final enciende la corriente.',
     observe: [
-      'El acto 3 del fondo ya reacciona al scroll y las estrellas flotan, pero el titular inicial entra plano y el acto central no se fija al bajar.',
-      'Activa <code>SplitText</code> en el hero y <code>pin: true</code> + <code>scrub: 1</code> en el acto central para desbloquear la obra maestra.'
+      'Pulsa "Repetir intro": el hexágono exterior ya se dibuja con elegancia, pero el rayo interior (<code>.emblema</code>) está estático y sin rellenar.',
+      'Los dos <code>@keyframes</code> (<code>dibujar</code> y <code>rellenar</code>) ya existen al final del CSS.'
     ],
-    mission: 'Divide <code>.hero-titulo</code> con <code>SplitText</code> (animando sus <code>.chars</code>) y agrega <code>pin: true</code> y <code>scrub: 1</code> al <code>ScrollTrigger</code> de <code>.acto-pin</code>.',
+    mission: 'En <code>.emblema</code>, prepara el trazo con <code>stroke-dasharray: 100</code> y <code>stroke-dashoffset: 100</code>, y encadena <code>dibujar</code> y <code>rellenar</code> en <code>animation</code> separados por coma.',
     steps: [
-      'Usa <code>const split = SplitText.create(\'.hero-titulo\', { type: \'chars\' });</code> y anima <code>split.chars</code> con <code>stagger</code>.',
-      'En la timeline <code>historia</code> de <code>.acto-pin</code>, agrega <code>scrub: 1</code> y <code>pin: true</code>.',
-      'Recorre tu scroll story de principio a fin y celebra tu nivel 100.'
+      'En <code>.emblema</code>, agrega <code>stroke-dasharray: 100;</code> y <code>stroke-dashoffset: 100;</code>.',
+      'Agrega <code>animation: dibujar 0.9s ease-out 0.5s forwards, rellenar 0.6s ease 1.3s forwards;</code>.',
+      'Pulsa "Repetir intro" y disfruta tu logo cobrar vida.'
     ],
     checks: [
-      { in: 'js', re: '(SplitText\\.create|new\\s+SplitText)\\s*\\(', hint: 'Usa SplitText.create() o new SplitText() sobre .hero-titulo' },
-      { in: 'js', re: 'pin\\s*:\\s*true', hint: 'Agrega pin: true en el scrollTrigger de .acto-pin' },
-      { in: 'js', re: 'scrub\\s*:\\s*(true|\\d*\\.?\\d+)', hint: 'Agrega scrub: 1 (o scrub: true) en el scrollTrigger de .acto-pin' }
+      { in: 'css', re: '\\.emblema[\\s\\S]*?stroke-dasharray\\s*:', hint: 'Agrega stroke-dasharray: 100 en .emblema' },
+      { in: 'css', re: '\\.emblema[\\s\\S]*?stroke-dashoffset\\s*:', hint: 'Oculta el trazo inicial de .emblema con stroke-dashoffset: 100' },
+      { in: 'css', re: '\\.emblema[\\s\\S]*?animation\\s*:[^;]+,[^;]+;', hint: 'Encadena dibujar y rellenar en animation separados por coma (,)' }
     ],
     challenges: [
-      'Envuelve las animaciones fuertes dentro de gsap.matchMedia() con prefers-reduced-motion.',
-      'Añade un tercer paso en la timeline historia que cambie el color de fondo de .acto-pin.',
-      'Personaliza el mensaje final con tu propio nombre: ¡te ganaste el título de leyenda!'
+      'Anima también el <code>stop-color</code> del degradado <code>#marca</code> para que el logo rellenado cambie de tono suavemente.',
+      'Haz que el hexágono exterior gire <code>360deg</code> lento usando <code>transform-box: fill-box</code>.'
     ],
-    goldenRule: 'La mejor animación no presume técnica: guía la mirada, cuenta una historia y se siente viva.',
-    libs: ['gsap', 'ScrollTrigger', 'SplitText'],
-    html: `<section class="hero">
-  <span class="kicker">LAB ANIMACIONES · 100 / 100</span>
-  <h1 class="hero-titulo">NIVEL LEYENDA</h1>
-  <p class="lead">Baja para vivir tu scroll story</p>
-  <div class="flecha">↓</div>
-</section>
-
-<section class="acto-pin">
-  <div class="orbe">✨</div>
-  <h2 class="frase f1">De una caja CSS...</h2>
-  <h2 class="frase f2">...a dirigir escenas completas.</h2>
-</section>
-
-<section class="final">
-  <div class="trofeo">🏆</div>
-  <h2>¡ENTRENAMIENTO COMPLETADO!</h2>
-  <p>Ya tienes el ojo y las herramientas de un animador web pro.</p>
-</section>`,
-    css: `body { display: block; }
-section { padding: 28px; text-align: center; }
-.hero {
-  height: 440px; display: grid; place-items: center; align-content: center; gap: 12px;
-  background: radial-gradient(circle at 50% 20%, #2a1948, #11131a 72%);
+    goldenRule: 'Trazo primero + relleno con delay después = la intro de logo más satisfactoria de la web.',
+    libs: [],
+    html: `<div class="intro">
+  <svg id="logo" viewBox="0 0 180 180" width="180" height="180">
+    <defs>
+      <linearGradient id="marca" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#34d399" />
+        <stop offset="100%" stop-color="#22d3ee" />
+      </linearGradient>
+    </defs>
+    <polygon class="marco" pathLength="100" points="90,12 158,51 158,129 90,168 22,129 22,51" />
+    <path class="emblema" pathLength="100" d="M98 40 L58 96 L88 96 L78 140 L122 82 L92 82 Z" />
+  </svg>
+  <span class="titulo">VOLT LAB</span>
+  <button id="btn">↻ Repetir intro</button>
+</div>`,
+    css: `.intro {
+  display: grid;
+  place-items: center;
+  gap: 18px;
 }
-.kicker {
-  font-size: 11px; font-weight: 800; letter-spacing: .2em;
-  color: #e879f9; background: #e879f922; padding: 6px 14px; border-radius: 999px;
+
+svg {
+  filter: drop-shadow(0 0 24px rgba(52, 211, 153, 0.45));
 }
-.hero-titulo { margin: 0; font-size: 42px; font-weight: 900; letter-spacing: .04em; }
-.lead { margin: 0; color: #94a3b8; font-size: 14px; }
-.flecha { font-size: 26px; color: #22d3ee; }
 
-.acto-pin {
-  position: relative; height: 460px;
-  display: grid; place-items: center; align-content: center; gap: 18px;
-  background: radial-gradient(circle, #182344, #0f121d 75%);
-  border-block: 1px solid #2e3b66;
+.marco {
+  fill: rgba(52, 211, 153, 0.05);
+  stroke: url(#marca);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: dibujar 0.9s ease-out forwards;
 }
-.orbe {
-  width: 110px; height: 110px; border-radius: 28px;
-  display: grid; place-items: center; font-size: 46px;
-  background: linear-gradient(135deg, #22d3ee, #e879f9);
-  box-shadow: 0 0 40px rgba(232,121,249,.55);
+
+.emblema {
+  fill: transparent;
+  stroke: #6ee7b7;
+  stroke-width: 4;
+  stroke-linejoin: round;
 }
-.frase { margin: 0; font-size: 24px; }
-.f2 { color: #86efac; opacity: 0; }
 
-.final {
-  height: 420px; display: grid; place-items: center; align-content: center; gap: 10px;
-  background: radial-gradient(circle at 50% 60%, #1d2f2b, #11131a 72%);
+.titulo {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  color: #6ee7b7;
 }
-.trofeo { font-size: 64px; filter: drop-shadow(0 0 28px #fbbf2488); }
-.final h2 { margin: 0; font-size: 26px; color: #fbbf24; }
-.final p { margin: 0; color: #cbd5e1; max-width: 360px; font-size: 14px; }`,
-    js: `gsap.registerPlugin(ScrollTrigger, SplitText);
 
-gsap.to('.flecha', { y: 10, duration: 0.7, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+button {
+  padding: 9px 18px;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  background: #1a2030;
+  color: #e8e8f0;
+  font-weight: 600;
+  cursor: pointer;
+}
 
-// 1. Divide .hero-titulo letra por letra y anima cada letra
+button:hover { border-color: #34d399; color: #34d399; }
 
-// 2. Haz que esta historia obedezca al scroll y quede fija en pantalla
-const historia = gsap.timeline({
-  scrollTrigger: {
-    trigger: '.acto-pin',
-    start: 'top top',
-    end: '+=650'
-  }
-});
-historia
-  .to('.orbe', { rotation: 360, scale: 1.45, borderRadius: '50%' })
-  .to('.f1', { opacity: 0, y: -16 }, '<')
-  .to('.f2', { opacity: 1, y: -10 });
+@keyframes dibujar {
+  to { stroke-dashoffset: 0; }
+}
 
-// Acto 3: premio final al llegar abajo
-gsap.from('.trofeo', {
-  scale: 0.3,
-  rotation: -20,
-  opacity: 0,
-  duration: 0.9,
-  ease: 'elastic.out(1, 0.5)',
-  scrollTrigger: { trigger: '.final', start: 'top 75%' }
-});`,
+@keyframes rellenar {
+  from { fill: transparent; }
+  to   { fill: url(#marca); }
+}`,
+    js: `const logo = document.getElementById('logo');
+document.getElementById('btn').onclick = () => {
+  logo.querySelectorAll('.marco, .emblema').forEach(el => {
+    el.style.animation = 'none';
+    el.getBoundingClientRect();
+    el.style.animation = '';
+  });
+};`,
     solution: {
-      js: `gsap.registerPlugin(ScrollTrigger, SplitText);
+      css: `.intro {
+  display: grid;
+  place-items: center;
+  gap: 18px;
+}
 
-gsap.to('.flecha', { y: 10, duration: 0.7, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+svg {
+  filter: drop-shadow(0 0 24px rgba(52, 211, 153, 0.45));
+}
 
-const split = SplitText.create('.hero-titulo', { type: 'chars' });
-gsap.from(split.chars, {
-  y: 44,
-  opacity: 0,
-  duration: 0.65,
-  stagger: 0.04,
-  ease: 'back.out(1.8)'
-});
+.marco {
+  fill: rgba(52, 211, 153, 0.05);
+  stroke: url(#marca);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: dibujar 0.9s ease-out forwards;
+}
 
-const historia = gsap.timeline({
-  scrollTrigger: {
-    trigger: '.acto-pin',
-    start: 'top top',
-    end: '+=650',
-    scrub: 1,
-    pin: true
-  }
-});
-historia
-  .to('.orbe', { rotation: 360, scale: 1.45, borderRadius: '50%' })
-  .to('.f1', { opacity: 0, y: -16 }, '<')
-  .to('.f2', { opacity: 1, y: -10 });
+.emblema {
+  fill: transparent;
+  stroke: #6ee7b7;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation:
+    dibujar 0.9s ease-out 0.5s forwards,
+    rellenar 0.6s ease 1.3s forwards;
+}
 
-gsap.from('.trofeo', {
-  scale: 0.3,
-  rotation: -20,
-  opacity: 0,
-  duration: 0.9,
-  ease: 'elastic.out(1, 0.5)',
-  scrollTrigger: { trigger: '.final', start: 'top 75%' }
-});`
+.titulo {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  color: #6ee7b7;
+}
+
+button {
+  padding: 9px 18px;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  background: #1a2030;
+  color: #e8e8f0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover { border-color: #34d399; color: #34d399; }
+
+@keyframes dibujar {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes rellenar {
+  from { fill: transparent; }
+  to   { fill: url(#marca); }
+}`
     }
   }
 ]);
