@@ -1,7 +1,7 @@
 {
   "name": "lab-animaciones",
-  "version": "3.2.0",
-  "description": "Juego offline con 200 niveles desde cero absoluto, Calco Fantasma, voz y Grimorio",
+  "version": "4.0.0",
+  "description": "Juego offline con 300 niveles en 5 mundos animados, Código Limpio obligatorio, Vocabulario Frontend, Calco Fantasma y Grimorio",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
