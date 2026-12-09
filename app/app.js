@@ -140,4 +140,109 @@
     state.lastDay = today;
   }
 
+  // ---------- Render Sidebar & Home ----------
+  function renderStats() {
+    byId('statXP').textContent = state.xp;
+    byId('statStreak').textContent = state.streak;
+    byId('statDone').textContent = state.done.length;
+    byId('progressBar').style.width = `${(state.done.length / Math.max(1, LAB.levels.length)) * 100}%`;
+  }
+
+  function renderSidebar() {
+    renderStats();
+    const list = byId('stageList');
+    list.innerHTML = '';
+    for (const st of LAB.stages) {
+      const stLevels = LAB.levels.filter(l => l.stage === st.id);
+      const doneCount = stLevels.filter(l => state.done.includes(l.id)).length;
+      const stageUnlocked = stLevels.some(l => isUnlocked(l.id));
+      const item = document.createElement('div');
+      item.className = 'stage-item' + (state.openStage === st.id ? ' open' : '') + (stageUnlocked ? '' : ' locked');
+      item.style.setProperty('--c', st.color);
+
+      const head = document.createElement('button');
+      head.className = 'stage-head';
+      head.innerHTML = `
+        <span class="stage-num">${st.id}</span>
+        <span class="stage-meta"><strong>${st.name}</strong><small>${st.tag}</small></span>
+        <span class="stage-count">${doneCount}/${stLevels.length}</span>
+      `;
+      head.addEventListener('click', () => {
+        state.openStage = state.openStage === st.id ? 0 : st.id;
+        save();
+        renderSidebar();
+      });
+      item.appendChild(head);
+
+      const dots = document.createElement('div');
+      dots.className = 'level-dots';
+      for (const lv of stLevels) {
+        const unlocked = isUnlocked(lv.id);
+        const done = state.done.includes(lv.id);
+        const isCurrent = currentLevel && currentLevel.id === lv.id && !byId('level').classList.contains('hidden');
+        const b = document.createElement('button');
+        b.className = 'dot' + (done ? ' done' : '') + (isCurrent ? ' current' : '') + (unlocked ? '' : ' locked') + (lv.id % 10 === 0 ? ' boss' : '');
+        b.textContent = lv.id;
+        b.title = `${lv.id}. ${lv.title}` + (unlocked ? '' : ' (bloqueado)');
+        b.addEventListener('click', () => {
+          if (!unlocked) {
+            toast('Completa el nivel anterior o activa "Modo libre" en Ajustes.');
+            return;
+          }
+          openLevel(lv.id);
+        });
+        dots.appendChild(b);
+      }
+      item.appendChild(dots);
+      list.appendChild(item);
+    }
+  }
+
+  function renderHome() {
+    const hr = new Date().getHours();
+    const greet = hr < 12 ? 'Buenos días ☀️' : hr < 19 ? 'Buenas tardes ⚡' : 'Buenas noches 🌙';
+    byId('greeting').textContent = `${greet} · Tu laboratorio offline`;
+
+    const nextId = nextPendingLevel();
+    const nextLv = getLevel(nextId);
+    const btn = byId('continueBtn');
+    btn.textContent = state.done.length ? `▶ Seguir en nivel ${nextId}` : '▶ Empezar misión de hoy (Nivel 1)';
+    btn.onclick = () => openLevel(nextId);
+    byId('continueHint').textContent = nextLv ? `${nextLv.title} · ~20 min` : '';
+
+    const grid = byId('stageGrid');
+    grid.innerHTML = '';
+    for (const st of LAB.stages) {
+      const stLevels = LAB.levels.filter(l => l.stage === st.id);
+      const doneCount = stLevels.filter(l => state.done.includes(l.id)).length;
+      const unlocked = stLevels.some(l => isUnlocked(l.id));
+      const card = document.createElement('button');
+      card.className = 'stage-card' + (unlocked ? '' : ' locked');
+      card.style.setProperty('--c', st.color);
+      const pct = stLevels.length ? Math.round((doneCount / stLevels.length) * 100) : 0;
+      card.innerHTML = `
+        <span class="tag">Etapa ${st.id} · ${st.tag}</span>
+        <h3>${st.name}</h3>
+        <p>${st.goal}</p>
+        <div class="mini-bar"><i style="width:${pct}%"></i></div>
+      `;
+      card.addEventListener('click', () => {
+        if (!unlocked) {
+          toast('Desbloquea esta etapa avanzando o activa "Modo libre" en Ajustes.');
+          return;
+        }
+        const first = stLevels.find(l => !state.done.includes(l.id)) || stLevels[0];
+        if (first) openLevel(first.id);
+      });
+      grid.appendChild(card);
+    }
+  }
+
+  function showView(name) {
+    byId('home').classList.toggle('hidden', name !== 'home');
+    byId('level').classList.toggle('hidden', name !== 'level');
+    if (name === 'home') renderHome();
+    renderSidebar();
+  }
+
 })();
