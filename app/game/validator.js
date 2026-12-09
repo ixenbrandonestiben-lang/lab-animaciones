@@ -145,13 +145,14 @@
       const solHasCrammed = hasCrammedHtmlLine(solText);
       const stack = [];
       let inPre = false;
+      let inCodeBlock = false;
 
       for (let i = 0; i < lines.length; i++) {
         const raw = lines[i];
         const clean = stripHtmlComments(raw).trim();
         if (!clean) continue;
 
-        if (!inPre && !solHasCrammed && (solNonEmpty >= 3 || !solClean)) {
+        if (!inPre && !inCodeBlock && !solHasCrammed && (solNonEmpty >= 3 || !solClean)) {
           const blocks = clean.match(/<(div|section|article|header|footer|main|nav|aside|ul|ol|li|form|fieldset|figure|h[1-6]|p)\b/gi) || [];
           if (blocks.length >= 3) {
             return {
@@ -167,7 +168,7 @@
 
         const closesFirst = clean.match(/^<\/([a-z][a-z0-9-]*)\s*>/i);
         const effectiveDepth = closesFirst ? Math.max(0, stack.length - 1) : stack.length;
-        if (!inPre && effectiveDepth > 0) {
+        if (!inPre && !inCodeBlock && effectiveDepth > 0) {
           const spaces = raw.match(/^ */)[0].length;
           if (spaces < 2 || spaces % 2 !== 0) {
             return {
@@ -187,6 +188,7 @@
           const isSelf = Boolean(m[2]);
           const isClose = full.startsWith('</');
           if (tag === 'pre') inPre = !isClose && !isSelf;
+          if (tag === 'code') inCodeBlock = !isClose && !isSelf;
           if (!HTML_INDENT_PARENTS.has(tag)) continue;
           if (isClose) {
             const idx = stack.lastIndexOf(tag);
