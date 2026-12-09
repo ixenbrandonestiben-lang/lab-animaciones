@@ -810,5 +810,108 @@ a {
   </footer>
 </div>`
     }
+  },
+
+  {
+    id: 48,
+    stage: 5,
+    title: 'Gráficos con <figure> y <figcaption>',
+    vocab: { term: 'Figure & Caption', category: 'HTML Semántico' },
+    hook: 'Un gráfico sin pie descriptivo queda huérfano; si usas un <p> suelto, el código no los vincula. ¿Los unimos para siempre?',
+    concept: [
+      '<code>&lt;figure&gt;</code> envuelve un contenido visual autónomo (un gráfico SVG, diagrama o código).',
+      'Dentro, <code>&lt;figcaption&gt;</code> actúa como su pie oficial, asociando el texto descriptivo directamente con la imagen.'
+    ],
+    analogy: 'Es como el marco de una obra en un museo junto con su plaquita debajo: aunque cambies la obra de sala, su placa viaja con ella.',
+    observe: [
+      'Ves un gráfico de barras SVG dentro de <div class="ilustracion"> y un texto debajo en <p class="pie-foto">.',
+      'Cuando los conviertas a <figure> y <figcaption>, el marco y la leyenda tomarán su estilo editorial.'
+    ],
+    mission: 'Cambia <div class="ilustracion"> por <figure> y <p class="pie-foto"> por <figcaption>.',
+    steps: [
+      'Reemplaza <div class="ilustracion"> y su cierre </div> por <figure> y </figure>.',
+      'Reemplaza <p class="pie-foto"> y su </p> por <figcaption> y </figcaption>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<figure\\b[^>]*>[\\s\\S]*<svg\\b[\\s\\S]*</svg>[\\s\\S]*<figcaption\\b[^>]*>[^<]+</figcaption>[\\s\\S]*</figure>',
+        hint: 'Envuelve el <svg> y el <figcaption> dentro de <figure>...</figure>'
+      }
+    ],
+    challenges: [
+      'Cambia la altura o color de una barra <rect> en el SVG.',
+      'Edita el texto de <figcaption> para describir tus propios datos.'
+    ],
+    goldenRule: 'Gráfico o ilustración + descripción siempre viven juntos en <figure> y <figcaption>.',
+    libs: [],
+    html: `<main>
+  <div class="ilustracion">
+    <svg viewBox="0 0 220 90" width="220" height="90">
+      <rect x="20" y="45" width="36" height="35" rx="6" fill="#38bdf8" />
+      <rect x="74" y="25" width="36" height="55" rx="6" fill="#818cf8" />
+      <rect x="128" y="10" width="36" height="70" rx="6" fill="#34d399" />
+      <rect x="182" y="32" width="18" height="48" rx="6" fill="#f472b6" />
+    </svg>
+    <p class="pie-foto">Figura 1: Velocidad de carga tras optimizar HTML.</p>
+  </div>
+</main>`,
+    css: `body {
+  display: block;
+  padding: 20px;
+}
+
+main {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.ilustracion {
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px dashed #475569;
+  background: #171b26;
+  text-align: center;
+}
+
+figure {
+  margin: 0;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: #131926;
+  text-align: center;
+}
+
+svg {
+  display: block;
+  margin: 0 auto 12px;
+}
+
+.pie-foto {
+  margin: 0;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+figcaption {
+  font-size: 13px;
+  font-style: italic;
+  color: #7dd3fc;
+}`,
+    js: ``,
+    solution: {
+      html: `<main>
+  <figure>
+    <svg viewBox="0 0 220 90" width="220" height="90">
+      <rect x="20" y="45" width="36" height="35" rx="6" fill="#38bdf8" />
+      <rect x="74" y="25" width="36" height="55" rx="6" fill="#818cf8" />
+      <rect x="128" y="10" width="36" height="70" rx="6" fill="#34d399" />
+      <rect x="182" y="32" width="18" height="48" rx="6" fill="#f472b6" />
+    </svg>
+    <figcaption>Figura 1: Velocidad de carga tras optimizar HTML.</figcaption>
+  </figure>
+</main>`
+    }
   }
 ]);
