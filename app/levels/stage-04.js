@@ -321,5 +321,45 @@ LAB.addLevels([
     "solution": {
       "css": ".panel {\n  display: grid;\n  place-items: center;\n  gap: 22px;\n}\n\n.ring {\n  position: relative;\n  display: grid;\n  place-items: center;\n}\n\nsvg {\n  transform: rotate(-90deg);\n  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.4));\n}\n\n.fondo {\n  fill: none;\n  stroke: #1f2638;\n  stroke-width: 10;\n}\n\n.progreso {\n  fill: none;\n  stroke: #34d399;\n  stroke-width: 10;\n  stroke-linecap: round;\n  stroke-dasharray: 100;\n  stroke-dashoffset: calc(100 - var(--pct));\n  transition: stroke-dashoffset 0.7s ease;\n}\n\n.valor {\n  position: absolute;\n  font-size: 30px;\n  font-weight: 800;\n  color: #e8e8f0;\n}\n\n.botones {\n  display: flex;\n  gap: 10px;\n}\n\nbutton {\n  padding: 8px 16px;\n  border: 1px solid #334155;\n  border-radius: 999px;\n  background: #1a2030;\n  color: #e8e8f0;\n  font-weight: 600;\n  cursor: pointer;\n}\n\nbutton:hover { border-color: #34d399; color: #34d399; }"
     }
+  },
+  {
+    "id": 38,
+    "stage": 4,
+    "title": "Metamorfosis con CSS d: path()",
+    "hook": "¿Un círculo que se transforma en estrella con puro CSS, sin una sola línea de JavaScript?",
+    "concept": [
+      "En navegadores modernos puedes cambiar el contorno de un <code>&lt;path&gt;</code> desde CSS usando <code>d: path(\"...\")</code> y animarlo con <code>transition</code>.",
+      "El único requisito: ambas formas deben tener la <b>misma cantidad y tipo de puntos/curvas</b> para que el navegador sepa a dónde mover cada punto."
+    ],
+    "analogy": "Es como moldear plastilina con 4 dedos: mientras uses los mismos 4 dedos, puedes pasar suavemente de esfera a estrella.",
+    "observe": [
+      "Pasa el mouse sobre la esfera verde: cambia a color turquesa, pero su silueta sigue siendo redonda.",
+      "Mira el CSS: <code>.forma</code> ya tiene <code>transition: d 0.6s ...</code> esperando la nueva forma."
+    ],
+    "mission": "Agrega <code>d: path(\"...\")</code> dentro de <code>.lienzo:hover .forma</code> usando la ruta de estrella de 4 puntas para ver la metamorfosis.",
+    "steps": [
+      "Dentro de <code>.lienzo:hover .forma</code>, agrega:",
+      "<code>d: path(\"M 50 8 C 58 38 62 42 92 50 C 62 58 58 62 50 92 C 42 62 38 58 8 50 C 38 42 42 38 50 8 Z\");</code>",
+      "Pasa el mouse encima y observa cómo la esfera se estira en estrella con rebote."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": ":hover[\\s\\S]*?d\\s*:\\s*path\\s*\\(",
+        "hint": "Agrega d: path(\"...\") dentro de .lienzo:hover .forma"
+      }
+    ],
+    "challenges": [
+      "Mueve un par de números de los <code>C</code> (por ejemplo cambia <code>58 38</code> por <code>90 10</code>) para inventar una criatura orgánica.",
+      "Anima <code>d: path(...)</code> dentro de un <code>@keyframes</code> infinito para que respire sola."
+    ],
+    "goldenRule": "CSS anima d: path() suavemente siempre que la forma inicial y final tengan los mismos comandos.",
+    "libs": [],
+    "html": "<svg class=\"lienzo\" viewBox=\"0 0 100 100\" width=\"210\" height=\"210\">\n  <path class=\"forma\" />\n</svg>",
+    "css": ".lienzo {\n  cursor: pointer;\n  filter: drop-shadow(0 0 24px rgba(52, 211, 153, 0.5));\n}\n\n.forma {\n  fill: #34d399;\n  d: path(\"M 50 15 C 72 15 85 28 85 50 C 85 72 72 85 50 85 C 28 85 15 72 15 50 C 15 28 28 15 50 15 Z\");\n  transition: d 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.45s ease;\n}\n\n.lienzo:hover .forma {\n  fill: #22d3ee;\n}",
+    "js": "",
+    "solution": {
+      "css": ".lienzo {\n  cursor: pointer;\n  filter: drop-shadow(0 0 24px rgba(52, 211, 153, 0.5));\n}\n\n.forma {\n  fill: #34d399;\n  d: path(\"M 50 15 C 72 15 85 28 85 50 C 85 72 72 85 50 85 C 28 85 15 72 15 50 C 15 28 28 15 50 15 Z\");\n  transition: d 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.45s ease;\n}\n\n.lienzo:hover .forma {\n  fill: #22d3ee;\n  d: path(\"M 50 8 C 58 38 62 42 92 50 C 62 58 58 62 50 92 C 42 62 38 58 8 50 C 38 42 42 38 50 8 Z\");\n}"
+    }
   }
 ]);
