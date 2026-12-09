@@ -176,5 +176,124 @@ h6 {
 <h5>Módulo de Carga</h5>
 <h6>Peso: 420 kg</h6>`
     }
+  },
+
+  {
+    id: 4,
+    stage: 1,
+    vocab: { term: 'Paragraph y Line Break', category: 'HTML Semántico' },
+    title: 'Párrafos y saltos de línea',
+    hook: 'Si presionas Enter dentro de un párrafo en HTML, el navegador ignora tu salto. ¿Cómo lo obligas a bajar de renglón?',
+    concept: [
+      '<code>&lt;p&gt;</code> envuelve un bloque de texto completo (un párrafo).',
+      '<code>&lt;br&gt;</code> (de <i>break</i>) fuerza un salto de línea dentro del mismo párrafo y no lleva etiqueta de cierre.'
+    ],
+    analogy: 'Un <p> es como cambiar de página en tu cuaderno; <br> es simplemente bajar al siguiente renglón.',
+    observe: [
+      'Solo aparece el título "Bitácora del Capitán".',
+      'Cuando escribas tu <p> con un <br> en medio, verás dos renglones juntos y bien espaciados.'
+    ],
+    mission: 'Agrega un párrafo <p> con dos frases separadas por <br> en medio.',
+    steps: [
+      'Debajo del <h2>, abre un <p> y escribe la primera frase.',
+      'Escribe <br> justo después de la primera frase.',
+      'Escribe la segunda frase y cierra con </p>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<p[^>]*>[\\s\\S]*\\S[\\s\\S]*<br\\s*/?>[\\s\\S]*\\S[\\s\\S]*</p>',
+        hint: 'Escribe un <p> con texto antes y después de <br>'
+      }
+    ],
+    challenges: [
+      'Agrega un segundo <br> para escribir un poema corto de tres líneas.',
+      'Prueba crear dos <p> distintos para notar la diferencia entre salto y párrafo.'
+    ],
+    goldenRule: 'Usa <p> para separar ideas completas y <br> solo para bajar de renglón dentro del mismo bloque.',
+    libs: [],
+    html: `<h2>Bitácora del Capitán</h2>`,
+    css: `body {
+  place-content: center;
+  text-align: center;
+}
+h2 {
+  color: #38bdf8;
+  margin: 0 0 10px;
+}
+p {
+  color: #cbd5e1;
+  line-height: 1.7;
+  margin: 0;
+}`,
+    js: ``,
+    solution: {
+      html: `<h2>Bitácora del Capitán</h2>
+<p>
+  Día 14: motores al máximo.<br>
+  Próxima parada: Marte.
+</p>`
+    }
+  },
+
+  {
+    id: 5,
+    stage: 1,
+    vocab: { term: 'Horizontal Rule', category: 'HTML Semántico' },
+    title: 'La línea divisoria',
+    hook: 'Tienes dos escenas pegadas una tras otra. ¿Cómo trazas una frontera luminosa entre ellas con una sola etiqueta?',
+    concept: [
+      'La etiqueta <code>&lt;hr&gt;</code> (de <i>horizontal rule</i>) dibuja una línea divisoria que indica cambio de tema o escena.',
+      'Al igual que <code>&lt;br&gt;</code>, es una etiqueta vacía: se escribe sola y no necesita <code>&lt;/hr&gt;</code>.'
+    ],
+    analogy: 'Es como el telón o la línea separadora entre dos capítulos distintos de una historia.',
+    observe: [
+      'Mira la vista previa: el Acto I y el Acto II están juntos sin separación visual.',
+      'En CSS ya diseñamos un degradado azul-violeta esperando a tu etiqueta <hr>.'
+    ],
+    mission: 'Inserta una etiqueta <hr> entre el párrafo del Acto I y el título del Acto II.',
+    steps: [
+      'Ubica la línea entre </p> y <h2>Acto II: La Fuga</h2>.',
+      'Escribe <hr> en esa línea.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<hr\\s*/?>',
+        hint: 'Agrega una etiqueta <hr> entre los dos actos'
+      }
+    ],
+    challenges: [
+      'Cambia los colores del background en el CSS de hr por tonos neón verdes o rosas.',
+      'Prueba cambiar el width de hr a 120px para crear un separador minimalista.'
+    ],
+    goldenRule: 'Usa <hr> cuando quieras marcar un cambio claro de tema o escena en tu página.',
+    libs: [],
+    html: `<h2>Acto I: El Despertar</h2>
+<p>La ciudad dormía bajo luces de neón.</p>
+<h2>Acto II: La Fuga</h2>
+<p>Sonó la alarma en todo el sector.</p>`,
+    css: `body {
+  place-content: center;
+}
+h2 {
+  color: #f472b6;
+}
+hr {
+  width: 260px;
+  border: 0;
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #38bdf8, #a78bfa);
+  margin: 14px auto;
+}`,
+    js: ``,
+    solution: {
+      html: `<h2>Acto I: El Despertar</h2>
+<p>La ciudad dormía bajo luces de neón.</p>
+<hr>
+<h2>Acto II: La Fuga</h2>
+<p>Sonó la alarma en todo el sector.</p>`
+    }
   }
 ]);
