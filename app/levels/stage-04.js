@@ -189,5 +189,49 @@ LAB.addLevels([
     "solution": {
       "css": ".caja {\n  display: grid;\n  place-items: center;\n  gap: 22px;\n}\n\nsvg {\n  filter: drop-shadow(0 0 22px rgba(52, 211, 153, 0.5));\n}\n\n.aro {\n  fill: rgba(52, 211, 153, 0.08);\n  stroke: #34d399;\n  stroke-width: 6;\n  stroke-linecap: round;\n  stroke-dasharray: 100;\n  stroke-dashoffset: 100;\n  animation: trazo 0.6s ease-out forwards;\n}\n\n.check {\n  fill: none;\n  stroke: #6ee7b7;\n  stroke-width: 8;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  stroke-dasharray: 100;\n  stroke-dashoffset: 100;\n  animation: trazo 0.45s ease-out 0.55s forwards;\n}\n\nbutton {\n  padding: 10px 20px;\n  border: 1px solid #334155;\n  border-radius: 999px;\n  background: #1a2030;\n  color: #e8e8f0;\n  font-weight: 600;\n  cursor: pointer;\n}\n\nbutton:hover { background: #242d42; }\n\n@keyframes trazo {\n  to { stroke-dashoffset: 0; }\n}"
     }
+  },
+  {
+    "id": 35,
+    "stage": 4,
+    "title": "Engranajes que giran en su sitio",
+    "hook": "¿Por qué cuando giras una pieza SVG sale volando como un péndulo loco?",
+    "concept": [
+      "En SVG el eje de giro por defecto NO es el centro de la pieza: es la esquina superior izquierda <code>(0, 0)</code> de todo el lienzo.",
+      "El antídoto de oro son dos líneas: <code>transform-box: fill-box;</code> (usa el tamaño de la propia pieza) y <code>transform-origin: center;</code>."
+    ],
+    "analogy": "Sin fill-box, la rueda gira atada a la esquina de la habitación; con fill-box, gira sobre su propio tornillo central.",
+    "observe": [
+      "Mira los dos engranajes: se balancean locos saliendo del cuadro en vez de rotar en su lugar.",
+      "Ese es el error número 1 al animar SVG, y se arregla en 2 líneas."
+    ],
+    "mission": "Agrega <code>transform-box: fill-box;</code> y <code>transform-origin: center;</code> a <code>.engrane</code> para que ambos giren sobre su propio centro.",
+    "steps": [
+      "Ubica la regla <code>.engrane</code> en el CSS.",
+      "Agrega <code>transform-box: fill-box;</code> y <code>transform-origin: center;</code>."
+    ],
+    "checks": [
+      {
+        "in": "css",
+        "re": "transform-box\\s*:\\s*fill-box",
+        "hint": "Agrega transform-box: fill-box; dentro de .engrane"
+      },
+      {
+        "in": "css",
+        "re": "transform-origin\\s*:\\s*(center|50%\\s+50%)",
+        "hint": "Agrega transform-origin: center; dentro de .engrane"
+      }
+    ],
+    "challenges": [
+      "Acelera <code>.chico</code> a <code>2.4s</code> para que parezca un reloj mecánico real.",
+      "Cambia <code>linear</code> por <code>steps(8)</code> para que avance como un reloj de aguja."
+    ],
+    "goldenRule": "Siempre que rotes o escales una pieza dentro de un SVG, usa transform-box: fill-box + transform-origin: center.",
+    "libs": [],
+    "html": "<svg viewBox=\"0 0 260 170\" width=\"300\" height=\"196\">\n  <g class=\"engrane grande\">\n    <circle cx=\"92\" cy=\"88\" r=\"42\" fill=\"none\" stroke=\"#34d399\" stroke-width=\"14\" stroke-dasharray=\"18 15\" />\n    <circle cx=\"92\" cy=\"88\" r=\"24\" fill=\"#172030\" stroke=\"#34d399\" stroke-width=\"5\" />\n    <circle cx=\"92\" cy=\"88\" r=\"8\" fill=\"#34d399\" />\n  </g>\n  <g class=\"engrane chico\">\n    <circle cx=\"176\" cy=\"88\" r=\"28\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"12\" stroke-dasharray=\"14 11\" />\n    <circle cx=\"176\" cy=\"88\" r=\"15\" fill=\"#172030\" stroke=\"#22d3ee\" stroke-width=\"4\" />\n    <circle cx=\"176\" cy=\"88\" r=\"5\" fill=\"#22d3ee\" />\n  </g>\n</svg>",
+    "css": "svg {\n  background: #161a26;\n  border-radius: 20px;\n  border: 1px solid #2a314a;\n  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.25));\n}\n\n.engrane {\n  animation: girar 6s linear infinite;\n}\n\n.chico {\n  animation-direction: reverse;\n  animation-duration: 4s;\n}\n\n@keyframes girar {\n  to { transform: rotate(360deg); }\n}",
+    "js": "",
+    "solution": {
+      "css": "svg {\n  background: #161a26;\n  border-radius: 20px;\n  border: 1px solid #2a314a;\n  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.25));\n}\n\n.engrane {\n  transform-box: fill-box;\n  transform-origin: center;\n  animation: girar 6s linear infinite;\n}\n\n.chico {\n  animation-direction: reverse;\n  animation-duration: 4s;\n}\n\n@keyframes girar {\n  to { transform: rotate(360deg); }\n}"
+    }
   }
 ]);
