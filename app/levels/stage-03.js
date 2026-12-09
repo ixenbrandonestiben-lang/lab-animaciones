@@ -504,5 +504,76 @@ li ul {
   </ul>
 </div>`
     }
+  },
+
+  {
+    id: 28,
+    stage: 3,
+    title: 'Lista de definiciones clave-valor',
+    vocab: { term: 'Description List', category: 'HTML Semántico' },
+    hook: 'Fichas técnicas, glosarios o especificaciones: cuando cada dato tiene nombre y valor, hay una etiqueta especial.',
+    concept: [
+      '<code>&lt;dl&gt;</code> (<i>description list</i>) envuelve pares de término y definición.',
+      '<code>&lt;dt&gt;</code> es el nombre del dato (término) y <code>&lt;dd&gt;</code> es su descripción o valor.'
+    ],
+    analogy: 'Es como un diccionario: <code>&lt;dt&gt;</code> es la palabra en negrita y <code>&lt;dd&gt;</code> es lo que significa debajo.',
+    observe: [
+      'Ves el encabezado "Ficha del Robot" esperando sus especificaciones.',
+      'En CSS ya diseñamos <dt> como etiqueta brillante y <dd> como su valor alineado.'
+    ],
+    mission: 'Agrega un <dl> con al menos dos pares de <dt> y <dd> dentro de .ficha.',
+    steps: [
+      'Debajo del <h2>, abre <dl> y ciérralo con </dl>.',
+      'Adentro agrega <dt>Modelo</dt> con <dd>RX-78</dd>, y otro par <dt>/<dd>.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '<dl[^>]*>[\\s\\S]*<dt[^>]*>[^<]+</dt>[\\s\\S]*<dd[^>]*>[^<]+</dd>[\\s\\S]*<dt[^>]*>[^<]+</dt>[\\s\\S]*<dd[^>]*>[^<]+</dd>[\\s\\S]*</dl>',
+        hint: 'Agrega un <dl> con al menos dos pares <dt>Nombre</dt> y <dd>Valor</dd>'
+      }
+    ],
+    challenges: [
+      'Agrega un tercer par <dt>Energía</dt> y <dd>100%</dd>.',
+      'Cambia los valores para inventar tu propia nave o personaje.'
+    ],
+    goldenRule: 'Usa <code>&lt;dl&gt;</code> con <code>&lt;dt&gt;</code> (término) y <code>&lt;dd&gt;</code> (valor) para fichas técnicas y glosarios.',
+    libs: [],
+    html: `<div class="ficha">
+  <h2>Ficha del Robot</h2>
+</div>`,
+    css: `.ficha {
+  width: 280px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: #1a1f2e;
+  border: 1px solid #334155;
+}
+h2 {
+  margin: 0 0 12px;
+  color: #34d399;
+}
+dt {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+dd {
+  margin: 2px 0 10px;
+  font-weight: 700;
+  color: #f8fafc;
+}`,
+    js: ``,
+    solution: {
+      html: `<div class="ficha">
+  <h2>Ficha del Robot</h2>
+  <dl>
+    <dt>Modelo</dt>
+    <dd>RX-78</dd>
+    <dt>Velocidad</dt>
+    <dd>Mach 2</dd>
+  </dl>
+</div>`
+    }
   }
 ]);
