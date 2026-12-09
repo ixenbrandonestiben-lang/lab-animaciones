@@ -1039,5 +1039,245 @@ summary {
   </details>
 </article>`
     }
+  },
+
+  {
+    id: 50,
+    stage: 5,
+    title: 'JEFE: Página Semántica Completa',
+    vocab: { term: 'Page Shell Architecture', category: 'Arquitectura Web' },
+    hook: 'Frente a ti hay una "sopa de divs" imposible de leer. ¿La transformas en una arquitectura web profesional?',
+    concept: [
+      'Una página profesional combina los siete pilares semánticos: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code> y <code>&lt;footer&gt;</code>.',
+      'Mantener cada nivel indentado con 2 espacios hace que el árbol HTML sea fácil de leer, depurar y escalar.'
+    ],
+    analogy: 'Es pasar de guardar toda tu ropa en bolsas iguales a tener un armario etiquetado por cajones: todo tiene un propósito.',
+    observe: [
+      'La página actual funciona visualmente, pero en el HTML todo son <div class="...">.',
+      'Observa cómo al reemplazar cada <div> por su etiqueta semántica real se iluminan los bordes de arquitectura.'
+    ],
+    mission: 'Reemplaza los 7 contenedores <div> de la maqueta por header, nav (con aria-label), main, section, article, aside y footer.',
+    steps: [
+      'Cambia .cabecera por <header> y .menu por <nav aria-label="Principal">.',
+      'Cambia .cuerpo por <main>, .bloque por <section> y .tarjeta por <article>.',
+      'Cambia .lateral por <aside> y .pie por <footer>, manteniendo 2 espacios de sangría.'
+    ],
+    checks: [
+      {
+        in: 'html',
+        re: '^(?=[\\s\\S]*<header\\b[^>]*>[\\s\\S]*</header>)(?=[\\s\\S]*<nav\\b[^>]*aria-label\\s*=\\s*["\'][^"\']+["\'][^>]*>[\\s\\S]*</nav>)',
+        hint: 'Incluye <header> y <nav aria-label="Principal"> bien cerrados'
+      },
+      {
+        in: 'html',
+        re: '^(?=[\\s\\S]*<main\\b[^>]*>[\\s\\S]*<section\\b[^>]*>[\\s\\S]*</section>[\\s\\S]*</main>)(?=[\\s\\S]*<article\\b[^>]*>[\\s\\S]*</article>)',
+        hint: 'Estructura <main> con <section> y <article> en su interior'
+      },
+      {
+        in: 'html',
+        re: '^(?=[\\s\\S]*<aside\\b[^>]*>[\\s\\S]*</aside>)(?=[\\s\\S]*<footer\\b[^>]*>[\\s\\S]*</footer>)',
+        hint: 'Reemplaza la barra lateral por <aside> y el cierre por <footer>'
+      }
+    ],
+    challenges: [
+      'Agrega un segundo <article> dentro de <section> para mostrar dos noticias.',
+      'Incluye un <time datetime="2026-12-09"> dentro de la tarjeta <article>.'
+    ],
+    goldenRule: 'Arquitectura primero: header, nav, main, section, article, aside y footer sustituyen a la sopa de divs.',
+    libs: [],
+    html: `<div class="app">
+  <div class="cabecera">
+    <span class="logo">PULSO</span>
+    <div class="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#archivo">Archivo</a>
+    </div>
+  </div>
+  <div class="rejilla">
+    <div class="cuerpo">
+      <div class="bloque">
+        <h2>Portada semanal</h2>
+        <div class="tarjeta">
+          <h3>HTML limpio desde cero</h3>
+          <p>Cada etiqueta semántica comunica intención real al navegador y a tu equipo.</p>
+        </div>
+      </div>
+    </div>
+    <div class="lateral">
+      <h3>Glosario</h3>
+      <p>Landmarks: zonas clave para navegar sin ratón.</p>
+    </div>
+  </div>
+  <div class="pie">
+    <span>© 2026 Pulso Editorial</span>
+  </div>
+</div>`,
+    css: `body {
+  display: block;
+  padding: 16px;
+}
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+.cabecera,
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #181c28;
+  border: 1px dashed #475569;
+}
+
+header {
+  border-style: solid;
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+.logo {
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #38bdf8;
+}
+
+.menu,
+nav {
+  display: flex;
+  gap: 10px;
+}
+
+nav a {
+  color: #7dd3fc;
+}
+
+a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 12px;
+}
+
+.cuerpo,
+main {
+  padding: 14px;
+  border-radius: 12px;
+  background: #161a26;
+  border: 1px dashed #475569;
+}
+
+main {
+  border-style: solid;
+  border-color: rgba(129, 140, 248, 0.5);
+}
+
+.bloque,
+section {
+  display: grid;
+  gap: 10px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #818cf8;
+}
+
+.tarjeta,
+article {
+  padding: 14px;
+  border-radius: 10px;
+  background: #1d2233;
+  border: 1px dashed #475569;
+}
+
+article {
+  border-style: solid;
+  border-color: rgba(244, 114, 182, 0.5);
+}
+
+h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: #f8fafc;
+}
+
+p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.lateral,
+aside {
+  padding: 14px;
+  border-radius: 12px;
+  background: #1a1b24;
+  border: 1px dashed #475569;
+}
+
+aside {
+  border-style: solid;
+  border-color: rgba(250, 204, 21, 0.5);
+}
+
+.pie,
+footer {
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #151923;
+  border: 1px dashed #475569;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+footer {
+  border-style: solid;
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+}`,
+    js: ``,
+    solution: {
+      html: `<div class="app">
+  <header>
+    <span class="logo">PULSO</span>
+    <nav aria-label="Principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#archivo">Archivo</a>
+    </nav>
+  </header>
+  <div class="rejilla">
+    <main>
+      <section>
+        <h2>Portada semanal</h2>
+        <article>
+          <h3>HTML limpio desde cero</h3>
+          <p>Cada etiqueta semántica comunica intención real al navegador y a tu equipo.</p>
+        </article>
+      </section>
+    </main>
+    <aside>
+      <h3>Glosario</h3>
+      <p>Landmarks: zonas clave para navegar sin ratón.</p>
+    </aside>
+  </div>
+  <footer>
+    <span>© 2026 Pulso Editorial</span>
+  </footer>
+</div>`
+    }
   }
 ]);
