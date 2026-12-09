@@ -325,5 +325,56 @@ LAB.addLevels([
     "solution": {
       "js": "const caja = document.querySelector('.caja');\nconst bola = document.querySelector('.bola');\nconst iman = document.querySelector('.iman');\nconst linea = document.querySelector('.linea');\n\nlet x = 230, y = 160;\nlet vx = 0, vy = 0;\nlet targetX = 230, targetY = 160;\n\nconst rigidez = 0.08;\nconst amortiguacion = 0.82;\n\ncaja.addEventListener('click', (e) => {\n  const r = caja.getBoundingClientRect();\n  targetX = e.clientX - r.left;\n  targetY = e.clientY - r.top;\n});\n\nfunction loop() {\n  vx = (vx + (targetX - x) * rigidez) * amortiguacion;\n  vy = (vy + (targetY - y) * rigidez) * amortiguacion;\n  x += vx;\n  y += vy;\n\n  bola.style.transform = `translate(${x}px, ${y}px)`;\n  iman.style.transform = `translate(${targetX}px, ${targetY}px)`;\n  linea.setAttribute('x1', targetX);\n  linea.setAttribute('y1', targetY);\n  linea.setAttribute('x2', x);\n  linea.setAttribute('y2', y);\n  requestAnimationFrame(loop);\n}\nloop();"
     }
+  },
+  {
+    "id": 58,
+    "stage": 6,
+    "title": "Barra de progreso de scroll",
+    "hook": "¿Cómo sabe un artículo exactamente qué porcentaje llevas leído?",
+    "concept": [
+      "<code>window.scrollY</code> te dice cuántos píxeles has bajado. El máximo que puedes bajar es <code>document.documentElement.scrollHeight - window.innerHeight</code>.",
+      "Divides uno entre el otro y obtienes un número de <b>0 a 1</b>. Luego se lo pasas a <code>barra.style.transform = `scaleX(${progreso})`</code>."
+    ],
+    "analogy": "Es la barra de avance de un video, pero controlada por la rueda de tu mouse.",
+    "observe": [
+      "Haz scroll hacia abajo en la vista previa para recorrer los 5 capítulos.",
+      "Mira la línea naranja arriba: está congelada en un pedacito fijo porque no escucha el scroll."
+    ],
+    "mission": "Escucha el evento <code>scroll</code> en <code>window</code>, calcula el progreso con <code>window.scrollY</code> y actualiza <code>barra.style.transform</code> usando <code>scaleX(...)</code>.",
+    "steps": [
+      "Agrega <code>window.addEventListener('scroll', () => { ... })</code>.",
+      "Calcula <code>const max = document.documentElement.scrollHeight - window.innerHeight;</code> y <code>const p = window.scrollY / max;</code>.",
+      "Aplica <code>barra.style.transform = `scaleX(${p})`</code> y actualiza el porcentaje en <code>.pct</code>."
+    ],
+    "checks": [
+      {
+        "in": "js",
+        "re": "addEventListener\\s*\\(\\s*['\"`]scroll['\"`]",
+        "hint": "Escucha el evento scroll en window"
+      },
+      {
+        "in": "js",
+        "re": "scrollY",
+        "hint": "Lee window.scrollY para saber cuánto bajaste"
+      },
+      {
+        "in": "js",
+        "re": "scaleX|\\.style\\.width",
+        "hint": "Actualiza la barra usando scaleX(...) o style.width"
+      }
+    ],
+    "challenges": [
+      "Cambia el color de la barra a verde neón cuando el progreso llegue a 100%.",
+      "Usa <code>p</code> para rotar un pequeño ícono cohete en la esquina mientras bajas.",
+      "Suaviza la barra con <code>lerp</code> dentro de un <code>requestAnimationFrame</code>."
+    ],
+    "goldenRule": "scrollY / (scrollHeight - innerHeight) siempre te da un número limpio entre 0 y 1.",
+    "libs": [],
+    "html": "<div class=\"barra\"></div>\n<div class=\"pct\">0%</div>\n<main class=\"articulo\">\n  <section class=\"bloque\"><span>CAPÍTULO 1</span><h2>Desliza hacia abajo ↓</h2><p>Observa cómo la barra superior mide tu viaje.</p></section>\n  <section class=\"bloque\"><span>CAPÍTULO 2</span><h2>El scroll es un número</h2><p>Cada giro de la rueda cambia window.scrollY.</p></section>\n  <section class=\"bloque\"><span>CAPÍTULO 3</span><h2>De píxeles a porcentaje</h2><p>Dividir entre el recorrido máximo da un valor de 0 a 1.</p></section>\n  <section class=\"bloque\"><span>CAPÍTULO 4</span><h2>scaleX es ultra fluido</h2><p>Escalar en X no obliga a recalcular el diseño de la página.</p></section>\n  <section class=\"bloque\"><span>CAPÍTULO 5</span><h2>¡Meta alcanzada! 🏁</h2><p>La barra debería estar al 100% justo aquí.</p></section>\n</main>",
+    "css": "body {\n  display: block;\n  padding: 28px 20px 60px;\n}\n.barra {\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 6px;\n  background: linear-gradient(90deg, #fb923c, #f43f5e, #a855f7);\n  transform-origin: left;\n  transform: scaleX(0.15);\n  z-index: 10;\n  box-shadow: 0 0 14px rgba(251, 146, 60, 0.7);\n}\n.pct {\n  position: fixed;\n  top: 14px;\n  right: 16px;\n  padding: 4px 10px;\n  border-radius: 999px;\n  background: rgba(15, 23, 42, 0.85);\n  border: 1px solid #334155;\n  color: #fb923c;\n  font-size: 12px;\n  font-weight: 800;\n  font-family: monospace;\n  z-index: 10;\n}\n.articulo {\n  max-width: 440px;\n  margin: 0 auto;\n  display: grid;\n  gap: 24px;\n}\n.bloque {\n  min-height: 220px;\n  padding: 24px;\n  border-radius: 20px;\n  background: #161b29;\n  border: 1px solid #262e45;\n  display: grid;\n  align-content: center;\n  gap: 8px;\n}\n.bloque span {\n  font-size: 11px;\n  letter-spacing: 0.14em;\n  color: #fb923c;\n  font-weight: 800;\n}\n.bloque h2 {\n  margin: 0;\n  font-size: 22px;\n}\n.bloque p {\n  margin: 0;\n  color: #94a3b8;\n  font-size: 14px;\n}",
+    "js": "const barra = document.querySelector('.barra');\nconst pct = document.querySelector('.pct');\n\n// Escucha el desplazamiento en window y escala la barra superior según el avance\n",
+    "solution": {
+      "js": "const barra = document.querySelector('.barra');\nconst pct = document.querySelector('.pct');\n\nfunction actualizar() {\n  const max = document.documentElement.scrollHeight - window.innerHeight;\n  const progreso = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;\n  barra.style.transform = `scaleX(${progreso})`;\n  pct.textContent = Math.round(progreso * 100) + '%';\n}\n\nwindow.addEventListener('scroll', actualizar);\nactualizar();"
+    }
   }
 ]);
