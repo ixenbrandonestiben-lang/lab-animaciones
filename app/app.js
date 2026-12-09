@@ -1,6 +1,7 @@
 (() => {
   'use strict';
 
+  const STORAGE_KEY_V4 = 'lab_animaciones_v4';
   const STORAGE_KEY_V3 = 'lab_animaciones_v3';
   const STORAGE_KEY_V2 = 'lab_animaciones_v2';
   const VENDOR_PATHS = {
@@ -29,12 +30,13 @@
 
   const RANKS = [
     { minStars: 0,   label: '🌱 Novato' },
-    { minStars: 30,  label: '⚡ Aprendiz de Píxeles' },
-    { minStars: 90,  label: '🧱 Constructor' },
-    { minStars: 180, label: '🎨 Mago del Movimiento' },
-    { minStars: 300, label: '🎬 Director de Escena' },
-    { minStars: 450, label: '💎 Maestro Pro' },
-    { minStars: 540, label: '👑 Leyenda' },
+    { minStars: 45,  label: '⚡ Aprendiz de Píxeles' },
+    { minStars: 120, label: '🧱 Constructor' },
+    { minStars: 240, label: '🎨 Mago del Movimiento' },
+    { minStars: 400, label: '🎬 Director de Escena' },
+    { minStars: 580, label: '💎 Maestro Pro' },
+    { minStars: 760, label: '🚀 Arquitecto Web' },
+    { minStars: 860, label: '👑 Leyenda' },
   ];
 
   const WIN_QUOTES = [
@@ -71,12 +73,20 @@
     },
   });
 
+  function normalizeMigratedKeys(obj, mapFn) {
+    const out = {};
+    if (obj && typeof obj === 'object') {
+      for (const [k, v] of Object.entries(obj)) out[mapFn(Number(k))] = v;
+    }
+    return out;
+  }
+
   function loadState() {
     try {
       const d = defaultState();
-      const rawV3 = localStorage.getItem(STORAGE_KEY_V3);
-      if (rawV3) {
-        const parsed = JSON.parse(rawV3);
+      const rawV4 = localStorage.getItem(STORAGE_KEY_V4);
+      if (rawV4) {
+        const parsed = JSON.parse(rawV4);
         return {
           ...d,
           ...parsed,
@@ -89,29 +99,37 @@
           arenaProjects: Array.isArray(parsed.arenaProjects) ? parsed.arenaProjects : [],
         };
       }
+      const rawV3 = localStorage.getItem(STORAGE_KEY_V3);
+      if (rawV3) {
+        const v3 = JSON.parse(rawV3);
+        const shiftV3 = id => id + 100;
+        return {
+          ...d,
+          xp: v3.xp || 0,
+          streak: v3.streak || 0,
+          lastDay: v3.lastDay || null,
+          arenaProjects: Array.isArray(v3.arenaProjects) ? v3.arenaProjects : [],
+          opts: { ...d.opts, ...(v3.opts || {}) },
+          done: Array.isArray(v3.done) ? v3.done.map(shiftV3) : [],
+          unlockedSpells: Array.isArray(v3.unlockedSpells) ? v3.unlockedSpells.map(shiftV3) : [],
+          stars: normalizeMigratedKeys(v3.stars, shiftV3),
+        };
+      }
       const rawV2 = localStorage.getItem(STORAGE_KEY_V2);
       if (rawV2) {
         const v2 = JSON.parse(rawV2);
-        const migrated = {
+        const shiftV2 = id => remapV2Id(id) + 100;
+        return {
           ...d,
           xp: v2.xp || 0,
           streak: v2.streak || 0,
           lastDay: v2.lastDay || null,
           arenaProjects: Array.isArray(v2.arenaProjects) ? v2.arenaProjects : [],
           opts: { ...d.opts, ...(v2.opts || {}) },
+          done: Array.isArray(v2.done) ? v2.done.map(shiftV2) : [],
+          unlockedSpells: Array.isArray(v2.unlockedSpells) ? v2.unlockedSpells.map(shiftV2) : [],
+          stars: normalizeMigratedKeys(v2.stars, shiftV2),
         };
-        if (Array.isArray(v2.done)) {
-          migrated.done = v2.done.map(remapV2Id);
-        }
-        if (Array.isArray(v2.unlockedSpells)) {
-          migrated.unlockedSpells = v2.unlockedSpells.map(remapV2Id);
-        }
-        if (v2.stars && typeof v2.stars === 'object') {
-          for (const [k, v] of Object.entries(v2.stars)) {
-            migrated.stars[remapV2Id(Number(k))] = v;
-          }
-        }
-        return migrated;
       }
       return d;
     } catch {
@@ -121,7 +139,7 @@
 
   let state = loadState();
   const save = () => {
-    try { localStorage.setItem(STORAGE_KEY_V3, JSON.stringify(state)); } catch {}
+    try { localStorage.setItem(STORAGE_KEY_V4, JSON.stringify(state)); } catch {}
   };
 
   // ---------- Audio (Web Audio API 100% offline) ----------
@@ -152,6 +170,7 @@
   const sfxEnd = () => beep([[587, 0, 0.18], [523, 0.18, 0.18], [659, 0.36, 0.35]]);
   const sfxScanTick = () => beep([[680, 0, 0.045, 'sine', 0.05]]);
   const sfxScanError = () => beep([[240, 0, 0.14, 'sawtooth', 0.11], [180, 0.11, 0.22, 'sawtooth', 0.11]]);
+  const sfxWorldUnlock = () => beep([[440, 0, 0.14], [554, 0.09, 0.14], [659, 0.18, 0.16], [880, 0.28, 0.22], [1108, 0.4, 0.4]]);
 
   // ---------- Helpers DOM ----------
   const $ = (s, r = document) => r.querySelector(s);
@@ -159,10 +178,19 @@
   const byId = id => document.getElementById(id);
 
   LAB.levels.sort((a, b) => a.id - b.id);
-  const TOTAL_LEVELS = LAB.levels.length || 200;
+  const TOTAL_LEVELS = LAB.levels.length || 300;
   const MAX_STARS = TOTAL_LEVELS * 3;
   const getLevel = id => LAB.levels.find(l => l.id === id);
   const getStage = id => LAB.stages.find(s => s.id === id);
+  const getWorld = id => (LAB.worlds || []).find(w => w.id === id);
+  const worldForStage = stId => {
+    const st = getStage(stId);
+    return (st && getWorld(st.world)) || (LAB.worlds || [])[0] || { id: 1, name: 'Blueprint HTML', themeName: 'Amanecer Digital', color: '#38bdf8' };
+  };
+  const worldForLevel = lvId => {
+    const lv = getLevel(lvId);
+    return lv ? worldForStage(lv.stage) : ((LAB.worlds || [])[0] || { id: 1, name: 'Blueprint HTML', themeName: 'Amanecer Digital', color: '#38bdf8' });
+  };
 
   const grimorioCatalog = LAB.buildGrimorio(LAB.stages, LAB.levels);
 
@@ -1579,6 +1607,7 @@ ${safeJs}
     };
     byId('resetAll').onclick = () => {
       if (!confirm('¿Seguro que quieres borrar todo tu progreso, estrellas y hechizos?')) return;
+      localStorage.removeItem(STORAGE_KEY_V4);
       localStorage.removeItem(STORAGE_KEY_V3);
       state = defaultState();
       byId('settingsModal').classList.add('hidden');
