@@ -709,5 +709,120 @@ h2 {
   line-height: 1.5;
 }`
     }
+  },
+
+  {
+    id: 68,
+    stage: 7,
+    title: 'opacity vs rgba(): el error clásico',
+    vocab: { term: 'Element Opacity', category: 'Color CSS' },
+    hook: 'Ambas tarjetas quieren tener un fondo suave, pero una volvió fantasma a su propio texto. ¿Sabes por qué?',
+    concept: [
+      '<code>opacity: 0.35</code> desvanece la caja completa: fondo, bordes y <b>todo el texto que lleva dentro</b>.',
+      'Si solo quieres un fondo semitransparente manteniendo las letras al 100% de nitidez, quita <code>opacity</code> y usa <code>rgba()</code> en <code>background-color</code>.'
+    ],
+    analogy: 'opacity baja el brillo de toda la televisión; rgba() solo vuelve translúcido el marco de atrás mientras los subtítulos siguen brillantes.',
+    observe: [
+      'Compara las dos cajas: ambas se ven borrosas porque tienen opacity: 0.35;.',
+      'Dejaremos .caja-opacity como ejemplo del problema y arreglaremos .caja-rgba para que su texto brille nítido.'
+    ],
+    mission: 'En .caja-rgba elimina opacity: 0.35; y cambia background-color: #38bdf8; por rgba(56, 189, 248, 0.22).',
+    steps: [
+      'En .caja-rgba borra la línea opacity: 0.35;.',
+      'En .caja-rgba cambia background-color: #38bdf8; por background-color: rgba(56, 189, 248, 0.22);.'
+    ],
+    checks: [
+      {
+        in: 'css',
+        re: '\\.caja-rgba\\s*\\{[^}]*opacity\\s*:\\s*0\\.',
+        not: true,
+        hint: 'Elimina opacity: 0.35; de .caja-rgba para que el texto no se desvanezca'
+      },
+      {
+        in: 'css',
+        re: '\\.caja-rgba\\s*\\{[^}]*background(?:-color)?\\s*:\\s*rgba\\s*\\([^)]+,\\s*0?\\.\\d+\\s*\\)',
+        hint: 'En .caja-rgba usa background-color: rgba(56, 189, 248, 0.22);'
+      }
+    ],
+    challenges: [
+      'Cambia el alpha de .caja-rgba a 0.12 y nota cómo el texto #f8fafc jamás pierde fuerza.',
+      'Prueba poner opacity: 0.1; en .caja-opacity para ver cómo desaparecen hasta sus letras.'
+    ],
+    goldenRule: 'opacity afecta a toda la caja y sus hijos; rgba() solo vuelve transparente la propiedad donde lo pongas.',
+    libs: [],
+    html: `<div class="comparativa">
+  <div class="caja caja-opacity">
+    <strong>Con opacity: 0.35</strong>
+    <span>El texto también se vuelve fantasma.</span>
+  </div>
+  <div class="caja caja-rgba">
+    <strong>Con rgba()</strong>
+    <span>Solo el fondo es suave; el texto queda nítido.</span>
+  </div>
+</div>`,
+    css: `.comparativa {
+  width: 310px;
+  display: grid;
+  gap: 14px;
+}
+
+.caja {
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid #38bdf8;
+  color: #f8fafc;
+}
+
+.caja strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.caja span {
+  font-size: 13px;
+}
+
+.caja-opacity {
+  background-color: #38bdf8;
+  opacity: 0.35;
+}
+
+.caja-rgba {
+  background-color: #38bdf8;
+  opacity: 0.35;
+}`,
+    js: ``,
+    solution: {
+      css: `.comparativa {
+  width: 310px;
+  display: grid;
+  gap: 14px;
+}
+
+.caja {
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid #38bdf8;
+  color: #f8fafc;
+}
+
+.caja strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.caja span {
+  font-size: 13px;
+}
+
+.caja-opacity {
+  background-color: #38bdf8;
+  opacity: 0.35;
+}
+
+.caja-rgba {
+  background-color: rgba(56, 189, 248, 0.22);
+}`
+    }
   }
 ]);
