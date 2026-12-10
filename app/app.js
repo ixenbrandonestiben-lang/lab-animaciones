@@ -305,6 +305,9 @@
           updateTabLocksUI();
           syncGhostOverlay();
           evaluateRound2();
+        } else if (currentRound === 3) {
+          updateTabLocksUI();
+          evaluateRound3();
         }
       }
     }
@@ -702,7 +705,7 @@
   }
 
   function updateTabLocksUI() {
-    const isolate = currentRound === 2;
+    const isolate = currentRound === 2 || currentRound === 3;
     const targets = new Set(currentTargetLangs);
     $$('#codeTabs button[data-code]').forEach(b => {
       const k = b.dataset.code;
@@ -1349,15 +1352,16 @@ ${safeJs}
     const msg = byId('edStatusMsg');
     bar?.classList.remove('hidden', 'err', 'ok');
 
-    const isQuestBuild = currentRound === 2;
+    const isIsolatedRound = currentRound === 2 || currentRound === 3;
     LAB.scanner.runScan({
       cm,
       level: currentLevel,
       workingCode,
       setCodeTab,
       runtimeErr: lastRuntimeErr,
-      targetLangs: isQuestBuild ? currentTargetLangs : null,
-      enforceCleanCode: isQuestBuild ? currentEnforceClean : true,
+      targetLangs: isIsolatedRound ? currentTargetLangs : null,
+      enforceCleanCode: isIsolatedRound ? currentEnforceClean : true,
+      skipCalcoMatch: currentRound === 3,
       onStatus(text, kind) {
         if (!bar || !msg) return;
         bar.classList.remove('hidden', 'err', 'ok');
@@ -1393,6 +1397,11 @@ ${safeJs}
           }
         }
         if (currentRound === 3 && !r3Finished) {
+          const allTargetsFilled = currentTargetLangs.every(k => Boolean((workingCode[k] || '').trim()));
+          if (lastProbe.errCount !== 0 || !allTargetsFilled) {
+            toast('Revisa que tu código objetivo no esté vacío ni tenga errores.');
+            return;
+          }
           r3Finished = true;
           if (currentPlan.isBoss) updateBossBar(0, true);
           const earnedStars = r3UsedHint ? 2 : 3;
@@ -1564,15 +1573,30 @@ ${safeJs}
     if (!currentPlan) return;
     const req = currentPlan.round3.probeRequirements;
     const sol = LAB.steps.levelSolution(currentLevel);
-    const syn = LAB.validator.checkSyntax(workingCode, sol);
-    const cleanHtml = LAB.validator.checkCleanCode('html', workingCode.html || '', sol.html || '');
-    const cleanCss = LAB.validator.checkCleanCode('css', workingCode.css || '', sol.css || '');
-    const cleanJs = LAB.validator.checkCleanCode('js', workingCode.js || '', sol.js || '');
-    const cleanOk = cleanHtml.ok && cleanCss.ok && cleanJs.ok;
+    const targets = currentTargetLangs.length ? currentTargetLangs : ['html'];
+
+    let synOk = true;
+    for (const k of targets) {
+      const code = workingCode[k] || '';
+      if (!code.trim()) { synOk = false; break; }
+      const r = k === 'html' ? LAB.validator.checkHtmlSyntax(code)
+        : k === 'css' ? LAB.validator.checkCssSyntax(code)
+        : LAB.validator.checkJsSyntax(code);
+      if (!r.ok) { synOk = false; break; }
+    }
+
+    let badClean = null;
+    if (currentEnforceClean) {
+      for (const k of targets) {
+        const res = LAB.validator.checkCleanCode(k, workingCode[k] || '', sol[k] || '');
+        if (!res.ok) { badClean = res; break; }
+      }
+    }
+    const cleanOk = !badClean;
     const domOk = !req.requireDom || lastProbe.domCount > 0;
     const visOk = !req.requireDom || lastProbe.hasVisible;
-    const checksOk = syn.ok && cleanOk && currentPlan.round3.checks.every(ch => LAB.steps.testRegex(workingCode, ch));
-    const errOk = lastProbe.errCount === 0 && syn.ok && cleanOk;
+    const checksOk = synOk && cleanOk && currentPlan.round3.checks.every(ch => LAB.steps.testRegex(workingCode, ch));
+    const errOk = lastProbe.errCount === 0 && synOk && cleanOk;
 
     setProbeState('probeDom', domOk);
     setProbeState('probeVis', visOk);
@@ -1580,7 +1604,6 @@ ${safeJs}
     setProbeState('probeErr', errOk);
     const errSpan = byId('probeErr')?.querySelector('span:last-child');
     if (errSpan) {
-      const badClean = !cleanHtml.ok ? cleanHtml : !cleanCss.ok ? cleanCss : !cleanJs.ok ? cleanJs : null;
       errSpan.textContent = badClean ? `Código limpio: ${badClean.title}` : 'Sin errores de ejecución ni código limpio';
     }
 
@@ -1669,15 +1692,26 @@ ${safeJs}
       }
     } else {
       setEditorSurfaceMode('code');
-      updateTabLocksUI();
       const savedR3 = state.roundCode[currentLevel.id]?.r3;
-      workingCode = savedR3
-        ? { html: savedR3.html || '', css: savedR3.css || '', js: savedR3.js || '' }
-        : { html: '', css: '', js: '' };
+      const bg = LAB.quest ? LAB.quest.getBackgroundCode(currentLevel, { forBuild: false }) : { html: '', css: '', js: '' };
+      const targets = new Set(currentTargetLangs);
+      workingCode = {
+        html: targets.has('html') ? (savedR3?.html ?? '') : (bg.html || ''),
+        css: targets.has('css') ? (savedR3?.css ?? '') : (bg.css || ''),
+        js: targets.has('js') ? (savedR3?.js ?? '') : (bg.js || ''),
+      };
       r3Finished = false;
-      setCodeTab('html');
+      setCodeTab(currentTargetLangs[0] || 'html');
+      updateTabLocksUI();
       renderRound3();
-      mentorSay('Lienzo 100% en blanco y sin calco. Crea toda la escena tú solo. Puedes abrir tu Grimorio gratis.', currentPlan.round3.voiceLine, speak);
+      const targetTxt = currentTargetLangs.map(l => l.toUpperCase()).join(' + ');
+      const hasLocked = ['html', 'css', 'js'].some(k => !targets.has(k) && Boolean((bg[k] || '').trim()));
+      const lockedNote = hasLocked ? ' Las pestañas con 🔒 ya vienen listas de fondo.' : '';
+      mentorSay(
+        `Lienzo 100% en blanco en ${targetTxt} (sin calco).${lockedNote} Puedes abrir tu Grimorio gratis.`,
+        currentPlan.round3.voiceLine,
+        speak
+      );
     }
 
     syncGhostOverlay();
@@ -2148,11 +2182,18 @@ ${safeJs}
         evaluateRound2();
         toast('Tu código del reto quedó limpio (el fondo sigue listo).');
       } else {
-        workingCode = { html: '', css: '', js: '' };
-        setCodeTab('html');
+        const bg = LAB.quest ? LAB.quest.getBackgroundCode(currentLevel, { forBuild: false }) : { html: '', css: '', js: '' };
+        const targets = new Set(currentTargetLangs);
+        workingCode = {
+          html: targets.has('html') ? '' : (bg.html || ''),
+          css: targets.has('css') ? '' : (bg.css || ''),
+          js: targets.has('js') ? '' : (bg.js || ''),
+        };
+        r3Finished = false;
+        setCodeTab(currentTargetLangs[0] || 'html');
         updateTabLocksUI();
         evaluateRound3();
-        toast('Editor limpio (100% en blanco).');
+        toast('Tu código del reto quedó limpio (el fondo sigue listo).');
       }
       runPreview(true);
     };
