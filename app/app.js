@@ -1603,31 +1603,61 @@ ${safeJs}
       byId('ghostFrame').classList.add('hidden');
       byId('ghostBadge').classList.add('hidden');
       byId('ghostToggleBtn').classList.remove('active');
-      workingCode = LAB.steps.levelSolution(currentLevel);
-      setCodeTab(currentLevel.js?.trim() ? 'js' : (currentLevel.css?.trim() ? 'css' : 'html'));
-      renderRound1();
-      mentorSay(currentPlan.round1.prompt, currentPlan.round1.voiceLine, speak);
+      if (questPlan.length) {
+        renderQuestStep(0, speak);
+      } else {
+        setEditorSurfaceMode('code');
+        workingCode = LAB.steps.levelSolution(currentLevel);
+        setCodeTab(currentLevel.js?.trim() ? 'js' : (currentLevel.css?.trim() ? 'css' : 'html'));
+        renderRound1();
+        mentorSay(currentPlan.round1.prompt, currentPlan.round1.voiceLine, speak);
+        updateBossBar(currentPlan.isBoss ? 100 : 0, false);
+        runPreview(true);
+      }
+      syncGhostOverlay();
+      updateEditorStatusBar(null);
+      return;
     } else if (roundNum === 2) {
+      setEditorSurfaceMode('code');
+      questIdx = Math.max(0, questPlan.length - 1);
+      renderQuestProgress();
       const savedR2 = state.roundCode[currentLevel.id]?.r2;
-      workingCode = savedR2
-        ? { html: savedR2.html || '', css: savedR2.css || '', js: savedR2.js || '' }
-        : { html: '', css: '', js: '' };
+      const bg = LAB.quest ? LAB.quest.getBackgroundCode(currentLevel, { forBuild: true }) : { html: '', css: '', js: '' };
+      const targets = new Set(currentTargetLangs);
+      workingCode = {
+        html: targets.has('html') ? (savedR2?.html ?? (bg.html || '')) : (bg.html || ''),
+        css: targets.has('css') ? (savedR2?.css ?? (bg.css || '')) : (bg.css || ''),
+        js: targets.has('js') ? (savedR2?.js ?? (bg.js || '')) : (bg.js || ''),
+      };
+      const tier = LAB.ghost.getDifficulty(currentLevel.id);
+      const initEval = LAB.validator.evaluateRound2Complete(
+        currentLevel,
+        workingCode,
+        tier.mode,
+        lastProbe.errCount,
+        { targetLangs: currentTargetLangs, enforceCleanCode: currentEnforceClean }
+      );
       r2StepIdx = 0;
-      while (r2StepIdx < currentPlan.round2.length && currentPlan.round2[r2StepIdx].test(workingCode)) {
+      while (r2StepIdx < currentPlan.round2.length) {
+        const isLastStep = r2StepIdx === currentPlan.round2.length - 1;
+        const ok = isLastStep ? initEval.allDone : currentPlan.round2[r2StepIdx].test(workingCode);
+        if (!ok) break;
         r2StepIdx++;
       }
-      r2Finished = r2StepIdx >= currentPlan.round2.length;
+      r2Finished = r2StepIdx >= currentPlan.round2.length && initEval.allDone;
       const activeStep = currentPlan.round2[Math.min(r2StepIdx, currentPlan.round2.length - 1)];
-      setCodeTab(activeStep.tab);
+      setCodeTab(currentTargetLangs[0] || activeStep.tab);
+      updateTabLocksUI();
       renderRound2Step();
-      const tier = LAB.ghost.getDifficulty(currentLevel.id);
       if (r2Finished) {
-        mentorSay('¡Ya completaste la Ronda 2! Puedes ir a Ronda 3 Sin Red por la tercera estrella.', 'Ya completaste la ronda dos. Puedes ir a la ronda tres sin red por la tercera estrella.', speak);
+        mentorSay('¡Ya completaste este reto! Puedes ir a Ronda 3 Sin Red por la tercera estrella.', 'Ya completaste este reto. Puedes ir a la ronda tres sin red por la tercera estrella.', speak);
       } else {
         const prefix = r2StepIdx === 0 && tier.mode !== 'master' ? `${tier.desc} ` : '';
         mentorSay(prefix + activeStep.instruction, prefix + activeStep.voiceLine, speak);
       }
     } else {
+      setEditorSurfaceMode('code');
+      updateTabLocksUI();
       const savedR3 = state.roundCode[currentLevel.id]?.r3;
       workingCode = savedR3
         ? { html: savedR3.html || '', css: savedR3.css || '', js: savedR3.js || '' }
@@ -1641,7 +1671,13 @@ ${safeJs}
     syncGhostOverlay();
     if (roundNum === 2) {
       const tier = LAB.ghost.getDifficulty(currentLevel.id);
-      updateEditorStatusBar(LAB.validator.evaluateRound2Complete(currentLevel, workingCode, tier.mode, lastProbe.errCount));
+      updateEditorStatusBar(LAB.validator.evaluateRound2Complete(
+        currentLevel,
+        workingCode,
+        tier.mode,
+        lastProbe.errCount,
+        { targetLangs: currentTargetLangs, enforceCleanCode: currentEnforceClean }
+      ));
     } else {
       updateEditorStatusBar(null);
     }
@@ -1776,6 +1812,14 @@ ${safeJs}
     if (!lv) return;
     currentLevel = lv;
     currentPlan = LAB.steps.getGamePlan(lv);
+    questPlan = LAB.quest ? LAB.quest.buildQuestPlan(lv, state.mode || 'adventure') : [];
+    currentTargetLangs = LAB.quest ? LAB.quest.getTargetLangs(lv) : ['html', 'css', 'js'];
+    currentEnforceClean = (state.mode === 'pro') || (lv.id > 10);
+    shieldsLeft = 3;
+    questIdx = 0;
+    questDone = new Set();
+    renderShields();
+    renderQuestProgress();
     r2UsedHint = false;
     r3UsedHint = false;
     r2Finished = false;
@@ -2073,23 +2117,32 @@ ${safeJs}
 
     const clearCurRound = () => {
       if (!currentLevel) return;
-      workingCode = { html: '', css: '', js: '' };
       if (state.roundCode[currentLevel.id]) {
         delete state.roundCode[currentLevel.id][currentRound === 2 ? 'r2' : 'r3'];
         save();
       }
       if (currentRound === 2) {
+        const bg = LAB.quest ? LAB.quest.getBackgroundCode(currentLevel, { forBuild: true }) : { html: '', css: '', js: '' };
+        workingCode = {
+          html: bg.html || '',
+          css: bg.css || '',
+          js: bg.js || '',
+        };
         r2StepIdx = 0;
         r2Finished = false;
-        setCodeTab('html');
+        setCodeTab(currentTargetLangs[0] || 'html');
+        updateTabLocksUI();
         renderRound2Step();
         evaluateRound2();
+        toast('Tu código del reto quedó limpio (el fondo sigue listo).');
       } else {
+        workingCode = { html: '', css: '', js: '' };
         setCodeTab('html');
+        updateTabLocksUI();
         evaluateRound3();
+        toast('Editor limpio (100% en blanco).');
       }
       runPreview(true);
-      toast('Editor limpio (100% en blanco).');
     };
     byId('r2ClearBtn').onclick = clearCurRound;
     byId('r3ClearBtn').onclick = clearCurRound;
