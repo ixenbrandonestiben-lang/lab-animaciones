@@ -94,7 +94,7 @@
       }
     }
 
-    if (v && solText.trim()) {
+    if (!opts?.skipCalcoMatch && v && solText.trim()) {
       const ev = v.evaluateTab('html', userText, solText, tierMode, opts);
       if (!ev.complete) {
         if (tierMode === 'full') {
@@ -199,7 +199,7 @@
       }
     }
 
-    if (v && solText.trim()) {
+    if (!opts?.skipCalcoMatch && v && solText.trim()) {
       const ev = v.evaluateTab('css', userText, solText, tierMode, opts);
       if (!ev.complete) {
         if (tierMode === 'full') {
@@ -264,7 +264,7 @@
       }
     }
 
-    if (v && solText.trim()) {
+    if (!opts?.skipCalcoMatch && v && solText.trim()) {
       const ev = v.evaluateTab('js', userText, solText, tierMode, opts);
       if (!ev.complete) {
         return makeErr('js', Math.max(0, lines.length - 1), lines, 'JavaScript incompleto', ev.missingHint, 'Completa todas las instrucciones necesarias en JS.');
@@ -323,7 +323,7 @@
     if (activeCm) clearClasses(activeCm);
   }
 
-  function runScan({ cm, level, workingCode, setCodeTab, runtimeErr, targetLangs = null, enforceCleanCode = true, onStatus, onTickSound, onErrorSound, onSuccess, onError }) {
+  function runScan({ cm, level, workingCode, setCodeTab, runtimeErr, targetLangs = null, enforceCleanCode = true, skipCalcoMatch = false, onStatus, onTickSound, onErrorSound, onSuccess, onError }) {
     cancel();
     if (!cm || !level) return;
     activeCm = cm;
@@ -357,7 +357,7 @@
       setCodeTab(lang);
       clearClasses(cm);
 
-      const diag = diagnoseTab(lang, workingCode[lang] || '', sol[lang], tierMode, level, lang === 'js' ? runtimeErr : '', { enforceCleanCode });
+      const diag = diagnoseTab(lang, workingCode[lang] || '', sol[lang], tierMode, level, lang === 'js' ? runtimeErr : '', { enforceCleanCode, skipCalcoMatch });
       const total = Math.max(1, cm.lineCount());
       const stepMs = Math.max(85, Math.min(220, Math.floor(1300 / total)));
       const stopLine = diag.ok ? -1 : Math.min(diag.error.line, total - 1);
