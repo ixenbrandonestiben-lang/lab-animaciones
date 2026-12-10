@@ -994,6 +994,24 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
 .chest-modal-card { border-color: var(--warn); box-shadow: 0 0 60px -18px rgba(251, 191, 36, .65); }
 .chest-burst { font-size: 3.6rem; animation: wiggle .9s cubic-bezier(.34,1.56,.64,1) both; filter: drop-shadow(0 0 18px rgba(251, 191, 36, .55)); }
 
+/* ---------- Modos Aventura vs Pro y Barra Colapsable ---------- */
+body.sidebar-collapsed { grid-template-columns: 0 1fr; }
+body.sidebar-collapsed #sidebar { width: 0; padding: 0; border-right: 0; overflow: hidden; opacity: 0; pointer-events: none; }
+
+body[data-mode="adventure"] #sprint,
+body[data-mode="adventure"] #roundStepper,
+body[data-mode="adventure"] #lvVocab,
+body[data-mode="adventure"] #lvMode,
+body[data-mode="adventure"] #ghostToggleBtn,
+body[data-mode="adventure"] .xray-toggle,
+body[data-mode="adventure"] #levelGrimorioBtn {
+  display: none !important;
+}
+body[data-mode="adventure"].world-mid #xrayToggle,
+body[data-mode="adventure"].world-mid .xray-toggle { display: flex !important; }
+body[data-mode="pro"] .quest-progress,
+body[data-mode="pro"] .shield-pill { display: flex; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1280px) {
   .workspace { grid-template-columns: minmax(290px, 340px) 1fr; grid-template-rows: 1fr 1fr; }
