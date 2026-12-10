@@ -734,7 +734,7 @@
     const pctEl = byId('ghostPct');
     const toggleBtn = byId('codeGhostBtn');
 
-    if (!currentLevel || currentRound !== 2) {
+    if (!currentLevel || currentRound !== 2 || !currentTargetLangs.includes(activeLang)) {
       diffBadge.classList.add('hidden');
       pctEl.classList.add('hidden');
       toggleBtn.classList.add('hidden');
@@ -1337,12 +1337,15 @@ ${safeJs}
     const msg = byId('edStatusMsg');
     bar?.classList.remove('hidden', 'err', 'ok');
 
+    const isQuestBuild = currentRound === 2;
     LAB.scanner.runScan({
       cm,
       level: currentLevel,
       workingCode,
       setCodeTab,
       runtimeErr: lastRuntimeErr,
+      targetLangs: isQuestBuild ? currentTargetLangs : null,
+      enforceCleanCode: isQuestBuild ? currentEnforceClean : true,
       onStatus(text, kind) {
         if (!bar || !msg) return;
         bar.classList.remove('hidden', 'err', 'ok');
@@ -1353,14 +1356,23 @@ ${safeJs}
       onTickSound: sfxScanTick,
       onErrorSound: sfxScanError,
       onError(err) {
+        loseShield();
         showScanErrorCard(err);
       },
       onSuccess() {
         if (currentRound === 2 && !r2Finished) {
           const tier = LAB.ghost.getDifficulty(currentLevel.id);
-          const fullEval = LAB.validator.evaluateRound2Complete(currentLevel, workingCode, tier.mode, lastProbe.errCount);
+          const fullEval = LAB.validator.evaluateRound2Complete(
+            currentLevel,
+            workingCode,
+            tier.mode,
+            lastProbe.errCount,
+            { targetLangs: currentTargetLangs, enforceCleanCode: currentEnforceClean }
+          );
           if (fullEval.allDone) {
             r2Finished = true;
+            questDone.add(3);
+            renderQuestProgress();
             byId('r2BarFill').style.width = '100%';
             renderRound2Step();
             runPreview(false);
@@ -1396,13 +1408,21 @@ ${safeJs}
     if (!currentPlan || r2Finished) return;
     const steps = currentPlan.round2;
     const tier = LAB.ghost.getDifficulty(currentLevel.id);
-    const fullEval = LAB.validator.evaluateRound2Complete(currentLevel, workingCode, tier.mode, lastProbe.errCount);
+    const fullEval = LAB.validator.evaluateRound2Complete(
+      currentLevel,
+      workingCode,
+      tier.mode,
+      lastProbe.errCount,
+      { targetLangs: currentTargetLangs, enforceCleanCode: currentEnforceClean }
+    );
     updateEditorStatusBar(fullEval);
 
     if (r2StepIdx < steps.length) {
       let advanced = false;
-      while (r2StepIdx < steps.length && steps[r2StepIdx].test(workingCode)) {
-        if (r2StepIdx === steps.length - 1 && !fullEval.allDone) break;
+      while (r2StepIdx < steps.length) {
+        const isLastStep = r2StepIdx === steps.length - 1;
+        const stepOk = isLastStep ? fullEval.allDone : steps[r2StepIdx].test(workingCode);
+        if (!stepOk) break;
         r2StepIdx++;
         advanced = true;
         if (!r2UsedHint) {
@@ -1448,11 +1468,21 @@ ${safeJs}
     const spellUnlocked = !state.unlockedSpells.includes(currentLevel.id);
     if (spellUnlocked) state.unlockedSpells.push(currentLevel.id);
 
-    const xpGain = (currentLevel.id % 10 === 0 ? 150 : 80) + combo * 10;
+    const goldenBonus = shieldsLeft === 3 ? 50 : 0;
+    const xpGain = (currentLevel.id % 10 === 0 ? 150 : 80) + combo * 10 + goldenBonus;
     state.xp += xpGain;
+    state.shieldsBest = state.shieldsBest || {};
+    state.shieldsBest[currentLevel.id] = Math.max(state.shieldsBest[currentLevel.id] || 0, shieldsLeft);
+    questDone.add(3);
+    renderQuestProgress();
     touchStreak();
     save();
     renderSidebar();
+
+    if (goldenBonus > 0) toast('🛡️ ¡Escudo Dorado! +50 XP extra');
+    if (isFirstWin && currentLevel.id % 5 === 0) {
+      toast(`🎁 ¡Cofre del Nivel ${currentLevel.id} listo en el Camino!`);
+    }
 
     const spell = LAB.grimorio.getSpell(currentLevel.id);
     if (spellUnlocked && spell) LAB.grimorio.showUnlockBanner(spell);
