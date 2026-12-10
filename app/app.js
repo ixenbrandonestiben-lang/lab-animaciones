@@ -1,6 +1,7 @@
 (() => {
   'use strict';
 
+  const STORAGE_KEY_V5 = 'lab_animaciones_v5';
   const STORAGE_KEY_V4 = 'lab_animaciones_v4';
   const STORAGE_KEY_V3 = 'lab_animaciones_v3';
   const STORAGE_KEY_V2 = 'lab_animaciones_v2';
@@ -61,6 +62,12 @@
     lastDay: null,
     lastLevel: 1,
     openStage: 1,
+    mode: 'adventure',
+    modeChosen: false,
+    onboardingDone: false,
+    homeView: 'path',
+    shieldsBest: {},
+    chestsOpened: [],
     opts: {
       ghostAuto: true,
       voice: true,
@@ -84,6 +91,23 @@
   function loadState() {
     try {
       const d = defaultState();
+      const rawV5 = localStorage.getItem(STORAGE_KEY_V5);
+      if (rawV5) {
+        const parsed = JSON.parse(rawV5);
+        return {
+          ...d,
+          ...parsed,
+          opts: { ...d.opts, ...(parsed.opts || {}) },
+          done: Array.isArray(parsed.done) ? parsed.done : [],
+          unlockedSpells: Array.isArray(parsed.unlockedSpells) ? parsed.unlockedSpells : [],
+          stars: parsed.stars && typeof parsed.stars === 'object' ? parsed.stars : {},
+          roundCode: parsed.roundCode && typeof parsed.roundCode === 'object' ? parsed.roundCode : {},
+          challenges: parsed.challenges && typeof parsed.challenges === 'object' ? parsed.challenges : {},
+          arenaProjects: Array.isArray(parsed.arenaProjects) ? parsed.arenaProjects : [],
+          shieldsBest: parsed.shieldsBest && typeof parsed.shieldsBest === 'object' ? parsed.shieldsBest : {},
+          chestsOpened: Array.isArray(parsed.chestsOpened) ? parsed.chestsOpened : [],
+        };
+      }
       const rawV4 = localStorage.getItem(STORAGE_KEY_V4);
       if (rawV4) {
         const parsed = JSON.parse(rawV4);
@@ -139,7 +163,7 @@
 
   let state = loadState();
   const save = () => {
-    try { localStorage.setItem(STORAGE_KEY_V4, JSON.stringify(state)); } catch {}
+    try { localStorage.setItem(STORAGE_KEY_V5, JSON.stringify(state)); } catch {}
   };
 
   // ---------- Audio (Web Audio API 100% offline) ----------
@@ -171,6 +195,8 @@
   const sfxScanTick = () => beep([[680, 0, 0.045, 'sine', 0.05]]);
   const sfxScanError = () => beep([[240, 0, 0.14, 'sawtooth', 0.11], [180, 0.11, 0.22, 'sawtooth', 0.11]]);
   const sfxWorldUnlock = () => beep([[440, 0, 0.14], [554, 0.09, 0.14], [659, 0.18, 0.16], [880, 0.28, 0.22], [1108, 0.4, 0.4]]);
+  const sfxChest = () => beep([[523, 0, 0.12], [659, 0.08, 0.12], [784, 0.16, 0.14], [1046, 0.24, 0.35], [1318, 0.32, 0.4]]);
+  const sfxSnap = () => beep([[720, 0, 0.05, 'triangle', 0.07]]);
 
   // ---------- Helpers DOM ----------
   const $ = (s, r = document) => r.querySelector(s);
@@ -232,9 +258,55 @@
     const w = getWorld(worldId) || getWorld(1);
     const id = w ? w.id : 1;
     document.body.dataset.world = String(id);
+    document.body.classList.toggle('world-mid', id >= 3);
     const chip = byId('worldThemeChip');
     if (chip && w) {
       chip.textContent = `🎨 Escenario: ${w.themeName}`;
+    }
+  }
+
+  let sidebarCollapsed = false;
+
+  function applyMode(mode, { persist = true } = {}) {
+    const nextMode = mode === 'pro' ? 'pro' : 'adventure';
+    state.mode = nextMode;
+    document.body.dataset.mode = nextMode;
+    sidebarCollapsed = nextMode === 'adventure';
+    document.body.classList.toggle('sidebar-collapsed', sidebarCollapsed);
+
+    const label = nextMode === 'pro' ? '💼 Modo Pro' : '🧒 Modo Aventura';
+    const homeBtn = byId('homeModeSwitchBtn');
+    const lvBtn = byId('levelModeSwitchBtn');
+    if (homeBtn) homeBtn.textContent = label;
+    if (lvBtn) lvBtn.textContent = nextMode === 'pro' ? '💼 Pro' : '🧒 Aventura';
+    if (persist) save();
+  }
+
+  function toggleSidebar() {
+    sidebarCollapsed = !sidebarCollapsed;
+    document.body.classList.toggle('sidebar-collapsed', sidebarCollapsed);
+  }
+
+  function toggleAppMode() {
+    const next = state.mode === 'pro' ? 'adventure' : 'pro';
+    applyMode(next);
+    toast(next === 'pro'
+      ? '💼 Modo Estudio Pro activado: herramientas completas y rigor desde Nivel 1.'
+      : '🧒 Modo Aventura activado: camino guiado, fichas mágicas y vista limpia.');
+    if (currentLevel && !byId('level').classList.contains('hidden')) {
+      currentEnforceClean = (next === 'pro') || (currentLevel.id > 10);
+      questPlan = LAB.quest ? LAB.quest.buildQuestPlan(currentLevel, next) : [];
+      if (currentRound === 1) {
+        const clamped = Math.min(questIdx, Math.max(0, questPlan.length - 2));
+        renderQuestStep(clamped, false);
+      } else {
+        renderQuestProgress();
+        if (currentRound === 2) {
+          updateTabLocksUI();
+          syncGhostOverlay();
+          evaluateRound2();
+        }
+      }
     }
   }
 
@@ -264,6 +336,53 @@
     };
     modal.classList.remove('hidden');
     LAB.voice.speak(`¡Felicidades! Desbloqueaste el Mundo ${world.id}: ${world.name}. El escenario evolucionó a ${world.themeName}.`, { force: true });
+  }
+
+  // ---------- Escudos de Precisión y Cofres de Hito ----------
+  let shieldsLeft = 3;
+
+  function renderShields() {
+    const el = byId('shieldPill');
+    if (!el) return;
+    const on = '🛡️'.repeat(shieldsLeft);
+    const off = '·'.repeat(Math.max(0, 3 - shieldsLeft));
+    el.textContent = on + off;
+    el.classList.toggle('low', shieldsLeft <= 1);
+  }
+
+  function loseShield(tipText = '') {
+    if (shieldsLeft > 0) shieldsLeft--;
+    renderShields();
+    const el = byId('shieldPill');
+    if (el) {
+      el.classList.remove('lost-shake');
+      void el.offsetWidth;
+      el.classList.add('lost-shake');
+    }
+    LAB.mascot?.setMood('oops', 1800);
+    if (tipText) toast(tipText);
+  }
+
+  function openChestReward(chestId, milestoneId) {
+    const opened = Array.isArray(state.chestsOpened) ? state.chestsOpened : [];
+    const key = String(chestId || milestoneId);
+    if (opened.includes(key) || opened.includes(String(milestoneId))) {
+      toast('Ya abriste este cofre.');
+      return;
+    }
+    state.chestsOpened = [...opened, String(milestoneId)];
+    state.xp += 75;
+    save();
+    sfxChest();
+    renderStats();
+    const modal = byId('chestModal');
+    if (modal) {
+      byId('chestTitle').textContent = `¡Cofre del Nivel ${milestoneId}!`;
+      byId('chestDesc').textContent = `Completaste los 5 retos hasta el nivel ${milestoneId}. ¡Sigue acumulando poder!`;
+      byId('chestXpBadge').textContent = '+75 XP';
+      modal.classList.remove('hidden');
+    }
+    if (!byId('home').classList.contains('hidden')) renderHome();
   }
 
   // ---------- Toast ----------
@@ -304,6 +423,7 @@
     byId('voiceBtnIcon').textContent = on ? '🔊' : '🔇';
     byId('voiceBtnLabel').textContent = on ? 'Voz' : 'Silencio';
     byId('mentorAvatar').classList.toggle('speaking', on && isSpeaking);
+    LAB.mascot?.setSpeaking(on && isSpeaking);
   }
 
   function mentorSay(displayHtml, spokenText, speakNow = true) {
@@ -397,10 +517,10 @@
     const nextId = nextPendingLevel();
     const nextLv = getLevel(nextId);
     const btn = byId('continueBtn');
-    btn.textContent = state.done.length ? `▶ Seguir en nivel ${nextId}` : '▶ Empezar desde cero (Nivel 1)';
+    btn.textContent = state.done.length ? `▶ Seguir en nivel ${nextId}` : '▶ Jugar Nivel 1';
     btn.onclick = () => openLevel(nextId);
     const tier = LAB.ghost.getDifficulty(nextId);
-    byId('continueHint').textContent = nextLv ? `${nextLv.title} · ${tier.badge}` : '';
+    byId('continueHint').textContent = nextLv ? `${nextLv.title}${state.mode === 'pro' ? ' · ' + tier.badge : ''}` : '';
 
     const worlds = LAB.worlds || [];
     if (!getWorld(activeHomeWorld) || (!isWorldUnlocked(activeHomeWorld) && !state.opts.unlock)) {
@@ -454,9 +574,40 @@
       `;
     }
 
+    const viewMode = state.homeView || 'path';
+    $$('#homeViewToggle button[data-hview]').forEach(b => b.classList.toggle('active', b.dataset.hview === viewMode));
+
+    const pathHost = byId('questPath');
     const grid = byId('stageGrid');
-    grid.innerHTML = '';
     const visibleStages = curWorld ? LAB.stages.filter(st => curWorld.stages.includes(st.id)) : LAB.stages;
+
+    if (pathHost && grid) {
+      pathHost.classList.toggle('hidden', viewMode !== 'path');
+      grid.classList.toggle('hidden', viewMode === 'path');
+    }
+
+    if (viewMode === 'path' && pathHost && LAB.pathMap) {
+      const wLevels = curWorld
+        ? LAB.levels.filter(l => curWorld.stages.includes(l.stage))
+        : LAB.levels;
+      LAB.pathMap.render(pathHost, {
+        world: curWorld,
+        stages: visibleStages,
+        levels: wLevels,
+        state: {
+          done: state.done,
+          stars: state.stars,
+          chestsOpened: state.chestsOpened || [],
+        },
+        isUnlocked,
+        activeLevelId: nextId,
+        onOpenLevel: id => openLevel(id),
+        onLockedClick: () => toast('Completa el nodo anterior para abrir este reto (o activa Modo Libre en Ajustes).'),
+        onOpenChest: (chestId, milestoneId) => openChestReward(chestId, milestoneId),
+      });
+    }
+
+    grid.innerHTML = '';
     for (const st of visibleStages) {
       const stLevels = LAB.levels.filter(l => l.stage === st.id);
       const doneCount = stLevels.filter(l => state.done.includes(l.id)).length;
@@ -521,14 +672,81 @@
   let lastProbe = { domCount: 0, hasVisible: false, hasMotion: false, errCount: 0 };
   let showGhostPreview = false;
 
+  // ---------- Estado de 4 Micro-Retos v5 ----------
+  let questPlan = [];
+  let questIdx = 0;
+  let questDone = new Set();
+  let currentTargetLangs = ['html'];
+  let currentEnforceClean = true;
+
   const CM_MODES = { html: 'htmlmixed', css: 'css', js: 'javascript' };
+
+  function renderQuestProgress() {
+    const host = byId('questProgress');
+    if (!host || !questPlan.length) return;
+    const icons = { tiles: '🧩', explore: '👀', fill: '🎯', bughunt: '🐛', build: '⚔️' };
+    const maxUnlockedIdx = Math.min(questPlan.length - 1, questDone.size);
+    host.innerHTML = questPlan.map((st, i) => {
+      const done = questDone.has(i);
+      const active = i === questIdx && currentRound !== 3;
+      const locked = !done && i > maxUnlockedIdx;
+      const cls = 'q-seg' + (done ? ' done' : '') + (active ? ' active' : '') + (locked ? ' locked' : '');
+      return `<button type="button" class="${cls}" data-qstep="${i}" ${locked && state.mode === 'adventure' && !state.opts.unlock ? 'disabled' : ''} title="${escHtml(st.title)}"><span>${done ? '✓' : (icons[st.type] || (i + 1))}</span><span>${escHtml(st.shortLabel || ('Paso ' + (i + 1)))}</span></button>`;
+    }).join('');
+    host.querySelectorAll('.q-seg').forEach(btn => {
+      btn.onclick = () => {
+        const targetIdx = Number(btn.dataset.qstep);
+        if (!Number.isNaN(targetIdx)) renderQuestStep(targetIdx);
+      };
+    });
+  }
+
+  function updateTabLocksUI() {
+    const isolate = currentRound === 2;
+    const targets = new Set(currentTargetLangs);
+    $$('#codeTabs button[data-code]').forEach(b => {
+      const k = b.dataset.code;
+      const locked = isolate && !targets.has(k);
+      b.classList.toggle('tab-locked', locked);
+      const baseLabel = k.toUpperCase();
+      b.textContent = locked ? `🔒 ${baseLabel}` : baseLabel;
+      b.title = locked ? `${baseLabel} ya viene listo de fondo en este nivel` : `Editar ${baseLabel}`;
+    });
+    if (cm) {
+      const ro = isolate && !targets.has(activeLang);
+      cm.setOption('readOnly', ro);
+    }
+  }
+
+  function setEditorSurfaceMode(mode) {
+    const isInteractive = mode === 'interactive';
+    const qHost = byId('questInteractiveHost');
+    const codeTabs = byId('codeTabs');
+    const edHost = byId('editorHost');
+    const stBar = byId('editorStatusBar');
+    const symBar = byId('symbolBar');
+
+    if (qHost) qHost.classList.toggle('hidden', !isInteractive);
+    if (codeTabs) codeTabs.classList.toggle('hidden', isInteractive);
+    if (edHost) edHost.classList.toggle('hidden', isInteractive);
+    if (symBar) symBar.classList.toggle('hidden', isInteractive);
+    if (isInteractive && stBar) stBar.classList.add('hidden');
+
+    if (!isInteractive) {
+      updateTabLocksUI();
+      if (symBar && LAB.symbolBar && cm) {
+        LAB.symbolBar.render(symBar, activeLang, cm);
+      }
+      setTimeout(() => { cm?.refresh(); LAB.ghost.render(); }, 15);
+    }
+  }
 
   function syncGhostOverlay() {
     const diffBadge = byId('ghostDiffBadge');
     const pctEl = byId('ghostPct');
     const toggleBtn = byId('codeGhostBtn');
 
-    if (!currentLevel || currentRound !== 2) {
+    if (!currentLevel || currentRound !== 2 || !currentTargetLangs.includes(activeLang)) {
       diffBadge.classList.add('hidden');
       pctEl.classList.add('hidden');
       toggleBtn.classList.add('hidden');
@@ -627,6 +845,11 @@
     cm.setValue(workingCode[lang] || '');
     cm.clearHistory();
     suppressChange = false;
+    updateTabLocksUI();
+    const symBar = byId('symbolBar');
+    if (symBar && !symBar.classList.contains('hidden') && LAB.symbolBar) {
+      LAB.symbolBar.render(symBar, lang, cm);
+    }
     syncGhostOverlay();
     setTimeout(() => { cm.refresh(); LAB.ghost.render(); }, 10);
   }
@@ -818,17 +1041,12 @@ ${safeJs}
     }
   }
 
-  // ---------- Ronda 1 ----------
-  function renderRound1() {
-    const r1 = currentPlan.round1;
-    byId('lvHook').textContent = currentLevel.hook;
-    byId('lvConcept').innerHTML = (currentLevel.concept || []).map(p => `<p>${p}</p>`).join('');
-    byId('lvAnalogy').innerHTML = currentLevel.analogy || '';
-    byId('r1Prompt').textContent = r1.prompt;
-
+  // ---------- Flujo 4 Micro-Retos v5 ----------
+  function showInteractiveControls(ctrlList) {
     const host = byId('r1Controls');
+    if (!host) return;
     host.innerHTML = '';
-    r1.controls.forEach(ctrl => {
+    (ctrlList || []).forEach(ctrl => {
       if (ctrl.type === 'range') {
         const row = document.createElement('div');
         row.className = 'r1-row';
@@ -868,6 +1086,161 @@ ${safeJs}
         host.appendChild(b);
       }
     });
+  }
+
+  function renderQuestStep(idx, speak = true) {
+    if (!currentLevel || !questPlan.length) return;
+    const clampedIdx = Math.max(0, Math.min(idx, questPlan.length - 1));
+    const step = questPlan[clampedIdx];
+    questIdx = clampedIdx;
+    LAB.scanner.cancel();
+    clearTimeout(autoScanTimer);
+    hideScanErrorCard();
+    byId('scanBtn')?.classList.remove('scan-ready');
+    renderQuestProgress();
+
+    if (step.type === 'build') {
+      setRound(2, speak);
+      return;
+    }
+
+    currentRound = 1;
+    $$('#roundStepper button').forEach(b => b.classList.toggle('active', Number(b.dataset.round) === 1));
+    byId('paneR1').classList.add('active');
+    byId('paneR2').classList.remove('active');
+    byId('paneR3').classList.remove('active');
+    setEditorSurfaceMode('interactive');
+    updateBossBar(currentPlan?.isBoss ? 100 : 0, false);
+
+    byId('lvHook').textContent = currentLevel.hook || '';
+    byId('lvConcept').innerHTML = (currentLevel.concept || []).map(p => `<p>${p}</p>`).join('');
+    byId('lvAnalogy').innerHTML = currentLevel.analogy || '';
+    byId('r1Prompt').textContent = step.description || '';
+
+    const nextStepIdx = Math.min(questPlan.length - 1, clampedIdx + 1);
+    const goBtn = byId('goR2Btn');
+    const nextStep = questPlan[nextStepIdx];
+    goBtn.textContent = `Siguiente: ${nextStep?.shortLabel || 'Construir'} →`;
+    goBtn.onclick = () => {
+      questDone.add(clampedIdx);
+      renderQuestStep(nextStepIdx, true);
+    };
+
+    const qHost = byId('questInteractiveHost');
+    const r1CtrlWrap = byId('r1Controls');
+    const previewMerged = merged => {
+      workingCode = { html: merged.html || '', css: merged.css || '', js: merged.js || '' };
+      runPreview(false);
+    };
+
+    if (step.type === 'tiles' && LAB.tiles && step.challenge) {
+      if (r1CtrlWrap) r1CtrlWrap.innerHTML = '';
+      previewMerged(step.backgroundCode || { html: '', css: '', js: '' });
+      LAB.tiles.mountTiles(qHost, step.challenge, {
+        backgroundCode: step.backgroundCode,
+        onPreview: w => { sfxSnap(); previewMerged(w); },
+        onWrong: () => loseShield('Orden distinto. Toca las ranuras para reacomodar sin perder tu avance.'),
+        onSolved: () => {
+          sfxCheck();
+          questDone.add(0);
+          state.xp += 15;
+          save();
+          renderStats();
+          renderQuestProgress();
+          LAB.mascot?.setMood('happy', 1500);
+          mentorSay('¡Bien armado! Así se ve tu código cobrando vida. Vamos a completar huecos.', '¡Bien armado! Vamos al paso dos.', speak);
+          setTimeout(() => renderQuestStep(1, false), 850);
+        },
+      });
+      mentorSay(`<b>Paso 1 · Fichas:</b> ${step.description}`, step.title, speak);
+    } else if (step.type === 'explore') {
+      showInteractiveControls((step.controls || []).filter(c => c.type !== 'toggle'));
+      let viewKind = 'before';
+      const renderExploreCard = () => {
+        const shown = viewKind === 'meta' ? step.metaCode : step.beforeCode;
+        workingCode = { html: shown.html || '', css: shown.css || '', js: shown.js || '' };
+        runPreview(true);
+        qHost.innerHTML = `
+          <div class="quest-guide-card">
+            <h3>👀 Compara el Antes y la Meta</h3>
+            <p>${escHtml(step.description)}</p>
+            <div class="before-meta-bar">
+              <button type="button" data-ev="before" class="${viewKind === 'before' ? 'active' : ''}">🧱 Ver Antes (inicio)</button>
+              <button type="button" data-ev="meta" class="${viewKind === 'meta' ? 'active' : ''}">✨ Ver Meta (terminado)</button>
+            </div>
+          </div>
+          <pre class="tiles-context">${escHtml(shown[step.lang] || shown.css || shown.html || shown.js || '// Sin código aún')}</pre>
+          <div class="tile-actions">
+            <button type="button" class="btn-fill-check" id="exploreNextBtn">🎯 Listo, ir a Huecos →</button>
+          </div>
+        `;
+        qHost.querySelectorAll('[data-ev]').forEach(b => {
+          b.onclick = () => { viewKind = b.dataset.ev; renderExploreCard(); };
+        });
+        qHost.querySelector('#exploreNextBtn').onclick = () => {
+          questDone.add(0);
+          renderQuestStep(1, true);
+        };
+      };
+      renderExploreCard();
+      mentorSay(`<b>Paso 1 · Descubrir:</b> Mira la diferencia entre Antes y Meta antes de programar.`, step.title, speak);
+    } else if (step.type === 'fill' && LAB.tiles && step.challenge) {
+      if (r1CtrlWrap) r1CtrlWrap.innerHTML = '';
+      LAB.tiles.mountFill(qHost, step.challenge, {
+        backgroundCode: step.backgroundCode,
+        onPreview: w => previewMerged(w),
+        onWrong: d => loseShield(`Revisa el hueco ${d.index + 1}: usa las sugerencias debajo del código.`),
+        onSolved: () => {
+          sfxCheck();
+          questDone.add(1);
+          state.xp += 20;
+          save();
+          renderStats();
+          renderQuestProgress();
+          LAB.mascot?.setMood('happy', 1500);
+          mentorSay('¡Exacto! Ya dominas las piezas clave. Ahora busca el bug escondido.', '¡Exacto! Ahora caza el bug.', speak);
+          setTimeout(() => renderQuestStep(2, false), 850);
+        },
+      });
+      previewMerged({
+        ...step.backgroundCode,
+        [step.challenge.lang]: step.challenge.template || step.backgroundCode?.[step.challenge.lang] || '',
+      });
+      mentorSay(`<b>Paso 2 · Completa el Hueco:</b> ${step.description}`, step.title, speak);
+    } else if (step.type === 'bughunt' && LAB.bugHunter && step.challenge) {
+      if (r1CtrlWrap) r1CtrlWrap.innerHTML = '';
+      previewMerged({
+        ...step.backgroundCode,
+        [step.challenge.lang]: step.challenge.buggyCode,
+      });
+      LAB.bugHunter.mountBugHunter(qHost, step.challenge, {
+        backgroundCode: step.backgroundCode,
+        onPreview: w => previewMerged(w),
+        onWrongPick: () => loseShield('Esa línea no tiene error. Revisa etiquetas abiertas, ";" o sangría.'),
+        onSolved: () => {
+          sfxCheck();
+          questDone.add(2);
+          state.xp += 25;
+          save();
+          renderStats();
+          renderQuestProgress();
+          LAB.mascot?.setMood('celebrate', 1600);
+          mentorSay('¡Bug cazado y reparado! Ya estás listo para construirlo tú solo en el editor.', '¡Bug reparado! Último paso: escríbelo en el editor.', speak);
+          setTimeout(() => renderQuestStep(3, true), 950);
+        },
+      });
+      mentorSay(`<b>Paso 3 · Caza el Bug:</b> Toca la línea rota para detectar y curar el fallo.`, step.title, speak);
+    }
+  }
+
+  // ---------- Ronda 1 ----------
+  function renderRound1() {
+    const r1 = currentPlan.round1;
+    byId('lvHook').textContent = currentLevel.hook;
+    byId('lvConcept').innerHTML = (currentLevel.concept || []).map(p => `<p>${p}</p>`).join('');
+    byId('lvAnalogy').innerHTML = currentLevel.analogy || '';
+    byId('r1Prompt').textContent = r1.prompt;
+    showInteractiveControls(r1.controls);
   }
 
   // ---------- Ronda 2 ----------
@@ -940,6 +1313,7 @@ ${safeJs}
   function showScanErrorCard(err) {
     const card = byId('scanErrorCard');
     if (!card || !err) return;
+    LAB.mascot?.setMood('oops', 2600);
     const isClean = err.category === 'clean';
     card.classList.toggle('clean-err', isClean);
     byId('scanErrTitle').textContent = isClean ? `✨ ${err.title}` : `❌ ${err.title}`;
@@ -975,12 +1349,15 @@ ${safeJs}
     const msg = byId('edStatusMsg');
     bar?.classList.remove('hidden', 'err', 'ok');
 
+    const isQuestBuild = currentRound === 2;
     LAB.scanner.runScan({
       cm,
       level: currentLevel,
       workingCode,
       setCodeTab,
       runtimeErr: lastRuntimeErr,
+      targetLangs: isQuestBuild ? currentTargetLangs : null,
+      enforceCleanCode: isQuestBuild ? currentEnforceClean : true,
       onStatus(text, kind) {
         if (!bar || !msg) return;
         bar.classList.remove('hidden', 'err', 'ok');
@@ -991,14 +1368,23 @@ ${safeJs}
       onTickSound: sfxScanTick,
       onErrorSound: sfxScanError,
       onError(err) {
+        loseShield();
         showScanErrorCard(err);
       },
       onSuccess() {
         if (currentRound === 2 && !r2Finished) {
           const tier = LAB.ghost.getDifficulty(currentLevel.id);
-          const fullEval = LAB.validator.evaluateRound2Complete(currentLevel, workingCode, tier.mode, lastProbe.errCount);
+          const fullEval = LAB.validator.evaluateRound2Complete(
+            currentLevel,
+            workingCode,
+            tier.mode,
+            lastProbe.errCount,
+            { targetLangs: currentTargetLangs, enforceCleanCode: currentEnforceClean }
+          );
           if (fullEval.allDone) {
             r2Finished = true;
+            questDone.add(3);
+            renderQuestProgress();
             byId('r2BarFill').style.width = '100%';
             renderRound2Step();
             runPreview(false);
@@ -1034,13 +1420,21 @@ ${safeJs}
     if (!currentPlan || r2Finished) return;
     const steps = currentPlan.round2;
     const tier = LAB.ghost.getDifficulty(currentLevel.id);
-    const fullEval = LAB.validator.evaluateRound2Complete(currentLevel, workingCode, tier.mode, lastProbe.errCount);
+    const fullEval = LAB.validator.evaluateRound2Complete(
+      currentLevel,
+      workingCode,
+      tier.mode,
+      lastProbe.errCount,
+      { targetLangs: currentTargetLangs, enforceCleanCode: currentEnforceClean }
+    );
     updateEditorStatusBar(fullEval);
 
     if (r2StepIdx < steps.length) {
       let advanced = false;
-      while (r2StepIdx < steps.length && steps[r2StepIdx].test(workingCode)) {
-        if (r2StepIdx === steps.length - 1 && !fullEval.allDone) break;
+      while (r2StepIdx < steps.length) {
+        const isLastStep = r2StepIdx === steps.length - 1;
+        const stepOk = isLastStep ? fullEval.allDone : steps[r2StepIdx].test(workingCode);
+        if (!stepOk) break;
         r2StepIdx++;
         advanced = true;
         if (!r2UsedHint) {
@@ -1086,11 +1480,21 @@ ${safeJs}
     const spellUnlocked = !state.unlockedSpells.includes(currentLevel.id);
     if (spellUnlocked) state.unlockedSpells.push(currentLevel.id);
 
-    const xpGain = (currentLevel.id % 10 === 0 ? 150 : 80) + combo * 10;
+    const goldenBonus = shieldsLeft === 3 ? 50 : 0;
+    const xpGain = (currentLevel.id % 10 === 0 ? 150 : 80) + combo * 10 + goldenBonus;
     state.xp += xpGain;
+    state.shieldsBest = state.shieldsBest || {};
+    state.shieldsBest[currentLevel.id] = Math.max(state.shieldsBest[currentLevel.id] || 0, shieldsLeft);
+    questDone.add(3);
+    renderQuestProgress();
     touchStreak();
     save();
     renderSidebar();
+
+    if (goldenBonus > 0) toast('🛡️ ¡Escudo Dorado! +50 XP extra');
+    if (isFirstWin && currentLevel.id % 5 === 0) {
+      toast(`🎁 ¡Cofre del Nivel ${currentLevel.id} listo en el Camino!`);
+    }
 
     const spell = LAB.grimorio.getSpell(currentLevel.id);
     if (spellUnlocked && spell) LAB.grimorio.showUnlockBanner(spell);
@@ -1211,31 +1615,61 @@ ${safeJs}
       byId('ghostFrame').classList.add('hidden');
       byId('ghostBadge').classList.add('hidden');
       byId('ghostToggleBtn').classList.remove('active');
-      workingCode = LAB.steps.levelSolution(currentLevel);
-      setCodeTab(currentLevel.js?.trim() ? 'js' : (currentLevel.css?.trim() ? 'css' : 'html'));
-      renderRound1();
-      mentorSay(currentPlan.round1.prompt, currentPlan.round1.voiceLine, speak);
+      if (questPlan.length) {
+        renderQuestStep(0, speak);
+      } else {
+        setEditorSurfaceMode('code');
+        workingCode = LAB.steps.levelSolution(currentLevel);
+        setCodeTab(currentLevel.js?.trim() ? 'js' : (currentLevel.css?.trim() ? 'css' : 'html'));
+        renderRound1();
+        mentorSay(currentPlan.round1.prompt, currentPlan.round1.voiceLine, speak);
+        updateBossBar(currentPlan.isBoss ? 100 : 0, false);
+        runPreview(true);
+      }
+      syncGhostOverlay();
+      updateEditorStatusBar(null);
+      return;
     } else if (roundNum === 2) {
+      setEditorSurfaceMode('code');
+      questIdx = Math.max(0, questPlan.length - 1);
+      renderQuestProgress();
       const savedR2 = state.roundCode[currentLevel.id]?.r2;
-      workingCode = savedR2
-        ? { html: savedR2.html || '', css: savedR2.css || '', js: savedR2.js || '' }
-        : { html: '', css: '', js: '' };
+      const bg = LAB.quest ? LAB.quest.getBackgroundCode(currentLevel, { forBuild: true }) : { html: '', css: '', js: '' };
+      const targets = new Set(currentTargetLangs);
+      workingCode = {
+        html: targets.has('html') ? (savedR2?.html ?? (bg.html || '')) : (bg.html || ''),
+        css: targets.has('css') ? (savedR2?.css ?? (bg.css || '')) : (bg.css || ''),
+        js: targets.has('js') ? (savedR2?.js ?? (bg.js || '')) : (bg.js || ''),
+      };
+      const tier = LAB.ghost.getDifficulty(currentLevel.id);
+      const initEval = LAB.validator.evaluateRound2Complete(
+        currentLevel,
+        workingCode,
+        tier.mode,
+        lastProbe.errCount,
+        { targetLangs: currentTargetLangs, enforceCleanCode: currentEnforceClean }
+      );
       r2StepIdx = 0;
-      while (r2StepIdx < currentPlan.round2.length && currentPlan.round2[r2StepIdx].test(workingCode)) {
+      while (r2StepIdx < currentPlan.round2.length) {
+        const isLastStep = r2StepIdx === currentPlan.round2.length - 1;
+        const ok = isLastStep ? initEval.allDone : currentPlan.round2[r2StepIdx].test(workingCode);
+        if (!ok) break;
         r2StepIdx++;
       }
-      r2Finished = r2StepIdx >= currentPlan.round2.length;
+      r2Finished = r2StepIdx >= currentPlan.round2.length && initEval.allDone;
       const activeStep = currentPlan.round2[Math.min(r2StepIdx, currentPlan.round2.length - 1)];
-      setCodeTab(activeStep.tab);
+      setCodeTab(currentTargetLangs[0] || activeStep.tab);
+      updateTabLocksUI();
       renderRound2Step();
-      const tier = LAB.ghost.getDifficulty(currentLevel.id);
       if (r2Finished) {
-        mentorSay('¡Ya completaste la Ronda 2! Puedes ir a Ronda 3 Sin Red por la tercera estrella.', 'Ya completaste la ronda dos. Puedes ir a la ronda tres sin red por la tercera estrella.', speak);
+        mentorSay('¡Ya completaste este reto! Puedes ir a Ronda 3 Sin Red por la tercera estrella.', 'Ya completaste este reto. Puedes ir a la ronda tres sin red por la tercera estrella.', speak);
       } else {
         const prefix = r2StepIdx === 0 && tier.mode !== 'master' ? `${tier.desc} ` : '';
         mentorSay(prefix + activeStep.instruction, prefix + activeStep.voiceLine, speak);
       }
     } else {
+      setEditorSurfaceMode('code');
+      updateTabLocksUI();
       const savedR3 = state.roundCode[currentLevel.id]?.r3;
       workingCode = savedR3
         ? { html: savedR3.html || '', css: savedR3.css || '', js: savedR3.js || '' }
@@ -1249,7 +1683,13 @@ ${safeJs}
     syncGhostOverlay();
     if (roundNum === 2) {
       const tier = LAB.ghost.getDifficulty(currentLevel.id);
-      updateEditorStatusBar(LAB.validator.evaluateRound2Complete(currentLevel, workingCode, tier.mode, lastProbe.errCount));
+      updateEditorStatusBar(LAB.validator.evaluateRound2Complete(
+        currentLevel,
+        workingCode,
+        tier.mode,
+        lastProbe.errCount,
+        { targetLangs: currentTargetLangs, enforceCleanCode: currentEnforceClean }
+      ));
     } else {
       updateEditorStatusBar(null);
     }
@@ -1264,6 +1704,7 @@ ${safeJs}
   // ---------- Modal de Victoria + Ventana Explicativa ----------
   function showWinModal({ stars, xpGain, spell, fromRound, unlockedWorld = null }) {
     sfxWin();
+    LAB.mascot?.setMood('celebrate', 3400);
     const isBoss = currentPlan.isBoss;
     byId('winStars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
     byId('winTitle').textContent = fromRound === 3
@@ -1383,6 +1824,14 @@ ${safeJs}
     if (!lv) return;
     currentLevel = lv;
     currentPlan = LAB.steps.getGamePlan(lv);
+    questPlan = LAB.quest ? LAB.quest.buildQuestPlan(lv, state.mode || 'adventure') : [];
+    currentTargetLangs = LAB.quest ? LAB.quest.getTargetLangs(lv) : ['html', 'css', 'js'];
+    currentEnforceClean = (state.mode === 'pro') || (lv.id > 10);
+    shieldsLeft = 3;
+    questIdx = 0;
+    questDone = new Set();
+    renderShields();
+    renderQuestProgress();
     r2UsedHint = false;
     r3UsedHint = false;
     r2Finished = false;
@@ -1540,8 +1989,84 @@ ${safeJs}
     sel.value = cur;
   }
 
+  function startHomeTourFlow() {
+    if (!LAB.onboarding) return;
+    const steps = [
+      {
+        selector: '#continueBtn',
+        title: 'Tu botón principal de juego',
+        desc: 'Toca aquí para entrar directo a tu siguiente reto. No tienes que configurar nada.',
+        mood: 'happy',
+      },
+      {
+        selector: state.homeView === 'stages' ? '#stageGrid' : '#questPath, #worldTabs',
+        title: 'Tu camino de aventuras',
+        desc: 'Cada círculo es un reto corto de 3 minutos. Cada 5 niveles se abre un cofre con puntos extra.',
+        mood: 'celebrate',
+      },
+      {
+        selector: '#homeModeSwitchBtn',
+        title: 'Cambia de estilo cuando quieras',
+        desc: 'En Modo Aventura jugamos con fichas y símbolos fáciles. En Modo Pro usas el panel técnico completo.',
+        mood: 'idle',
+      },
+    ];
+    LAB.onboarding.startTour({
+      steps,
+      onComplete: () => {
+        state.onboardingDone = true;
+        save();
+      },
+    });
+  }
+
+  function runInitialOnboarding() {
+    if (!LAB.onboarding) return;
+    if (!state.modeChosen) {
+      LAB.onboarding.openModePicker({
+        onSelect: chosen => {
+          state.modeChosen = true;
+          applyMode(chosen);
+          renderHome();
+          if (!state.onboardingDone) {
+            setTimeout(() => startHomeTourFlow(), 260);
+          }
+        },
+      });
+    } else if (!state.onboardingDone) {
+      setTimeout(() => startHomeTourFlow(), 280);
+    }
+  }
+
   function bindEvents() {
     byId('goHome').onclick = () => showView('home');
+    byId('exitLevelBtn')?.addEventListener('click', () => showView('home'));
+    byId('toggleSidebarBtn')?.addEventListener('click', toggleSidebar);
+    byId('homeModeSwitchBtn')?.addEventListener('click', toggleAppMode);
+    byId('levelModeSwitchBtn')?.addEventListener('click', toggleAppMode);
+    $$('#homeViewToggle button[data-hview]').forEach(b => {
+      b.onclick = () => {
+        state.homeView = b.dataset.hview === 'stages' ? 'stages' : 'path';
+        save();
+        renderHome();
+      };
+    });
+    byId('changeModeSettingsBtn')?.addEventListener('click', () => {
+      byId('settingsModal')?.classList.add('hidden');
+      LAB.onboarding?.openModePicker({
+        onSelect: chosen => {
+          state.modeChosen = true;
+          applyMode(chosen);
+          renderHome();
+          if (currentLevel && !byId('level').classList.contains('hidden')) openLevel(currentLevel.id);
+        },
+      });
+    });
+    byId('replayTourBtn')?.addEventListener('click', () => {
+      byId('settingsModal')?.classList.add('hidden');
+      showView('home');
+      setTimeout(() => startHomeTourFlow(), 180);
+    });
     byId('sprintBtn').onclick = toggleSprint;
     byId('scanBtn').onclick = () => triggerCodeScan(false);
     byId('scanErrClose').onclick = hideScanErrorCard;
@@ -1604,23 +2129,32 @@ ${safeJs}
 
     const clearCurRound = () => {
       if (!currentLevel) return;
-      workingCode = { html: '', css: '', js: '' };
       if (state.roundCode[currentLevel.id]) {
         delete state.roundCode[currentLevel.id][currentRound === 2 ? 'r2' : 'r3'];
         save();
       }
       if (currentRound === 2) {
+        const bg = LAB.quest ? LAB.quest.getBackgroundCode(currentLevel, { forBuild: true }) : { html: '', css: '', js: '' };
+        workingCode = {
+          html: bg.html || '',
+          css: bg.css || '',
+          js: bg.js || '',
+        };
         r2StepIdx = 0;
         r2Finished = false;
-        setCodeTab('html');
+        setCodeTab(currentTargetLangs[0] || 'html');
+        updateTabLocksUI();
         renderRound2Step();
         evaluateRound2();
+        toast('Tu código del reto quedó limpio (el fondo sigue listo).');
       } else {
+        workingCode = { html: '', css: '', js: '' };
         setCodeTab('html');
+        updateTabLocksUI();
         evaluateRound3();
+        toast('Editor limpio (100% en blanco).');
       }
       runPreview(true);
-      toast('Editor limpio (100% en blanco).');
     };
     byId('r2ClearBtn').onclick = clearCurRound;
     byId('r3ClearBtn').onclick = clearCurRound;
@@ -1742,6 +2276,7 @@ ${safeJs}
     };
     byId('resetAll').onclick = () => {
       if (!confirm('¿Seguro que quieres borrar todo tu progreso, estrellas y hechizos?')) return;
+      localStorage.removeItem(STORAGE_KEY_V5);
       localStorage.removeItem(STORAGE_KEY_V4);
       localStorage.removeItem(STORAGE_KEY_V3);
       state = defaultState();
@@ -1750,6 +2285,10 @@ ${safeJs}
       toast('Progreso reiniciado.');
     };
 
+    byId('chestCloseBtn')?.addEventListener('click', () => {
+      byId('chestModal')?.classList.add('hidden');
+      renderHome();
+    });
     $$('[data-close]').forEach(b => b.onclick = () => b.closest('.modal').classList.add('hidden'));
     $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.add('hidden'); }));
 
@@ -1770,6 +2309,7 @@ ${safeJs}
   }
 
   // ---------- Inicio ----------
+  LAB.mascot?.mount(byId('mentorAvatar'), { size: 38, withWaves: true });
   LAB.voice.init({
     enabled: state.opts.voice !== false,
     rate: state.opts.voiceRate || 1.04,
@@ -1792,7 +2332,9 @@ ${safeJs}
 
   initEditor();
   bindEvents();
+  applyMode(state.mode || 'adventure', { persist: false });
   updateVoiceUI(false);
   updateSprintUI();
   showView('home');
+  runInitialOnboarding();
 })();

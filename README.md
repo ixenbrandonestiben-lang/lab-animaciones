@@ -1,14 +1,20 @@
-# Lab Animaciones ⚡
+# Lab Animaciones ⚡ (v5.0.0)
 
-> **300 niveles prácticos en 5 mundos evolutivos, Código Limpio obligatorio y Vocabulario Frontend. 100% sin internet.**
+> **Modo Aventura (niños 10–11 años) + Modo Estudio Pro · 300 niveles en 5 mundos, Mascota Bit, Camino Visual Duolingo y 4 Micro-Retos. 100% sin internet.**
 
-**Lab Animaciones** es una aplicación de escritorio diseñada para aprender desarrollo frontend y animación web **mirando y construyendo código limpio**, pensada para mentes que aprenden haciendo y se aburren con la teoría larga antes de los 30 minutos.
+**Lab Animaciones** es una aplicación de escritorio diseñada para aprender desarrollo frontend y animación web **jugando y construyendo código limpio desde cero**, pensada para mentes kinestésicas que aprenden haciendo y se aburren con la teoría larga antes de los 30 minutos.
 
-## 🎮 El método v4: 3 rondas + Código Limpio
+## 🎮 El método v5: Modo Aventura + Modo Estudio Pro
 
-1. **Ronda 1 · 👀 Descubrir:** juegas con controles reales en vivo sobre la vista previa.
-2. **Ronda 2 · 👻 Calco Limpio:** escribes HTML, CSS y JS con sangría de 2 espacios y reglas obligatorias de industria sobre un calco fantasma que desaparece gradualmente.
-3. **Ronda 3 · ⚔️ Sin Red:** recreas todo sin ayuda con el **Escáner línea por línea**, sensores reales y tu **Grimorio de 300 Hechizos** (900⭐ + combos).
+- **🧒 Modo Aventura (por defecto al iniciar):** camino visual estilo Duolingo en curva S (`#questPath`) con **cofres cada 5 niveles (`+75 XP`)**, mascota animada **Bit** (`LAB.mascot`), interfaz limpia sin ruido técnico y progresión suave de HTML a CSS y JS.
+- **💼 Modo Estudio Pro:** activable con un clic en cualquier momento; muestra el panel completo técnico, vocabulario de industria y reglas estrictas de **Código Limpio** desde el Nivel 1.
+
+### Los 4 Micro-Retos por nivel
+
+1. **🧩 Fichas Magnéticas o 👀 Antes vs. Meta:** ordenas piezas reales de código o comparas el estado inicial (`Antes`) contra la `Meta` animada con controles en vivo.
+2. **🎯 Completa el Hueco:** rellenas valores y propiedades clave con fichas tocables mientras la vista previa cambia en vivo.
+3. **🐛 Caza el Bug:** encuentras la línea rota entre los 300 niveles y eliges cómo repararla.
+4. **⚔️ Construye en Editor Real (`🛡️🛡️🛡️`):** escribes con **aislamiento de pestañas** (las pestañas de apoyo vienen listas de fondo), **Barra Rápida de Símbolos** (`< >`, `</>`, `{ }`, `;`, `:`, `2 esp`, `↩`), Calco Fantasma y Escáner línea por línea. Si terminas con los 3 escudos ganas **Escudo Dorado (+50 XP)**; luego puedes jugar **Ronda 3 Sin Red (3⭐)**.
 
 ## 🧠 El método: 5 + 15 minutos
 
@@ -45,7 +51,8 @@ lab-animaciones/
 ├── tools/
 │   ├── validate.js         # Validador automático de los 300 niveles y sus soluciones
 │   ├── validate-v2.js      # Validador de los 5 mundos, Grimorio y ciclo de 3 rondas
-│   └── validate-v3-fix.js  # Regresión de Código Limpio obligatorio y Escáner 0 falsos positivos
+│   ├── validate-v3-fix.js  # Regresión de Código Limpio obligatorio y Escáner 0 falsos positivos
+│   └── validate-v5.js      # Validador integral v5 (300 niveles Aventura/Pro, fichas, bugs y mapa)
 ├── main.js                 # Ventana Electron (opcional)
 ├── iniciar.ps1             # Lanzador rápido para Windows
 ├── start.sh                # Lanzador para Linux
@@ -79,7 +86,7 @@ npm start
 ### Validar los 300 niveles y reglas de Código Limpio
 
 ```bash
-npm run validate && npm run validate:v2 && npm run validate:v3
+npm run validate && npm run validate:v2 && npm run validate:v3 && npm run validate:v5
 ```
 
 ## ⌨️ Atajos útiles

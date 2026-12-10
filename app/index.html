@@ -21,7 +21,7 @@
   <aside id="sidebar">
     <button class="brand" id="goHome" title="Inicio">
       <span class="brand-logo"><i></i><i></i><i></i></span>
-      <span class="brand-text">LAB<b>ANIM</b> <small class="ver-badge">v4</small></span>
+      <span class="brand-text">LAB<b>ANIM</b> <small class="ver-badge">v5</small></span>
     </button>
 
     <div class="rank-pill" id="rankBadge">🌱 Novato</div>
@@ -53,9 +53,10 @@
       <h1>Aprende desde <span class="grad">cero absoluto</span> hasta maestría total.</h1>
       <p class="lead">300 niveles prácticos en 5 mundos evolutivos, 100% offline. Dominas HTML, CSS con código limpio obligatorio, animación, JS y librerías Pro.</p>
       <div class="hero-actions">
-        <button class="primary big" id="continueBtn">▶ Empezar misión de hoy</button>
+        <button class="primary big" id="continueBtn" data-tour="play">▶ Empezar misión de hoy</button>
         <button class="ghost" id="homeGrimorioBtn">📖 Mi Grimorio</button>
         <button class="ghost" id="homeArenaBtn">🧪 Arena Libre</button>
+        <button class="mode-switch-pill" id="homeModeSwitchBtn" data-tour="mode" title="Cambiar entre Modo Aventura y Modo Estudio Pro">🧒 Modo Aventura</button>
       </div>
       <p class="hint" id="continueHint"></p>
     </section>
@@ -81,23 +82,38 @@
     <section>
       <div class="worlds-head">
         <h2 class="section-title" id="mapTitle">Tu mapa de 5 Mundos · 300 niveles</h2>
-        <span class="world-theme-chip" id="worldThemeChip">🎨 Escenario: Amanecer Digital</span>
+        <div class="home-view-tools">
+          <div class="view-toggle" id="homeViewToggle" role="tablist" aria-label="Vista del mapa">
+            <button type="button" class="active" data-hview="path">🗺️ Camino</button>
+            <button type="button" data-hview="stages">📋 Etapas</button>
+          </div>
+          <span class="world-theme-chip" id="worldThemeChip">🎨 Escenario: Amanecer Digital</span>
+        </div>
       </div>
-      <div class="world-tabs" id="worldTabs"></div>
+      <div class="world-tabs" id="worldTabs" data-tour="paths"></div>
       <div class="world-banner" id="worldBanner"></div>
-      <div id="stageGrid" class="stage-grid"></div>
+      <div id="questPath" class="quest-path-host"></div>
+      <div id="stageGrid" class="stage-grid hidden"></div>
     </section>
   </main>
 
   <!-- ============ NIVEL ============ -->
   <main id="level" class="view hidden">
     <header class="topbar">
+      <div class="level-left-tools">
+        <button class="ghost small" id="exitLevelBtn" title="Volver al Camino">✕</button>
+        <button class="ghost small" id="toggleSidebarBtn" title="Mostrar u ocultar barra de etapas">☰</button>
+      </div>
       <div class="crumbs">
         <span id="lvStage" class="pill"></span>
         <span id="lvMode" class="mode-badge"></span>
         <span id="lvVocab" class="vocab-pill" title="Nombre profesional de este patrón en la industria Frontend"></span>
         <h2 id="lvTitle"></h2>
       </div>
+
+      <div class="quest-progress" id="questProgress" aria-label="Progreso de los 4 micro-retos"></div>
+
+      <div class="shield-pill" id="shieldPill" title="Escudos de precisión: los errores no te bloquean, cuidan tu bono +50 XP">🛡️🛡️🛡️</div>
 
       <div class="round-stepper" id="roundStepper">
         <button data-round="1" class="active" title="Ronda 1: Toca y descubre">1 👀</button>
@@ -112,6 +128,7 @@
         <span id="voiceBtnLabel">Voz</span>
       </button>
 
+      <button class="ghost small" id="levelModeSwitchBtn" title="Cambiar entre Modo Aventura y Modo Pro">🧒 Aventura</button>
       <button class="ghost small" id="levelGrimorioBtn" title="Abrir Grimorio de hechizos">📖</button>
 
       <div class="sprint" id="sprint">
@@ -134,14 +151,11 @@
     <div class="workspace">
       <!-- Panel Mentor & Rondas -->
       <section class="panel lesson">
-        <div class="mentor-box" id="mentorBox">
-          <div class="mentor-avatar" id="mentorAvatar">
-            <span>🤖</span>
-            <div class="voice-waves"><i></i><i></i><i></i></div>
-          </div>
+        <div class="mentor-box" id="mentorBox" data-tour="mission">
+          <div class="mentor-avatar" id="mentorAvatar"></div>
           <div class="mentor-bubble">
             <div class="mentor-head">
-              <strong>Mentor</strong>
+              <strong>Bit · Tu guía</strong>
               <button class="ghost tiny" id="mentorRepeatBtn" title="Escuchar de nuevo">🔊 Repetir</button>
             </div>
             <p id="mentorText">¡Listo para escribir desde cero!</p>
@@ -220,7 +234,8 @@
       </section>
 
       <!-- Editor -->
-      <section class="panel editor">
+      <section class="panel editor" data-tour="work">
+        <div class="quest-interactive hidden" id="questInteractiveHost"></div>
         <div class="tabs" id="codeTabs">
           <button data-code="html">HTML</button>
           <button data-code="css" class="active">CSS</button>
@@ -252,10 +267,11 @@
           <span class="ed-st-msg" id="edStatusMsg">Escribe tu código guiándote del calco.</span>
           <button class="primary tiny hidden" id="edNextTabBtn">➡ Ir a CSS</button>
         </div>
+        <div class="symbol-bar-host hidden" id="symbolBar"></div>
       </section>
 
       <!-- Vista previa -->
-      <section class="panel preview">
+      <section class="panel preview" data-tour="preview">
         <div class="boss-bar hidden" id="bossBar">
           <div class="boss-info">
             <span id="bossName">👑 JEFE</span>
@@ -267,7 +283,7 @@
         <div class="tabs">
           <span class="tab-title">👁 Vista previa</span>
           <span class="tabs-spacer"></span>
-          <label class="toggle" title="Mostrar contornos de elementos HTML aunque aún no tengan CSS">
+          <label class="toggle xray-toggle" title="Mostrar contornos de elementos HTML aunque aún no tengan CSS">
             <input type="checkbox" id="xrayToggle" checked><span>🛠 Rayos-X</span>
           </label>
           <button class="ghost small" id="ghostToggleBtn" title="Mostrar silueta fantasma del resultado final">👻 Meta</button>
@@ -375,6 +391,64 @@
     </div>
   </div>
 
+  <div class="modal hidden" id="modePickerModal" role="dialog" aria-modal="true" aria-label="Elige cómo quieres jugar">
+    <div class="modal-card mode-picker-card">
+      <div class="mp-mascot" id="mpMascot"></div>
+      <small class="wu-eyebrow">👋 ¡HOLA! SOY BIT, TU GUÍA</small>
+      <h2>¿Cómo quieres empezar hoy?</h2>
+      <p class="muted">Puedes cambiar de modo en cualquier momento con un clic.</p>
+      <div class="mp-grid">
+        <button class="mp-choice mp-adv" id="pickAdventureBtn">
+          <span class="mp-ico">🧒</span>
+          <strong>Modo Aventura</strong>
+          <small>Recomendado para empezar (10+ años)</small>
+          <p>Camino visual, fichas mágicas sin pelearte con el teclado, Caza el Bug y cero botones confusos.</p>
+          <span class="mp-cta">Empezar jugando →</span>
+        </button>
+        <button class="mp-choice mp-pro" id="pickProBtn">
+          <span class="mp-ico">💼</span>
+          <strong>Modo Estudio Pro</strong>
+          <small>Ritmo técnico completo</small>
+          <p>Editor abierto desde el nivel 1, Vocabulario de Industria, Código Limpio estricto y Sprint 20 min.</p>
+          <span class="mp-cta">Entrar en Modo Pro →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ob-overlay hidden" id="onboardingOverlay" aria-hidden="true">
+    <div class="ob-highlight" id="obHighlight"></div>
+    <div class="ob-card" id="obCard">
+      <div class="ob-top">
+        <div class="ob-mascot" id="obMascot"></div>
+        <div class="ob-head">
+          <span class="pill" id="obStepBadge">Paso 1 de 3</span>
+          <h3 id="obTitle">¡Bienvenido!</h3>
+        </div>
+      </div>
+      <p id="obDesc"></p>
+      <div class="ob-actions">
+        <button class="ghost small" id="obSkipBtn">Saltar</button>
+        <button class="primary small" id="obNextBtn">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="chestModal" role="dialog" aria-modal="true" aria-label="Cofre de recompensa">
+    <div class="modal-card chest-modal-card">
+      <div class="chest-burst" id="chestIcon">🎁</div>
+      <small class="wu-eyebrow">✨ COFRE DE HITO DESBLOQUEADO</small>
+      <h2 id="chestTitle">¡Cofre del Nivel 5!</h2>
+      <p id="chestDesc">Completaste 5 misiones seguidas. ¡Tu colección y tu dominio siguen creciendo!</p>
+      <div class="win-badges">
+        <span class="win-xp" id="chestXpBadge">+75 XP</span>
+      </div>
+      <div class="modal-actions">
+        <button class="primary" id="chestCloseBtn">¡Genial! Seguir →</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal hidden" id="worldUnlockModal">
     <div class="modal-card world-unlock-card">
       <div class="win-emoji" id="wuIcon">🌍</div>
@@ -442,6 +516,10 @@
         </select>
       </label>
       <hr>
+      <div class="row gap">
+        <button class="ghost small" id="changeModeSettingsBtn">🎭 Cambiar Aventura / Pro</button>
+        <button class="ghost small" id="replayTourBtn">🧭 Ver guía inicial</button>
+      </div>
       <div class="row gap">
         <button class="ghost small" id="exportBtn">⤓ Exportar progreso</button>
         <button class="ghost small" id="importBtn">⤒ Importar progreso</button>
@@ -513,8 +591,11 @@
   <script src="levels/stage-29.js"></script>
   <script src="levels/stage-30.js"></script>
 
-  <!-- Módulos de juego v4 -->
+  <!-- Módulos de juego v5 -->
   <script src="game/voice.js"></script>
+  <script src="game/mascot.js"></script>
+  <script src="game/onboarding.js"></script>
+  <script src="game/path-map.js"></script>
   <script src="game/vocab-data.js"></script>
   <script src="game/grimorio-data.js"></script>
   <script src="game/grimorio.js"></script>
@@ -523,6 +604,10 @@
   <script src="game/scanner.js"></script>
   <script src="game/explainer.js"></script>
   <script src="game/steps-generator.js"></script>
+  <script src="game/symbol-bar.js"></script>
+  <script src="game/tiles-ui.js"></script>
+  <script src="game/bug-hunter.js"></script>
+  <script src="game/quest-engine.js"></script>
   <script src="game/arena.js"></script>
 
   <script src="app.js"></script>
