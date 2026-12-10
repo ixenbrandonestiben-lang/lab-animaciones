@@ -239,7 +239,7 @@ for (const lv of levels) {
     fail(`Nivel ${lv.id}: solución aislada falló en Modo Pro: ${proEval.summary}`);
   }
 
-  // Verificar escáner sin falsos positivos en targetLangs
+  // Verificar escáner sin falsos positivos en targetLangs (Ronda 2 y Ronda 3 Sin Red)
   for (const lang of targetLangs) {
     if ((isolatedCode[lang] || '').trim()) {
       const diag = sc.diagnoseTab(lang, isolatedCode[lang], sol[lang], tier, lv, '', { enforceCleanCode: true });
@@ -249,12 +249,39 @@ for (const lv of levels) {
       }
     }
   }
+
+  // Verificar aislamiento Ronda 3 Sin Red (fondo en pestañas bloqueadas, objetivo en blanco -> solución)
+  const bgR3 = q.getBackgroundCode(lv, { forBuild: false });
+  const r3Code = {
+    html: targetLangs.includes('html') ? sol.html : (bgR3.html || ''),
+    css: targetLangs.includes('css') ? sol.css : (bgR3.css || ''),
+    js: targetLangs.includes('js') ? sol.js : (bgR3.js || ''),
+  };
+  const r3ChecksOk = (lv.checks || []).every(ch => st.testRegex(r3Code, ch));
+  const r3SynOk = targetLangs.every(k => (
+    k === 'html' ? v.checkHtmlSyntax(r3Code.html)
+      : k === 'css' ? v.checkCssSyntax(r3Code.css)
+      : v.checkJsSyntax(r3Code.js)
+  ).ok);
+  const r3CleanOk = targetLangs.every(k => v.checkCleanCode(k, r3Code[k] || '', sol[k] || '').ok);
+  const r3ScanOk = targetLangs.every(k => sc.diagnoseTab(k, r3Code[k] || '', sol[k] || '', tier, lv, '', { enforceCleanCode: true, skipCalcoMatch: true }).ok);
+  if (!r3ChecksOk || !r3SynOk || !r3CleanOk || !r3ScanOk) {
+    fail(`Nivel ${lv.id}: falló validación aislada de Ronda 3 (checks=${r3ChecksOk}, syn=${r3SynOk}, clean=${r3CleanOk}, scan=${r3ScanOk}).`);
+  }
 }
 
-// 6. Pruebas puntuales clave de aislamiento y flexibilidad Aventura Nv 1..10
+// 6. Pruebas puntuales clave de aislamiento y flexibilidad Aventura Nv 1..10 y Ronda 3
 const lv1 = levels[0];
 if (!v.evaluateRound2Complete(lv1, { html: '<h1>Estudio Arcade</h1>', css: '', js: '' }, 'ghost', 0, { targetLangs: ['html'], enforceCleanCode: false }).allDone) {
   fail('Nivel 1 debe pasar SOLO con HTML en targetLangs:["html"] aunque CSS esté vacío.');
+}
+const lv1R3Custom = sc.diagnoseTab('html', '<h1>Mi Juego</h1>', st.levelSolution(lv1).html, 'full', lv1, '', { enforceCleanCode: false, skipCalcoMatch: true });
+if (!lv1R3Custom.ok || !(lv1.checks || []).every(ch => st.testRegex({ html: '<h1>Mi Juego</h1>', css: q.getBackgroundCode(lv1).css, js: '' }, ch))) {
+  fail('Nivel 1 Ronda 3 debe aceptar HTML propio válido sin exigir el texto exacto del calco ni editar CSS.');
+}
+const lv1R3Empty = sc.diagnoseTab('html', '', st.levelSolution(lv1).html, 'full', lv1, '', { enforceCleanCode: false, skipCalcoMatch: true });
+if (lv1R3Empty.ok) {
+  fail('Nivel 1 Ronda 3 debe rechazar HTML vacío aunque el CSS de fondo esté presente.');
 }
 
 const lv51 = levels.find(x => x.id === 51);
@@ -269,6 +296,17 @@ if (lv51) {
   };
   if (!v.evaluateRound2Complete(lv51, isolated51, g.getDifficulty(51).mode, 0, { targetLangs: tl51, enforceCleanCode: true }).allDone) {
     fail('Nivel 51 falló prueba puntual aislada.');
+  }
+  const bg51R3 = q.getBackgroundCode(lv51, { forBuild: false });
+  const r3_51 = {
+    html: tl51.includes('html') ? sol51.html : (bg51R3.html || ''),
+    css: tl51.includes('css') ? sol51.css : (bg51R3.css || ''),
+    js: tl51.includes('js') ? sol51.js : (bg51R3.js || ''),
+  };
+  const r3_51_scan = tl51.every(k => sc.diagnoseTab(k, r3_51[k], sol51[k], g.getDifficulty(51).mode, lv51, '', { enforceCleanCode: true, skipCalcoMatch: true }).ok);
+  const r3_51_checks = (lv51.checks || []).every(ch => st.testRegex(r3_51, ch));
+  if (!r3_51_scan || !r3_51_checks) {
+    fail('Nivel 51 Ronda 3 falló validación aislada (solo CSS + HTML de fondo).');
   }
 }
 

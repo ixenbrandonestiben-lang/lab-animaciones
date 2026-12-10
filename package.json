@@ -1,6 +1,6 @@
 {
   "name": "lab-animaciones",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "Juego tipo aventura (Modo Aventura + Modo Estudio Pro) con 300 niveles en 5 mundos, Mascota Bit SVG, Camino Visual Duolingo, 4 Micro-Retos y Código Limpio, 100% offline",
   "main": "main.js",
   "scripts": {

@@ -2,6 +2,13 @@
 
 Todos los cambios importantes de **Lab Animaciones** se documentan aquí. El proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
+## [5.0.1] - 2026-12-10
+
+### Corregido
+- **Aislamiento de pestañas en Ronda 3 ("Sin Red" / 3.ª estrella):** al pasar a Ronda 3, las pestañas que no corresponden al reto (por ejemplo `CSS` y `JS` en los niveles iniciales de HTML) ahora conservan su código de fondo pre-cargado y permanecen bloqueadas con `🔒` igual que en el Paso 4.
+- **Validación y escáner en Ronda 3:** `evaluateRound3`, `triggerCodeScan` y `LAB.scanner.runScan(..., { skipCalcoMatch: true })` evalúan únicamente las pestañas objetivo, evitando exigir CSS/JS bloqueado o texto idéntico al calco en modo libre Sin Red.
+- **Botón Limpiar y cambio de modo:** limpiar código o alternar Modo Aventura / Pro en Ronda 3 conserva el código de fondo intacto y mantiene el foco en la pestaña objetivo.
+
 ## [5.0.0] - 2026-12-09
 
 ### Agregado
