@@ -304,6 +304,7 @@
     byId('voiceBtnIcon').textContent = on ? '🔊' : '🔇';
     byId('voiceBtnLabel').textContent = on ? 'Voz' : 'Silencio';
     byId('mentorAvatar').classList.toggle('speaking', on && isSpeaking);
+    LAB.mascot?.setSpeaking(on && isSpeaking);
   }
 
   function mentorSay(displayHtml, spokenText, speakNow = true) {
@@ -940,6 +941,7 @@ ${safeJs}
   function showScanErrorCard(err) {
     const card = byId('scanErrorCard');
     if (!card || !err) return;
+    LAB.mascot?.setMood('oops', 2600);
     const isClean = err.category === 'clean';
     card.classList.toggle('clean-err', isClean);
     byId('scanErrTitle').textContent = isClean ? `✨ ${err.title}` : `❌ ${err.title}`;
@@ -1264,6 +1266,7 @@ ${safeJs}
   // ---------- Modal de Victoria + Ventana Explicativa ----------
   function showWinModal({ stars, xpGain, spell, fromRound, unlockedWorld = null }) {
     sfxWin();
+    LAB.mascot?.setMood('celebrate', 3400);
     const isBoss = currentPlan.isBoss;
     byId('winStars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
     byId('winTitle').textContent = fromRound === 3
@@ -1770,6 +1773,7 @@ ${safeJs}
   }
 
   // ---------- Inicio ----------
+  LAB.mascot?.mount(byId('mentorAvatar'), { size: 38, withWaves: true });
   LAB.voice.init({
     enabled: state.opts.voice !== false,
     rate: state.opts.voiceRate || 1.04,
