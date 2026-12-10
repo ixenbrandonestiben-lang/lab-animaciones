@@ -21,7 +21,7 @@
   <aside id="sidebar">
     <button class="brand" id="goHome" title="Inicio">
       <span class="brand-logo"><i></i><i></i><i></i></span>
-      <span class="brand-text">LAB<b>ANIM</b> <small class="ver-badge">v4</small></span>
+      <span class="brand-text">LAB<b>ANIM</b> <small class="ver-badge">v5</small></span>
     </button>
 
     <div class="rank-pill" id="rankBadge">🌱 Novato</div>
@@ -151,7 +151,7 @@
     <div class="workspace">
       <!-- Panel Mentor & Rondas -->
       <section class="panel lesson">
-        <div class="mentor-box" id="mentorBox">
+        <div class="mentor-box" id="mentorBox" data-tour="mission">
           <div class="mentor-avatar" id="mentorAvatar"></div>
           <div class="mentor-bubble">
             <div class="mentor-head">
@@ -271,7 +271,7 @@
       </section>
 
       <!-- Vista previa -->
-      <section class="panel preview">
+      <section class="panel preview" data-tour="preview">
         <div class="boss-bar hidden" id="bossBar">
           <div class="boss-info">
             <span id="bossName">👑 JEFE</span>
@@ -283,7 +283,7 @@
         <div class="tabs">
           <span class="tab-title">👁 Vista previa</span>
           <span class="tabs-spacer"></span>
-          <label class="toggle" title="Mostrar contornos de elementos HTML aunque aún no tengan CSS">
+          <label class="toggle xray-toggle" title="Mostrar contornos de elementos HTML aunque aún no tengan CSS">
             <input type="checkbox" id="xrayToggle" checked><span>🛠 Rayos-X</span>
           </label>
           <button class="ghost small" id="ghostToggleBtn" title="Mostrar silueta fantasma del resultado final">👻 Meta</button>
@@ -516,6 +516,10 @@
         </select>
       </label>
       <hr>
+      <div class="row gap">
+        <button class="ghost small" id="changeModeSettingsBtn">🎭 Cambiar Aventura / Pro</button>
+        <button class="ghost small" id="replayTourBtn">🧭 Ver guía inicial</button>
+      </div>
       <div class="row gap">
         <button class="ghost small" id="exportBtn">⤓ Exportar progreso</button>
         <button class="ghost small" id="importBtn">⤒ Importar progreso</button>

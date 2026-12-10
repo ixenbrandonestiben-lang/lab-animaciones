@@ -258,9 +258,43 @@
     const w = getWorld(worldId) || getWorld(1);
     const id = w ? w.id : 1;
     document.body.dataset.world = String(id);
+    document.body.classList.toggle('world-mid', id >= 3);
     const chip = byId('worldThemeChip');
     if (chip && w) {
       chip.textContent = `🎨 Escenario: ${w.themeName}`;
+    }
+  }
+
+  let sidebarCollapsed = false;
+
+  function applyMode(mode, { persist = true } = {}) {
+    const nextMode = mode === 'pro' ? 'pro' : 'adventure';
+    state.mode = nextMode;
+    document.body.dataset.mode = nextMode;
+    sidebarCollapsed = nextMode === 'adventure';
+    document.body.classList.toggle('sidebar-collapsed', sidebarCollapsed);
+
+    const label = nextMode === 'pro' ? '💼 Modo Pro' : '🧒 Modo Aventura';
+    const homeBtn = byId('homeModeSwitchBtn');
+    const lvBtn = byId('levelModeSwitchBtn');
+    if (homeBtn) homeBtn.textContent = label;
+    if (lvBtn) lvBtn.textContent = nextMode === 'pro' ? '💼 Pro' : '🧒 Aventura';
+    if (persist) save();
+  }
+
+  function toggleSidebar() {
+    sidebarCollapsed = !sidebarCollapsed;
+    document.body.classList.toggle('sidebar-collapsed', sidebarCollapsed);
+  }
+
+  function toggleAppMode() {
+    const next = state.mode === 'pro' ? 'adventure' : 'pro';
+    applyMode(next);
+    toast(next === 'pro'
+      ? '💼 Modo Estudio Pro activado: herramientas completas y rigor desde Nivel 1.'
+      : '🧒 Modo Aventura activado: camino guiado, fichas mágicas y vista limpia.');
+    if (currentLevel && !byId('level').classList.contains('hidden')) {
+      openLevel(currentLevel.id);
     }
   }
 
@@ -471,10 +505,10 @@
     const nextId = nextPendingLevel();
     const nextLv = getLevel(nextId);
     const btn = byId('continueBtn');
-    btn.textContent = state.done.length ? `▶ Seguir en nivel ${nextId}` : '▶ Empezar desde cero (Nivel 1)';
+    btn.textContent = state.done.length ? `▶ Seguir en nivel ${nextId}` : '▶ Jugar Nivel 1';
     btn.onclick = () => openLevel(nextId);
     const tier = LAB.ghost.getDifficulty(nextId);
-    byId('continueHint').textContent = nextLv ? `${nextLv.title} · ${tier.badge}` : '';
+    byId('continueHint').textContent = nextLv ? `${nextLv.title}${state.mode === 'pro' ? ' · ' + tier.badge : ''}` : '';
 
     const worlds = LAB.worlds || [];
     if (!getWorld(activeHomeWorld) || (!isWorldUnlocked(activeHomeWorld) && !state.opts.unlock)) {
@@ -528,9 +562,40 @@
       `;
     }
 
+    const viewMode = state.homeView || 'path';
+    $$('#homeViewToggle button[data-hview]').forEach(b => b.classList.toggle('active', b.dataset.hview === viewMode));
+
+    const pathHost = byId('questPath');
     const grid = byId('stageGrid');
-    grid.innerHTML = '';
     const visibleStages = curWorld ? LAB.stages.filter(st => curWorld.stages.includes(st.id)) : LAB.stages;
+
+    if (pathHost && grid) {
+      pathHost.classList.toggle('hidden', viewMode !== 'path');
+      grid.classList.toggle('hidden', viewMode === 'path');
+    }
+
+    if (viewMode === 'path' && pathHost && LAB.pathMap) {
+      const wLevels = curWorld
+        ? LAB.levels.filter(l => curWorld.stages.includes(l.stage))
+        : LAB.levels;
+      LAB.pathMap.render(pathHost, {
+        world: curWorld,
+        stages: visibleStages,
+        levels: wLevels,
+        state: {
+          done: state.done,
+          stars: state.stars,
+          chestsOpened: state.chestsOpened || [],
+        },
+        isUnlocked,
+        activeLevelId: nextId,
+        onOpenLevel: id => openLevel(id),
+        onLockedClick: () => toast('Completa el nodo anterior para abrir este reto (o activa Modo Libre en Ajustes).'),
+        onOpenChest: (chestId, milestoneId) => openChestReward(chestId, milestoneId),
+      });
+    }
+
+    grid.innerHTML = '';
     for (const st of visibleStages) {
       const stLevels = LAB.levels.filter(l => l.stage === st.id);
       const doneCount = stLevels.filter(l => state.done.includes(l.id)).length;
@@ -1616,8 +1681,84 @@ ${safeJs}
     sel.value = cur;
   }
 
+  function startHomeTourFlow() {
+    if (!LAB.onboarding) return;
+    const steps = [
+      {
+        selector: '#continueBtn',
+        title: 'Tu botón principal de juego',
+        desc: 'Toca aquí para entrar directo a tu siguiente reto. No tienes que configurar nada.',
+        mood: 'happy',
+      },
+      {
+        selector: state.homeView === 'stages' ? '#stageGrid' : '#questPath, #worldTabs',
+        title: 'Tu camino de aventuras',
+        desc: 'Cada círculo es un reto corto de 3 minutos. Cada 5 niveles se abre un cofre con puntos extra.',
+        mood: 'celebrate',
+      },
+      {
+        selector: '#homeModeSwitchBtn',
+        title: 'Cambia de estilo cuando quieras',
+        desc: 'En Modo Aventura jugamos con fichas y símbolos fáciles. En Modo Pro usas el panel técnico completo.',
+        mood: 'idle',
+      },
+    ];
+    LAB.onboarding.startTour({
+      steps,
+      onComplete: () => {
+        state.onboardingDone = true;
+        save();
+      },
+    });
+  }
+
+  function runInitialOnboarding() {
+    if (!LAB.onboarding) return;
+    if (!state.modeChosen) {
+      LAB.onboarding.openModePicker({
+        onSelect: chosen => {
+          state.modeChosen = true;
+          applyMode(chosen);
+          renderHome();
+          if (!state.onboardingDone) {
+            setTimeout(() => startHomeTourFlow(), 260);
+          }
+        },
+      });
+    } else if (!state.onboardingDone) {
+      setTimeout(() => startHomeTourFlow(), 280);
+    }
+  }
+
   function bindEvents() {
     byId('goHome').onclick = () => showView('home');
+    byId('exitLevelBtn')?.addEventListener('click', () => showView('home'));
+    byId('toggleSidebarBtn')?.addEventListener('click', toggleSidebar);
+    byId('homeModeSwitchBtn')?.addEventListener('click', toggleAppMode);
+    byId('levelModeSwitchBtn')?.addEventListener('click', toggleAppMode);
+    $$('#homeViewToggle button[data-hview]').forEach(b => {
+      b.onclick = () => {
+        state.homeView = b.dataset.hview === 'stages' ? 'stages' : 'path';
+        save();
+        renderHome();
+      };
+    });
+    byId('changeModeSettingsBtn')?.addEventListener('click', () => {
+      byId('settingsModal')?.classList.add('hidden');
+      LAB.onboarding?.openModePicker({
+        onSelect: chosen => {
+          state.modeChosen = true;
+          applyMode(chosen);
+          renderHome();
+          if (currentLevel && !byId('level').classList.contains('hidden')) openLevel(currentLevel.id);
+        },
+      });
+    });
+    byId('replayTourBtn')?.addEventListener('click', () => {
+      byId('settingsModal')?.classList.add('hidden');
+      showView('home');
+      setTimeout(() => startHomeTourFlow(), 180);
+    });
     byId('sprintBtn').onclick = toggleSprint;
     byId('scanBtn').onclick = () => triggerCodeScan(false);
     byId('scanErrClose').onclick = hideScanErrorCard;
@@ -1874,7 +2015,9 @@ ${safeJs}
 
   initEditor();
   bindEvents();
+  applyMode(state.mode || 'adventure', { persist: false });
   updateVoiceUI(false);
   updateSprintUI();
   showView('home');
+  runInitialOnboarding();
 })();
