@@ -394,7 +394,19 @@
     return s.split('\n').map(l => l.trim()).filter(Boolean).length;
   }
 
-  function evaluateTab(lang, userText, solText, tierMode = 'full') {
+  function getTargetLangs(level) {
+    if (!level) return ['html'];
+    const sol = level.solution || {};
+    const solLangs = ['html', 'css', 'js'].filter(k => Boolean((sol[k] || '').trim()));
+    if (solLangs.length) return solLangs;
+    const baseLangs = ['html', 'css', 'js'].filter(k => Boolean((level[k] || '').trim()));
+    return baseLangs.length ? baseLangs : ['html'];
+  }
+
+  function evaluateTab(lang, userText, solText, tierMode = 'full', opts = {}) {
+    if (opts && opts.required === false) {
+      return { required: false, complete: true, pct: 100, syntax: { ok: true, reason: '' }, clean: { ok: true }, missingHint: '' };
+    }
     if (!solText || !solText.trim()) {
       return { required: false, complete: true, pct: 100, syntax: { ok: true, reason: '' }, clean: { ok: true }, missingHint: '' };
     }
@@ -415,7 +427,8 @@
       : lang === 'css'
       ? checkCssSyntax(userText)
       : checkJsSyntax(userText);
-    const clean = syntax.ok ? checkCleanCode(lang, userText, solText) : { ok: true };
+    const enforceClean = !opts || opts.enforceCleanCode !== false;
+    const clean = (syntax.ok && enforceClean) ? checkCleanCode(lang, userText, solText) : { ok: true };
 
     const solTokens = extractStructureTokens(lang, solText);
     const userTokens = new Set(extractStructureTokens(lang, userText));
@@ -494,17 +507,20 @@
     });
   }
 
-  function evaluateRound2Complete(level, workingCode, tierMode = 'full', errCount = 0) {
+  function evaluateRound2Complete(level, workingCode, tierMode = 'full', errCount = 0, opts = {}) {
     const sol = {
       html: level.solution?.html ?? level.html ?? '',
       css: level.solution?.css ?? level.css ?? '',
       js: level.solution?.js ?? level.js ?? '',
     };
 
+    const allowed = Array.isArray(opts?.targetLangs) && opts.targetLangs.length ? new Set(opts.targetLangs) : null;
+    const enforceCleanCode = opts?.enforceCleanCode !== false;
+
     const tabs = {
-      html: evaluateTab('html', workingCode.html || '', sol.html, tierMode),
-      css: evaluateTab('css', workingCode.css || '', sol.css, tierMode),
-      js: evaluateTab('js', workingCode.js || '', sol.js, tierMode),
+      html: evaluateTab('html', workingCode.html || '', sol.html, tierMode, { required: !allowed || allowed.has('html'), enforceCleanCode }),
+      css: evaluateTab('css', workingCode.css || '', sol.css, tierMode, { required: !allowed || allowed.has('css'), enforceCleanCode }),
+      js: evaluateTab('js', workingCode.js || '', sol.js, tierMode, { required: !allowed || allowed.has('js'), enforceCleanCode }),
     };
 
     const checkResults = runChecks(level, workingCode);
@@ -568,6 +584,7 @@
     checkJsSyntax,
     checkSyntax,
     checkCleanCode,
+    getTargetLangs,
     evaluateTab,
     runChecks,
     evaluateRound2Complete,

@@ -53,7 +53,7 @@
     return t.replace(/\s+/g, ' ');
   }
 
-  function diagnoseHtml(userText, solText, tierMode, level) {
+  function diagnoseHtml(userText, solText, tierMode, level, opts = {}) {
     const lines = (userText || '').split('\n');
     const fullClean = (userText || '').replace(/<!--[\s\S]*?-->/g, '');
     if (/<[^>]*$/.test(fullClean.trim())) {
@@ -87,7 +87,7 @@
     }
 
     const v = window.LAB?.validator;
-    if (v?.checkCleanCode) {
+    if (opts?.enforceCleanCode !== false && v?.checkCleanCode) {
       const cleanRes = v.checkCleanCode('html', userText, solText);
       if (!cleanRes.ok) {
         return makeErr('html', cleanRes.line, lines, `Código Limpio · ${cleanRes.title}`, cleanRes.what, cleanRes.fix, 'clean');
@@ -95,7 +95,7 @@
     }
 
     if (v && solText.trim()) {
-      const ev = v.evaluateTab('html', userText, solText, tierMode);
+      const ev = v.evaluateTab('html', userText, solText, tierMode, opts);
       if (!ev.complete) {
         if (tierMode === 'full') {
           const uNonEmpty = lines.map((l, i) => ({ t: normLineForCompare('html', l), i })).filter(x => x.t);
@@ -123,7 +123,7 @@
     return { ok: true };
   }
 
-  function diagnoseCss(userText, solText, tierMode, level) {
+  function diagnoseCss(userText, solText, tierMode, level, opts = {}) {
     const lines = (userText || '').split('\n');
     const solProps = new Set([...(solText || '').matchAll(/([a-z-]+)\s*:/gi)].map(m => m[1].toLowerCase()));
     const braceStack = [];
@@ -192,7 +192,7 @@
     }
 
     const v = window.LAB?.validator;
-    if (v?.checkCleanCode) {
+    if (opts?.enforceCleanCode !== false && v?.checkCleanCode) {
       const cleanRes = v.checkCleanCode('css', userText, solText);
       if (!cleanRes.ok) {
         return makeErr('css', cleanRes.line, lines, `Código Limpio · ${cleanRes.title}`, cleanRes.what, cleanRes.fix, 'clean');
@@ -200,7 +200,7 @@
     }
 
     if (v && solText.trim()) {
-      const ev = v.evaluateTab('css', userText, solText, tierMode);
+      const ev = v.evaluateTab('css', userText, solText, tierMode, opts);
       if (!ev.complete) {
         if (tierMode === 'full') {
           const uNonEmpty = lines.map((l, i) => ({ t: normLineForCompare('css', l), i })).filter(x => x.t);
@@ -241,7 +241,7 @@
     return Math.max(0, lines.length - 1);
   }
 
-  function diagnoseJs(userText, solText, tierMode, level, runtimeErr) {
+  function diagnoseJs(userText, solText, tierMode, level, runtimeErr, opts = {}) {
     const lines = (userText || '').split('\n');
     try {
       new Function(userText || '');
@@ -257,7 +257,7 @@
     }
 
     const v = window.LAB?.validator;
-    if (v?.checkCleanCode) {
+    if (opts?.enforceCleanCode !== false && v?.checkCleanCode) {
       const cleanRes = v.checkCleanCode('js', userText, solText);
       if (!cleanRes.ok) {
         return makeErr('js', cleanRes.line, lines, `Código Limpio · ${cleanRes.title}`, cleanRes.what, cleanRes.fix, 'clean');
@@ -265,7 +265,7 @@
     }
 
     if (v && solText.trim()) {
-      const ev = v.evaluateTab('js', userText, solText, tierMode);
+      const ev = v.evaluateTab('js', userText, solText, tierMode, opts);
       if (!ev.complete) {
         return makeErr('js', Math.max(0, lines.length - 1), lines, 'JavaScript incompleto', ev.missingHint, 'Completa todas las instrucciones necesarias en JS.');
       }
@@ -281,7 +281,8 @@
     return { ok: true };
   }
 
-  function diagnoseTab(lang, userText, solText, tierMode, level, runtimeErr = '') {
+  function diagnoseTab(lang, userText, solText, tierMode, level, runtimeErr = '', opts = {}) {
+    if (opts && opts.required === false) return { ok: true };
     if (solText && solText.trim() && !(userText || '').trim()) {
       return {
         ok: false,
@@ -296,9 +297,9 @@
       };
     }
     if (!solText?.trim() && !(userText || '').trim()) return { ok: true };
-    if (lang === 'html') return diagnoseHtml(userText, solText, tierMode, level);
-    if (lang === 'css') return diagnoseCss(userText, solText, tierMode, level);
-    return diagnoseJs(userText, solText, tierMode, level, runtimeErr);
+    if (lang === 'html') return diagnoseHtml(userText, solText, tierMode, level, opts);
+    if (lang === 'css') return diagnoseCss(userText, solText, tierMode, level, opts);
+    return diagnoseJs(userText, solText, tierMode, level, runtimeErr, opts);
   }
 
   // ---------- Animacion visual del escaner ----------
@@ -322,7 +323,7 @@
     if (activeCm) clearClasses(activeCm);
   }
 
-  function runScan({ cm, level, workingCode, setCodeTab, runtimeErr, onStatus, onTickSound, onErrorSound, onSuccess, onError }) {
+  function runScan({ cm, level, workingCode, setCodeTab, runtimeErr, targetLangs = null, enforceCleanCode = true, onStatus, onTickSound, onErrorSound, onSuccess, onError }) {
     cancel();
     if (!cm || !level) return;
     activeCm = cm;
@@ -335,7 +336,11 @@
     };
     const tierMode = window.LAB?.ghost?.getDifficulty(level.id)?.mode || 'full';
 
-    const langs = ['html', 'css', 'js'].filter(k => sol[k].trim() || (workingCode[k] || '').trim());
+    const allowed = Array.isArray(targetLangs) && targetLangs.length ? new Set(targetLangs) : null;
+    const langs = ['html', 'css', 'js'].filter(k => {
+      if (allowed && !allowed.has(k)) return false;
+      return Boolean(sol[k].trim() || (workingCode[k] || '').trim());
+    });
     let lIdx = 0;
 
     function scanNextTab() {
@@ -352,7 +357,7 @@
       setCodeTab(lang);
       clearClasses(cm);
 
-      const diag = diagnoseTab(lang, workingCode[lang] || '', sol[lang], tierMode, level, lang === 'js' ? runtimeErr : '');
+      const diag = diagnoseTab(lang, workingCode[lang] || '', sol[lang], tierMode, level, lang === 'js' ? runtimeErr : '', { enforceCleanCode });
       const total = Math.max(1, cm.lineCount());
       const stepMs = Math.max(85, Math.min(220, Math.floor(1300 / total)));
       const stopLine = diag.ok ? -1 : Math.min(diag.error.line, total - 1);
