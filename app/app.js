@@ -660,7 +660,74 @@
   let lastProbe = { domCount: 0, hasVisible: false, hasMotion: false, errCount: 0 };
   let showGhostPreview = false;
 
+  // ---------- Estado de 4 Micro-Retos v5 ----------
+  let questPlan = [];
+  let questIdx = 0;
+  let questDone = new Set();
+  let currentTargetLangs = ['html'];
+  let currentEnforceClean = true;
+
   const CM_MODES = { html: 'htmlmixed', css: 'css', js: 'javascript' };
+
+  function renderQuestProgress() {
+    const host = byId('questProgress');
+    if (!host || !questPlan.length) return;
+    const icons = { tiles: '🧩', explore: '👀', fill: '🎯', bughunt: '🐛', build: '⚔️' };
+    const maxUnlockedIdx = Math.min(questPlan.length - 1, questDone.size);
+    host.innerHTML = questPlan.map((st, i) => {
+      const done = questDone.has(i);
+      const active = i === questIdx && currentRound !== 3;
+      const locked = !done && i > maxUnlockedIdx;
+      const cls = 'q-seg' + (done ? ' done' : '') + (active ? ' active' : '') + (locked ? ' locked' : '');
+      return `<button type="button" class="${cls}" data-qstep="${i}" ${locked && state.mode === 'adventure' && !state.opts.unlock ? 'disabled' : ''} title="${escHtml(st.title)}"><span>${done ? '✓' : (icons[st.type] || (i + 1))}</span><span>${escHtml(st.shortLabel || ('Paso ' + (i + 1)))}</span></button>`;
+    }).join('');
+    host.querySelectorAll('.q-seg').forEach(btn => {
+      btn.onclick = () => {
+        const targetIdx = Number(btn.dataset.qstep);
+        if (!Number.isNaN(targetIdx)) renderQuestStep(targetIdx);
+      };
+    });
+  }
+
+  function updateTabLocksUI() {
+    const isolate = currentRound === 2;
+    const targets = new Set(currentTargetLangs);
+    $$('#codeTabs button[data-code]').forEach(b => {
+      const k = b.dataset.code;
+      const locked = isolate && !targets.has(k);
+      b.classList.toggle('tab-locked', locked);
+      const baseLabel = k.toUpperCase();
+      b.textContent = locked ? `🔒 ${baseLabel}` : baseLabel;
+      b.title = locked ? `${baseLabel} ya viene listo de fondo en este nivel` : `Editar ${baseLabel}`;
+    });
+    if (cm) {
+      const ro = isolate && !targets.has(activeLang);
+      cm.setOption('readOnly', ro);
+    }
+  }
+
+  function setEditorSurfaceMode(mode) {
+    const isInteractive = mode === 'interactive';
+    const qHost = byId('questInteractiveHost');
+    const codeTabs = byId('codeTabs');
+    const edHost = byId('editorHost');
+    const stBar = byId('editorStatusBar');
+    const symBar = byId('symbolBar');
+
+    if (qHost) qHost.classList.toggle('hidden', !isInteractive);
+    if (codeTabs) codeTabs.classList.toggle('hidden', isInteractive);
+    if (edHost) edHost.classList.toggle('hidden', isInteractive);
+    if (symBar) symBar.classList.toggle('hidden', isInteractive);
+    if (isInteractive && stBar) stBar.classList.add('hidden');
+
+    if (!isInteractive) {
+      updateTabLocksUI();
+      if (symBar && LAB.symbolBar && cm) {
+        LAB.symbolBar.render(symBar, activeLang, cm);
+      }
+      setTimeout(() => { cm?.refresh(); LAB.ghost.render(); }, 15);
+    }
+  }
 
   function syncGhostOverlay() {
     const diffBadge = byId('ghostDiffBadge');
@@ -766,6 +833,11 @@
     cm.setValue(workingCode[lang] || '');
     cm.clearHistory();
     suppressChange = false;
+    updateTabLocksUI();
+    const symBar = byId('symbolBar');
+    if (symBar && !symBar.classList.contains('hidden') && LAB.symbolBar) {
+      LAB.symbolBar.render(symBar, lang, cm);
+    }
     syncGhostOverlay();
     setTimeout(() => { cm.refresh(); LAB.ghost.render(); }, 10);
   }
