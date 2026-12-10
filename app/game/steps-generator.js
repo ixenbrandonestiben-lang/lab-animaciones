@@ -156,11 +156,13 @@
     const sol = levelSolution(level);
     const steps = [];
     const tier = 'full';
+    const v = window.LAB?.validator;
+    const targetLangs = v?.getTargetLangs ? v.getTargetLangs(level) : ['html', 'css', 'js'];
 
     const makeTabTest = lang => code => {
-      const v = window.LAB?.validator;
-      if (v) {
-        const res = v.evaluateTab(lang, code[lang] || '', sol[lang] || '', tier);
+      const val = window.LAB?.validator;
+      if (val) {
+        const res = val.evaluateTab(lang, code[lang] || '', sol[lang] || '', tier, { required: targetLangs.includes(lang) });
         if (!res.complete) return false;
       } else {
         if (!(code[lang] || '').trim()) return false;
@@ -169,8 +171,8 @@
       return tabChecks.every(ch => makeStepTest(level, ch)(code));
     };
 
-    if (sol.html.trim()) {
-      const htmlOnly = !sol.css.trim() && !sol.js.trim();
+    if (sol.html.trim() && targetLangs.includes('html')) {
+      const htmlOnly = !targetLangs.includes('css') && !targetLangs.includes('js');
       const firstTag = (sol.html.match(/<([a-z][a-z0-9]*)/i) || [])[1] || 'h1';
       if (htmlOnly) {
         steps.push({
@@ -192,7 +194,7 @@
       });
     }
 
-    if (sol.css.trim()) {
+    if (sol.css.trim() && targetLangs.includes('css')) {
       steps.push({
         tab: 'css',
         title: 'Copia completo el CSS',
@@ -203,7 +205,7 @@
       });
     }
 
-    if (sol.js.trim()) {
+    if (sol.js.trim() && targetLangs.includes('js')) {
       steps.push({
         tab: 'js',
         title: 'Copia el código JavaScript',
@@ -220,8 +222,8 @@
       const prevTest = last.test;
       last.test = code => {
         if (!prevTest(code)) return false;
-        const v = window.LAB?.validator;
-        return v ? v.evaluateRound2Complete(level, code, tier, 0).allDone : true;
+        const val = window.LAB?.validator;
+        return val ? val.evaluateRound2Complete(level, code, tier, 0).allDone : true;
       };
     }
 
@@ -449,9 +451,14 @@
       },
     };
 
+    const targetLangs = window.LAB?.validator?.getTargetLangs
+      ? window.LAB.validator.getTargetLangs(level)
+      : ['html', 'css', 'js'].filter(k => Boolean((level.solution?.[k] || '').trim()));
+
     return {
       levelId: level.id,
       isBoss,
+      targetLangs,
       modeLabel: modeLabelFor(level),
       bossName: isBoss ? level.title.replace(/^JEFE(?:\s+FINAL)?:\s*/i, '') : '',
       bossMaxHp: 100,
