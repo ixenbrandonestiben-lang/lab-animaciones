@@ -2,6 +2,20 @@
 
 Todos los cambios importantes de **Lab Animaciones** se documentan aquí. El proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
+## [5.0.0] - 2026-12-09
+
+### Agregado
+- **Modo Aventura vs. Modo Estudio Pro (`LAB.onboarding` y `#modePickerModal`):** selector de bienvenida en la primera visita + tour guiado de 3 pasos (`#onboardingOverlay`) y cambio instantáneo entre modos sin perder tu progreso ni racha. Modo Aventura simplifica el HUD para que un niño de 10–11 años juegue solo desde el primer minuto; Modo Estudio Pro conserva el panel técnico completo y rigor de industria desde el Nivel 1.
+- **Camino Visual estilo Duolingo en curva S (`LAB.pathMap`, `#questPath`):** nodos 3D presionables con mascote posada, jefes `👑` cada 10 niveles y **cofres de hito cada 5 niveles (`+75 XP`)** en modal celebratorio `#chestModal`, alternable con la vista clásica de etapas (`📋 Etapas`).
+- **Mascota viva Bit (`LAB.mascot`):** SVG offline con 6 estados de ánimo (`idle`, `happy`, `thinking`, `oops`, `celebrate`, `speaking`) sincronizados con la voz sintetizada, errores del escáner, escudos y victorias.
+- **Ciclo de 4 Micro-Retos por nivel (`LAB.quest`):**
+  1. **Fichas Magnéticas (`LAB.tiles.mountTiles`)** en Modo Aventura para retos compactos (≤ 16 líneas) o **Antes vs. Meta** (`beforeCode` vs `metaCode` + sliders en vivo) resolviendo la contradicción previa de Ronda 1.
+  2. **Completa el Hueco (`LAB.tiles.mountFill`)** con chips tocables y vista previa actualizada al instante.
+  3. **Caza el Bug (`LAB.bugHunter`)** determinista para los 300 niveles (detecta la línea rota y elige la reparación correcta).
+  4. **Construye en Editor Real** con **aislamiento de pestañas** (`getTargetLangs` / `getBackgroundCode`), **Barra Rápida de Símbolos** (`LAB.symbolBar`: `< >`, `</>`, `{ }`, `;`, `:`, `2 esp`, `↩`) para eliminar la fricción del teclado en español, Calco Fantasma progresivo y Escáner línea por línea.
+- **Escudos de Precisión (`🛡️🛡️🛡️`, `#shieldPill`):** los fallos descuentan un escudo sin bloquear intentos; completar el editor con `3/3` otorga **Escudo Dorado (+50 XP)**.
+- **Validador integral `tools/validate-v5.js`:** verifica los 300 niveles en ambos modos, aislamiento por pestaña, fichas/huecos/bugs y cero falsos positivos del escáner.
+
 ## [4.0.0] - 2026-12-09
 
 ### Agregado
