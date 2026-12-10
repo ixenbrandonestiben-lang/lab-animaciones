@@ -990,6 +990,10 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
 .shield-pill.low { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 14%, var(--bg3)); }
 .shield-pill.lost-shake { animation: bitShake .4s ease; border-color: var(--bad); }
 
+/* ---------- Modal Cofre de Hito ---------- */
+.chest-modal-card { border-color: var(--warn); box-shadow: 0 0 60px -18px rgba(251, 191, 36, .65); }
+.chest-burst { font-size: 3.6rem; animation: wiggle .9s cubic-bezier(.34,1.56,.64,1) both; filter: drop-shadow(0 0 18px rgba(251, 191, 36, .55)); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1280px) {
   .workspace { grid-template-columns: minmax(290px, 340px) 1fr; grid-template-rows: 1fr 1fr; }
