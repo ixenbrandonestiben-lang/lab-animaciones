@@ -195,6 +195,8 @@
   const sfxScanTick = () => beep([[680, 0, 0.045, 'sine', 0.05]]);
   const sfxScanError = () => beep([[240, 0, 0.14, 'sawtooth', 0.11], [180, 0.11, 0.22, 'sawtooth', 0.11]]);
   const sfxWorldUnlock = () => beep([[440, 0, 0.14], [554, 0.09, 0.14], [659, 0.18, 0.16], [880, 0.28, 0.22], [1108, 0.4, 0.4]]);
+  const sfxChest = () => beep([[523, 0, 0.12], [659, 0.08, 0.12], [784, 0.16, 0.14], [1046, 0.24, 0.35], [1318, 0.32, 0.4]]);
+  const sfxSnap = () => beep([[720, 0, 0.05, 'triangle', 0.07]]);
 
   // ---------- Helpers DOM ----------
   const $ = (s, r = document) => r.querySelector(s);
@@ -288,6 +290,53 @@
     };
     modal.classList.remove('hidden');
     LAB.voice.speak(`¡Felicidades! Desbloqueaste el Mundo ${world.id}: ${world.name}. El escenario evolucionó a ${world.themeName}.`, { force: true });
+  }
+
+  // ---------- Escudos de Precisión y Cofres de Hito ----------
+  let shieldsLeft = 3;
+
+  function renderShields() {
+    const el = byId('shieldPill');
+    if (!el) return;
+    const on = '🛡️'.repeat(shieldsLeft);
+    const off = '·'.repeat(Math.max(0, 3 - shieldsLeft));
+    el.textContent = on + off;
+    el.classList.toggle('low', shieldsLeft <= 1);
+  }
+
+  function loseShield(tipText = '') {
+    if (shieldsLeft > 0) shieldsLeft--;
+    renderShields();
+    const el = byId('shieldPill');
+    if (el) {
+      el.classList.remove('lost-shake');
+      void el.offsetWidth;
+      el.classList.add('lost-shake');
+    }
+    LAB.mascot?.setMood('oops', 1800);
+    if (tipText) toast(tipText);
+  }
+
+  function openChestReward(chestId, milestoneId) {
+    const opened = Array.isArray(state.chestsOpened) ? state.chestsOpened : [];
+    const key = String(chestId || milestoneId);
+    if (opened.includes(key) || opened.includes(String(milestoneId))) {
+      toast('Ya abriste este cofre.');
+      return;
+    }
+    state.chestsOpened = [...opened, String(milestoneId)];
+    state.xp += 75;
+    save();
+    sfxChest();
+    renderStats();
+    const modal = byId('chestModal');
+    if (modal) {
+      byId('chestTitle').textContent = `¡Cofre del Nivel ${milestoneId}!`;
+      byId('chestDesc').textContent = `Completaste los 5 retos hasta el nivel ${milestoneId}. ¡Sigue acumulando poder!`;
+      byId('chestXpBadge').textContent = '+75 XP';
+      modal.classList.remove('hidden');
+    }
+    if (!byId('home').classList.contains('hidden')) renderHome();
   }
 
   // ---------- Toast ----------
@@ -1778,6 +1827,10 @@ ${safeJs}
       toast('Progreso reiniciado.');
     };
 
+    byId('chestCloseBtn')?.addEventListener('click', () => {
+      byId('chestModal')?.classList.add('hidden');
+      renderHome();
+    });
     $$('[data-close]').forEach(b => b.onclick = () => b.closest('.modal').classList.add('hidden'));
     $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.add('hidden'); }));
 
