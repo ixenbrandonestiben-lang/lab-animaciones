@@ -1681,8 +1681,84 @@ ${safeJs}
     sel.value = cur;
   }
 
+  function startHomeTourFlow() {
+    if (!LAB.onboarding) return;
+    const steps = [
+      {
+        selector: '#continueBtn',
+        title: 'Tu botón principal de juego',
+        desc: 'Toca aquí para entrar directo a tu siguiente reto. No tienes que configurar nada.',
+        mood: 'happy',
+      },
+      {
+        selector: state.homeView === 'stages' ? '#stageGrid' : '#questPath, #worldTabs',
+        title: 'Tu camino de aventuras',
+        desc: 'Cada círculo es un reto corto de 3 minutos. Cada 5 niveles se abre un cofre con puntos extra.',
+        mood: 'celebrate',
+      },
+      {
+        selector: '#homeModeSwitchBtn',
+        title: 'Cambia de estilo cuando quieras',
+        desc: 'En Modo Aventura jugamos con fichas y símbolos fáciles. En Modo Pro usas el panel técnico completo.',
+        mood: 'idle',
+      },
+    ];
+    LAB.onboarding.startTour({
+      steps,
+      onComplete: () => {
+        state.onboardingDone = true;
+        save();
+      },
+    });
+  }
+
+  function runInitialOnboarding() {
+    if (!LAB.onboarding) return;
+    if (!state.modeChosen) {
+      LAB.onboarding.openModePicker({
+        onSelect: chosen => {
+          state.modeChosen = true;
+          applyMode(chosen);
+          renderHome();
+          if (!state.onboardingDone) {
+            setTimeout(() => startHomeTourFlow(), 260);
+          }
+        },
+      });
+    } else if (!state.onboardingDone) {
+      setTimeout(() => startHomeTourFlow(), 280);
+    }
+  }
+
   function bindEvents() {
     byId('goHome').onclick = () => showView('home');
+    byId('exitLevelBtn')?.addEventListener('click', () => showView('home'));
+    byId('toggleSidebarBtn')?.addEventListener('click', toggleSidebar);
+    byId('homeModeSwitchBtn')?.addEventListener('click', toggleAppMode);
+    byId('levelModeSwitchBtn')?.addEventListener('click', toggleAppMode);
+    $$('#homeViewToggle button[data-hview]').forEach(b => {
+      b.onclick = () => {
+        state.homeView = b.dataset.hview === 'stages' ? 'stages' : 'path';
+        save();
+        renderHome();
+      };
+    });
+    byId('changeModeSettingsBtn')?.addEventListener('click', () => {
+      byId('settingsModal')?.classList.add('hidden');
+      LAB.onboarding?.openModePicker({
+        onSelect: chosen => {
+          state.modeChosen = true;
+          applyMode(chosen);
+          renderHome();
+          if (currentLevel && !byId('level').classList.contains('hidden')) openLevel(currentLevel.id);
+        },
+      });
+    });
+    byId('replayTourBtn')?.addEventListener('click', () => {
+      byId('settingsModal')?.classList.add('hidden');
+      showView('home');
+      setTimeout(() => startHomeTourFlow(), 180);
+    });
     byId('sprintBtn').onclick = toggleSprint;
     byId('scanBtn').onclick = () => triggerCodeScan(false);
     byId('scanErrClose').onclick = hideScanErrorCard;
@@ -1939,7 +2015,9 @@ ${safeJs}
 
   initEditor();
   bindEvents();
+  applyMode(state.mode || 'adventure', { persist: false });
   updateVoiceUI(false);
   updateSprintUI();
   showView('home');
+  runInitialOnboarding();
 })();
