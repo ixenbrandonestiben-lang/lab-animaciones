@@ -1029,17 +1029,12 @@ ${safeJs}
     }
   }
 
-  // ---------- Ronda 1 ----------
-  function renderRound1() {
-    const r1 = currentPlan.round1;
-    byId('lvHook').textContent = currentLevel.hook;
-    byId('lvConcept').innerHTML = (currentLevel.concept || []).map(p => `<p>${p}</p>`).join('');
-    byId('lvAnalogy').innerHTML = currentLevel.analogy || '';
-    byId('r1Prompt').textContent = r1.prompt;
-
+  // ---------- Flujo 4 Micro-Retos v5 ----------
+  function showInteractiveControls(ctrlList) {
     const host = byId('r1Controls');
+    if (!host) return;
     host.innerHTML = '';
-    r1.controls.forEach(ctrl => {
+    (ctrlList || []).forEach(ctrl => {
       if (ctrl.type === 'range') {
         const row = document.createElement('div');
         row.className = 'r1-row';
@@ -1079,6 +1074,161 @@ ${safeJs}
         host.appendChild(b);
       }
     });
+  }
+
+  function renderQuestStep(idx, speak = true) {
+    if (!currentLevel || !questPlan.length) return;
+    const clampedIdx = Math.max(0, Math.min(idx, questPlan.length - 1));
+    const step = questPlan[clampedIdx];
+    questIdx = clampedIdx;
+    LAB.scanner.cancel();
+    clearTimeout(autoScanTimer);
+    hideScanErrorCard();
+    byId('scanBtn')?.classList.remove('scan-ready');
+    renderQuestProgress();
+
+    if (step.type === 'build') {
+      setRound(2, speak);
+      return;
+    }
+
+    currentRound = 1;
+    $$('#roundStepper button').forEach(b => b.classList.toggle('active', Number(b.dataset.round) === 1));
+    byId('paneR1').classList.add('active');
+    byId('paneR2').classList.remove('active');
+    byId('paneR3').classList.remove('active');
+    setEditorSurfaceMode('interactive');
+    updateBossBar(currentPlan?.isBoss ? 100 : 0, false);
+
+    byId('lvHook').textContent = currentLevel.hook || '';
+    byId('lvConcept').innerHTML = (currentLevel.concept || []).map(p => `<p>${p}</p>`).join('');
+    byId('lvAnalogy').innerHTML = currentLevel.analogy || '';
+    byId('r1Prompt').textContent = step.description || '';
+
+    const nextStepIdx = Math.min(questPlan.length - 1, clampedIdx + 1);
+    const goBtn = byId('goR2Btn');
+    const nextStep = questPlan[nextStepIdx];
+    goBtn.textContent = `Siguiente: ${nextStep?.shortLabel || 'Construir'} →`;
+    goBtn.onclick = () => {
+      questDone.add(clampedIdx);
+      renderQuestStep(nextStepIdx, true);
+    };
+
+    const qHost = byId('questInteractiveHost');
+    const r1CtrlWrap = byId('r1Controls');
+    const previewMerged = merged => {
+      workingCode = { html: merged.html || '', css: merged.css || '', js: merged.js || '' };
+      runPreview(false);
+    };
+
+    if (step.type === 'tiles' && LAB.tiles && step.challenge) {
+      if (r1CtrlWrap) r1CtrlWrap.innerHTML = '';
+      previewMerged(step.backgroundCode || { html: '', css: '', js: '' });
+      LAB.tiles.mountTiles(qHost, step.challenge, {
+        backgroundCode: step.backgroundCode,
+        onPreview: w => { sfxSnap(); previewMerged(w); },
+        onWrong: () => loseShield('Orden distinto. Toca las ranuras para reacomodar sin perder tu avance.'),
+        onSolved: () => {
+          sfxCheck();
+          questDone.add(0);
+          state.xp += 15;
+          save();
+          renderStats();
+          renderQuestProgress();
+          LAB.mascot?.setMood('happy', 1500);
+          mentorSay('¡Bien armado! Así se ve tu código cobrando vida. Vamos a completar huecos.', '¡Bien armado! Vamos al paso dos.', speak);
+          setTimeout(() => renderQuestStep(1, false), 850);
+        },
+      });
+      mentorSay(`<b>Paso 1 · Fichas:</b> ${step.description}`, step.title, speak);
+    } else if (step.type === 'explore') {
+      showInteractiveControls((step.controls || []).filter(c => c.type !== 'toggle'));
+      let viewKind = 'before';
+      const renderExploreCard = () => {
+        const shown = viewKind === 'meta' ? step.metaCode : step.beforeCode;
+        workingCode = { html: shown.html || '', css: shown.css || '', js: shown.js || '' };
+        runPreview(true);
+        qHost.innerHTML = `
+          <div class="quest-guide-card">
+            <h3>👀 Compara el Antes y la Meta</h3>
+            <p>${escHtml(step.description)}</p>
+            <div class="before-meta-bar">
+              <button type="button" data-ev="before" class="${viewKind === 'before' ? 'active' : ''}">🧱 Ver Antes (inicio)</button>
+              <button type="button" data-ev="meta" class="${viewKind === 'meta' ? 'active' : ''}">✨ Ver Meta (terminado)</button>
+            </div>
+          </div>
+          <pre class="tiles-context">${escHtml(shown[step.lang] || shown.css || shown.html || shown.js || '// Sin código aún')}</pre>
+          <div class="tile-actions">
+            <button type="button" class="btn-fill-check" id="exploreNextBtn">🎯 Listo, ir a Huecos →</button>
+          </div>
+        `;
+        qHost.querySelectorAll('[data-ev]').forEach(b => {
+          b.onclick = () => { viewKind = b.dataset.ev; renderExploreCard(); };
+        });
+        qHost.querySelector('#exploreNextBtn').onclick = () => {
+          questDone.add(0);
+          renderQuestStep(1, true);
+        };
+      };
+      renderExploreCard();
+      mentorSay(`<b>Paso 1 · Descubrir:</b> Mira la diferencia entre Antes y Meta antes de programar.`, step.title, speak);
+    } else if (step.type === 'fill' && LAB.tiles && step.challenge) {
+      if (r1CtrlWrap) r1CtrlWrap.innerHTML = '';
+      LAB.tiles.mountFill(qHost, step.challenge, {
+        backgroundCode: step.backgroundCode,
+        onPreview: w => previewMerged(w),
+        onWrong: d => loseShield(`Revisa el hueco ${d.index + 1}: usa las sugerencias debajo del código.`),
+        onSolved: () => {
+          sfxCheck();
+          questDone.add(1);
+          state.xp += 20;
+          save();
+          renderStats();
+          renderQuestProgress();
+          LAB.mascot?.setMood('happy', 1500);
+          mentorSay('¡Exacto! Ya dominas las piezas clave. Ahora busca el bug escondido.', '¡Exacto! Ahora caza el bug.', speak);
+          setTimeout(() => renderQuestStep(2, false), 850);
+        },
+      });
+      previewMerged({
+        ...step.backgroundCode,
+        [step.challenge.lang]: step.challenge.template || step.backgroundCode?.[step.challenge.lang] || '',
+      });
+      mentorSay(`<b>Paso 2 · Completa el Hueco:</b> ${step.description}`, step.title, speak);
+    } else if (step.type === 'bughunt' && LAB.bugHunter && step.challenge) {
+      if (r1CtrlWrap) r1CtrlWrap.innerHTML = '';
+      previewMerged({
+        ...step.backgroundCode,
+        [step.challenge.lang]: step.challenge.buggyCode,
+      });
+      LAB.bugHunter.mountBugHunter(qHost, step.challenge, {
+        backgroundCode: step.backgroundCode,
+        onPreview: w => previewMerged(w),
+        onWrongPick: () => loseShield('Esa línea no tiene error. Revisa etiquetas abiertas, ";" o sangría.'),
+        onSolved: () => {
+          sfxCheck();
+          questDone.add(2);
+          state.xp += 25;
+          save();
+          renderStats();
+          renderQuestProgress();
+          LAB.mascot?.setMood('celebrate', 1600);
+          mentorSay('¡Bug cazado y reparado! Ya estás listo para construirlo tú solo en el editor.', '¡Bug reparado! Último paso: escríbelo en el editor.', speak);
+          setTimeout(() => renderQuestStep(3, true), 950);
+        },
+      });
+      mentorSay(`<b>Paso 3 · Caza el Bug:</b> Toca la línea rota para detectar y curar el fallo.`, step.title, speak);
+    }
+  }
+
+  // ---------- Ronda 1 ----------
+  function renderRound1() {
+    const r1 = currentPlan.round1;
+    byId('lvHook').textContent = currentLevel.hook;
+    byId('lvConcept').innerHTML = (currentLevel.concept || []).map(p => `<p>${p}</p>`).join('');
+    byId('lvAnalogy').innerHTML = currentLevel.analogy || '';
+    byId('r1Prompt').textContent = r1.prompt;
+    showInteractiveControls(r1.controls);
   }
 
   // ---------- Ronda 2 ----------
