@@ -1012,6 +1012,27 @@ body[data-mode="adventure"].world-mid .xray-toggle { display: flex !important; }
 body[data-mode="pro"] .quest-progress,
 body[data-mode="pro"] .shield-pill { display: flex; }
 
+/* ---------- Pestanas bloqueadas y explorador Antes/Meta ---------- */
+#codeTabs button[data-code].tab-locked {
+  opacity: .68;
+  color: var(--ok);
+  border: 1px dashed color-mix(in srgb, var(--ok) 35%, var(--line));
+}
+.before-meta-bar {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  padding: 10px 12px; border-radius: 12px; background: var(--bg3); border: 1px solid var(--line);
+}
+.before-meta-bar button { padding: 7px 14px; border-radius: 9px; font-weight: 700; font-size: .84rem; background: var(--bg2); border: 1px solid var(--line); color: var(--muted); }
+.before-meta-bar button.active { background: var(--stage); color: #0b0d12; border-color: transparent; }
+
+.quest-guide-card {
+  background: color-mix(in srgb, var(--stage) 10%, var(--bg3));
+  border: 1.5px solid color-mix(in srgb, var(--stage) 38%, var(--line));
+  border-radius: 14px; padding: 14px; margin-bottom: 12px;
+}
+.quest-guide-card h3 { font-size: 1.02rem; margin: 0 0 6px; color: var(--stage); }
+.quest-guide-card p { margin: 0 0 8px; font-size: .9rem; line-height: 1.5; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1280px) {
   .workspace { grid-template-columns: minmax(290px, 340px) 1fr; grid-template-rows: 1fr 1fr; }
