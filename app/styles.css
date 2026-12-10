@@ -925,6 +925,50 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
 .fill-chip:hover { border-color: var(--accent); }
 .fill-chip.is-selected { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, var(--bg2)); }
 
+/* ---------- Mini-juego Caza el Bug ---------- */
+.bughunt-quest { display: flex; flex-direction: column; gap: 12px; }
+.bughunt-step-banner {
+  padding: 9px 13px; border-radius: 11px; font-weight: 800; font-size: .88rem;
+  background: color-mix(in srgb, var(--warn) 14%, var(--bg3));
+  border: 1px solid color-mix(in srgb, var(--warn) 38%, var(--line));
+  color: var(--warn);
+}
+.bughunt-code {
+  display: flex; flex-direction: column; gap: 3px; padding: 10px;
+  border-radius: 12px; background: #0c1018; border: 1px solid var(--line); overflow-x: auto;
+}
+.bughunt-line {
+  display: flex; align-items: baseline; gap: 10px; width: 100%; text-align: left;
+  padding: 5px 8px; border-radius: 8px; font-size: .85rem; line-height: 1.45;
+  border: 1px solid transparent; transition: background .15s, border-color .15s;
+}
+.bughunt-line:hover { background: rgba(255, 255, 255, .05); border-color: var(--line); }
+.bughunt-lnum { color: var(--muted); opacity: .55; min-width: 22px; text-align: right; font-family: ui-monospace, monospace; font-size: .76rem; }
+.bughunt-code-text { background: none; border: 0; padding: 0; color: var(--text); white-space: pre; font-size: inherit; }
+.bughunt-line.is-bug-found { background: rgba(244, 63, 94, .22); border-color: #f43f5e; }
+.bughunt-line.is-bug-fixed { background: rgba(52, 211, 153, .18); border-color: var(--ok); }
+.bughunt-line.is-wrong-flash { animation: bitShake .35s ease; background: rgba(248, 113, 113, .14); }
+.bughunt-diag {
+  padding: 13px 14px; border-radius: 13px;
+  background: #17121b; border: 1.5px solid #f43f5e; display: flex; flex-direction: column; gap: 8px;
+}
+.bughunt-diag-title { font-weight: 800; font-size: .92rem; color: #fda4af; }
+.bughunt-diag-explain { margin: 0; font-size: .84rem; color: var(--text); line-height: 1.45; }
+.bughunt-repairs-label { font-size: .8rem; font-weight: 700; color: var(--ok); }
+.bughunt-repairs { display: flex; flex-direction: column; gap: 6px; }
+.bughunt-repair-btn {
+  text-align: left; padding: 8px 11px; border-radius: 9px;
+  background: var(--bg2); border: 1.5px solid var(--line); transition: border-color .15s, transform .12s;
+}
+.bughunt-repair-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateX(2px); }
+.bughunt-repair-btn code { background: none; border: 0; padding: 0; color: var(--text); white-space: pre; }
+.bughunt-repair-btn.is-ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 15%, var(--bg2)); }
+.bughunt-repair-btn.is-err { border-color: var(--bad); animation: bitShake .35s ease; }
+.bughunt-feedback { font-size: .84rem; font-weight: 700; min-height: 1.2em; }
+.bughunt-feedback.is-info { color: var(--accent); }
+.bughunt-feedback.is-err { color: var(--bad); }
+.bughunt-feedback.is-ok { color: var(--ok); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1280px) {
   .workspace { grid-template-columns: minmax(290px, 340px) 1fr; grid-template-rows: 1fr 1fr; }
