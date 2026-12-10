@@ -1,6 +1,7 @@
 (() => {
   'use strict';
 
+  const STORAGE_KEY_V5 = 'lab_animaciones_v5';
   const STORAGE_KEY_V4 = 'lab_animaciones_v4';
   const STORAGE_KEY_V3 = 'lab_animaciones_v3';
   const STORAGE_KEY_V2 = 'lab_animaciones_v2';
@@ -61,6 +62,12 @@
     lastDay: null,
     lastLevel: 1,
     openStage: 1,
+    mode: 'adventure',
+    modeChosen: false,
+    onboardingDone: false,
+    homeView: 'path',
+    shieldsBest: {},
+    chestsOpened: [],
     opts: {
       ghostAuto: true,
       voice: true,
@@ -84,6 +91,23 @@
   function loadState() {
     try {
       const d = defaultState();
+      const rawV5 = localStorage.getItem(STORAGE_KEY_V5);
+      if (rawV5) {
+        const parsed = JSON.parse(rawV5);
+        return {
+          ...d,
+          ...parsed,
+          opts: { ...d.opts, ...(parsed.opts || {}) },
+          done: Array.isArray(parsed.done) ? parsed.done : [],
+          unlockedSpells: Array.isArray(parsed.unlockedSpells) ? parsed.unlockedSpells : [],
+          stars: parsed.stars && typeof parsed.stars === 'object' ? parsed.stars : {},
+          roundCode: parsed.roundCode && typeof parsed.roundCode === 'object' ? parsed.roundCode : {},
+          challenges: parsed.challenges && typeof parsed.challenges === 'object' ? parsed.challenges : {},
+          arenaProjects: Array.isArray(parsed.arenaProjects) ? parsed.arenaProjects : [],
+          shieldsBest: parsed.shieldsBest && typeof parsed.shieldsBest === 'object' ? parsed.shieldsBest : {},
+          chestsOpened: Array.isArray(parsed.chestsOpened) ? parsed.chestsOpened : [],
+        };
+      }
       const rawV4 = localStorage.getItem(STORAGE_KEY_V4);
       if (rawV4) {
         const parsed = JSON.parse(rawV4);
@@ -139,7 +163,7 @@
 
   let state = loadState();
   const save = () => {
-    try { localStorage.setItem(STORAGE_KEY_V4, JSON.stringify(state)); } catch {}
+    try { localStorage.setItem(STORAGE_KEY_V5, JSON.stringify(state)); } catch {}
   };
 
   // ---------- Audio (Web Audio API 100% offline) ----------
@@ -171,6 +195,8 @@
   const sfxScanTick = () => beep([[680, 0, 0.045, 'sine', 0.05]]);
   const sfxScanError = () => beep([[240, 0, 0.14, 'sawtooth', 0.11], [180, 0.11, 0.22, 'sawtooth', 0.11]]);
   const sfxWorldUnlock = () => beep([[440, 0, 0.14], [554, 0.09, 0.14], [659, 0.18, 0.16], [880, 0.28, 0.22], [1108, 0.4, 0.4]]);
+  const sfxChest = () => beep([[523, 0, 0.12], [659, 0.08, 0.12], [784, 0.16, 0.14], [1046, 0.24, 0.35], [1318, 0.32, 0.4]]);
+  const sfxSnap = () => beep([[720, 0, 0.05, 'triangle', 0.07]]);
 
   // ---------- Helpers DOM ----------
   const $ = (s, r = document) => r.querySelector(s);
@@ -264,6 +290,53 @@
     };
     modal.classList.remove('hidden');
     LAB.voice.speak(`¡Felicidades! Desbloqueaste el Mundo ${world.id}: ${world.name}. El escenario evolucionó a ${world.themeName}.`, { force: true });
+  }
+
+  // ---------- Escudos de Precisión y Cofres de Hito ----------
+  let shieldsLeft = 3;
+
+  function renderShields() {
+    const el = byId('shieldPill');
+    if (!el) return;
+    const on = '🛡️'.repeat(shieldsLeft);
+    const off = '·'.repeat(Math.max(0, 3 - shieldsLeft));
+    el.textContent = on + off;
+    el.classList.toggle('low', shieldsLeft <= 1);
+  }
+
+  function loseShield(tipText = '') {
+    if (shieldsLeft > 0) shieldsLeft--;
+    renderShields();
+    const el = byId('shieldPill');
+    if (el) {
+      el.classList.remove('lost-shake');
+      void el.offsetWidth;
+      el.classList.add('lost-shake');
+    }
+    LAB.mascot?.setMood('oops', 1800);
+    if (tipText) toast(tipText);
+  }
+
+  function openChestReward(chestId, milestoneId) {
+    const opened = Array.isArray(state.chestsOpened) ? state.chestsOpened : [];
+    const key = String(chestId || milestoneId);
+    if (opened.includes(key) || opened.includes(String(milestoneId))) {
+      toast('Ya abriste este cofre.');
+      return;
+    }
+    state.chestsOpened = [...opened, String(milestoneId)];
+    state.xp += 75;
+    save();
+    sfxChest();
+    renderStats();
+    const modal = byId('chestModal');
+    if (modal) {
+      byId('chestTitle').textContent = `¡Cofre del Nivel ${milestoneId}!`;
+      byId('chestDesc').textContent = `Completaste los 5 retos hasta el nivel ${milestoneId}. ¡Sigue acumulando poder!`;
+      byId('chestXpBadge').textContent = '+75 XP';
+      modal.classList.remove('hidden');
+    }
+    if (!byId('home').classList.contains('hidden')) renderHome();
   }
 
   // ---------- Toast ----------
@@ -1745,6 +1818,7 @@ ${safeJs}
     };
     byId('resetAll').onclick = () => {
       if (!confirm('¿Seguro que quieres borrar todo tu progreso, estrellas y hechizos?')) return;
+      localStorage.removeItem(STORAGE_KEY_V5);
       localStorage.removeItem(STORAGE_KEY_V4);
       localStorage.removeItem(STORAGE_KEY_V3);
       state = defaultState();
@@ -1753,6 +1827,10 @@ ${safeJs}
       toast('Progreso reiniciado.');
     };
 
+    byId('chestCloseBtn')?.addEventListener('click', () => {
+      byId('chestModal')?.classList.add('hidden');
+      renderHome();
+    });
     $$('[data-close]').forEach(b => b.onclick = () => b.closest('.modal').classList.add('hidden'));
     $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.add('hidden'); }));
 

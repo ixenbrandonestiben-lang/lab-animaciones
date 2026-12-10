@@ -100,12 +100,20 @@
   <!-- ============ NIVEL ============ -->
   <main id="level" class="view hidden">
     <header class="topbar">
+      <div class="level-left-tools">
+        <button class="ghost small" id="exitLevelBtn" title="Volver al Camino">✕</button>
+        <button class="ghost small" id="toggleSidebarBtn" title="Mostrar u ocultar barra de etapas">☰</button>
+      </div>
       <div class="crumbs">
         <span id="lvStage" class="pill"></span>
         <span id="lvMode" class="mode-badge"></span>
         <span id="lvVocab" class="vocab-pill" title="Nombre profesional de este patrón en la industria Frontend"></span>
         <h2 id="lvTitle"></h2>
       </div>
+
+      <div class="quest-progress" id="questProgress" aria-label="Progreso de los 4 micro-retos"></div>
+
+      <div class="shield-pill" id="shieldPill" title="Escudos de precisión: los errores no te bloquean, cuidan tu bono +50 XP">🛡️🛡️🛡️</div>
 
       <div class="round-stepper" id="roundStepper">
         <button data-round="1" class="active" title="Ronda 1: Toca y descubre">1 👀</button>
@@ -120,6 +128,7 @@
         <span id="voiceBtnLabel">Voz</span>
       </button>
 
+      <button class="ghost small" id="levelModeSwitchBtn" title="Cambiar entre Modo Aventura y Modo Pro">🧒 Aventura</button>
       <button class="ghost small" id="levelGrimorioBtn" title="Abrir Grimorio de hechizos">📖</button>
 
       <div class="sprint" id="sprint">
@@ -421,6 +430,21 @@
       <div class="ob-actions">
         <button class="ghost small" id="obSkipBtn">Saltar</button>
         <button class="primary small" id="obNextBtn">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="chestModal" role="dialog" aria-modal="true" aria-label="Cofre de recompensa">
+    <div class="modal-card chest-modal-card">
+      <div class="chest-burst" id="chestIcon">🎁</div>
+      <small class="wu-eyebrow">✨ COFRE DE HITO DESBLOQUEADO</small>
+      <h2 id="chestTitle">¡Cofre del Nivel 5!</h2>
+      <p id="chestDesc">Completaste 5 misiones seguidas. ¡Tu colección y tu dominio siguen creciendo!</p>
+      <div class="win-badges">
+        <span class="win-xp" id="chestXpBadge">+75 XP</span>
+      </div>
+      <div class="modal-actions">
+        <button class="primary" id="chestCloseBtn">¡Genial! Seguir →</button>
       </div>
     </div>
   </div>
