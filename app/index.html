@@ -53,9 +53,10 @@
       <h1>Aprende desde <span class="grad">cero absoluto</span> hasta maestría total.</h1>
       <p class="lead">300 niveles prácticos en 5 mundos evolutivos, 100% offline. Dominas HTML, CSS con código limpio obligatorio, animación, JS y librerías Pro.</p>
       <div class="hero-actions">
-        <button class="primary big" id="continueBtn">▶ Empezar misión de hoy</button>
+        <button class="primary big" id="continueBtn" data-tour="play">▶ Empezar misión de hoy</button>
         <button class="ghost" id="homeGrimorioBtn">📖 Mi Grimorio</button>
         <button class="ghost" id="homeArenaBtn">🧪 Arena Libre</button>
+        <button class="mode-switch-pill" id="homeModeSwitchBtn" data-tour="mode" title="Cambiar entre Modo Aventura y Modo Estudio Pro">🧒 Modo Aventura</button>
       </div>
       <p class="hint" id="continueHint"></p>
     </section>
@@ -372,6 +373,49 @@
     </div>
   </div>
 
+  <div class="modal hidden" id="modePickerModal" role="dialog" aria-modal="true" aria-label="Elige cómo quieres jugar">
+    <div class="modal-card mode-picker-card">
+      <div class="mp-mascot" id="mpMascot"></div>
+      <small class="wu-eyebrow">👋 ¡HOLA! SOY BIT, TU GUÍA</small>
+      <h2>¿Cómo quieres empezar hoy?</h2>
+      <p class="muted">Puedes cambiar de modo en cualquier momento con un clic.</p>
+      <div class="mp-grid">
+        <button class="mp-choice mp-adv" id="pickAdventureBtn">
+          <span class="mp-ico">🧒</span>
+          <strong>Modo Aventura</strong>
+          <small>Recomendado para empezar (10+ años)</small>
+          <p>Camino visual, fichas mágicas sin pelearte con el teclado, Caza el Bug y cero botones confusos.</p>
+          <span class="mp-cta">Empezar jugando →</span>
+        </button>
+        <button class="mp-choice mp-pro" id="pickProBtn">
+          <span class="mp-ico">💼</span>
+          <strong>Modo Estudio Pro</strong>
+          <small>Ritmo técnico completo</small>
+          <p>Editor abierto desde el nivel 1, Vocabulario de Industria, Código Limpio estricto y Sprint 20 min.</p>
+          <span class="mp-cta">Entrar en Modo Pro →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ob-overlay hidden" id="onboardingOverlay" aria-hidden="true">
+    <div class="ob-highlight" id="obHighlight"></div>
+    <div class="ob-card" id="obCard">
+      <div class="ob-top">
+        <div class="ob-mascot" id="obMascot"></div>
+        <div class="ob-head">
+          <span class="pill" id="obStepBadge">Paso 1 de 3</span>
+          <h3 id="obTitle">¡Bienvenido!</h3>
+        </div>
+      </div>
+      <p id="obDesc"></p>
+      <div class="ob-actions">
+        <button class="ghost small" id="obSkipBtn">Saltar</button>
+        <button class="primary small" id="obNextBtn">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal hidden" id="worldUnlockModal">
     <div class="modal-card world-unlock-card">
       <div class="win-emoji" id="wuIcon">🌍</div>
@@ -513,6 +557,7 @@
   <!-- Módulos de juego v5 -->
   <script src="game/voice.js"></script>
   <script src="game/mascot.js"></script>
+  <script src="game/onboarding.js"></script>
   <script src="game/vocab-data.js"></script>
   <script src="game/grimorio-data.js"></script>
   <script src="game/grimorio.js"></script>
