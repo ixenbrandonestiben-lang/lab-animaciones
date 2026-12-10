@@ -969,6 +969,27 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
 .bughunt-feedback.is-err { color: var(--bad); }
 .bughunt-feedback.is-ok { color: var(--ok); }
 
+/* ---------- Barra 4 Micro-Retos & Escudos ---------- */
+.level-left-tools { display: flex; align-items: center; gap: 6px; }
+.quest-progress { display: flex; align-items: center; gap: 5px; background: var(--bg3); padding: 4px 6px; border-radius: 11px; border: 1px solid var(--line); }
+.q-seg {
+  display: flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 8px;
+  font-size: .74rem; font-weight: 700; color: var(--muted); transition: background .2s, color .2s, transform .15s;
+}
+.q-seg:hover:not(:disabled) { background: rgba(255, 255, 255, .05); color: var(--text); }
+.q-seg.active { background: var(--stage); color: #0b0d12; transform: scale(1.04); }
+.q-seg.done { background: color-mix(in srgb, var(--ok) 16%, var(--bg2)); color: var(--ok); }
+.q-seg.locked { opacity: .42; }
+
+.shield-pill {
+  padding: 5px 10px; border-radius: 99px; font-size: .8rem; font-weight: 800; letter-spacing: 1px;
+  background: color-mix(in srgb, var(--ok) 12%, var(--bg3));
+  border: 1px solid color-mix(in srgb, var(--ok) 34%, var(--line));
+  white-space: nowrap; transition: transform .2s, border-color .2s;
+}
+.shield-pill.low { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 14%, var(--bg3)); }
+.shield-pill.lost-shake { animation: bitShake .4s ease; border-color: var(--bad); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1280px) {
   .workspace { grid-template-columns: minmax(290px, 340px) 1fr; grid-template-rows: 1fr 1fr; }
