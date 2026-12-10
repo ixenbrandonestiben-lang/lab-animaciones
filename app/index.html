@@ -100,12 +100,20 @@
   <!-- ============ NIVEL ============ -->
   <main id="level" class="view hidden">
     <header class="topbar">
+      <div class="level-left-tools">
+        <button class="ghost small" id="exitLevelBtn" title="Volver al Camino">✕</button>
+        <button class="ghost small" id="toggleSidebarBtn" title="Mostrar u ocultar barra de etapas">☰</button>
+      </div>
       <div class="crumbs">
         <span id="lvStage" class="pill"></span>
         <span id="lvMode" class="mode-badge"></span>
         <span id="lvVocab" class="vocab-pill" title="Nombre profesional de este patrón en la industria Frontend"></span>
         <h2 id="lvTitle"></h2>
       </div>
+
+      <div class="quest-progress" id="questProgress" aria-label="Progreso de los 4 micro-retos"></div>
+
+      <div class="shield-pill" id="shieldPill" title="Escudos de precisión: los errores no te bloquean, cuidan tu bono +50 XP">🛡️🛡️🛡️</div>
 
       <div class="round-stepper" id="roundStepper">
         <button data-round="1" class="active" title="Ronda 1: Toca y descubre">1 👀</button>
@@ -120,6 +128,7 @@
         <span id="voiceBtnLabel">Voz</span>
       </button>
 
+      <button class="ghost small" id="levelModeSwitchBtn" title="Cambiar entre Modo Aventura y Modo Pro">🧒 Aventura</button>
       <button class="ghost small" id="levelGrimorioBtn" title="Abrir Grimorio de hechizos">📖</button>
 
       <div class="sprint" id="sprint">
