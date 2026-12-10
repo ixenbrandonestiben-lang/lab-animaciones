@@ -294,7 +294,19 @@
       ? '💼 Modo Estudio Pro activado: herramientas completas y rigor desde Nivel 1.'
       : '🧒 Modo Aventura activado: camino guiado, fichas mágicas y vista limpia.');
     if (currentLevel && !byId('level').classList.contains('hidden')) {
-      openLevel(currentLevel.id);
+      currentEnforceClean = (next === 'pro') || (currentLevel.id > 10);
+      questPlan = LAB.quest ? LAB.quest.buildQuestPlan(currentLevel, next) : [];
+      if (currentRound === 1) {
+        const clamped = Math.min(questIdx, Math.max(0, questPlan.length - 2));
+        renderQuestStep(clamped, false);
+      } else {
+        renderQuestProgress();
+        if (currentRound === 2) {
+          updateTabLocksUI();
+          syncGhostOverlay();
+          evaluateRound2();
+        }
+      }
     }
   }
 
