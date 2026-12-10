@@ -1,6 +1,7 @@
 (() => {
   'use strict';
 
+  const STORAGE_KEY_V5 = 'lab_animaciones_v5';
   const STORAGE_KEY_V4 = 'lab_animaciones_v4';
   const STORAGE_KEY_V3 = 'lab_animaciones_v3';
   const STORAGE_KEY_V2 = 'lab_animaciones_v2';
@@ -61,6 +62,12 @@
     lastDay: null,
     lastLevel: 1,
     openStage: 1,
+    mode: 'adventure',
+    modeChosen: false,
+    onboardingDone: false,
+    homeView: 'path',
+    shieldsBest: {},
+    chestsOpened: [],
     opts: {
       ghostAuto: true,
       voice: true,
@@ -84,6 +91,23 @@
   function loadState() {
     try {
       const d = defaultState();
+      const rawV5 = localStorage.getItem(STORAGE_KEY_V5);
+      if (rawV5) {
+        const parsed = JSON.parse(rawV5);
+        return {
+          ...d,
+          ...parsed,
+          opts: { ...d.opts, ...(parsed.opts || {}) },
+          done: Array.isArray(parsed.done) ? parsed.done : [],
+          unlockedSpells: Array.isArray(parsed.unlockedSpells) ? parsed.unlockedSpells : [],
+          stars: parsed.stars && typeof parsed.stars === 'object' ? parsed.stars : {},
+          roundCode: parsed.roundCode && typeof parsed.roundCode === 'object' ? parsed.roundCode : {},
+          challenges: parsed.challenges && typeof parsed.challenges === 'object' ? parsed.challenges : {},
+          arenaProjects: Array.isArray(parsed.arenaProjects) ? parsed.arenaProjects : [],
+          shieldsBest: parsed.shieldsBest && typeof parsed.shieldsBest === 'object' ? parsed.shieldsBest : {},
+          chestsOpened: Array.isArray(parsed.chestsOpened) ? parsed.chestsOpened : [],
+        };
+      }
       const rawV4 = localStorage.getItem(STORAGE_KEY_V4);
       if (rawV4) {
         const parsed = JSON.parse(rawV4);
@@ -139,7 +163,7 @@
 
   let state = loadState();
   const save = () => {
-    try { localStorage.setItem(STORAGE_KEY_V4, JSON.stringify(state)); } catch {}
+    try { localStorage.setItem(STORAGE_KEY_V5, JSON.stringify(state)); } catch {}
   };
 
   // ---------- Audio (Web Audio API 100% offline) ----------
@@ -1745,6 +1769,7 @@ ${safeJs}
     };
     byId('resetAll').onclick = () => {
       if (!confirm('¿Seguro que quieres borrar todo tu progreso, estrellas y hechizos?')) return;
+      localStorage.removeItem(STORAGE_KEY_V5);
       localStorage.removeItem(STORAGE_KEY_V4);
       localStorage.removeItem(STORAGE_KEY_V3);
       state = defaultState();
