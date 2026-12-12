@@ -1628,3 +1628,320 @@ body.phase-practice .panel.preview {
   box-shadow: 0 1px 0 rgba(4, 10, 20, 0.6);
 }
 
+/* ==========================================================================
+   5. CAZA EL BUG, GRIMORIO RPG, MODALES VICTORIA / COFRE / UNLOCK / ONBOARDING
+   ========================================================================== */
+
+/* ---------- Caza el Bug Detective ---------- */
+.bughunt-quest {
+  gap: 14px;
+  padding: 4px;
+}
+
+.bughunt-step-banner {
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #fff1ee;
+  background: linear-gradient(135deg, rgba(249, 115, 98, 0.24) 0%, rgba(19, 35, 56, 0.96) 100%);
+  border: 1.5px solid rgba(249, 115, 98, 0.58);
+  box-shadow: 0 10px 24px -16px rgba(249, 115, 98, 0.55);
+}
+
+.bughunt-code {
+  padding: 12px;
+  border-radius: 16px;
+  background: #081322;
+  border: 1.5px solid rgba(34, 211, 238, 0.26);
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.45);
+  gap: 4px;
+}
+
+.bughunt-line {
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  border: 1px solid transparent;
+}
+
+.bughunt-line:hover {
+  background: rgba(34, 211, 238, 0.08);
+  border-color: rgba(34, 211, 238, 0.28);
+}
+
+.bughunt-line.is-bug,
+.bughunt-line.is-bug-found {
+  background: rgba(249, 115, 98, 0.2);
+  border: 1.5px solid var(--v6-coral);
+  box-shadow: 0 0 18px -6px rgba(249, 115, 98, 0.65);
+}
+
+.bughunt-line.is-bug-fixed {
+  background: rgba(52, 245, 197, 0.16);
+  border: 1.5px solid var(--v6-mint-a);
+}
+
+.bughunt-diag {
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(46, 23, 35, 0.94) 0%, rgba(24, 18, 34, 0.96) 100%);
+  border: 1.5px solid var(--v6-coral);
+  box-shadow: 0 14px 30px -18px rgba(249, 115, 98, 0.55);
+}
+
+.bughunt-diag-title {
+  color: #ffb4a8;
+  font-size: 0.96rem;
+}
+
+.bughunt-repair-btn {
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(19, 35, 56, 0.94);
+  border: 1.5px solid rgba(34, 211, 238, 0.28);
+  box-shadow: 0 3px 0 rgba(5, 12, 24, 0.7);
+  transition: transform 0.15s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.bughunt-repair-btn:hover:not(:disabled) {
+  border-color: var(--v6-mint-a);
+  background: rgba(26, 50, 78, 0.96);
+  transform: translateY(-2px);
+}
+
+.bughunt-repair-btn.is-ok {
+  border-color: var(--v6-mint-a);
+  background: rgba(52, 245, 197, 0.18);
+}
+
+.bughunt-repair-btn.is-err {
+  border-color: var(--v6-coral);
+  background: rgba(249, 115, 98, 0.18);
+}
+
+/* ---------- Grimorio RPG ---------- */
+.grimorio-card {
+  width: min(1060px, 94vw);
+  max-height: 88vh;
+  background: linear-gradient(180deg, #14223a 0%, #0b1526 100%);
+  border: 1.5px solid rgba(167, 139, 250, 0.48);
+  border-radius: 22px;
+  box-shadow: 0 28px 68px -20px rgba(0, 0, 0, 0.88), 0 0 48px -18px rgba(167, 139, 250, 0.42);
+  padding: 24px;
+}
+
+.grimorio-progress-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(9, 20, 35, 0.88);
+  border: 1px solid rgba(167, 139, 250, 0.34);
+  margin: 12px 0 14px;
+  overflow: hidden;
+}
+
+.grimorio-progress-bar > div,
+.grimorio-progress-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--v6-violet), var(--v6-cyan), var(--v6-gold));
+  box-shadow: 0 0 14px rgba(167, 139, 250, 0.6);
+  transition: width 0.5s ease;
+}
+
+.grimorio-world-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.grimorio-world-pills button {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--v6-muted);
+  background: rgba(19, 35, 56, 0.86);
+  border: 1px solid var(--v6-border);
+  transition: transform 0.15s ease, border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+
+.grimorio-world-pills button:hover {
+  color: var(--v6-text);
+  border-color: var(--v6-violet);
+}
+
+.grimorio-world-pills button.active {
+  color: var(--v6-ink-dark);
+  background: linear-gradient(180deg, #c4b5fd, var(--v6-violet));
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 14px -6px rgba(167, 139, 250, 0.7);
+}
+
+.grimorio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.spell-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(22, 39, 63, 0.94) 0%, rgba(14, 26, 44, 0.98) 100%);
+  border: 1.5px solid var(--v6-border);
+  box-shadow: 0 12px 26px -18px rgba(0, 0, 0, 0.85);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.spell-card:hover {
+  transform: translateY(-3px);
+}
+
+.spell-crest {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  background: rgba(167, 139, 250, 0.16);
+  border: 1.5px solid rgba(167, 139, 250, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Rarezas RPG de Hechizos */
+.spell-card.r-comun {
+  border-color: rgba(146, 167, 196, 0.36);
+}
+
+.spell-card.r-comun .spell-crest {
+  background: rgba(146, 167, 196, 0.16);
+  border-color: rgba(146, 167, 196, 0.45);
+}
+
+.spell-card.r-raro {
+  border-color: rgba(34, 211, 238, 0.56);
+  box-shadow: 0 12px 26px -16px rgba(34, 211, 238, 0.42);
+}
+
+.spell-card.r-raro .spell-crest {
+  background: rgba(34, 211, 238, 0.18);
+  border-color: rgba(34, 211, 238, 0.62);
+}
+
+.spell-card.r-epico {
+  border-color: rgba(167, 139, 250, 0.68);
+  box-shadow: 0 12px 28px -16px rgba(167, 139, 250, 0.52);
+}
+
+.spell-card.r-epico .spell-crest {
+  background: linear-gradient(145deg, rgba(167, 139, 250, 0.28), rgba(109, 40, 217, 0.24));
+  border-color: var(--v6-violet);
+}
+
+.spell-card.r-legendario {
+  border-color: rgba(251, 191, 36, 0.78);
+  background: linear-gradient(180deg, rgba(48, 39, 26, 0.92) 0%, rgba(19, 25, 43, 0.98) 100%);
+  box-shadow: 0 14px 32px -14px rgba(251, 191, 36, 0.55);
+}
+
+.spell-card.r-legendario .spell-crest {
+  background: linear-gradient(145deg, rgba(251, 191, 36, 0.32), rgba(245, 158, 11, 0.22));
+  border-color: var(--v6-gold);
+  box-shadow: 0 0 16px -4px rgba(251, 191, 36, 0.75);
+}
+
+/* ---------- Modal Victoria + Explicador (#winModal) ---------- */
+#winModal .modal-card.win {
+  background: linear-gradient(180deg, #152842 0%, #0c182a 100%);
+  border: 2px solid var(--v6-mint-a);
+  border-radius: 24px;
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.9), 0 0 56px -18px var(--v6-mint-glow);
+}
+
+#winModal .win-stars {
+  color: var(--v6-gold);
+  text-shadow: 0 0 22px rgba(251, 191, 36, 0.65);
+}
+
+#winModal .win-xp {
+  background: linear-gradient(180deg, var(--v6-mint-a), var(--v6-mint-b));
+  color: var(--v6-ink-dark);
+  font-weight: 900;
+  border-radius: 999px;
+}
+
+#winModal .win-spell {
+  background: rgba(167, 139, 250, 0.22);
+  border: 1px solid rgba(167, 139, 250, 0.58);
+  color: #ede9fe;
+  border-radius: 999px;
+}
+
+#winModal .explain-section {
+  background: rgba(9, 20, 35, 0.68);
+  border: 1px solid var(--v6-border);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+/* ---------- Modal Cofre (#chestModal) ---------- */
+#chestModal .chest-modal-card {
+  background: linear-gradient(180deg, #21243a 0%, #10192b 100%);
+  border: 2px solid var(--v6-gold);
+  border-radius: 24px;
+  box-shadow: 0 28px 64px -20px rgba(0, 0, 0, 0.9), 0 0 64px -16px rgba(251, 191, 36, 0.55);
+}
+
+/* ---------- World Unlock & Onboarding ---------- */
+#worldUnlockModal .world-unlock-card {
+  background: linear-gradient(180deg, #162a45 0%, #0b1628 100%);
+  border: 2px solid var(--w-accent);
+  border-radius: 24px;
+  box-shadow: 0 28px 66px -20px rgba(0, 0, 0, 0.9), 0 0 64px -16px var(--w-glow);
+}
+
+#modePickerModal .mode-picker-card {
+  background: linear-gradient(180deg, #152740 0%, #0b1628 100%);
+  border: 1.5px solid var(--v6-border);
+  border-radius: 24px;
+  box-shadow: 0 28px 66px -20px rgba(0, 0, 0, 0.9);
+}
+
+#modePickerModal .mp-choice {
+  background: rgba(19, 35, 56, 0.92);
+  border: 1.5px solid var(--v6-border);
+  border-radius: 18px;
+  box-shadow: 0 5px 0 rgba(5, 12, 24, 0.72);
+}
+
+#modePickerModal .mp-adv {
+  border-color: rgba(52, 245, 197, 0.55);
+}
+
+#modePickerModal .mp-pro {
+  border-color: rgba(249, 115, 98, 0.55);
+}
+
+#modePickerModal .mp-pro small,
+#modePickerModal .mp-pro .mp-cta {
+  color: var(--v6-coral);
+}
+
+#onboardingOverlay .ob-highlight {
+  border-color: var(--v6-mint-a);
+  box-shadow: 0 0 0 9999px rgba(5, 11, 22, 0.68), 0 0 32px var(--v6-mint-glow);
+}
+
+#onboardingOverlay .ob-card {
+  background: linear-gradient(180deg, #162a45 0%, #0e1d32 100%);
+  border: 1.5px solid var(--v6-mint-a);
+  border-radius: 20px;
+}
+
