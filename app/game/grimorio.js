@@ -18,22 +18,68 @@
   }
 
   let spells = [];
+  let worldsList = [];
   let getUnlockedFn = () => new Set();
   let toastFn = () => {};
+  let filterWorld = 'all';
   let filterStage = 'all';
   let filterState = 'all';
   let query = '';
 
+  function shortBadgeForSpell(sp) {
+    const syn = String(sp.syntax || '');
+    const mHtml = syn.match(/<([a-z][a-z0-9-]*)\b/i);
+    if (mHtml) return `<${mHtml[1].toLowerCase()}>`;
+    if (/@keyframes/i.test(syn)) return '@kf';
+    const mCss = syn.match(/([a-z-]+)\s*:/i);
+    if (mCss) return mCss[1].slice(0, 10);
+    if (/gsap/i.test(syn)) return 'GSAP';
+    if (/anime/i.test(syn)) return 'anime';
+    return `Nv.${sp.id}`;
+  }
+
+  function renderWorldTabs() {
+    const host = document.getElementById('grimorioWorldTabs');
+    if (!host) return;
+    const pills = [
+      { id: 'all', label: '✨ Todos', color: '#38bdf8' },
+      ...(worldsList || []).map(w => ({ id: String(w.id), label: `${w.icon || '🌍'} Mundo ${w.id}`, color: w.color || '#38bdf8' })),
+    ];
+    host.innerHTML = pills.map(p => `
+      <button type="button" class="grimorio-world-pill${filterWorld === p.id ? ' active' : ''}" data-gworld="${p.id}" style="--wc:${p.color}">${esc(p.label)}</button>
+    `).join('');
+    host.querySelectorAll('[data-gworld]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterWorld = btn.dataset.gworld;
+        filterStage = 'all';
+        const sel = document.getElementById('grimorioStageFilter');
+        if (sel) sel.value = 'all';
+        renderWorldTabs();
+        render();
+      });
+    });
+  }
+
   function render() {
     const grid = document.getElementById('grimorioGrid');
     const countEl = document.getElementById('grimorioCount');
+    const fillEl = document.getElementById('grimorioProgressFill');
     if (!grid) return;
 
     const unlocked = getUnlockedFn();
     if (countEl) countEl.textContent = `${unlocked.size} / ${spells.length} hechizos`;
+    if (fillEl) {
+      const pct = spells.length ? Math.round((unlocked.size / spells.length) * 100) : 0;
+      fillEl.style.width = `${pct}%`;
+    }
+
+    const activeWorldObj = filterWorld !== 'all'
+      ? (worldsList || []).find(w => String(w.id) === String(filterWorld))
+      : null;
 
     const q = query.trim().toLowerCase();
     const list = spells.filter(sp => {
+      if (activeWorldObj && Array.isArray(activeWorldObj.stages) && !activeWorldObj.stages.includes(sp.stage)) return false;
       if (filterStage !== 'all' && sp.stage !== Number(filterStage)) return false;
       const isOpen = unlocked.has(sp.id);
       if (filterState === 'unlocked' && !isOpen) return false;
@@ -46,31 +92,39 @@
     });
 
     if (!list.length) {
-      grid.innerHTML = `<div class="grimorio-empty">No hay hechizos con ese filtro todavía. ¡Supera niveles en Ronda 2 para desbloquear más!</div>`;
+      grid.innerHTML = `<div class="grimorio-empty">No hay hechizos con ese filtro todavía. ¡Supera niveles para desbloquear más!</div>`;
       return;
     }
 
     grid.innerHTML = list.map(sp => {
       const open = unlocked.has(sp.id);
+      const art = window.LAB?.art;
       if (!open) {
+        const lockCrest = art?.renderSpellCrest
+          ? `<div class="spell-crest">${art.renderSpellCrest('locked', '🔒')}</div>`
+          : `<span class="spell-icon">🔒</span>`;
         return `
           <article class="spell-card locked r-${sp.rarity}">
             <div class="spell-top">
-              <span class="spell-icon">🔒</span>
               <span class="spell-rarity">${RARITY_LABEL[sp.rarity]}</span>
             </div>
-            <h4>??? · Nivel ${sp.id}</h4>
-            <p class="spell-locked-msg">Supera la Ronda 2 del nivel ${sp.id} para desbloquear este hechizo.</p>
+            ${lockCrest}
+            <h4>Hechizo Secreto · Nv.${sp.id}</h4>
+            <p class="spell-locked-msg">Completa el nivel ${sp.id} para desbloquear este hechizo.</p>
           </article>
         `;
       }
+      const badge = shortBadgeForSpell(sp);
+      const crest = art?.renderSpellCrest
+        ? `<div class="spell-crest">${art.renderSpellCrest(sp.rarity, badge)}</div>`
+        : `<span class="spell-icon">${sp.icon}</span>`;
       return `
         <article class="spell-card r-${sp.rarity}" style="--sc:${sp.stageColor}">
           <div class="spell-top">
-            <span class="spell-icon">${sp.icon}</span>
             <span class="spell-stage">Etapa ${sp.stage} · Nv.${sp.id}</span>
             <span class="spell-rarity">${RARITY_LABEL[sp.rarity]}</span>
           </div>
+          ${crest}
           <h4>${esc(sp.name)}</h4>
           ${sp.vocab?.term ? `<span class="spell-vocab">🏷️ ${esc(sp.vocab.term)} · ${esc(sp.vocab.category || '')}</span>` : ''}
           <p class="spell-summary">${esc(sp.summary)}</p>
@@ -130,10 +184,17 @@
     bannerTimer = setTimeout(() => el.classList.remove('show'), 4200);
   }
 
-  function init({ catalog, stages, getUnlocked, onToast }) {
+  function init({ catalog, worlds, stages, getUnlocked, onToast }) {
     spells = catalog || [];
+    worldsList = worlds || window.LAB?.worlds || [];
     getUnlockedFn = getUnlocked || (() => new Set());
     toastFn = onToast || (() => {});
+
+    const bookEl = document.getElementById('grimorioBookIcon');
+    if (bookEl && window.LAB?.art?.renderSpellBookIcon) {
+      bookEl.innerHTML = window.LAB.art.renderSpellBookIcon(44);
+    }
+    renderWorldTabs();
 
     const stageSel = document.getElementById('grimorioStageFilter');
     if (stageSel) {
