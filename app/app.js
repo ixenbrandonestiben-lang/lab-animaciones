@@ -1653,6 +1653,7 @@ ${safeJs}
           renderSidebar();
           runPreview(false);
           const unlockedWorld = isFirstWin ? checkWorldUnlock(currentLevel.id) : null;
+          flashLiveCelebration(`+${xpGain} XP 🏆`);
           showWinModal({ stars: earnedStars, xpGain, spell: null, fromRound: 3, unlockedWorld });
           return;
         }
@@ -1737,6 +1738,7 @@ ${safeJs}
     renderSidebar();
 
     if (goldenBonus > 0) toast('🛡️ ¡Escudo Dorado! +50 XP extra');
+    flashLiveCelebration(`+${xpGain} XP 🏆`);
     if (isFirstWin && currentLevel.id % 5 === 0) {
       toast(`🎁 ¡Cofre del Nivel ${currentLevel.id} listo en el Camino!`);
     }
