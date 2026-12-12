@@ -1121,8 +1121,175 @@ ${safeJs}
     });
   }
 
+  let levelPhase = 'practice';
+
+  function setLevelPhase(phase) {
+    levelPhase = phase === 'theory' ? 'theory' : 'practice';
+    const isTheory = levelPhase === 'theory';
+    document.body.classList.toggle('phase-theory', isTheory);
+    document.body.classList.toggle('phase-practice', !isTheory);
+    const theoryLeft = byId('theoryLeftPanel');
+    const previewPanel = document.querySelector('#level .workspace > .preview');
+    const backMapBtn = byId('theoryBackToMapBtn');
+    const openTheoryBtn = byId('openTheoryBtn');
+    if (isTheory) {
+      theoryLeft?.classList.remove('hidden');
+      previewPanel?.classList.add('hidden');
+      backMapBtn?.classList.add('hidden');
+      byId('theoryBeforeBtn')?.classList.remove('active');
+      byId('theoryMetaBtn')?.classList.remove('active');
+    } else {
+      theoryLeft?.classList.add('hidden');
+      previewPanel?.classList.remove('hidden');
+      backMapBtn?.classList.add('hidden');
+    }
+    openTheoryBtn?.classList.toggle('active', isTheory);
+  }
+
+  function extractConceptCards(lv) {
+    const sol = LAB.steps.levelSolution(lv);
+    const badges = [];
+    const primary = LAB.quest ? LAB.quest.getPrimaryLang(lv) : 'html';
+    const src = sol[primary] || sol.html || sol.css || sol.js || '';
+
+    if (primary === 'html') {
+      const seen = new Set();
+      for (const m of src.matchAll(/<([a-z][a-z0-9-]*)\b/gi)) {
+        const tag = `<${m[1].toLowerCase()}>`;
+        if (!seen.has(tag)) { seen.add(tag); badges.push(tag); }
+        if (badges.length >= 2) break;
+      }
+    } else if (primary === 'css') {
+      const seen = new Set();
+      if (/@keyframes\b/i.test(src)) { seen.add('@keyframes'); badges.push('@keyframes'); }
+      for (const m of src.matchAll(/([a-z-]+)\s*:/gi)) {
+        const prop = m[1].toLowerCase();
+        if (!seen.has(prop)) { seen.add(prop); badges.push(prop); }
+        if (badges.length >= 2) break;
+      }
+    } else {
+      const seen = new Set();
+      for (const m of src.matchAll(/\b(querySelector|addEventListener|classList\.\w+|requestAnimationFrame|gsap\.\w+|anime|getContext|setInterval|Math\.\w+)\b/g)) {
+        const tok = m[1];
+        if (!seen.has(tok)) { seen.add(tok); badges.push(tok); }
+        if (badges.length >= 2) break;
+      }
+    }
+
+    const vocab = LAB.vocab ? LAB.vocab.getForLevel(lv) : null;
+    if (badges.length === 0) badges.push(vocab?.term || primary.toUpperCase());
+    if (badges.length === 1) badges.push(vocab?.category || `Nivel ${lv.id}`);
+
+    const concepts = Array.isArray(lv.concept) ? lv.concept : [];
+    const cleanTxt = s => String(s || '').replace(/<[^>]+>/g, '').trim();
+    const c1 = cleanTxt(concepts[0]) || lv.hook || 'Pieza clave de esta misión.';
+    const c2 = cleanTxt(concepts[1]) || lv.mission || 'Aplica esta regla para ver el resultado en vivo.';
+    return [
+      { badge: badges[0], desc: c1.length > 96 ? `${c1.slice(0, 93)}...` : c1 },
+      { badge: badges[1], desc: c2.length > 96 ? `${c2.slice(0, 93)}...` : c2 },
+    ];
+  }
+
+  function renderTheoryStage(lv, speak = true) {
+    if (!lv) return;
+    currentRound = 1;
+    setLevelPhase('theory');
+    byId('paneR1').classList.add('active');
+    byId('paneR2').classList.remove('active');
+    byId('paneR3').classList.remove('active');
+    $$('#roundStepper button').forEach(b => b.classList.toggle('active', Number(b.dataset.round) === 1));
+
+    byId('lvHook').textContent = lv.hook || '';
+    byId('lvConcept').innerHTML = (lv.concept || []).map(p => `<p>${p}</p>`).join('');
+    byId('lvAnalogy').innerHTML = lv.analogy || '';
+    byId('r1Prompt').textContent = currentPlan?.round1?.prompt || '';
+
+    const cardsHost = byId('conceptCardsHost');
+    if (cardsHost) {
+      const cards = extractConceptCards(lv);
+      cardsHost.innerHTML = cards.map(c => `
+        <article class="concept-card">
+          <code class="concept-badge">${escHtml(c.badge)}</code>
+          <p>${escHtml(c.desc)}</p>
+        </article>
+      `).join('');
+    }
+
+    const anaHost = byId('analogyIconHost');
+    if (anaHost && LAB.art?.renderAnalogyNotebook) {
+      anaHost.innerHTML = LAB.art.renderAnalogyNotebook(54);
+    }
+
+    const mapHost = byId('stageIslandMapHost');
+    if (mapHost && LAB.art?.renderStageIslandMap) {
+      const st = getStage(lv.stage);
+      const stLevels = LAB.levels.filter(l => l.stage === lv.stage).sort((a, b) => a.id - b.id);
+      const lvWorld = worldForStage(lv.stage);
+      mapHost.innerHTML = LAB.art.renderStageIslandMap(st, stLevels, {
+        doneIds: state.done,
+        starsMap: state.stars,
+        currentLevelId: lv.id,
+        isUnlockedFn: isUnlocked,
+        chestsOpened: state.chestsOpened || [],
+        worldId: lvWorld?.id || 1,
+      });
+      mapHost.querySelectorAll('.island-node[data-level-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = Number(btn.dataset.levelId);
+          if (!isUnlocked(targetId)) {
+            toast('Completa el nivel anterior para desbloquear esta parada.');
+            return;
+          }
+          if (targetId !== currentLevel?.id) openLevel(targetId);
+        });
+      });
+      mapHost.querySelectorAll('.island-chest[data-milestone]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.dataset.chestId;
+          const mid = Number(btn.dataset.milestone);
+          if (btn.classList.contains('ready')) openChestReward(cid, mid);
+          else toast('Completa los 5 niveles previos para abrir este cofre.');
+        });
+      });
+    }
+
+    const goBtn = byId('goR2Btn');
+    if (goBtn) {
+      goBtn.textContent = '¡Listo! Vamos a la Práctica →';
+      goBtn.onclick = () => {
+        setLevelPhase('practice');
+        if (questPlan.length) renderQuestStep(0, true);
+        else setRound(2, true);
+      };
+    }
+
+    mentorSay(
+      `<b>¡Hola Aventurero!</b> ${lv.hook || lv.title}`,
+      `${lv.title}. ${lv.hook || ''}`,
+      speak
+    );
+  }
+
+  function showTheoryPreview(kind) {
+    if (!currentLevel) return;
+    const theoryLeft = byId('theoryLeftPanel');
+    const previewPanel = document.querySelector('#level .workspace > .preview');
+    const backBtn = byId('theoryBackToMapBtn');
+    theoryLeft?.classList.add('hidden');
+    previewPanel?.classList.remove('hidden');
+    backBtn?.classList.remove('hidden');
+    byId('theoryBeforeBtn')?.classList.toggle('active', kind === 'before');
+    byId('theoryMetaBtn')?.classList.toggle('active', kind === 'meta');
+    const shown = kind === 'meta'
+      ? LAB.steps.levelSolution(currentLevel)
+      : { html: currentLevel.html || '', css: currentLevel.css || '', js: currentLevel.js || '' };
+    workingCode = { html: shown.html || '', css: shown.css || '', js: shown.js || '' };
+    runPreview(true);
+  }
+
   function renderQuestStep(idx, speak = true) {
     if (!currentLevel || !questPlan.length) return;
+    setLevelPhase('practice');
     const clampedIdx = Math.max(0, Math.min(idx, questPlan.length - 1));
     const step = questPlan[clampedIdx];
     questIdx = clampedIdx;
@@ -1683,6 +1850,7 @@ ${safeJs}
       updateEditorStatusBar(null);
       return;
     } else if (roundNum === 2) {
+      setLevelPhase('practice');
       setEditorSurfaceMode('code');
       questIdx = Math.max(0, questPlan.length - 1);
       renderQuestProgress();
@@ -1721,6 +1889,7 @@ ${safeJs}
         mentorSay(prefix + activeStep.instruction, prefix + activeStep.voiceLine, speak);
       }
     } else {
+      setLevelPhase('practice');
       setEditorSurfaceMode('code');
       const savedR3 = state.roundCode[currentLevel.id]?.r3;
       const bg = LAB.quest ? LAB.quest.getBackgroundCode(currentLevel, { forBuild: false }) : { html: '', css: '', js: '' };
@@ -1929,7 +2098,12 @@ ${safeJs}
     byId('xrayToggle').checked = state.opts.xray !== false;
 
     showView('level');
-    setRound(1, true);
+    if (state.mode === 'pro') {
+      setLevelPhase('practice');
+      setRound(1, true);
+    } else {
+      renderTheoryStage(lv, true);
+    }
 
     byId('prevBtn').disabled = !getLevel(id - 1);
     byId('nextBtn').disabled = !getLevel(id + 1) || !isUnlocked(id + 1);
@@ -2385,6 +2559,19 @@ ${safeJs}
     brandBit.innerHTML = LAB.mascot.renderSvg('happy', 34);
   }
   byId('homeToggleSidebarBtn')?.addEventListener('click', toggleSidebar);
+  byId('openTheoryBtn')?.addEventListener('click', () => {
+    if (!currentLevel) return;
+    if (levelPhase === 'theory') {
+      setLevelPhase('practice');
+      if (questPlan.length) renderQuestStep(questIdx, false);
+      else setRound(2, false);
+    } else {
+      renderTheoryStage(currentLevel, false);
+    }
+  });
+  byId('theoryBeforeBtn')?.addEventListener('click', () => showTheoryPreview('before'));
+  byId('theoryMetaBtn')?.addEventListener('click', () => showTheoryPreview('meta'));
+  byId('theoryBackToMapBtn')?.addEventListener('click', () => setLevelPhase('theory'));
   byId('toggleRulesBtn')?.addEventListener('click', () => {
     const curOpen = state.rulesOpen !== undefined && state.rulesOpen !== null
       ? Boolean(state.rulesOpen)
