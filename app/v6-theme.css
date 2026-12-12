@@ -1,0 +1,200 @@
+/* ==========================================================================
+   Lab Animaciones v6.0.0 — Visual Transformation Theme (v6-theme.css)
+   Cargado DESPUÉS de styles.css en app/index.html.
+   CSS puro, 100% offline, alto contraste, soporte para 5 biomas y 3D táctil.
+   ========================================================================== */
+
+/* ---------- 0. Design Tokens & Paleta Base Nocturna ---------- */
+:root {
+  --v6-bg-deep: #091423;
+  --v6-bg-mid: #0d1c30;
+  --v6-bg-top: #10243a;
+  --v6-card: #132338;
+  --v6-card-elev: #172b45;
+  --v6-card-glass: rgba(19, 35, 56, 0.84);
+  --v6-border: rgba(34, 211, 238, 0.28);
+  --v6-border-strong: rgba(52, 245, 197, 0.52);
+  --v6-border-soft: rgba(146, 167, 196, 0.2);
+
+  --v6-text: #edf5ff;
+  --v6-muted: #92a7c4;
+  --v6-ink-dark: #06202b;
+
+  /* Protagonista 3D Menta */
+  --v6-mint-a: #34f5c5;
+  --v6-mint-b: #10b981;
+  --v6-mint-edge: #059669;
+  --v6-mint-glow: rgba(52, 245, 197, 0.34);
+
+  /* Acentos de Rol */
+  --v6-gold: #fbbf24;
+  --v6-gold-edge: #b45309;
+  --v6-coral: #f97362;
+  --v6-coral-edge: #be3a2c;
+  --v6-violet: #a78bfa;
+  --v6-violet-edge: #6d28d9;
+  --v6-cyan: #22d3ee;
+
+  /* Variables dinámicas por bioma (default Mundo 1) */
+  --w-accent: #34f5c5;
+  --w-glow: rgba(34, 211, 238, 0.32);
+  --w-frame-a: #0f354a;
+  --w-frame-b: #154e63;
+
+  /* Compatibilidad con tokens de styles.css */
+  --bg: var(--v6-bg-deep);
+  --bg2: var(--v6-card);
+  --bg3: var(--v6-card-elev);
+  --line: var(--v6-border);
+  --text: var(--v6-text);
+  --muted: var(--v6-muted);
+  --accent: var(--w-accent);
+  --accent2: var(--v6-cyan);
+  --ok: #34f5c5;
+  --warn: var(--v6-gold);
+  --bad: var(--v6-coral);
+  --radius: 16px;
+}
+
+/* ---------- Variaciones por Mundo (5 Biomas) ---------- */
+body[data-world="1"] {
+  --w-accent: #34f5c5;
+  --w-glow: rgba(34, 211, 238, 0.34);
+  --w-frame-a: #0e3447;
+  --w-frame-b: #145368;
+  --bg: #091423;
+  --bg2: #132338;
+  --bg3: #182d47;
+  --line: rgba(34, 211, 238, 0.28);
+  --accent: #34f5c5;
+  --accent2: #22d3ee;
+  --hot: #38bdf8;
+  --world-glow: rgba(34, 211, 238, 0.22);
+}
+
+body[data-world="2"] {
+  --w-accent: #c084fc;
+  --w-glow: rgba(167, 139, 250, 0.36);
+  --w-frame-a: #241942;
+  --w-frame-b: #3b2466;
+  --bg: #0b1124;
+  --bg2: #161d38;
+  --bg3: #1f274a;
+  --line: rgba(167, 139, 250, 0.3);
+  --accent: #c084fc;
+  --accent2: #f472b6;
+  --hot: #a78bfa;
+  --world-glow: rgba(167, 139, 250, 0.24);
+}
+
+body[data-world="3"] {
+  --w-accent: #22d3ee;
+  --w-glow: rgba(34, 211, 238, 0.38);
+  --w-frame-a: #0a3040;
+  --w-frame-b: #0f4c5c;
+  --bg: #081523;
+  --bg2: #112438;
+  --bg3: #17314a;
+  --line: rgba(34, 211, 238, 0.32);
+  --accent: #22d3ee;
+  --accent2: #34f5c5;
+  --hot: #38bdf8;
+  --world-glow: rgba(34, 211, 238, 0.24);
+}
+
+body[data-world="4"] {
+  --w-accent: #fb923c;
+  --w-glow: rgba(249, 115, 98, 0.34);
+  --w-frame-a: #351d24;
+  --w-frame-b: #52282d;
+  --bg: #111322;
+  --bg2: #1c1f33;
+  --bg3: #262942;
+  --line: rgba(251, 146, 60, 0.32);
+  --accent: #fb923c;
+  --accent2: #fbbf24;
+  --hot: #f97362;
+  --world-glow: rgba(249, 115, 98, 0.22);
+}
+
+body[data-world="5"] {
+  --w-accent: #fbbf24;
+  --w-glow: rgba(251, 191, 36, 0.34);
+  --w-frame-a: #282040;
+  --w-frame-b: #443159;
+  --bg: #0c1224;
+  --bg2: #171f38;
+  --bg3: #212a4a;
+  --line: rgba(251, 191, 36, 0.32);
+  --accent: #fbbf24;
+  --accent2: #a78bfa;
+  --hot: #34f5c5;
+  --world-glow: rgba(251, 191, 36, 0.24);
+}
+
+body {
+  background: radial-gradient(circle at 20% 0%, var(--v6-bg-top) 0%, var(--bg) 56%, #060e1a 100%);
+  color: var(--v6-text);
+  grid-template-columns: 276px minmax(0, 1fr);
+}
+
+/* Foco accesible de alto contraste */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--v6-mint-a);
+  outline-offset: 2px;
+}
+
+/* ---------- Botones Protagonistas 3D & Variantes ---------- */
+.primary {
+  background: linear-gradient(180deg, var(--v6-mint-a) 0%, var(--v6-mint-b) 100%);
+  color: var(--v6-ink-dark);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 13px;
+  box-shadow: 0 4px 0 var(--v6-mint-edge), 0 12px 26px -10px var(--v6-mint-glow);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow: 0 6px 0 var(--v6-mint-edge), 0 16px 32px -10px var(--v6-mint-glow);
+}
+
+.primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--v6-mint-edge), 0 6px 14px -8px var(--v6-mint-glow);
+}
+
+.primary.big {
+  padding: 15px 28px;
+  font-size: 1.06rem;
+  border-radius: 15px;
+}
+
+.ghost {
+  background: rgba(19, 35, 56, 0.82);
+  border: 1px solid var(--v6-border);
+  color: var(--v6-text);
+  font-weight: 700;
+  border-radius: 12px;
+  box-shadow: 0 2px 0 rgba(4, 10, 20, 0.55);
+  transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ghost:hover {
+  border-color: var(--w-accent);
+  background: rgba(25, 48, 74, 0.92);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 rgba(4, 10, 20, 0.6), 0 8px 18px -12px var(--w-glow);
+}
+
+.ghost:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(4, 10, 20, 0.55);
+}
+
