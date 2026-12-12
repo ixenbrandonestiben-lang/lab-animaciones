@@ -273,6 +273,10 @@
 
       <!-- Editor -->
       <section class="panel editor" data-tour="work">
+        <div class="editor-brand-bar">
+          <span id="editorBrandTitle">⚓ El Editor del Capitán</span>
+          <span class="editor-brand-hint" id="editorBrandHint">🪄 ¡Arrastra o escribe para ver la magia en vivo!</span>
+        </div>
         <div class="quest-interactive hidden" id="questInteractiveHost"></div>
         <div class="tabs" id="codeTabs">
           <button data-code="html">HTML</button>
@@ -306,6 +310,9 @@
           <button class="primary tiny hidden" id="edNextTabBtn">➡ Ir a CSS</button>
         </div>
         <div class="symbol-bar-host hidden" id="symbolBar"></div>
+        <div class="editor-cta-bar hidden" id="editorCtaBar">
+          <button type="button" class="primary big" id="checkCodeCta">¡Comprobar mi código! ⭐</button>
+        </div>
       </section>
 
       <!-- Vista previa -->
@@ -319,7 +326,7 @@
         </div>
 
         <div class="tabs">
-          <span class="tab-title">👁 Vista previa</span>
+          <span class="tab-title">👁 TU CREACIÓN EN VIVO</span>
           <span class="tabs-spacer"></span>
           <label class="toggle xray-toggle" title="Mostrar contornos de elementos HTML aunque aún no tengan CSS">
             <input type="checkbox" id="xrayToggle" checked><span>🛠 Rayos-X</span>
@@ -329,10 +336,25 @@
           <button class="ghost small" id="fullBtn" title="Pantalla completa">⛶</button>
         </div>
 
-        <div class="frame-wrap" id="frameWrap">
-          <iframe id="frame" title="Vista previa"></iframe>
-          <iframe id="ghostFrame" class="ghost-frame hidden" title="Silueta meta"></iframe>
-          <div class="ghost-badge hidden" id="ghostBadge">👻 Silueta Meta (referencia)</div>
+        <div class="live-monitor" id="liveMonitor">
+          <div class="monitor-decor" id="monitorDecorHost" aria-hidden="true"></div>
+          <div class="frame-wrap" id="frameWrap">
+            <iframe id="frame" title="Vista previa"></iframe>
+            <iframe id="ghostFrame" class="ghost-frame hidden" title="Silueta meta"></iframe>
+            <div class="ghost-badge hidden" id="ghostBadge">👻 Silueta Meta (referencia)</div>
+          </div>
+        </div>
+        <div class="live-celebration hidden" id="liveCelebrationBanner" aria-live="polite">
+          <span class="lc-title">🎉 ¡Prueba lograda!</span>
+          <strong class="lc-xp" id="liveCelebrationXp">+50 XP 🏆</strong>
+        </div>
+        <div class="preview-bottom-bar">
+          <label class="zoom-ctl">
+            <span>Zoom</span>
+            <input type="range" id="previewZoomRange" min="0.7" max="1.4" step="0.1" value="1">
+            <strong id="previewZoomVal">1x</strong>
+          </label>
+          <button type="button" class="ghost small" id="previewReplayBottomBtn">⟲ Repetir</button>
         </div>
         <div class="console" id="console"></div>
       </section>
