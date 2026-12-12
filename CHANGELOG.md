@@ -2,6 +2,17 @@
 
 Todos los cambios importantes de **Lab Animaciones** se documentan aquí. El proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
+## [6.0.0] - 2026-12-11
+
+### Agregado
+- **Rediseño visual completo tipo videojuego (`app/v6-theme.css`) y Motor de Arte SVG 100% offline (`app/game/art-svg.js`):** paleta azul marino nocturno con acentos cian, botones 3D verde menta, oro, coral y violeta, adaptados dinámicamente a los **5 biomas** (`Isla Blueprint HTML`, `Taller Visual CSS`, `Estación Cinética`, `Reactor JavaScript` y `Galaxia Leyenda`).
+- **Pantalla Principal renovada (`#home`):** Hero con acceso directo, **5 tarjetas de Mundos con islas flotantes SVG** y barras de progreso reales (`50 / 50 / 80 / 70 / 50`), sección **Las 3 Reglas del Juego** con íconos SVG y plegado inteligente desde el nivel 4 (`#toggleRulesBtn`), y barra lateral v6 con Bit en la marca + botón `☰ Etapas` en Modo Aventura.
+- **Pantalla 1 · Historia y Mapa de Isla (`body.phase-theory`):** archipiélago SVG interactivo de 10 nodos por etapa con banderas, cofres y Bit en el nodo activo; 2 tarjetas dinámicas de concepto (`#conceptCardsHost`); bloque *"Imagínalo así"* con cuaderno SVG (`#analogyIconHost`); y flip instantáneo hacia **Vista Previa Antes / Meta** en vivo.
+- **Pantalla 2 · El Editor del Capitán y Tu Creación en Vivo (`body.phase-practice`):** layout espacioso de 2 columnas con título por bioma, **fichas puzzle arrastrables y tocables** sobre CodeMirror (`symbol-bar.js` modo puzzle en retos cortos y modo compacto en niveles largos), botón protagonista `¡Comprobar mi código! ⭐`, marco diegético `.live-monitor` con 5 decoraciones SVG de bioma, banner flotante `¡Prueba lograda! +XP 🏆` y barra inferior de Zoom + Repetir.
+- **Caza el Bug Detective y Mi Grimorio RPG:** Bit en nueva expresión `'detective'` con lupa e insignia coral de bug en `bug-hunter.js`; cabecera de Grimorio con libro mágico SVG, barra de progreso `X / 300`, **5 pestañas de filtro por Mundo** y blasones vectoriales de rareza (`Común`, `Raro`, `Épico`, `Legendario`, `Bloqueado`).
+- **Modales de Victoria, Cofre y Desbloqueo de Mundo:** Bit celebrando, estrellas 3D doradas SVG, insignia `🛡️ Escudo Dorado +50 XP`, encabezado `Explicador · ¿Qué aprendiste hoy?`, cofre abierto SVG (`+75 XP`) e isla vectorial del nuevo mundo.
+- **Validador integral `tools/validate-v6.js`:** verifica el motor SVG offline, los 30 mapas de isla, las 7 expresiones de Bit, balance de `v6-theme.css` y los 28 hooks DOM v6.
+
 ## [5.0.1] - 2026-12-10
 
 ### Corregido
