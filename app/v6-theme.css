@@ -2150,3 +2150,17 @@ body.phase-practice .panel.preview {
   }
 }
 
+
+/* ---------- Accesibilidad: focus-visible en controles clave v6 ---------- */
+.island-node:focus-visible,
+.island-chest:focus-visible,
+.world-tab:focus-visible,
+.grimorio-world-pill:focus-visible,
+.sym-btn--puzzle:focus-visible,
+#checkCodeCta:focus-visible,
+#toggleRulesBtn:focus-visible,
+#openTheoryBtn:focus-visible,
+#homeToggleSidebarBtn:focus-visible {
+  outline: 2.5px solid #34f5c5;
+  outline-offset: 3px;
+}
