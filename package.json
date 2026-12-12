@@ -1,7 +1,7 @@
 {
   "name": "lab-animaciones",
-  "version": "5.0.1",
-  "description": "Juego tipo aventura (Modo Aventura + Modo Estudio Pro) con 300 niveles en 5 mundos, Mascota Bit SVG, Camino Visual Duolingo, 4 Micro-Retos y Código Limpio, 100% offline",
+  "version": "6.0.0",
+  "description": "Videojuego offline de aprendizaje frontend (Modo Aventura + Modo Pro) con 300 niveles, 5 biomas SVG, Mapa de Isla, Editor del Capitán, Monitor Vivo y Grimorio RPG",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -10,7 +10,8 @@
     "instalar:windows": "powershell -ExecutionPolicy Bypass -File scripts/instalar-windows.ps1",
     "validate:v2": "node tools/validate-v2.js",
     "validate:v3": "node tools/validate-v3-fix.js",
-    "validate:v5": "node tools/validate-v5.js"
+    "validate:v5": "node tools/validate-v5.js",
+    "validate:v6": "node tools/validate-v6.js"
   },
   "keywords": [],
   "author": "ixenbrandonestiben-lang",
