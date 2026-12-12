@@ -2350,7 +2350,12 @@ ${safeJs}
   }
 
   // ---------- Inicio ----------
-  LAB.mascot?.mount(byId('mentorAvatar'), { size: 38, withWaves: true });
+  const brandBit = byId('brandBitHost');
+  if (brandBit && LAB.mascot) {
+    brandBit.innerHTML = LAB.mascot.renderSvg('happy', 34);
+  }
+  byId('homeToggleSidebarBtn')?.addEventListener('click', toggleSidebar);
+  LAB.mascot?.mount(byId('mentorAvatar'), { size: 42, withWaves: true });
   LAB.voice.init({
     enabled: state.opts.voice !== false,
     rate: state.opts.voiceRate || 1.04,
