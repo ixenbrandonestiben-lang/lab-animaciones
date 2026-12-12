@@ -123,6 +123,7 @@
       <div class="level-left-tools">
         <button class="ghost small" id="exitLevelBtn" title="Volver al Camino">✕</button>
         <button class="ghost small" id="toggleSidebarBtn" title="Mostrar u ocultar barra de etapas">☰</button>
+        <button class="ghost small" id="openTheoryBtn" title="Ver Mapa de Isla y Teoría con Bit">🗺️ Teoría</button>
       </div>
       <div class="crumbs">
         <span id="lvStage" class="pill"></span>
@@ -169,6 +170,11 @@
     </header>
 
     <div class="workspace">
+      <!-- Panel Izquierdo Pantalla 1: Mapa de Aventura SVG -->
+      <section class="panel theory-left hidden" id="theoryLeftPanel">
+        <div id="stageIslandMapHost" class="stage-island-map"></div>
+      </section>
+
       <!-- Panel Mentor & Rondas -->
       <section class="panel lesson">
         <div class="mentor-box" id="mentorBox" data-tour="mission">
@@ -186,12 +192,24 @@
           <!-- RONDA 1: DESCUBRIR -->
           <div id="paneR1" class="pane active">
             <p class="hook" id="lvHook"></p>
+            <div class="concept-cards-grid" id="conceptCardsHost"></div>
             <div id="lvConcept" class="concept"></div>
-            <div class="analogy"><span>🧠 Imagínalo así</span><p id="lvAnalogy"></p></div>
+            <div class="analogy analogy-card-v6">
+              <div id="analogyIconHost"></div>
+              <div class="analogy-copy">
+                <span>💡 Imagínalo así</span>
+                <p id="lvAnalogy"></p>
+              </div>
+            </div>
+            <div class="before-meta-trophy-bar" id="theoryCompareBar">
+              <button type="button" id="theoryBeforeBtn">🏆 Ver Antes (Inicio)</button>
+              <button type="button" id="theoryMetaBtn">🥇 Ver Meta (Terminado)</button>
+            </div>
+            <button type="button" class="ghost small hidden" id="theoryBackToMapBtn">🗺️ Volver al Mapa de Isla</button>
             <h4>🎛️ Juega en vivo antes de escribir</h4>
             <p class="r1-prompt" id="r1Prompt"></p>
             <div class="r1-controls" id="r1Controls"></div>
-            <button class="primary full" id="goR2Btn">🧱 Ir a Ronda 2: Escribir desde cero →</button>
+            <button class="primary full" id="goR2Btn">¡Listo! Vamos a la Práctica →</button>
           </div>
 
           <!-- RONDA 2: CONSTRUIR CON CALCO -->
