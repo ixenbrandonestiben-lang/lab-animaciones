@@ -2,6 +2,13 @@
 
 Todos los cambios importantes de **Lab Animaciones** se documentan aquí. El proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
+## [6.1.0] - 2026-12-11
+
+### Agregado
+- **5 Mapas de Isla ilustrados de calidad estudio 100% offline (`app/assets/map-world-1..5.jpg`):** reemplazan el óvalo SVG plano por 5 mapas pintados a pantalla completa en formato vertical (`Isla Blueprint HTML`, `Taller Visual CSS`, `Estación Cinética`, `Reactor JavaScript` y `Galaxia Leyenda`), llenando el 100% del panel izquierdo sin espacio vacío.
+- **Animaciones cinematográficas con GSAP 3.15 + Partículas Canvas (`app/game/ui-fx.js`):** carga `app/vendor/gsap/gsap.min.js` en la interfaz principal para entradas suaves de pantallas, flotación continua de Bit sobre el nodo activo, halo pulsante, banderas ondeando, cofres brillantes y partículas ambientales por bioma (brillos de mar, pigmentos, chispas cinéticas, brasas y polvo estelar).
+- **Posicionamiento limpio sin solapamientos:** los 10 nodos siguen exactamente el camino pintado de cada mundo, con banderas externas, Bit flotando arriba del nodo activo (sin tapar el número) y estrellas doradas debajo.
+
 ## [6.0.1] - 2026-12-11
 
 ### Corregido

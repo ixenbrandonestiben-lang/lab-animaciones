@@ -1180,6 +1180,8 @@ ${safeJs}
       theoryLeft?.classList.add('hidden');
       previewPanel?.classList.remove('hidden');
       backMapBtn?.classList.add('hidden');
+      LAB.fx?.killMapTweens();
+      LAB.fx?.animatePracticeEntrance();
     }
     openTheoryBtn?.classList.toggle('active', isTheory);
   }
@@ -1289,7 +1291,9 @@ ${safeJs}
           else toast('Completa los 5 niveles previos para abrir este cofre.');
         });
       });
+      LAB.fx?.animateIslandMap(mapHost, lvWorld?.id || 1);
     }
+    LAB.fx?.animateTheoryEntrance();
 
     const goBtn = byId('goR2Btn');
     if (goBtn) {
@@ -2648,6 +2652,7 @@ ${safeJs}
     if (!el) return;
     if (xpEl) xpEl.textContent = xpLabel;
     el.classList.remove('hidden');
+    LAB.fx?.popElement(el);
     clearTimeout(liveCelebrationTimer);
     liveCelebrationTimer = setTimeout(() => el.classList.add('hidden'), 2400);
   }
