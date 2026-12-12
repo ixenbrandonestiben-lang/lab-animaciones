@@ -2164,3 +2164,17 @@ body.phase-practice .panel.preview {
   outline: 2.5px solid #34f5c5;
   outline-offset: 3px;
 }
+
+/* ---------- Accesibilidad: reducir movimiento si el sistema lo prefiere ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .world-island-svg,
+  .island-node,
+  .island-chest,
+  .sym-btn--puzzle,
+  .live-celebration,
+  .chest-burst,
+  .wb-layer {
+    animation: none;
+    transition: none;
+  }
+}
