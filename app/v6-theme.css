@@ -2217,3 +2217,366 @@ body.phase-practice .panel.preview {
   display: inline-flex;
   align-items: center;
 }
+
+/* ==========================================================================
+   V6.0.1 · CORRECCIÓN PANTALLAS DIVIDIDAS, MARCO DIEGÉTICO Y TOPBAR LIMPIA
+   ========================================================================== */
+
+/* 1. Marca lateral en una sola línea (LAB ANIM v6) */
+#sidebar .brand {
+  align-items: center;
+  gap: 10px;
+}
+#sidebar .brand-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+#sidebar .brand-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 1.02rem;
+}
+
+/* 2. Topbar limpia y sin solapamientos */
+#level .topbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 9px 14px;
+  overflow: hidden;
+}
+#level .topbar .crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+#level .topbar #lvMode,
+#level .topbar #lvVocab,
+#level .topbar #lvTitle {
+  display: none;
+}
+#level .topbar .quest-progress {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+#level .topbar .round-stepper {
+  display: none;
+}
+body[data-mode="pro"] #level .topbar .round-stepper {
+  display: inline-flex;
+}
+#level .topbar .sprint {
+  display: none;
+}
+@media (min-width: 1480px) {
+  body[data-mode="pro"] #level .topbar .sprint {
+    display: inline-flex;
+  }
+}
+
+/* 3. Pantalla 1 · Teoría y Mapa de Isla (2 columnas limpias) */
+body.phase-theory .workspace {
+  display: grid;
+  grid-template-columns: minmax(380px, 0.92fr) minmax(460px, 1.08fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 18px;
+  padding: 16px 18px 18px;
+}
+body.phase-theory .workspace > .lesson {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, rgba(19, 35, 56, 0.96) 0%, rgba(12, 24, 41, 0.98) 100%);
+  border: 1.5px solid var(--v6-border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+body.phase-theory .workspace > .lesson .lesson-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px 18px 18px;
+  gap: 14px;
+  overflow-y: auto;
+}
+body.phase-theory #paneR1 {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 14px;
+}
+/* Ocultar párrafos redundantes cuando existen las 2 tarjetas visuales v6 */
+body.phase-theory #paneR1 #lvHook,
+body.phase-theory #paneR1 #lvConcept,
+body.phase-theory #paneR1 > h4,
+body.phase-theory #paneR1 #r1Prompt,
+body.phase-theory #paneR1 #r1Controls {
+  display: none;
+}
+.concept-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.concept-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 18px 14px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(24, 44, 71, 0.95) 0%, rgba(15, 29, 49, 0.98) 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 24px -16px rgba(0, 0, 0, 0.8);
+}
+.concept-card .concept-badge {
+  display: inline-block;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 1.38rem;
+  font-weight: 900;
+  color: #34f5c5;
+  text-shadow: 0 0 14px rgba(52, 245, 197, 0.45);
+  background: rgba(9, 20, 35, 0.72);
+  padding: 6px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(52, 245, 197, 0.32);
+}
+.concept-card:nth-child(2) .concept-badge {
+  color: #fbbf24;
+  text-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+  border-color: rgba(251, 191, 36, 0.36);
+}
+.concept-card p {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #dce9f8;
+}
+
+/* 4. Pantalla 2 · Práctica en 2 columnas limpias (tanto Aventura como Pro) */
+body.phase-practice .workspace,
+body.phase-practice[data-mode="pro"] .workspace {
+  display: grid;
+  grid-template-columns: minmax(440px, 1.04fr) minmax(420px, 0.96fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 18px;
+  padding: 16px 18px 18px;
+}
+body.phase-practice .workspace > .lesson,
+body.phase-practice[data-mode="pro"] .workspace > .lesson {
+  display: none;
+}
+.editor-brand-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  background: linear-gradient(90deg, rgba(22, 43, 70, 0.96) 0%, rgba(15, 29, 49, 0.96) 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.24);
+}
+.editor-brand-bar #editorBrandTitle {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #edf5ff;
+}
+.editor-brand-bar .editor-brand-hint {
+  font-size: 0.82rem;
+  color: #93c5fd;
+  line-height: 1.35;
+}
+
+/* 5. Marco Diegético Real del Monitor (.live-monitor) con 4 esquinas absolutas */
+.live-monitor {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 12px 14px;
+  padding: 36px 16px 18px;
+  border-radius: 22px;
+  background: linear-gradient(150deg, #d7a645 0%, #8f621a 38%, #5e3d0f 62%, #c9983a 100%);
+  border: 2px solid #fde68a;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 250, 220, 0.45),
+    inset 0 -3px 6px rgba(35, 18, 2, 0.72),
+    0 20px 40px -18px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+}
+body[data-world="2"] .live-monitor {
+  background: linear-gradient(150deg, #a855f7 0%, #4c1d95 45%, #ec4899 100%);
+  border-color: #f0abfc;
+}
+body[data-world="3"] .live-monitor {
+  background: linear-gradient(150deg, #38bdf8 0%, #1e3a5f 48%, #6366f1 100%);
+  border-color: #7dd3fc;
+}
+body[data-world="4"] .live-monitor {
+  background: linear-gradient(150deg, #f59e0b 0%, #431407 48%, #06b6d4 100%);
+  border-color: #fcd34d;
+}
+body[data-world="5"] .live-monitor {
+  background: linear-gradient(150deg, #fbbf24 0%, #3b0764 50%, #34f5c5 100%);
+  border-color: #fef08a;
+}
+
+.live-monitor .frame-wrap {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0a1526;
+  border: 2px solid rgba(56, 189, 248, 0.42);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.75);
+}
+
+.monitor-decor-host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+.monitor-decor-host .monitor-decor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  padding: 0;
+}
+.monitor-decor-host .monitor-decor-top {
+  position: absolute;
+  top: 4px;
+  left: 36px;
+  right: 36px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.monitor-decor-host .monitor-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+}
+.monitor-decor-host .monitor-corner.tl { top: 6px; left: 6px; }
+.monitor-decor-host .monitor-corner.tr { top: 6px; right: 6px; }
+.monitor-decor-host .monitor-corner.bl { bottom: 6px; left: 6px; }
+.monitor-decor-host .monitor-corner.br { bottom: 6px; right: 6px; }
+
+/* 6. Posicionamiento exacto de nodos, banderas, Bit y cofres sobre la isla SVG */
+#theoryLeftPanel {
+  justify-content: center;
+}
+#stageIslandMapHost {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  padding: 10px;
+}
+.stage-island-canvas {
+  position: relative;
+  width: 100%;
+  max-height: 100%;
+  margin: auto;
+}
+.stage-island-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 18px;
+}
+.stage-island-overlay .island-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 0.92rem;
+  color: #edf5ff;
+  background: linear-gradient(180deg, #1f3b5c 0%, #10243d 100%);
+  border: 2.5px solid #38bdf8;
+  box-shadow: 0 5px 0 rgba(5, 14, 28, 0.85), 0 0 14px rgba(56, 189, 248, 0.35);
+  cursor: pointer;
+}
+.stage-island-overlay .island-node.done {
+  background: linear-gradient(180deg, #34f5c5 0%, #0d9488 100%);
+  color: #06202b;
+  border-color: #a7f3d0;
+  box-shadow: 0 5px 0 #065f46, 0 0 16px rgba(52, 245, 197, 0.5);
+}
+.stage-island-overlay .island-node.current {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  color: #06202b;
+  border-color: #fde68a;
+  box-shadow: 0 5px 0 #075985, 0 0 22px rgba(251, 191, 36, 0.72);
+  z-index: 4;
+}
+.stage-island-overlay .island-node.locked {
+  background: linear-gradient(180deg, #273449 0%, #161f2e 100%);
+  border-color: #475569;
+  opacity: 0.82;
+  box-shadow: 0 4px 0 rgba(8, 12, 20, 0.8);
+}
+.stage-island-overlay .island-node .island-node-stars {
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1px;
+  font-size: 0.68rem;
+  color: #475569;
+}
+.stage-island-overlay .island-node .island-mini-star.on {
+  color: #fbbf24;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+.stage-island-overlay .island-node > svg.bit-mascot,
+.stage-island-overlay .island-node .island-mascot-wrap {
+  position: absolute;
+  bottom: 92%;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+}
+.stage-island-overlay .island-node .island-flag-svg {
+  position: absolute;
+  top: -22px;
+  right: -6px;
+  pointer-events: none;
+}
+.stage-island-overlay .island-chest {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  z-index: 3;
+}
+.stage-island-overlay .island-chest.ready {
+  filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.8));
+}
