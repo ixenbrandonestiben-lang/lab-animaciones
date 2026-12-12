@@ -339,7 +339,12 @@
     sfxWorldUnlock();
     applyWorldTheme(world.id);
     activeHomeWorld = world.id;
-    byId('wuIcon').textContent = world.icon;
+    const wuIcon = byId('wuIcon');
+    if (wuIcon) {
+      wuIcon.innerHTML = LAB.art?.renderWorldIslandBadge
+        ? LAB.art.renderWorldIslandBadge(world.id, 118)
+        : world.icon;
+    }
     byId('wuTitle').textContent = `Mundo ${world.id}: ${world.name}`;
     byId('wuSubtitle').textContent = `${world.subtitle} · Escenario ${world.themeName}`;
     byId('wuDesc').textContent = world.desc;
@@ -396,6 +401,12 @@
     renderStats();
     const modal = byId('chestModal');
     if (modal) {
+      const pill = byId('chestMilestonePill');
+      if (pill) pill.textContent = `Nivel ${milestoneId} · Hito`;
+      const iconEl = byId('chestIcon');
+      if (iconEl && LAB.art?.renderTreasureChest) {
+        iconEl.innerHTML = LAB.art.renderTreasureChest('open', 148);
+      }
       byId('chestTitle').textContent = `¡Cofre del Nivel ${milestoneId}!`;
       byId('chestDesc').textContent = `Completaste los 5 retos hasta el nivel ${milestoneId}. ¡Sigue acumulando poder!`;
       byId('chestXpBadge').textContent = '+75 XP';
@@ -1967,7 +1978,19 @@ ${safeJs}
     sfxWin();
     LAB.mascot?.setMood('celebrate', 3400);
     const isBoss = currentPlan.isBoss;
-    byId('winStars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+    const winMascot = byId('winMascot');
+    if (winMascot && LAB.mascot?.renderSvg) {
+      winMascot.innerHTML = LAB.mascot.renderSvg('celebrate', 76);
+    }
+    const winStarsEl = byId('winStars');
+    if (winStarsEl) {
+      if (LAB.art?.renderHeroStars) winStarsEl.innerHTML = LAB.art.renderHeroStars(stars, 3, 156);
+      else winStarsEl.textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+    }
+    const shieldBonusEl = byId('winShieldBonus');
+    if (shieldBonusEl) {
+      shieldBonusEl.classList.toggle('hidden', !(fromRound === 2 && shieldsLeft === 3));
+    }
     byId('winTitle').textContent = fromRound === 3
       ? (isBoss ? `¡JEFE ${currentLevel.id} DERROTADO!` : `¡Nivel ${currentLevel.id} dominado sin red!`)
       : `¡Nivel ${currentLevel.id} completado!`;
