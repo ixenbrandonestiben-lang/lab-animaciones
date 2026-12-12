@@ -2601,6 +2601,9 @@ ${safeJs}
       if (e.key === 'Escape') {
         byId('frameWrap').classList.remove('full');
         $$('.modal').forEach(m => m.classList.add('hidden'));
+        if (levelPhase === 'theory' && !byId('theoryBackToMapBtn')?.classList.contains('hidden')) {
+          setLevelPhase('theory');
+        }
       }
       if (e.altKey && e.key === 'ArrowLeft' && currentLevel && currentLevel.id > 1) {
         e.preventDefault();
