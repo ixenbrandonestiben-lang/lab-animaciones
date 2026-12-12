@@ -463,3 +463,366 @@ select:focus-visible,
   background: rgba(9, 20, 35, 0.72);
 }
 
+/* ==========================================================================
+   2. INICIO v6 (#home)
+   ========================================================================== */
+#home {
+  padding: 34px clamp(24px, 4vw, 56px) 48px;
+}
+
+.hero {
+  max-width: 960px;
+  padding: 26px 30px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(19, 35, 56, 0.92) 0%, rgba(13, 28, 48, 0.86) 100%);
+  border: 1px solid var(--v6-border);
+  box-shadow: 0 22px 48px -28px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+#greeting.eyebrow,
+#greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  margin: 0 0 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--v6-mint-a);
+  background: rgba(52, 245, 197, 0.12);
+  border: 1px solid rgba(52, 245, 197, 0.36);
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.08;
+  color: var(--v6-text);
+  margin-bottom: 12px;
+}
+
+.hero h1 .grad,
+.grad {
+  background: linear-gradient(90deg, #34f5c5 0%, #22d3ee 50%, #34f5c5 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lead {
+  color: var(--v6-muted);
+  font-size: 1.02rem;
+  line-height: 1.58;
+  max-width: 680px;
+  margin: 0;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+#continueBtn {
+  background: linear-gradient(180deg, var(--v6-mint-a) 0%, var(--v6-mint-b) 100%);
+  color: var(--v6-ink-dark);
+  font-weight: 900;
+  padding: 14px 26px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 4px 0 var(--v6-mint-edge), 0 14px 28px -10px var(--v6-mint-glow);
+}
+
+#continueBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--v6-mint-edge), 0 18px 34px -10px var(--v6-mint-glow);
+}
+
+#continueBtn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--v6-mint-edge);
+}
+
+#homeGrimorioBtn {
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-weight: 800;
+  color: #f3ecff;
+  background: linear-gradient(180deg, rgba(167, 139, 250, 0.26) 0%, rgba(109, 40, 217, 0.34) 100%);
+  border: 1.5px solid rgba(167, 139, 250, 0.62);
+  box-shadow: 0 3px 0 rgba(76, 29, 149, 0.72), 0 10px 22px -12px rgba(167, 139, 250, 0.55);
+}
+
+#homeGrimorioBtn:hover {
+  border-color: var(--v6-violet);
+  background: linear-gradient(180deg, rgba(167, 139, 250, 0.36) 0%, rgba(109, 40, 217, 0.44) 100%);
+  transform: translateY(-2px);
+}
+
+#homeModeSwitchBtn {
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-weight: 800;
+  color: #fff1ee;
+  background: linear-gradient(180deg, rgba(249, 115, 98, 0.26) 0%, rgba(190, 58, 44, 0.34) 100%);
+  border: 1.5px solid rgba(249, 115, 98, 0.65);
+  box-shadow: 0 3px 0 rgba(153, 38, 28, 0.72), 0 10px 22px -12px rgba(249, 115, 98, 0.5);
+}
+
+#homeModeSwitchBtn:hover {
+  border-color: var(--v6-coral);
+  background: linear-gradient(180deg, rgba(249, 115, 98, 0.36) 0%, rgba(190, 58, 44, 0.44) 100%);
+  transform: translateY(-2px);
+}
+
+#homeArenaBtn {
+  border-radius: 999px;
+  padding: 11px 18px;
+}
+
+/* Botón chip "¿Cómo se juega?" y sección #rulesSection */
+#toggleRulesBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--v6-text);
+  background: rgba(19, 35, 56, 0.88);
+  border: 1px solid var(--v6-border);
+  box-shadow: 0 2px 0 rgba(4, 10, 20, 0.55);
+  transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+#toggleRulesBtn:hover,
+#toggleRulesBtn[aria-expanded="true"] {
+  border-color: var(--v6-mint-a);
+  color: var(--v6-mint-a);
+  background: rgba(52, 245, 197, 0.1);
+}
+
+#rulesSection {
+  margin: 22px 0 28px;
+  max-width: 1200px;
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.25s ease, margin 0.28s ease;
+  max-height: 640px;
+  opacity: 1;
+}
+
+#rulesSection.rules-collapsed,
+.rules-collapsed {
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  pointer-events: none;
+}
+
+.method,
+#rulesSection .method {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 14px 0 0;
+  max-width: 1200px;
+}
+
+.method-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(23, 43, 69, 0.9) 0%, rgba(16, 31, 50, 0.94) 100%);
+  border: 1px solid var(--v6-border);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 14px 30px -22px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.method-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--v6-border-strong);
+}
+
+.rule-icon-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, rgba(52, 245, 197, 0.16), rgba(34, 211, 238, 0.12));
+  border: 1.5px solid rgba(52, 245, 197, 0.38);
+  color: var(--v6-mint-a);
+  box-shadow: 0 8px 20px -10px var(--v6-mint-glow);
+}
+
+.rule-icon-box svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+
+.method-card:nth-child(2) .rule-icon-box {
+  background: linear-gradient(145deg, rgba(167, 139, 250, 0.2), rgba(34, 211, 238, 0.1));
+  border-color: rgba(167, 139, 250, 0.44);
+  color: var(--v6-violet);
+}
+
+.method-card:nth-child(3) .rule-icon-box {
+  background: linear-gradient(145deg, rgba(251, 191, 36, 0.2), rgba(249, 115, 98, 0.12));
+  border-color: rgba(251, 191, 36, 0.45);
+  color: var(--v6-gold);
+}
+
+.method-card h3 {
+  font-size: 1.04rem;
+  color: var(--v6-text);
+  margin: 2px 0 0;
+}
+
+.method-card p {
+  color: var(--v6-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Tarjetas de los 5 Mundos tipo Isla (#worldTabs) */
+.worlds-head {
+  max-width: 1260px;
+  margin-top: 24px;
+  margin-bottom: 16px;
+}
+
+.world-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 1260px;
+  margin-bottom: 18px;
+}
+
+.world-tab {
+  position: relative;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(22, 41, 66, 0.92) 0%, rgba(14, 27, 45, 0.96) 100%);
+  border: 1.5px solid var(--v6-border);
+  box-shadow: 0 5px 0 rgba(5, 12, 24, 0.65), 0 14px 26px -18px rgba(0, 0, 0, 0.85);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.world-tab:hover {
+  transform: translateY(-4px);
+  border-color: var(--wc, var(--w-accent));
+  box-shadow: 0 8px 0 rgba(5, 12, 24, 0.65), 0 16px 30px -14px color-mix(in srgb, var(--wc, var(--w-accent)) 50%, transparent);
+}
+
+.world-tab.active {
+  border-color: var(--wc, var(--w-accent));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--wc, var(--w-accent)) 20%, #152942) 0%, #102136 100%);
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--wc, var(--w-accent)) 45%, #07111f), 0 18px 34px -14px color-mix(in srgb, var(--wc, var(--w-accent)) 58%, transparent);
+}
+
+.world-tab.locked {
+  opacity: 0.62;
+  filter: saturate(0.7);
+}
+
+.world-island-wrap {
+  position: relative;
+  height: 74px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 65%, color-mix(in srgb, var(--wc, var(--w-accent)) 22%, rgba(9, 20, 35, 0.9)) 0%, rgba(9, 20, 35, 0.92) 76%);
+  border: 1px solid color-mix(in srgb, var(--wc, var(--w-accent)) 32%, transparent);
+  overflow: hidden;
+}
+
+.world-island-wrap svg {
+  width: 100%;
+  height: 100%;
+  max-height: 68px;
+  display: block;
+}
+
+.wt-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.wt-meta strong {
+  font-size: 0.9rem;
+  color: var(--v6-text);
+}
+
+.wt-meta small {
+  font-size: 0.75rem;
+  color: var(--v6-muted);
+}
+
+.wt-progress,
+.world-tab-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(7, 16, 29, 0.85);
+  border: 1px solid rgba(146, 167, 196, 0.2);
+  overflow: hidden;
+}
+
+.wt-progress-fill,
+.world-tab-progress > i,
+.world-tab-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--wc, var(--v6-mint-a)), var(--v6-cyan));
+  transition: width 0.5s ease;
+}
+
+.wt-foot,
+.world-tab-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.wt-state {
+  color: var(--wc, var(--v6-mint-a));
+}
+
+.wt-stars {
+  color: var(--v6-gold);
+}
+
+.wt-lock {
+  color: var(--v6-muted);
+}
+
+.world-banner,
+.quest-path-host,
+.stage-grid {
+  max-width: 1260px;
+}
+
+.world-banner {
+  background: linear-gradient(125deg, color-mix(in srgb, var(--wc, var(--w-accent)) 18%, #132338) 0%, rgba(16, 33, 54, 0.94) 100%);
+  border: 1px solid color-mix(in srgb, var(--wc, var(--w-accent)) 42%, var(--v6-border));
+  border-radius: 18px;
+  padding: 16px 20px;
+}
+
