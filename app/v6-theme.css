@@ -1945,3 +1945,208 @@ body.phase-practice .panel.preview {
   border-radius: 20px;
 }
 
+/* ==========================================================================
+   6. RESPONSIVE DESKTOP (1920px, 1366px, 1280px) & COMPACTO (1180px, 900px)
+   ========================================================================== */
+
+/* Pantallas Desktop Full HD 1920x1080 */
+@media (min-width: 1680px) {
+  body {
+    grid-template-columns: 292px minmax(0, 1fr);
+  }
+
+  #home {
+    padding: 40px 64px 56px;
+  }
+
+  .hero,
+  .worlds-head,
+  .world-tabs,
+  .world-banner,
+  .quest-path-host,
+  .stage-grid,
+  #rulesSection {
+    max-width: 1460px;
+  }
+
+  body.phase-theory .workspace {
+    grid-template-columns: minmax(420px, 0.96fr) minmax(540px, 1.14fr);
+    gap: 20px;
+    padding: 18px 22px;
+  }
+
+  body.phase-practice .workspace {
+    grid-template-columns: minmax(560px, 1.05fr) minmax(520px, 0.95fr);
+    gap: 20px;
+    padding: 18px 22px;
+  }
+
+  .editor-host .CodeMirror {
+    font-size: 1.02rem;
+  }
+}
+
+/* Pantallas Desktop 1366x768 */
+@media (max-width: 1400px) {
+  body {
+    grid-template-columns: 256px minmax(0, 1fr);
+  }
+
+  #home {
+    padding: 26px 28px 36px;
+  }
+
+  .hero {
+    padding: 22px 24px;
+  }
+
+  body.phase-theory .workspace {
+    grid-template-columns: minmax(340px, 0.94fr) minmax(420px, 1.12fr);
+    gap: 14px;
+    padding: 12px 14px;
+  }
+
+  body.phase-practice .workspace {
+    grid-template-columns: minmax(440px, 1.04fr) minmax(400px, 0.96fr);
+    gap: 14px;
+    padding: 12px 14px;
+  }
+}
+
+/* Pantallas Desktop 1280x720 (sin recortes ni scroll horizontal) */
+@media (max-width: 1300px) {
+  body {
+    grid-template-columns: 242px minmax(0, 1fr);
+  }
+
+  .world-tabs {
+    gap: 10px;
+  }
+
+  .world-tab {
+    padding: 11px;
+  }
+
+  body.phase-theory .workspace {
+    grid-template-columns: minmax(320px, 0.92fr) minmax(390px, 1.08fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 12px;
+    padding: 10px 12px;
+  }
+
+  body.phase-practice .workspace {
+    grid-template-columns: minmax(410px, 1.04fr) minmax(370px, 0.96fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 12px;
+    padding: 10px 12px;
+  }
+
+  body.phase-practice[data-mode="pro"] .workspace {
+    grid-template-columns: minmax(260px, 310px) minmax(360px, 1fr) minmax(320px, 0.92fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .concept-cards-grid {
+    gap: 10px;
+  }
+
+  .before-meta-trophy-bar button {
+    padding: 11px 12px;
+    font-size: 0.86rem;
+  }
+
+  #checkCodeCta {
+    padding: 13px 18px;
+    font-size: 0.98rem;
+  }
+}
+
+/* Breakpoint Intermedio (<= 1180px) */
+@media (max-width: 1180px) {
+  body {
+    grid-template-columns: 224px minmax(0, 1fr);
+  }
+
+  .world-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .method,
+  #rulesSection .method {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.phase-theory .workspace,
+  body.phase-practice .workspace,
+  body.phase-practice[data-mode="pro"] .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    overflow-y: auto;
+  }
+
+  body.phase-theory #theoryLeftPanel,
+  body.phase-theory .workspace .lesson {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 360px;
+  }
+
+  body.phase-practice .panel.editor,
+  body.phase-practice .panel.preview {
+    min-height: 420px;
+  }
+
+  #symbolBar.is-puzzle-mode .symbol-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grimorio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Breakpoint Compacto (<= 900px) */
+@media (max-width: 900px) {
+  body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 268px;
+    z-index: 120;
+    transform: translateX(0);
+    transition: transform 0.25s ease;
+  }
+
+  body.sidebar-collapsed #sidebar {
+    transform: translateX(-100%);
+  }
+
+  #home {
+    padding: 20px 18px 32px;
+  }
+
+  .world-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .method,
+  #rulesSection .method,
+  .concept-cards-grid,
+  .before-meta-trophy-bar,
+  .grimorio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topbar {
+    padding: 8px 12px;
+  }
+
+  #liveCelebrationBanner {
+    font-size: 0.82rem;
+    padding: 8px 14px;
+  }
+}
+
