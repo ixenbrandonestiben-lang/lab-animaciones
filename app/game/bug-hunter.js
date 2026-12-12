@@ -492,14 +492,28 @@
     let phase = 'find'; // 'find' | 'repair' | 'solved'
     let solved = false;
 
+    const detectiveBit = window.LAB?.mascot?.renderSvg
+      ? window.LAB.mascot.renderSvg('detective', 40)
+      : '🕵️';
+    const bugBadgeSvg = window.LAB?.art?.renderBugBadge
+      ? window.LAB.art.renderBugBadge(22)
+      : '🐞';
+
     container.innerHTML = `
       <div class="bughunt-quest">
-        <div class="bughunt-step-banner">🔍 Paso A: Toca la línea que tiene el bug</div>
+        <div class="bughunt-detective-head">
+          <span class="bughunt-bit-detective">${detectiveBit}</span>
+          <div>
+            <small class="bughunt-eyebrow">EL DETECTOR DE BUGS · MODO DETECTIVE</small>
+            <div class="bughunt-step-banner">🔍 Paso A: Toca la línea que tiene el bug</div>
+          </div>
+        </div>
         <div class="bughunt-code" role="listbox" aria-label="Líneas de código con un bug">
           ${lines.map((l, i) => `
             <button type="button" class="bughunt-line" data-line="${i}">
               <span class="bughunt-lnum">${i + 1}</span>
               <code class="bughunt-code-text">${esc(l || ' ')}</code>
+              <span class="bughunt-line-badge" aria-hidden="true"></span>
             </button>
           `).join('')}
         </div>
@@ -537,7 +551,9 @@
 
       if (picked === challenge.bugLine) {
         phase = 'repair';
-        lineBtn.classList.add('is-bug-found');
+        lineBtn.classList.add('is-bug-found', 'is-bug');
+        const badgeSlot = lineBtn.querySelector('.bughunt-line-badge');
+        if (badgeSlot) badgeSlot.innerHTML = bugBadgeSvg;
         bannerEl.textContent = '🎯 ¡Bug localizado! Ahora elige cómo repararlo.';
         feedbackEl.className = 'bughunt-feedback is-info';
         feedbackEl.textContent = `Encontraste el bug en la línea ${challenge.bugLine + 1}.`;
