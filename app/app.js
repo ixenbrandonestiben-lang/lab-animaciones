@@ -2147,6 +2147,13 @@ ${safeJs}
     }
     byId('lvTitle').textContent = lv.title;
     byId('xrayToggle').checked = state.opts.xray !== false;
+    const zRange = byId('previewZoomRange');
+    const zVal = byId('previewZoomVal');
+    const frEl = byId('frame');
+    if (zRange) zRange.value = '1';
+    if (zVal) zVal.textContent = '1x';
+    if (frEl) frEl.style.transform = '';
+    byId('liveCelebrationBanner')?.classList.add('hidden');
 
     showView('level');
     if (state.mode === 'pro') {
