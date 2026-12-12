@@ -877,7 +877,9 @@
           aria-label="${esc(aria)}"
           title="${esc(aria)}"
         >
-          ${renderChestSvg(statusClass)}
+          ${window.LAB?.art?.renderTreasureChest
+            ? window.LAB.art.renderTreasureChest(statusClass === 'opened' ? 'open' : 'closed', 42)
+            : renderChestSvg(statusClass)}
           <span class="chest-meta">
             <span class="chest-title">${esc(title)}</span>
             <span class="chest-sub">${esc(sub)}</span>

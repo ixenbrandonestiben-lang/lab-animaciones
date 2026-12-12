@@ -254,6 +254,14 @@
     return highestUnlocked() >= minId || state.done.some(id => id >= minId && id <= maxId);
   }
 
+  const WORLD_EDITOR_TITLES = {
+    1: '⚓ El Editor del Capitán',
+    2: '🎨 El Estudio del Artista',
+    3: '⚙️ Consola Cinética',
+    4: '⚡ Terminal del Reactor',
+    5: '🌌 Puente de Mando Leyenda',
+  };
+
   function applyWorldTheme(worldId) {
     const w = getWorld(worldId) || getWorld(1);
     const id = w ? w.id : 1;
@@ -262,6 +270,14 @@
     const chip = byId('worldThemeChip');
     if (chip && w) {
       chip.textContent = `🎨 Escenario: ${w.themeName}`;
+    }
+    const edTitle = byId('editorBrandTitle');
+    if (edTitle) {
+      edTitle.textContent = WORLD_EDITOR_TITLES[id] || WORLD_EDITOR_TITLES[1];
+    }
+    const monDecor = byId('monitorDecorHost');
+    if (monDecor && LAB.art?.renderMonitorDecor) {
+      monDecor.innerHTML = LAB.art.renderMonitorDecor(id);
     }
   }
 
@@ -323,7 +339,12 @@
     sfxWorldUnlock();
     applyWorldTheme(world.id);
     activeHomeWorld = world.id;
-    byId('wuIcon').textContent = world.icon;
+    const wuIcon = byId('wuIcon');
+    if (wuIcon) {
+      wuIcon.innerHTML = LAB.art?.renderWorldIslandBadge
+        ? LAB.art.renderWorldIslandBadge(world.id, 118)
+        : world.icon;
+    }
     byId('wuTitle').textContent = `Mundo ${world.id}: ${world.name}`;
     byId('wuSubtitle').textContent = `${world.subtitle} · Escenario ${world.themeName}`;
     byId('wuDesc').textContent = world.desc;
@@ -380,6 +401,12 @@
     renderStats();
     const modal = byId('chestModal');
     if (modal) {
+      const pill = byId('chestMilestonePill');
+      if (pill) pill.textContent = `Nivel ${milestoneId} · Hito`;
+      const iconEl = byId('chestIcon');
+      if (iconEl && LAB.art?.renderTreasureChest) {
+        iconEl.innerHTML = LAB.art.renderTreasureChest('open', 148);
+      }
       byId('chestTitle').textContent = `¡Cofre del Nivel ${milestoneId}!`;
       byId('chestDesc').textContent = `Completaste los 5 retos hasta el nivel ${milestoneId}. ¡Sigue acumulando poder!`;
       byId('chestXpBadge').textContent = '+75 XP';
@@ -512,10 +539,33 @@
     }
   }
 
+  function syncRulesSection() {
+    const sec = byId('rulesSection');
+    const btn = byId('toggleRulesBtn');
+    if (!sec) return;
+    const shouldOpen = state.rulesOpen !== undefined && state.rulesOpen !== null
+      ? Boolean(state.rulesOpen)
+      : state.done.length < 3;
+    sec.classList.toggle('rules-collapsed', !shouldOpen);
+    if (btn) {
+      btn.textContent = shouldOpen ? '✕ Ocultar reglas' : '❓ Cómo se juega (3 reglas)';
+    }
+    if (LAB.art) {
+      for (let i = 1; i <= 3; i++) {
+        const box = byId(`ruleIcon${i}`);
+        if (box && !box.dataset.mounted) {
+          box.innerHTML = LAB.art.renderRuleIcon(i);
+          box.dataset.mounted = '1';
+        }
+      }
+    }
+  }
+
   function renderHome() {
     const hr = new Date().getHours();
     const greet = hr < 12 ? 'Buenos días ☀️' : hr < 19 ? 'Buenas tardes ⚡' : 'Buenas noches 🌙';
-    byId('greeting').textContent = `${greet} · Tu laboratorio offline`;
+    byId('greeting').textContent = `${greet} · Tu laboratorio offline 🛡️`;
+    syncRulesSection();
 
     const nextId = nextPendingLevel();
     const nextLv = getLevel(nextId);
@@ -539,16 +589,23 @@
         const wUnlocked = isWorldUnlocked(w.id);
         const wLevels = LAB.levels.filter(l => w.stages.includes(l.stage));
         const wDone = wLevels.filter(l => state.done.includes(l.id)).length;
+        const wPct = wLevels.length ? Math.round((wDone / wLevels.length) * 100) : 0;
+        const wStars = wLevels.reduce((acc, l) => acc + (state.stars[l.id] || 0), 0);
+        const wStarTier = wPct >= 90 ? 3 : wPct >= 45 ? 2 : wDone > 0 ? 1 : 0;
         const tb = document.createElement('button');
         tb.className = 'world-tab' + (w.id === activeHomeWorld ? ' active' : '') + (wUnlocked ? '' : ' locked');
         tb.style.setProperty('--wc', w.color);
+        const islandArt = LAB.art?.renderWorldIslandBadge
+          ? LAB.art.renderWorldIslandBadge(w.id, 56)
+          : `<span class="wt-icon">${w.icon}</span>`;
         tb.innerHTML = `
-          <span class="wt-icon">${w.icon}</span>
+          <span class="world-island-wrap">${islandArt}</span>
           <span class="wt-meta">
             <strong>Mundo ${w.id}: ${w.name}</strong>
-            <small>Nv. ${w.levelRange[0]}–${w.levelRange[1]}</small>
+            <small>${wDone}/${wLevels.length} niveles</small>
+            <span class="wt-bar"><i style="width:${wPct}%"></i></span>
           </span>
-          <span class="wt-state">${wUnlocked ? `${wDone}/${wLevels.length}` : `🔒 Nv.${w.unlockReq}`}</span>
+          <span class="wt-state">${wUnlocked ? `<span class="wt-stars">${'★'.repeat(wStarTier)}${'☆'.repeat(3 - wStarTier)}</span>` : `🔒`}</span>
         `;
         tb.addEventListener('click', () => {
           if (!wUnlocked) {
@@ -721,6 +778,13 @@
     }
   }
 
+  function isPuzzleSymbolMode() {
+    if (!currentLevel || state.mode === 'pro') return false;
+    const sol = LAB.steps.levelSolution(currentLevel);
+    const code = sol[activeLang] || '';
+    return code.split('\n').length <= 12;
+  }
+
   function setEditorSurfaceMode(mode) {
     const isInteractive = mode === 'interactive';
     const qHost = byId('questInteractiveHost');
@@ -728,17 +792,19 @@
     const edHost = byId('editorHost');
     const stBar = byId('editorStatusBar');
     const symBar = byId('symbolBar');
+    const ctaBar = byId('editorCtaBar');
 
     if (qHost) qHost.classList.toggle('hidden', !isInteractive);
     if (codeTabs) codeTabs.classList.toggle('hidden', isInteractive);
     if (edHost) edHost.classList.toggle('hidden', isInteractive);
     if (symBar) symBar.classList.toggle('hidden', isInteractive);
+    if (ctaBar) ctaBar.classList.toggle('hidden', isInteractive);
     if (isInteractive && stBar) stBar.classList.add('hidden');
 
     if (!isInteractive) {
       updateTabLocksUI();
       if (symBar && LAB.symbolBar && cm) {
-        LAB.symbolBar.render(symBar, activeLang, cm);
+        LAB.symbolBar.render(symBar, activeLang, cm, { puzzleMode: isPuzzleSymbolMode() });
       }
       setTimeout(() => { cm?.refresh(); LAB.ghost.render(); }, 15);
     }
@@ -851,7 +917,7 @@
     updateTabLocksUI();
     const symBar = byId('symbolBar');
     if (symBar && !symBar.classList.contains('hidden') && LAB.symbolBar) {
-      LAB.symbolBar.render(symBar, lang, cm);
+      LAB.symbolBar.render(symBar, lang, cm, { puzzleMode: isPuzzleSymbolMode() });
     }
     syncGhostOverlay();
     setTimeout(() => { cm.refresh(); LAB.ghost.render(); }, 10);
@@ -1091,8 +1157,175 @@ ${safeJs}
     });
   }
 
+  let levelPhase = 'practice';
+
+  function setLevelPhase(phase) {
+    levelPhase = phase === 'theory' ? 'theory' : 'practice';
+    const isTheory = levelPhase === 'theory';
+    document.body.classList.toggle('phase-theory', isTheory);
+    document.body.classList.toggle('phase-practice', !isTheory);
+    const theoryLeft = byId('theoryLeftPanel');
+    const previewPanel = document.querySelector('#level .workspace > .preview');
+    const backMapBtn = byId('theoryBackToMapBtn');
+    const openTheoryBtn = byId('openTheoryBtn');
+    if (isTheory) {
+      theoryLeft?.classList.remove('hidden');
+      previewPanel?.classList.add('hidden');
+      backMapBtn?.classList.add('hidden');
+      byId('theoryBeforeBtn')?.classList.remove('active');
+      byId('theoryMetaBtn')?.classList.remove('active');
+    } else {
+      theoryLeft?.classList.add('hidden');
+      previewPanel?.classList.remove('hidden');
+      backMapBtn?.classList.add('hidden');
+    }
+    openTheoryBtn?.classList.toggle('active', isTheory);
+  }
+
+  function extractConceptCards(lv) {
+    const sol = LAB.steps.levelSolution(lv);
+    const badges = [];
+    const primary = LAB.quest ? LAB.quest.getPrimaryLang(lv) : 'html';
+    const src = sol[primary] || sol.html || sol.css || sol.js || '';
+
+    if (primary === 'html') {
+      const seen = new Set();
+      for (const m of src.matchAll(/<([a-z][a-z0-9-]*)\b/gi)) {
+        const tag = `<${m[1].toLowerCase()}>`;
+        if (!seen.has(tag)) { seen.add(tag); badges.push(tag); }
+        if (badges.length >= 2) break;
+      }
+    } else if (primary === 'css') {
+      const seen = new Set();
+      if (/@keyframes\b/i.test(src)) { seen.add('@keyframes'); badges.push('@keyframes'); }
+      for (const m of src.matchAll(/([a-z-]+)\s*:/gi)) {
+        const prop = m[1].toLowerCase();
+        if (!seen.has(prop)) { seen.add(prop); badges.push(prop); }
+        if (badges.length >= 2) break;
+      }
+    } else {
+      const seen = new Set();
+      for (const m of src.matchAll(/\b(querySelector|addEventListener|classList\.\w+|requestAnimationFrame|gsap\.\w+|anime|getContext|setInterval|Math\.\w+)\b/g)) {
+        const tok = m[1];
+        if (!seen.has(tok)) { seen.add(tok); badges.push(tok); }
+        if (badges.length >= 2) break;
+      }
+    }
+
+    const vocab = LAB.vocab ? LAB.vocab.getForLevel(lv) : null;
+    if (badges.length === 0) badges.push(vocab?.term || primary.toUpperCase());
+    if (badges.length === 1) badges.push(vocab?.category || `Nivel ${lv.id}`);
+
+    const concepts = Array.isArray(lv.concept) ? lv.concept : [];
+    const cleanTxt = s => String(s || '').replace(/<[^>]+>/g, '').trim();
+    const c1 = cleanTxt(concepts[0]) || lv.hook || 'Pieza clave de esta misión.';
+    const c2 = cleanTxt(concepts[1]) || lv.mission || 'Aplica esta regla para ver el resultado en vivo.';
+    return [
+      { badge: badges[0], desc: c1.length > 96 ? `${c1.slice(0, 93)}...` : c1 },
+      { badge: badges[1], desc: c2.length > 96 ? `${c2.slice(0, 93)}...` : c2 },
+    ];
+  }
+
+  function renderTheoryStage(lv, speak = true) {
+    if (!lv) return;
+    currentRound = 1;
+    setLevelPhase('theory');
+    byId('paneR1').classList.add('active');
+    byId('paneR2').classList.remove('active');
+    byId('paneR3').classList.remove('active');
+    $$('#roundStepper button').forEach(b => b.classList.toggle('active', Number(b.dataset.round) === 1));
+
+    byId('lvHook').textContent = lv.hook || '';
+    byId('lvConcept').innerHTML = (lv.concept || []).map(p => `<p>${p}</p>`).join('');
+    byId('lvAnalogy').innerHTML = lv.analogy || '';
+    byId('r1Prompt').textContent = currentPlan?.round1?.prompt || '';
+
+    const cardsHost = byId('conceptCardsHost');
+    if (cardsHost) {
+      const cards = extractConceptCards(lv);
+      cardsHost.innerHTML = cards.map(c => `
+        <article class="concept-card">
+          <code class="concept-badge">${escHtml(c.badge)}</code>
+          <p>${escHtml(c.desc)}</p>
+        </article>
+      `).join('');
+    }
+
+    const anaHost = byId('analogyIconHost');
+    if (anaHost && LAB.art?.renderAnalogyNotebook) {
+      anaHost.innerHTML = LAB.art.renderAnalogyNotebook(54);
+    }
+
+    const mapHost = byId('stageIslandMapHost');
+    if (mapHost && LAB.art?.renderStageIslandMap) {
+      const st = getStage(lv.stage);
+      const stLevels = LAB.levels.filter(l => l.stage === lv.stage).sort((a, b) => a.id - b.id);
+      const lvWorld = worldForStage(lv.stage);
+      mapHost.innerHTML = LAB.art.renderStageIslandMap(st, stLevels, {
+        doneIds: state.done,
+        starsMap: state.stars,
+        currentLevelId: lv.id,
+        isUnlockedFn: isUnlocked,
+        chestsOpened: state.chestsOpened || [],
+        worldId: lvWorld?.id || 1,
+      });
+      mapHost.querySelectorAll('.island-node[data-level-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = Number(btn.dataset.levelId);
+          if (!isUnlocked(targetId)) {
+            toast('Completa el nivel anterior para desbloquear esta parada.');
+            return;
+          }
+          if (targetId !== currentLevel?.id) openLevel(targetId);
+        });
+      });
+      mapHost.querySelectorAll('.island-chest[data-milestone]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.dataset.chestId;
+          const mid = Number(btn.dataset.milestone);
+          if (btn.classList.contains('ready')) openChestReward(cid, mid);
+          else toast('Completa los 5 niveles previos para abrir este cofre.');
+        });
+      });
+    }
+
+    const goBtn = byId('goR2Btn');
+    if (goBtn) {
+      goBtn.textContent = '¡Listo! Vamos a la Práctica →';
+      goBtn.onclick = () => {
+        setLevelPhase('practice');
+        if (questPlan.length) renderQuestStep(0, true);
+        else setRound(2, true);
+      };
+    }
+
+    mentorSay(
+      `<b>¡Hola Aventurero!</b> ${lv.hook || lv.title}`,
+      `${lv.title}. ${lv.hook || ''}`,
+      speak
+    );
+  }
+
+  function showTheoryPreview(kind) {
+    if (!currentLevel) return;
+    const theoryLeft = byId('theoryLeftPanel');
+    const previewPanel = document.querySelector('#level .workspace > .preview');
+    const backBtn = byId('theoryBackToMapBtn');
+    theoryLeft?.classList.add('hidden');
+    previewPanel?.classList.remove('hidden');
+    backBtn?.classList.remove('hidden');
+    byId('theoryBeforeBtn')?.classList.toggle('active', kind === 'before');
+    byId('theoryMetaBtn')?.classList.toggle('active', kind === 'meta');
+    const shown = kind === 'meta'
+      ? LAB.steps.levelSolution(currentLevel)
+      : { html: currentLevel.html || '', css: currentLevel.css || '', js: currentLevel.js || '' };
+    workingCode = { html: shown.html || '', css: shown.css || '', js: shown.js || '' };
+    runPreview(true);
+  }
+
   function renderQuestStep(idx, speak = true) {
     if (!currentLevel || !questPlan.length) return;
+    setLevelPhase('practice');
     const clampedIdx = Math.max(0, Math.min(idx, questPlan.length - 1));
     const step = questPlan[clampedIdx];
     questIdx = clampedIdx;
@@ -1151,6 +1384,7 @@ ${safeJs}
           renderStats();
           renderQuestProgress();
           LAB.mascot?.setMood('happy', 1500);
+          flashLiveCelebration('+15 XP 🏆');
           mentorSay('¡Bien armado! Así se ve tu código cobrando vida. Vamos a completar huecos.', '¡Bien armado! Vamos al paso dos.', speak);
           setTimeout(() => renderQuestStep(1, false), 850);
         },
@@ -1201,6 +1435,7 @@ ${safeJs}
           renderStats();
           renderQuestProgress();
           LAB.mascot?.setMood('happy', 1500);
+          flashLiveCelebration('+20 XP 🏆');
           mentorSay('¡Exacto! Ya dominas las piezas clave. Ahora busca el bug escondido.', '¡Exacto! Ahora caza el bug.', speak);
           setTimeout(() => renderQuestStep(2, false), 850);
         },
@@ -1228,6 +1463,7 @@ ${safeJs}
           renderStats();
           renderQuestProgress();
           LAB.mascot?.setMood('celebrate', 1600);
+          flashLiveCelebration('+25 XP 🏆');
           mentorSay('¡Bug cazado y reparado! Ya estás listo para construirlo tú solo en el editor.', '¡Bug reparado! Último paso: escríbelo en el editor.', speak);
           setTimeout(() => renderQuestStep(3, true), 950);
         },
@@ -1417,6 +1653,7 @@ ${safeJs}
           renderSidebar();
           runPreview(false);
           const unlockedWorld = isFirstWin ? checkWorldUnlock(currentLevel.id) : null;
+          flashLiveCelebration(`+${xpGain} XP 🏆`);
           showWinModal({ stars: earnedStars, xpGain, spell: null, fromRound: 3, unlockedWorld });
           return;
         }
@@ -1501,6 +1738,7 @@ ${safeJs}
     renderSidebar();
 
     if (goldenBonus > 0) toast('🛡️ ¡Escudo Dorado! +50 XP extra');
+    flashLiveCelebration(`+${xpGain} XP 🏆`);
     if (isFirstWin && currentLevel.id % 5 === 0) {
       toast(`🎁 ¡Cofre del Nivel ${currentLevel.id} listo en el Camino!`);
     }
@@ -1653,6 +1891,7 @@ ${safeJs}
       updateEditorStatusBar(null);
       return;
     } else if (roundNum === 2) {
+      setLevelPhase('practice');
       setEditorSurfaceMode('code');
       questIdx = Math.max(0, questPlan.length - 1);
       renderQuestProgress();
@@ -1691,6 +1930,7 @@ ${safeJs}
         mentorSay(prefix + activeStep.instruction, prefix + activeStep.voiceLine, speak);
       }
     } else {
+      setLevelPhase('practice');
       setEditorSurfaceMode('code');
       const savedR3 = state.roundCode[currentLevel.id]?.r3;
       const bg = LAB.quest ? LAB.quest.getBackgroundCode(currentLevel, { forBuild: false }) : { html: '', css: '', js: '' };
@@ -1740,7 +1980,19 @@ ${safeJs}
     sfxWin();
     LAB.mascot?.setMood('celebrate', 3400);
     const isBoss = currentPlan.isBoss;
-    byId('winStars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+    const winMascot = byId('winMascot');
+    if (winMascot && LAB.mascot?.renderSvg) {
+      winMascot.innerHTML = LAB.mascot.renderSvg('celebrate', 76);
+    }
+    const winStarsEl = byId('winStars');
+    if (winStarsEl) {
+      if (LAB.art?.renderHeroStars) winStarsEl.innerHTML = LAB.art.renderHeroStars(stars, 3, 156);
+      else winStarsEl.textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+    }
+    const shieldBonusEl = byId('winShieldBonus');
+    if (shieldBonusEl) {
+      shieldBonusEl.classList.toggle('hidden', !(fromRound === 2 && shieldsLeft === 3));
+    }
     byId('winTitle').textContent = fromRound === 3
       ? (isBoss ? `¡JEFE ${currentLevel.id} DERROTADO!` : `¡Nivel ${currentLevel.id} dominado sin red!`)
       : `¡Nivel ${currentLevel.id} completado!`;
@@ -1897,9 +2149,21 @@ ${safeJs}
     }
     byId('lvTitle').textContent = lv.title;
     byId('xrayToggle').checked = state.opts.xray !== false;
+    const zRange = byId('previewZoomRange');
+    const zVal = byId('previewZoomVal');
+    const frEl = byId('frame');
+    if (zRange) zRange.value = '1';
+    if (zVal) zVal.textContent = '1x';
+    if (frEl) frEl.style.transform = '';
+    byId('liveCelebrationBanner')?.classList.add('hidden');
 
     showView('level');
-    setRound(1, true);
+    if (state.mode === 'pro') {
+      setLevelPhase('practice');
+      setRound(1, true);
+    } else {
+      renderTheoryStage(lv, true);
+    }
 
     byId('prevBtn').disabled = !getLevel(id - 1);
     byId('nextBtn').disabled = !getLevel(id + 1) || !isUnlocked(id + 1);
@@ -2033,15 +2297,15 @@ ${safeJs}
         mood: 'happy',
       },
       {
-        selector: state.homeView === 'stages' ? '#stageGrid' : '#questPath, #worldTabs',
-        title: 'Tu camino de aventuras',
-        desc: 'Cada círculo es un reto corto de 3 minutos. Cada 5 niveles se abre un cofre con puntos extra.',
+        selector: state.homeView === 'stages' ? '#stageGrid' : '#worldTabs, #questPath',
+        title: 'Tus 5 Mundos y el Mapa de Islas',
+        desc: 'Cada mundo cambia el bioma y el monitor vivo. Cada 5 niveles se abre un cofre con +75 XP.',
         mood: 'celebrate',
       },
       {
         selector: '#homeModeSwitchBtn',
-        title: 'Cambia de estilo cuando quieras',
-        desc: 'En Modo Aventura jugamos con fichas y símbolos fáciles. En Modo Pro usas el panel técnico completo.',
+        title: 'Modo Aventura o Modo Pro',
+        desc: 'En Modo Aventura tienes mapa de isla, fichas puzzle y vista limpia. En Modo Pro activas el panel técnico completo.',
         mood: 'idle',
       },
     ];
@@ -2337,6 +2601,9 @@ ${safeJs}
       if (e.key === 'Escape') {
         byId('frameWrap').classList.remove('full');
         $$('.modal').forEach(m => m.classList.add('hidden'));
+        if (levelPhase === 'theory' && !byId('theoryBackToMapBtn')?.classList.contains('hidden')) {
+          setLevelPhase('theory');
+        }
       }
       if (e.altKey && e.key === 'ArrowLeft' && currentLevel && currentLevel.id > 1) {
         e.preventDefault();
@@ -2350,7 +2617,57 @@ ${safeJs}
   }
 
   // ---------- Inicio ----------
-  LAB.mascot?.mount(byId('mentorAvatar'), { size: 38, withWaves: true });
+  const brandBit = byId('brandBitHost');
+  if (brandBit && LAB.mascot) {
+    brandBit.innerHTML = LAB.mascot.renderSvg('happy', 34);
+  }
+  byId('homeToggleSidebarBtn')?.addEventListener('click', toggleSidebar);
+  byId('openTheoryBtn')?.addEventListener('click', () => {
+    if (!currentLevel) return;
+    if (levelPhase === 'theory') {
+      setLevelPhase('practice');
+      if (questPlan.length) renderQuestStep(questIdx, false);
+      else setRound(2, false);
+    } else {
+      renderTheoryStage(currentLevel, false);
+    }
+  });
+  byId('theoryBeforeBtn')?.addEventListener('click', () => showTheoryPreview('before'));
+  byId('theoryMetaBtn')?.addEventListener('click', () => showTheoryPreview('meta'));
+  byId('theoryBackToMapBtn')?.addEventListener('click', () => setLevelPhase('theory'));
+
+  let liveCelebrationTimer = null;
+  function flashLiveCelebration(xpLabel = '+50 XP 🏆') {
+    const el = byId('liveCelebrationBanner');
+    const xpEl = byId('liveCelebrationXp');
+    if (!el) return;
+    if (xpEl) xpEl.textContent = xpLabel;
+    el.classList.remove('hidden');
+    clearTimeout(liveCelebrationTimer);
+    liveCelebrationTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+  }
+
+  byId('checkCodeCta')?.addEventListener('click', () => triggerCodeScan(false));
+  byId('previewReplayBottomBtn')?.addEventListener('click', () => runPreview(true));
+  byId('previewZoomRange')?.addEventListener('input', e => {
+    const val = Number(e.target.value) || 1;
+    const lbl = byId('previewZoomVal');
+    if (lbl) lbl.textContent = `${val}x`;
+    const fr = byId('frame');
+    if (fr) {
+      fr.style.transform = val === 1 ? '' : `scale(${val})`;
+      fr.style.transformOrigin = 'top center';
+    }
+  });
+  byId('toggleRulesBtn')?.addEventListener('click', () => {
+    const curOpen = state.rulesOpen !== undefined && state.rulesOpen !== null
+      ? Boolean(state.rulesOpen)
+      : state.done.length < 3;
+    state.rulesOpen = !curOpen;
+    save();
+    syncRulesSection();
+  });
+  LAB.mascot?.mount(byId('mentorAvatar'), { size: 42, withWaves: true });
   LAB.voice.init({
     enabled: state.opts.voice !== false,
     rate: state.opts.voiceRate || 1.04,
@@ -2360,6 +2677,7 @@ ${safeJs}
 
   LAB.grimorio.init({
     catalog: grimorioCatalog,
+    worlds: LAB.worlds,
     stages: LAB.stages,
     getUnlocked: () => new Set(state.unlockedSpells),
     onToast: toast,

@@ -144,10 +144,18 @@
     if (!containerEl) return null;
     const normLang = String(lang || 'html').toLowerCase();
     const buttons = getButtonsForLang(normLang);
+    const puzzleMode = Boolean(opts && opts.puzzleMode);
 
-    const buttonsHtml = buttons.map((b, i) => {
+    containerEl.classList.toggle('is-puzzle-mode', puzzleMode);
+    containerEl.classList.toggle('is-compact-mode', !puzzleMode);
+
+    const visibleButtons = puzzleMode ? buttons.slice(0, 8) : buttons;
+    const buttonsHtml = visibleButtons.map((b, i) => {
       const extraCls = b.cls ? ` ${esc(b.cls)}` : '';
-      return `<button type="button" class="sym-btn${extraCls}" data-sym-idx="${i}" title="${esc(b.title || b.label)}" aria-label="${esc(b.title || b.label)}">${esc(b.label)}</button>`;
+      const puzzleInner = puzzleMode
+        ? `<span class="sym-puz-ico" aria-hidden="true">🧩</span><span class="sym-puz-lbl">${esc(b.label)}</span><span class="sym-puz-grip" aria-hidden="true">⋮⋮</span><span class="sym-puz-star" aria-hidden="true">★</span>`
+        : esc(b.label);
+      return `<button type="button" class="sym-btn${extraCls}${puzzleMode ? ' sym-btn--puzzle' : ''}" data-sym-idx="${i}" ${puzzleMode ? 'draggable="true"' : ''} title="${esc(b.title || b.label)}" aria-label="${esc(b.title || b.label)}">${puzzleInner}</button>`;
     }).join('');
 
     containerEl.innerHTML = `<div class="symbol-bar symbol-bar--${esc(normLang)}" role="toolbar" aria-label="Barra rápida de símbolos ${esc(normLang.toUpperCase())}">${buttonsHtml}</div>`;
@@ -155,7 +163,7 @@
     const barEl = containerEl.firstElementChild;
     if (barEl) {
       barEl.addEventListener('mousedown', (e) => {
-        if (e.target.closest('.sym-btn')) {
+        if (!puzzleMode && e.target.closest('.sym-btn')) {
           e.preventDefault();
         }
       });
@@ -164,10 +172,50 @@
         const btnEl = e.target.closest('.sym-btn');
         if (!btnEl) return;
         const idx = Number(btnEl.getAttribute('data-sym-idx'));
-        const btn = buttons[idx];
+        const btn = visibleButtons[idx];
         if (!btn) return;
         applyButtonAction(btn, cmInstance, opts);
       });
+
+      if (puzzleMode) {
+        barEl.addEventListener('dragstart', (e) => {
+          const btnEl = e.target.closest('.sym-btn');
+          if (!btnEl || !e.dataTransfer) return;
+          const idx = Number(btnEl.getAttribute('data-sym-idx'));
+          const btn = visibleButtons[idx];
+          if (!btn) return;
+          e.dataTransfer.setData('text/plain', btn.insert || (btn.action === 'smartCloseTag' ? '</>' : ''));
+          e.dataTransfer.effectAllowed = 'copy';
+          btnEl.classList.add('is-dragging');
+        });
+        barEl.addEventListener('dragend', (e) => {
+          const btnEl = e.target.closest('.sym-btn');
+          if (btnEl) btnEl.classList.remove('is-dragging');
+        });
+
+        // Permitir soltar la ficha puzzle directamente sobre el editor CodeMirror
+        if (cmInstance && typeof cmInstance.getWrapperElement === 'function') {
+          const wrap = cmInstance.getWrapperElement();
+          if (wrap && !wrap.dataset.v6PuzzleDropBound) {
+            wrap.dataset.v6PuzzleDropBound = '1';
+            wrap.addEventListener('dragover', (e) => {
+              e.preventDefault();
+              if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+            });
+            wrap.addEventListener('drop', (e) => {
+              const payload = e.dataTransfer?.getData('text/plain');
+              if (!payload) return;
+              e.preventDefault();
+              if (payload === '</>') {
+                applyButtonAction({ action: 'smartCloseTag' }, cmInstance, opts);
+              } else {
+                insertTextAtCursor(cmInstance, payload, 0);
+                cmInstance.focus();
+              }
+            });
+          }
+        }
+      }
     }
 
     return barEl;

@@ -3,7 +3,8 @@
 
   var LAB = global.LAB = global.LAB || {};
 
-  var VALID_MOODS = ['idle', 'happy', 'thinking', 'oops', 'celebrate', 'speaking'];
+  var VALID_MOODS = ['idle', 'happy', 'thinking', 'oops', 'celebrate', 'speaking', 'detective'];
+  var gradSeq = 0;
 
   var state = {
     container: null,
@@ -48,6 +49,7 @@
     else if (mood === 'oops') bulbColor = 'var(--hot, #f472b6)';
     else if (mood === 'speaking') bulbColor = 'var(--accent, #38bdf8)';
     else if (mood === 'thinking') bulbColor = 'var(--warn, #fbbf24)';
+    else if (mood === 'detective') bulbColor = '#34f5c5';
 
     return [
       '<g class="bit-antenna">',
@@ -80,6 +82,16 @@
         '<circle cx="50" cy="15" r="1.6" fill="var(--accent2, #fbbf24)" opacity="0.85"/>',
         '<circle cx="54.5" cy="11" r="2.1" fill="var(--accent2, #fbbf24)" opacity="0.9"/>',
         '<circle cx="59" cy="6.5" r="2.6" fill="var(--warn, #fbbf24)"/>',
+        '</g>'
+      ].join('');
+    }
+
+    if (mood === 'detective') {
+      return [
+        '<g class="bit-detective-lens">',
+        '<line x1="52" y1="45" x2="60" y2="54" stroke="#fbbf24" stroke-width="3.6" stroke-linecap="round"/>',
+        '<circle cx="48" cy="40" r="8.2" fill="rgba(52,245,197,0.22)" stroke="#38bdf8" stroke-width="2.4"/>',
+        '<path d="M44.5 36.8 A4.5 4.5 0 0 1 50.8 36.2" fill="none" stroke="#e0f7ff" stroke-width="1.4" stroke-linecap="round"/>',
         '</g>'
       ].join('');
     }
@@ -145,6 +157,19 @@
       ].join('');
     }
 
+    if (mood === 'detective') {
+      return [
+        '<g class="bit-eyes">',
+        '<circle cx="24" cy="30.5" r="4.2" fill="#34f5c5"/>',
+        '<circle cx="25.2" cy="30.5" r="1.9" fill="#06202b"/>',
+        '<circle cx="25.8" cy="29.3" r="0.8" fill="#ffffff"/>',
+        '<circle cx="40" cy="30.5" r="5" fill="#34f5c5" stroke="#ffffff" stroke-width="1.2"/>',
+        '<circle cx="41.4" cy="30.5" r="2.2" fill="#06202b"/>',
+        '<circle cx="42" cy="29.2" r="0.9" fill="#ffffff"/>',
+        '</g>'
+      ].join('');
+    }
+
     // idle
     return [
       '<g class="bit-eyes">',
@@ -187,6 +212,10 @@
       ].join('');
     }
 
+    if (mood === 'detective') {
+      return '<path class="bit-mouth" d="M27 40.5 Q32 43.2 37 39.5" fill="none" stroke="#34f5c5" stroke-width="2.5" stroke-linecap="round"/>';
+    }
+
     // idle
     return '<path class="bit-mouth" d="M26.5 40 Q32 44 37.5 40" fill="none" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>';
   }
@@ -203,28 +232,36 @@
   function renderSvg(mood, size) {
     var safeMood = normalizeMood(mood === undefined ? 'idle' : mood);
     var safeSize = normalizeSize(size === undefined ? 48 : size);
-    var frameAccent = safeMood === 'celebrate'
-      ? 'var(--warn, #fbbf24)'
-      : 'var(--accent, #38bdf8)';
+    var gid = 'bitg-' + (++gradSeq);
+    var topStop = safeMood === 'celebrate' ? '#fde68a' : '#f1f8ff';
+    var midStop = safeMood === 'celebrate' ? '#fbbf24' : '#bfdbfe';
+    var botStop = safeMood === 'celebrate' ? '#d97706' : '#38bdf8';
 
     return [
       '<svg viewBox="0 0 64 64" width="' + safeSize + '" height="' + safeSize + '" class="bit-mascot mood-' + safeMood + '" aria-hidden="true">',
-      renderSparkles(safeMood),
+      '<defs>',
+      '<linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">',
+      '<stop offset="0%" stop-color="' + topStop + '"/>',
+      '<stop offset="68%" stop-color="' + midStop + '"/>',
+      '<stop offset="100%" stop-color="' + botStop + '"/>',
+      '</linearGradient>',
+      '</defs>',
       renderTopAccessory(safeMood),
       // Orejas / sensores laterales geométricos
-      '<rect x="6" y="29" width="5" height="12" rx="2.5" fill="var(--accent2, #fbbf24)"/>',
-      '<rect x="53" y="29" width="5" height="12" rx="2.5" fill="var(--accent2, #fbbf24)"/>',
-      // Cabeza / chasis exterior
-      '<rect x="11" y="16" width="42" height="38" rx="12" fill="' + frameAccent + '"/>',
+      '<rect x="6" y="29" width="5" height="12" rx="2.5" fill="var(--accent, #38bdf8)"/>',
+      '<rect x="53" y="29" width="5" height="12" rx="2.5" fill="var(--accent, #38bdf8)"/>',
+      // Cabeza / chasis exterior 3D
+      '<rect x="11" y="16" width="42" height="38" rx="13" fill="url(#' + gid + ')" stroke="#e0f2fe" stroke-opacity="0.45" stroke-width="1"/>',
       // Brillo superior sutil del chasis
-      '<rect x="16" y="17.5" width="32" height="3" rx="1.5" fill="#ffffff" opacity="0.28"/>',
-      // Visor cálido oscuro
-      '<rect x="15" y="21" width="34" height="27" rx="8" fill="#111827" stroke="var(--accent2, #fbbf24)" stroke-opacity="0.35" stroke-width="1.2"/>',
+      '<rect x="16" y="17.5" width="32" height="3" rx="1.5" fill="#ffffff" opacity="0.5"/>',
+      // Visor oscuro con brillo cian
+      '<rect x="15" y="21" width="34" height="27" rx="8.5" fill="#0b1526" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.3"/>',
       renderCheeks(safeMood),
       renderEyes(safeMood),
       renderMouth(safeMood),
+      renderSparkles(safeMood),
       // Base chispa
-      '<rect x="24" y="54.5" width="16" height="3.5" rx="1.75" fill="var(--accent2, #fbbf24)" opacity="0.9"/>',
+      '<rect x="24" y="54.5" width="16" height="3.5" rx="1.75" fill="#38bdf8" opacity="0.9"/>',
       '</svg>'
     ].join('');
   }

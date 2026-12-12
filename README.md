@@ -1,6 +1,6 @@
-# Lab Animaciones ⚡ (v5.0.0)
+# Lab Animaciones ⚡ (v6.0.0)
 
-> **Modo Aventura (niños 10–11 años) + Modo Estudio Pro · 300 niveles en 5 mundos, Mascota Bit, Camino Visual Duolingo y 4 Micro-Retos. 100% sin internet.**
+> **Videojuego offline de aprendizaje frontend (Modo Aventura + Modo Estudio Pro) · 300 niveles en 5 biomas SVG, Mapa de Isla, Editor del Capitán, Monitor Vivo y Grimorio RPG.**
 
 **Lab Animaciones** es una aplicación de escritorio diseñada para aprender desarrollo frontend y animación web **jugando y construyendo código limpio desde cero**, pensada para mentes kinestésicas que aprenden haciendo y se aburren con la teoría larga antes de los 30 minutos.
 
@@ -52,7 +52,8 @@ lab-animaciones/
 │   ├── validate.js         # Validador automático de los 300 niveles y sus soluciones
 │   ├── validate-v2.js      # Validador de los 5 mundos, Grimorio y ciclo de 3 rondas
 │   ├── validate-v3-fix.js  # Regresión de Código Limpio obligatorio y Escáner 0 falsos positivos
-│   └── validate-v5.js      # Validador integral v5 (300 niveles Aventura/Pro, fichas, bugs y mapa)
+│   ├── validate-v5.js      # Validador integral v5 (300 niveles Aventura/Pro, fichas, bugs y mapa)
+│   └── validate-v6.js      # Validador integral v6 (arte SVG offline, 5 biomas, Grimorio RPG y CSS)
 ├── main.js                 # Ventana Electron (opcional)
 ├── iniciar.ps1             # Lanzador rápido para Windows
 ├── start.sh                # Lanzador para Linux
@@ -86,7 +87,7 @@ npm start
 ### Validar los 300 niveles y reglas de Código Limpio
 
 ```bash
-npm run validate && npm run validate:v2 && npm run validate:v3 && npm run validate:v5
+npm run validate && npm run validate:v2 && npm run validate:v3 && npm run validate:v5 && npm run validate:v6
 ```
 
 ## ⌨️ Atajos útiles

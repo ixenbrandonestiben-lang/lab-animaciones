@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="vendor/codemirror/codemirror.css">
   <link rel="stylesheet" href="vendor/codemirror/material-darker.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="v6-theme.css">
 </head>
 <body data-world="1">
   <!-- ============ ESCENARIO ANIMADO DEL MUNDO ============ -->
@@ -20,8 +21,11 @@
   <!-- ============ BARRA LATERAL ============ -->
   <aside id="sidebar">
     <button class="brand" id="goHome" title="Inicio">
-      <span class="brand-logo"><i></i><i></i><i></i></span>
-      <span class="brand-text">LAB<b>ANIM</b> <small class="ver-badge">v5</small></span>
+      <span class="brand-logo" id="brandBitHost"><i></i><i></i><i></i></span>
+      <span class="brand-meta">
+        <span class="brand-text">LAB<b>ANIM</b> <small class="ver-badge">v6</small></span>
+        <span class="brand-stars" aria-hidden="true">★★★★</span>
+      </span>
     </button>
 
     <div class="rank-pill" id="rankBadge">🌱 Novato</div>
@@ -48,34 +52,50 @@
 
   <!-- ============ INICIO ============ -->
   <main id="home" class="view">
+    <button class="ghost small home-sidebar-btn" id="homeToggleSidebarBtn" title="Mostrar u ocultar menú lateral de etapas">☰ Etapas</button>
     <section class="hero">
-      <p class="eyebrow" id="greeting">Hola 👋</p>
-      <h1>Aprende desde <span class="grad">cero absoluto</span> hasta maestría total.</h1>
-      <p class="lead">300 niveles prácticos en 5 mundos evolutivos, 100% offline. Dominas HTML, CSS con código limpio obligatorio, animación, JS y librerías Pro.</p>
+      <p class="eyebrow" id="greeting">Buenos días ☀️ · Tu laboratorio offline 🛡️</p>
+      <h1>¡Aprende desde <span class="grad">cero absoluto</span> hasta maestría total! 🚀</h1>
+      <p class="lead">300 niveles prácticos en 5 mundos evolutivos, 100% offline. Dominas HTML, CSS, animación, JS y librerías Pro jugando.</p>
       <div class="hero-actions">
         <button class="primary big" id="continueBtn" data-tour="play">▶ Empezar misión de hoy</button>
         <button class="ghost" id="homeGrimorioBtn">📖 Mi Grimorio</button>
-        <button class="ghost" id="homeArenaBtn">🧪 Arena Libre</button>
-        <button class="mode-switch-pill" id="homeModeSwitchBtn" data-tour="mode" title="Cambiar entre Modo Aventura y Modo Estudio Pro">🧒 Modo Aventura</button>
+        <button class="ghost" id="homeArenaBtn">⚔️ Arena Libre</button>
+        <button class="mode-switch-pill" id="homeModeSwitchBtn" data-tour="mode" title="Cambiar entre Modo Aventura y Modo Estudio Pro">👑 Modo Pro</button>
       </div>
       <p class="hint" id="continueHint"></p>
     </section>
 
-    <section class="method">
-      <div class="method-card">
-        <div class="num">1<small>👀</small></div>
-        <h3>Ronda 1 · Descubrir</h3>
-        <p>Tocas la vista previa con controles en vivo para entender el efecto en 30 segundos.</p>
+    <section class="rules-section" id="rulesSection">
+      <div class="rules-head">
+        <h3 class="rules-title">🎯 Las 3 Reglas del Juego</h3>
+        <button type="button" class="ghost tiny" id="toggleRulesBtn">❓ Ocultar reglas</button>
       </div>
-      <div class="method-card">
-        <div class="num">2<small>👻</small></div>
-        <h3>Ronda 2 · Calco Limpio</h3>
-        <p>Escribes código limpio con sangría de 2 espacios sobre la guía fantasma progresiva.</p>
-      </div>
-      <div class="method-card">
-        <div class="num">3<small>⚔️</small></div>
-        <h3>Ronda 3 · Sin Red</h3>
-        <p>Sin calco y sin guía. Solo tú, tu Grimorio y sensores reales en pantalla por las 3⭐.</p>
+      <div class="method" id="rulesGrid">
+        <div class="method-card">
+          <div class="rule-icon-box" id="ruleIcon1"></div>
+          <div class="rule-copy">
+            <div class="num">1<small>👀</small></div>
+            <h3>Explora con Bit</h3>
+            <p>Descubres cada concepto en 30 segundos con tarjetas visuales y el Antes vs. Meta en vivo.</p>
+          </div>
+        </div>
+        <div class="method-card">
+          <div class="rule-icon-box" id="ruleIcon2"></div>
+          <div class="rule-copy">
+            <div class="num">2<small>🧩</small></div>
+            <h3>Fichas, Huecos y Código Limpio</h3>
+            <p>Armas piezas, cazas bugs y escribes con barra de símbolos y sangría limpia paso a paso.</p>
+          </div>
+        </div>
+        <div class="method-card">
+          <div class="rule-icon-box" id="ruleIcon3"></div>
+          <div class="rule-copy">
+            <div class="num">3<small>⚔️</small></div>
+            <h3>Sin Red por 3⭐</h3>
+            <p>Sin calco ni guía. Solo tú, tu Grimorio y sensores reales en pantalla por el Escudo Dorado.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -103,6 +123,7 @@
       <div class="level-left-tools">
         <button class="ghost small" id="exitLevelBtn" title="Volver al Camino">✕</button>
         <button class="ghost small" id="toggleSidebarBtn" title="Mostrar u ocultar barra de etapas">☰</button>
+        <button class="ghost small" id="openTheoryBtn" title="Ver Mapa de Isla y Teoría con Bit">🗺️ Teoría</button>
       </div>
       <div class="crumbs">
         <span id="lvStage" class="pill"></span>
@@ -149,6 +170,11 @@
     </header>
 
     <div class="workspace">
+      <!-- Panel Izquierdo Pantalla 1: Mapa de Aventura SVG -->
+      <section class="panel theory-left hidden" id="theoryLeftPanel">
+        <div id="stageIslandMapHost" class="stage-island-map"></div>
+      </section>
+
       <!-- Panel Mentor & Rondas -->
       <section class="panel lesson">
         <div class="mentor-box" id="mentorBox" data-tour="mission">
@@ -166,12 +192,24 @@
           <!-- RONDA 1: DESCUBRIR -->
           <div id="paneR1" class="pane active">
             <p class="hook" id="lvHook"></p>
+            <div class="concept-cards-grid" id="conceptCardsHost"></div>
             <div id="lvConcept" class="concept"></div>
-            <div class="analogy"><span>🧠 Imagínalo así</span><p id="lvAnalogy"></p></div>
+            <div class="analogy analogy-card-v6">
+              <div id="analogyIconHost"></div>
+              <div class="analogy-copy">
+                <span>💡 Imagínalo así</span>
+                <p id="lvAnalogy"></p>
+              </div>
+            </div>
+            <div class="before-meta-trophy-bar" id="theoryCompareBar">
+              <button type="button" id="theoryBeforeBtn">🏆 Ver Antes (Inicio)</button>
+              <button type="button" id="theoryMetaBtn">🥇 Ver Meta (Terminado)</button>
+            </div>
+            <button type="button" class="ghost small hidden" id="theoryBackToMapBtn">🗺️ Volver al Mapa de Isla</button>
             <h4>🎛️ Juega en vivo antes de escribir</h4>
             <p class="r1-prompt" id="r1Prompt"></p>
             <div class="r1-controls" id="r1Controls"></div>
-            <button class="primary full" id="goR2Btn">🧱 Ir a Ronda 2: Escribir desde cero →</button>
+            <button class="primary full" id="goR2Btn">¡Listo! Vamos a la Práctica →</button>
           </div>
 
           <!-- RONDA 2: CONSTRUIR CON CALCO -->
@@ -235,6 +273,10 @@
 
       <!-- Editor -->
       <section class="panel editor" data-tour="work">
+        <div class="editor-brand-bar">
+          <span id="editorBrandTitle">⚓ El Editor del Capitán</span>
+          <span class="editor-brand-hint" id="editorBrandHint">🪄 ¡Arrastra o escribe para ver la magia en vivo!</span>
+        </div>
         <div class="quest-interactive hidden" id="questInteractiveHost"></div>
         <div class="tabs" id="codeTabs">
           <button data-code="html">HTML</button>
@@ -268,6 +310,9 @@
           <button class="primary tiny hidden" id="edNextTabBtn">➡ Ir a CSS</button>
         </div>
         <div class="symbol-bar-host hidden" id="symbolBar"></div>
+        <div class="editor-cta-bar hidden" id="editorCtaBar">
+          <button type="button" class="primary big" id="checkCodeCta">¡Comprobar mi código! ⭐</button>
+        </div>
       </section>
 
       <!-- Vista previa -->
@@ -281,7 +326,7 @@
         </div>
 
         <div class="tabs">
-          <span class="tab-title">👁 Vista previa</span>
+          <span class="tab-title">👁 TU CREACIÓN EN VIVO</span>
           <span class="tabs-spacer"></span>
           <label class="toggle xray-toggle" title="Mostrar contornos de elementos HTML aunque aún no tengan CSS">
             <input type="checkbox" id="xrayToggle" checked><span>🛠 Rayos-X</span>
@@ -291,10 +336,25 @@
           <button class="ghost small" id="fullBtn" title="Pantalla completa">⛶</button>
         </div>
 
-        <div class="frame-wrap" id="frameWrap">
-          <iframe id="frame" title="Vista previa"></iframe>
-          <iframe id="ghostFrame" class="ghost-frame hidden" title="Silueta meta"></iframe>
-          <div class="ghost-badge hidden" id="ghostBadge">👻 Silueta Meta (referencia)</div>
+        <div class="live-monitor" id="liveMonitor">
+          <div class="monitor-decor" id="monitorDecorHost" aria-hidden="true"></div>
+          <div class="frame-wrap" id="frameWrap">
+            <iframe id="frame" title="Vista previa"></iframe>
+            <iframe id="ghostFrame" class="ghost-frame hidden" title="Silueta meta"></iframe>
+            <div class="ghost-badge hidden" id="ghostBadge">👻 Silueta Meta (referencia)</div>
+          </div>
+        </div>
+        <div class="live-celebration hidden" id="liveCelebrationBanner" aria-live="polite">
+          <span class="lc-title">🎉 ¡Prueba lograda!</span>
+          <strong class="lc-xp" id="liveCelebrationXp">+50 XP 🏆</strong>
+        </div>
+        <div class="preview-bottom-bar">
+          <label class="zoom-ctl">
+            <span>Zoom</span>
+            <input type="range" id="previewZoomRange" min="0.7" max="1.4" step="0.1" value="1">
+            <strong id="previewZoomVal">1x</strong>
+          </label>
+          <button type="button" class="ghost small" id="previewReplayBottomBtn">⟲ Repetir</button>
         </div>
         <div class="console" id="console"></div>
       </section>
@@ -358,11 +418,13 @@
     <div class="modal-card win explain-modal">
       <div class="burst" id="burst"></div>
       <div class="win-top">
+        <div class="win-mascot" id="winMascot"></div>
         <div class="win-stars" id="winStars">☆☆☆</div>
         <h2 id="winTitle">¡Nivel superado!</h2>
         <p id="winText"></p>
         <div class="win-badges">
           <span class="win-xp" id="winXP">+100 XP</span>
+          <span class="win-shield-bonus hidden" id="winShieldBonus">🛡️ Escudo Dorado +50 XP</span>
           <span class="win-spell hidden" id="winSpell"></span>
         </div>
         <div class="win-vocab hidden" id="winVocabCard">
@@ -374,7 +436,7 @@
 
       <div class="explain-section" id="explainSection">
         <div class="explain-head">
-          <h3>🧠 ¿Qué hace cada cosa que escribiste y para qué sirve?</h3>
+          <h3>🧠 Explicador · ¿Qué aprendiste hoy?</h3>
           <button class="ghost small" id="explainSpeakBtn">🔊 Escuchar explicación</button>
         </div>
         <div class="explain-grid" id="explainGrid"></div>
@@ -436,6 +498,7 @@
 
   <div class="modal hidden" id="chestModal" role="dialog" aria-modal="true" aria-label="Cofre de recompensa">
     <div class="modal-card chest-modal-card">
+      <span class="pill chest-milestone-pill" id="chestMilestonePill">Nivel 5 · Hito</span>
       <div class="chest-burst" id="chestIcon">🎁</div>
       <small class="wu-eyebrow">✨ COFRE DE HITO DESBLOQUEADO</small>
       <h2 id="chestTitle">¡Cofre del Nivel 5!</h2>
@@ -444,7 +507,7 @@
         <span class="win-xp" id="chestXpBadge">+75 XP</span>
       </div>
       <div class="modal-actions">
-        <button class="primary" id="chestCloseBtn">¡Genial! Seguir →</button>
+        <button class="primary" id="chestCloseBtn">¡Reclamar Recompensa!</button>
       </div>
     </div>
   </div>
@@ -466,12 +529,19 @@
   <div class="modal hidden" id="grimorioModal">
     <div class="modal-card grimorio-card left">
       <div class="grimorio-head">
-        <div>
-          <h2>📖 Grimorio de Hechizos</h2>
-          <p class="muted" id="grimorioCount">0 / 300 hechizos</p>
+        <div class="grimorio-title-wrap">
+          <span id="grimorioBookIcon" class="grimorio-book-icon">📖</span>
+          <div>
+            <h2>MI GRIMORIO · 300 HECHIZOS</h2>
+            <div class="grimorio-prog-row">
+              <p class="muted" id="grimorioCount">0 / 300 hechizos</p>
+              <div class="grimorio-progress-bar"><i id="grimorioProgressFill" style="width:0%"></i></div>
+            </div>
+          </div>
         </div>
         <button class="ghost small" data-close>✕ Cerrar</button>
       </div>
+      <div class="grimorio-world-pills" id="grimorioWorldTabs" role="tablist" aria-label="Filtrar hechizos por mundo"></div>
       <div class="grimorio-filters">
         <input type="search" id="grimorioSearch" placeholder="Buscar hechizo o propiedad (ej. flex, cubic-bezier, gsap)...">
         <select id="grimorioStageFilter"></select>
@@ -591,8 +661,9 @@
   <script src="levels/stage-29.js"></script>
   <script src="levels/stage-30.js"></script>
 
-  <!-- Módulos de juego v5 -->
+  <!-- Módulos de juego v6 -->
   <script src="game/voice.js"></script>
+  <script src="game/art-svg.js"></script>
   <script src="game/mascot.js"></script>
   <script src="game/onboarding.js"></script>
   <script src="game/path-map.js"></script>
