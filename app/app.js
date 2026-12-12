@@ -458,6 +458,8 @@
 
   function mentorSay(displayHtml, spokenText, speakNow = true) {
     byId('mentorText').innerHTML = displayHtml;
+    const hintEl = byId('editorBrandHint');
+    if (hintEl) hintEl.innerHTML = displayHtml;
     const toSpeak = spokenText || displayHtml;
     if (speakNow) LAB.voice.speak(toSpeak);
   }
@@ -1294,8 +1296,16 @@ ${safeJs}
       goBtn.textContent = '¡Listo! Vamos a la Práctica →';
       goBtn.onclick = () => {
         setLevelPhase('practice');
-        if (questPlan.length) renderQuestStep(0, true);
-        else setRound(2, true);
+        if (questPlan.length) {
+          if (questPlan[0]?.type === 'explore') {
+            questDone.add(0);
+            renderQuestStep(1, true);
+          } else {
+            renderQuestStep(0, true);
+          }
+        } else {
+          setRound(2, true);
+        }
       };
     }
 
@@ -2158,12 +2168,7 @@ ${safeJs}
     byId('liveCelebrationBanner')?.classList.add('hidden');
 
     showView('level');
-    if (state.mode === 'pro') {
-      setLevelPhase('practice');
-      setRound(1, true);
-    } else {
-      renderTheoryStage(lv, true);
-    }
+    renderTheoryStage(lv, true);
 
     byId('prevBtn').disabled = !getLevel(id - 1);
     byId('nextBtn').disabled = !getLevel(id + 1) || !isUnlocked(id + 1);

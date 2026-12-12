@@ -2,6 +2,13 @@
 
 Todos los cambios importantes de **Lab Animaciones** se documentan aquí. El proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
+## [6.0.1] - 2026-12-11
+
+### Corregido
+- **Separación real en 2 pantallas (Teoría vs. Práctica) en ambos modos:** abrir cualquier nivel ahora siempre muestra primero **Pantalla 1 · Teoría y Mapa de Isla** (2 columnas limpias: Archipiélago SVG + Bit, 2 tarjetas de concepto, cuaderno *"Imagínalo así"*, `Ver Antes / Ver Meta` y botón `¡Listo! Vamos a la Práctica →`), y al avanzar cambia a **Pantalla 2 · Práctica** en 2 columnas espaciosas (**El Editor del Capitán** + **Tu Creación en Vivo**), sin duplicar `Antes/Meta` ni mostrar una 3.ª columna apretada en Modo Pro.
+- **Marco diegético del monitor (`.live-monitor`):** corregido el posicionamiento absoluto de las 4 esquinas metálicas, los LEDs RGB y el emblema superior por bioma, con bisel metálico real dorado/temático alrededor de `#frameWrap`.
+- **Marca lateral y barra superior:** `LAB ANIM v6` ya no salta en múltiples líneas y la barra superior mantiene un diseño limpio sin solapamientos.
+
 ## [6.0.0] - 2026-12-11
 
 ### Agregado
