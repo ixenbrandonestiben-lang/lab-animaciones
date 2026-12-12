@@ -625,9 +625,290 @@
   // ---------------------------------------------------------------------------
   // 3. renderMonitorDecor(worldId = 1)
   // ---------------------------------------------------------------------------
+  function renderMonitorDecor(worldId) {
+    var w = clampWorld(worldId);
+    var u = nextUid();
+
+    var palette = {
+      1: { c1: '#fde047', c2: '#b45309', accent: '#38bdf8' },
+      2: { c1: '#f472b6', c2: '#7c3aed', accent: '#22d3ee' },
+      3: { c1: '#38bdf8', c2: '#4f46e5', accent: '#818cf8' },
+      4: { c1: '#f59e0b', c2: '#ea580c', accent: '#22d3ee' },
+      5: { c1: '#fef08a', c2: '#d97706', accent: '#c084fc' }
+    }[w];
+
+    var emblemSvg = '';
+    if (w === 1) {
+      // Remaches laton + brujula + engranajes
+      emblemSvg =
+        '<svg class="monitor-emblem-svg" width="84" height="28" viewBox="0 0 84 28" aria-hidden="true">' +
+          '<defs><linearGradient id="' + u + '-br" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs>' +
+          '<circle cx="16" cy="14" r="6" fill="none" stroke="url(#' + u + '-br)" stroke-width="2.4" stroke-dasharray="3 2"/>' +
+          '<circle cx="16" cy="14" r="2.2" fill="#fde047"/>' +
+          '<circle cx="42" cy="14" r="10.5" fill="#0f172a" stroke="url(#' + u + '-br)" stroke-width="2.2"/>' +
+          '<polygon points="42,6 44.5,14 42,16 39.5,14" fill="#fb7185"/>' +
+          '<polygon points="42,22 44.5,14 42,12 39.5,14" fill="#e2e8f0"/>' +
+          '<circle cx="42" cy="14" r="1.8" fill="#fef08a"/>' +
+          '<circle cx="68" cy="14" r="6" fill="none" stroke="url(#' + u + '-br)" stroke-width="2.4" stroke-dasharray="3 2"/>' +
+          '<circle cx="68" cy="14" r="2.2" fill="#fde047"/>' +
+        '</svg>';
+    } else if (w === 2) {
+      // Cristales neon + brocha
+      emblemSvg =
+        '<svg class="monitor-emblem-svg" width="84" height="28" viewBox="0 0 84 28" aria-hidden="true">' +
+          '<defs><linearGradient id="' + u + '-ne" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#ec4899"/></linearGradient></defs>' +
+          '<polygon points="14,22 19,6 24,22" fill="#22d3ee" opacity="0.85"/>' +
+          '<polygon points="22,22 26,11 30,22" fill="#ec4899" opacity="0.9"/>' +
+          '<rect x="36" y="13" width="16" height="4.2" rx="2" fill="#facc15" transform="rotate(-18 44 15)"/>' +
+          '<path d="M51 9 Q58 6 56 14 Z" fill="url(#' + u + '-ne)"/>' +
+          '<polygon points="62,22 67,7 72,22" fill="#c084fc" opacity="0.85"/>' +
+        '</svg>';
+    } else if (w === 3) {
+      // Engranajes cineticos + ondas
+      emblemSvg =
+        '<svg class="monitor-emblem-svg" width="84" height="28" viewBox="0 0 84 28" aria-hidden="true">' +
+          '<defs><linearGradient id="' + u + '-kn" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#818cf8"/></linearGradient></defs>' +
+          '<path d="M6 14 Q14 5 22 14 T38 14" fill="none" stroke="url(#' + u + '-kn)" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<circle cx="42" cy="14" r="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2.4" stroke-dasharray="4 2.5"/>' +
+          '<circle cx="42" cy="14" r="3" fill="#818cf8"/>' +
+          '<path d="M46 14 Q54 23 62 14 T78 14" fill="none" stroke="url(#' + u + '-kn)" stroke-width="2.2" stroke-linecap="round"/>' +
+        '</svg>';
+    } else if (w === 4) {
+      // Indicadores sci-fi de energia ambar/cian
+      emblemSvg =
+        '<svg class="monitor-emblem-svg" width="84" height="28" viewBox="0 0 84 28" aria-hidden="true">' +
+          '<defs><linearGradient id="' + u + '-en" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient></defs>' +
+          '<rect x="8" y="10" width="18" height="8" rx="2" fill="#0f172a" stroke="#f59e0b" stroke-width="1.4"/>' +
+          '<rect x="10" y="12" width="10" height="4" rx="1" fill="#f59e0b"/>' +
+          '<polygon points="44,4 36,15 42,15 39,24 49,12 43,12" fill="url(#' + u + '-en)"/>' +
+          '<rect x="58" y="10" width="18" height="8" rx="2" fill="#0f172a" stroke="#22d3ee" stroke-width="1.4"/>' +
+          '<rect x="60" y="12" width="12" height="4" rx="1" fill="#22d3ee"/>' +
+        '</svg>';
+    } else {
+      // Corona + esquinas holograficas doradas
+      emblemSvg =
+        '<svg class="monitor-emblem-svg" width="84" height="28" viewBox="0 0 84 28" aria-hidden="true">' +
+          '<defs><linearGradient id="' + u + '-cr" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="50%" stop-color="#facc15"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs>' +
+          '<polygon points="14,14 17,11 20,14 17,17" fill="#fde047"/>' +
+          '<path d="M28 21 L32 8 L42 15 L52 8 L56 21 Z" fill="url(#' + u + '-cr)" stroke="#fef9c3" stroke-width="1"/>' +
+          '<circle cx="42" cy="11" r="2" fill="#22d3ee"/>' +
+          '<polygon points="64,14 67,11 70,14 67,17" fill="#fde047"/>' +
+        '</svg>';
+    }
+
+    function cornerSvg(posClass, transform) {
+      var cu = nextUid();
+      return (
+        '<svg class="monitor-corner ' + posClass + '" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">' +
+          '<defs>' +
+            '<linearGradient id="' + cu + '-cg" x1="0%" y1="0%" x2="100%" y2="100%">' +
+              '<stop offset="0%" stop-color="' + palette.c1 + '"/>' +
+              '<stop offset="100%" stop-color="' + palette.c2 + '"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<g transform="' + transform + '">' +
+            '<path d="M3 22 V6 Q3 3 6 3 H22" fill="none" stroke="url(#' + cu + '-cg)" stroke-width="3" stroke-linecap="round"/>' +
+            '<circle cx="8" cy="8" r="2.4" fill="' + palette.accent + '"/>' +
+          '</g>' +
+        '</svg>'
+      );
+    }
+
+    var ledsSvg =
+      '<div class="monitor-leds" aria-hidden="true">' +
+        '<svg width="46" height="14" viewBox="0 0 46 14" aria-hidden="true">' +
+          '<circle cx="7" cy="7" r="4.5" fill="#ff5f56" stroke="#991b1b" stroke-width="1"/>' +
+          '<circle cx="23" cy="7" r="4.5" fill="#ffbd2e" stroke="#92400e" stroke-width="1"/>' +
+          '<circle cx="39" cy="7" r="4.5" fill="#27c93f" stroke="#166534" stroke-width="1"/>' +
+          '<circle cx="5.8" cy="5.5" r="1.2" fill="#ffffff" opacity="0.7"/>' +
+          '<circle cx="21.8" cy="5.5" r="1.2" fill="#ffffff" opacity="0.7"/>' +
+          '<circle cx="37.8" cy="5.5" r="1.2" fill="#ffffff" opacity="0.7"/>' +
+        '</svg>' +
+      '</div>';
+
+    return (
+      '<div class="monitor-decor monitor-decor-w' + w + '" data-world-id="' + w + '" aria-hidden="true">' +
+        '<div class="monitor-decor-top">' +
+          ledsSvg +
+          '<div class="monitor-decor-emblem">' + emblemSvg + '</div>' +
+        '</div>' +
+        cornerSvg('tl', '') +
+        cornerSvg('tr', 'translate(26,0) scale(-1,1)') +
+        cornerSvg('bl', 'translate(0,26) scale(1,-1)') +
+        cornerSvg('br', 'translate(26,26) scale(-1,-1)') +
+      '</div>'
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // 4. renderRuleIcon(num = 1)
+  // ---------------------------------------------------------------------------
+  function renderRuleIcon(num) {
+    var n = parseInt(num, 10);
+    if (n !== 2 && n !== 3) n = 1;
+    var u = nextUid();
+
+    if (n === 1) {
+      // Mini Bit saludando + brillos
+      return (
+        '<svg class="rule-icon-svg rule-icon-1" width="60" height="60" viewBox="0 0 60 60" aria-hidden="true">' +
+          '<defs>' +
+            '<radialGradient id="' + u + '-bg" cx="50%" cy="50%" r="50%">' +
+              '<stop offset="0%" stop-color="#38bdf8" stop-opacity="0.3"/>' +
+              '<stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>' +
+            '</radialGradient>' +
+            '<linearGradient id="' + u + '-body" x1="0%" y1="0%" x2="100%" y2="100%">' +
+              '<stop offset="0%" stop-color="#67e8f9"/>' +
+              '<stop offset="100%" stop-color="#2563eb"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + u + '-visor" x1="0%" y1="0%" x2="0%" y2="100%">' +
+              '<stop offset="0%" stop-color="#1e293b"/>' +
+              '<stop offset="100%" stop-color="#0f172a"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<circle cx="30" cy="30" r="28" fill="url(#' + u + '-bg)"/>' +
+          '<line x1="30" y1="14" x2="30" y2="8" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"/>' +
+          '<circle cx="30" cy="7" r="3" fill="#fde047"/>' +
+          '<rect x="16" y="15" width="28" height="24" rx="8" fill="url(#' + u + '-body)" stroke="#e0f2fe" stroke-width="1.3"/>' +
+          '<rect x="20" y="20" width="20" height="12" rx="4.5" fill="url(#' + u + '-visor)"/>' +
+          '<circle cx="25.5" cy="25.5" r="2.4" fill="#38bdf8"/>' +
+          '<circle cx="34.5" cy="25.5" r="2.4" fill="#38bdf8"/>' +
+          '<path d="M26 29.5 Q30 32.5 34 29.5" fill="none" stroke="#67e8f9" stroke-width="1.6" stroke-linecap="round"/>' +
+          '<rect x="22" y="40" width="16" height="10" rx="4" fill="#1d4ed8"/>' +
+          '<path d="M44 28 Q51 22 50 15" fill="none" stroke="#67e8f9" stroke-width="3.6" stroke-linecap="round"/>' +
+          '<circle cx="50" cy="14.5" r="2.8" fill="#bae6fd"/>' +
+          '<polygon points="10,16 11.4,19 14.5,20.4 11.4,21.8 10,25 8.6,21.8 5.5,20.4 8.6,19" fill="#fde047"/>' +
+          '<polygon points="51,38 52,40.4 54.5,41.4 52,42.4 51,45 50,42.4 47.5,41.4 50,40.4" fill="#38bdf8"/>' +
+        '</svg>'
+      );
+    }
+
+    if (n === 2) {
+      // Pantalla de codigo con candado dorado de Codigo Limpio
+      return (
+        '<svg class="rule-icon-svg rule-icon-2" width="60" height="60" viewBox="0 0 60 60" aria-hidden="true">' +
+          '<defs>' +
+            '<linearGradient id="' + u + '-scr" x1="0%" y1="0%" x2="0%" y2="100%">' +
+              '<stop offset="0%" stop-color="#1e293b"/>' +
+              '<stop offset="100%" stop-color="#0f172a"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + u + '-gold" x1="0%" y1="0%" x2="100%" y2="100%">' +
+              '<stop offset="0%" stop-color="#fef08a"/>' +
+              '<stop offset="50%" stop-color="#f59e0b"/>' +
+              '<stop offset="100%" stop-color="#b45309"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<rect x="6" y="10" width="42" height="32" rx="6" fill="url(#' + u + '-scr)" stroke="#38bdf8" stroke-width="1.8"/>' +
+          '<rect x="6" y="10" width="42" height="7" rx="4" fill="#334155"/>' +
+          '<circle cx="11.5" cy="13.5" r="1.4" fill="#fb7185"/>' +
+          '<circle cx="16" cy="13.5" r="1.4" fill="#facc15"/>' +
+          '<circle cx="20.5" cy="13.5" r="1.4" fill="#4ade80"/>' +
+          '<rect x="12" y="22" width="14" height="2.6" rx="1.3" fill="#38bdf8"/>' +
+          '<rect x="15" y="27.5" width="18" height="2.6" rx="1.3" fill="#a78bfa"/>' +
+          '<rect x="15" y="33" width="11" height="2.6" rx="1.3" fill="#34d399"/>' +
+          '<rect x="21" y="42" width="12" height="4" rx="1.5" fill="#475569"/>' +
+          '<rect x="16" y="46" width="22" height="3" rx="1.5" fill="#64748b"/>' +
+          '<g transform="translate(34,26)">' +
+            '<path d="M5 10 V6 A6 6 0 0 1 17 6 V10" fill="none" stroke="url(#' + u + '-gold)" stroke-width="3" stroke-linecap="round"/>' +
+            '<rect x="2" y="10" width="18" height="15" rx="3.5" fill="url(#' + u + '-gold)" stroke="#fef9c3" stroke-width="1"/>' +
+            '<circle cx="11" cy="16.5" r="2" fill="#451a03"/>' +
+            '<rect x="10" y="17.5" width="2" height="4" rx="1" fill="#451a03"/>' +
+          '</g>' +
+        '</svg>'
+      );
+    }
+
+    // 3: Escudo trofeo dorado con fuego
+    return (
+      '<svg class="rule-icon-svg rule-icon-3" width="60" height="60" viewBox="0 0 60 60" aria-hidden="true">' +
+        '<defs>' +
+          '<linearGradient id="' + u + '-fire" x1="0%" y1="100%" x2="0%" y2="0%">' +
+            '<stop offset="0%" stop-color="#ef4444"/>' +
+            '<stop offset="55%" stop-color="#f97316"/>' +
+            '<stop offset="100%" stop-color="#fde047"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + u + '-gold" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#fef9c3"/>' +
+            '<stop offset="48%" stop-color="#facc15"/>' +
+            '<stop offset="100%" stop-color="#b45309"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + u + '-sh" x1="0%" y1="0%" x2="0%" y2="100%">' +
+            '<stop offset="0%" stop-color="#312e81"/>' +
+            '<stop offset="100%" stop-color="#1e1b4b"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        '<path d="M30 5 C36 12 44 16 42 26 C40 34 34 38 30 38 C26 38 20 34 18 26 C16 16 24 12 30 5 Z" fill="url(#' + u + '-fire)"/>' +
+        '<path d="M30 11 C33 15 37 18 36 24 C35 28 32 30 30 30 C28 30 25 28 24 24 C23 18 27 15 30 11 Z" fill="#fef08a" opacity="0.85"/>' +
+        '<path d="M14 21 L30 15 L46 21 V34 C46 44 38 51 30 55 C22 51 14 44 14 34 Z" fill="url(#' + u + '-sh)" stroke="url(#' + u + '-gold)" stroke-width="3.2" stroke-linejoin="round"/>' +
+        '<path d="M23 27 H37 V31 C37 35 34 38 30 38 C26 38 23 35 23 31 Z" fill="url(#' + u + '-gold)"/>' +
+        '<rect x="28.5" y="38" width="3" height="5" fill="#facc15"/>' +
+        '<rect x="24.5" y="43" width="11" height="3" rx="1.5" fill="url(#' + u + '-gold)"/>' +
+        '<polygon points="30,29 31.3,31.6 34.2,32 32.1,34 32.6,36.8 30,35.4 27.4,36.8 27.9,34 25.8,32 28.7,31.6" fill="#fef9c3"/>' +
+      '</svg>'
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // 5. renderAnalogyNotebook(size = 76)
+  // ---------------------------------------------------------------------------
+  function renderAnalogyNotebook(size) {
+    var s = safeNum(size, 76);
+    var u = nextUid();
+
+    return (
+      '<svg class="analogy-notebook-svg" width="' + s + '" height="' + s + '" viewBox="0 0 80 80" aria-hidden="true">' +
+        '<defs>' +
+          '<linearGradient id="' + u + '-cov" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#38bdf8"/>' +
+            '<stop offset="100%" stop-color="#2563eb"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + u + '-pg" x1="0%" y1="0%" x2="0%" y2="100%">' +
+            '<stop offset="0%" stop-color="#ffffff"/>' +
+            '<stop offset="100%" stop-color="#e0f2fe"/>' +
+          '</linearGradient>' +
+          '<radialGradient id="' + u + '-bulb" cx="45%" cy="40%" r="55%">' +
+            '<stop offset="0%" stop-color="#fef9c3"/>' +
+            '<stop offset="65%" stop-color="#facc15"/>' +
+            '<stop offset="100%" stop-color="#f59e0b"/>' +
+          '</radialGradient>' +
+        '</defs>' +
+        '<rect x="16" y="16" width="46" height="54" rx="7" fill="url(#' + u + '-cov)"/>' +
+        '<rect x="20" y="20" width="38" height="46" rx="4" fill="url(#' + u + '-pg)"/>' +
+        '<path d="M12 24 H21 M12 33 H21 M12 42 H21 M12 51 H21 M12 60 H21" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<circle cx="21" cy="24" r="2" fill="#1e3a8a"/>' +
+        '<circle cx="21" cy="33" r="2" fill="#1e3a8a"/>' +
+        '<circle cx="21" cy="42" r="2" fill="#1e3a8a"/>' +
+        '<circle cx="21" cy="51" r="2" fill="#1e3a8a"/>' +
+        '<circle cx="21" cy="60" r="2" fill="#1e3a8a"/>' +
+        '<circle cx="34" cy="37" r="2.4" fill="#1e293b"/>' +
+        '<circle cx="45" cy="37" r="2.4" fill="#1e293b"/>' +
+        '<circle cx="31" cy="41.5" r="2.2" fill="#fda4af" opacity="0.75"/>' +
+        '<circle cx="48" cy="41.5" r="2.2" fill="#fda4af" opacity="0.75"/>' +
+        '<path d="M35.5 42.5 Q39.5 46.5 43.5 42.5" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>' +
+        '<line x1="27" y1="53" x2="52" y2="53" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/>' +
+        '<line x1="27" y1="59" x2="45" y2="59" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/>' +
+        // Little leaves accent
+        '<path d="M10 68 Q8 58 18 59 Q17 68 10 68 Z" fill="#34d399"/>' +
+        '<path d="M15 71 Q18 62 25 65 Q22 72 15 71 Z" fill="#10b981"/>' +
+        // Glowing lightbulb + jump arrow
+        '<circle cx="62" cy="18" r="10" fill="url(#' + u + '-bulb)" stroke="#fef08a" stroke-width="1.2"/>' +
+        '<rect x="58.5" y="27.5" width="7" height="4.5" rx="1.5" fill="#94a3b8"/>' +
+        '<path d="M62 4 V6.5 M73 10 L71 12 M75 20 H72.5 M51 10 L53 12" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/>' +
+        '<path d="M32 14 Q42 5 50 12" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<polygon points="52,13 46.5,14 49,9" fill="#38bdf8"/>' +
+      '</svg>'
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // 6. renderTreasureChest(state = 'closed', size = 120)
+  // ---------------------------------------------------------------------------
   window.LAB = window.LAB || {};
   window.LAB.art = {
     renderWorldIslandBadge,
-    renderStageIslandMap
+    renderStageIslandMap,
+    renderMonitorDecor,
+    renderRuleIcon,
+    renderAnalogyNotebook
   };
 })();
