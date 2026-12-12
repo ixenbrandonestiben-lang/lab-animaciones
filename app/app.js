@@ -1373,6 +1373,7 @@ ${safeJs}
           renderStats();
           renderQuestProgress();
           LAB.mascot?.setMood('happy', 1500);
+          flashLiveCelebration('+15 XP 🏆');
           mentorSay('¡Bien armado! Así se ve tu código cobrando vida. Vamos a completar huecos.', '¡Bien armado! Vamos al paso dos.', speak);
           setTimeout(() => renderQuestStep(1, false), 850);
         },
@@ -1423,6 +1424,7 @@ ${safeJs}
           renderStats();
           renderQuestProgress();
           LAB.mascot?.setMood('happy', 1500);
+          flashLiveCelebration('+20 XP 🏆');
           mentorSay('¡Exacto! Ya dominas las piezas clave. Ahora busca el bug escondido.', '¡Exacto! Ahora caza el bug.', speak);
           setTimeout(() => renderQuestStep(2, false), 850);
         },
@@ -1450,6 +1452,7 @@ ${safeJs}
           renderStats();
           renderQuestProgress();
           LAB.mascot?.setMood('celebrate', 1600);
+          flashLiveCelebration('+25 XP 🏆');
           mentorSay('¡Bug cazado y reparado! Ya estás listo para construirlo tú solo en el editor.', '¡Bug reparado! Último paso: escríbelo en el editor.', speak);
           setTimeout(() => renderQuestStep(3, true), 950);
         },
@@ -2597,6 +2600,30 @@ ${safeJs}
   byId('theoryBeforeBtn')?.addEventListener('click', () => showTheoryPreview('before'));
   byId('theoryMetaBtn')?.addEventListener('click', () => showTheoryPreview('meta'));
   byId('theoryBackToMapBtn')?.addEventListener('click', () => setLevelPhase('theory'));
+
+  let liveCelebrationTimer = null;
+  function flashLiveCelebration(xpLabel = '+50 XP 🏆') {
+    const el = byId('liveCelebrationBanner');
+    const xpEl = byId('liveCelebrationXp');
+    if (!el) return;
+    if (xpEl) xpEl.textContent = xpLabel;
+    el.classList.remove('hidden');
+    clearTimeout(liveCelebrationTimer);
+    liveCelebrationTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+  }
+
+  byId('checkCodeCta')?.addEventListener('click', () => triggerCodeScan(false));
+  byId('previewReplayBottomBtn')?.addEventListener('click', () => runPreview(true));
+  byId('previewZoomRange')?.addEventListener('input', e => {
+    const val = Number(e.target.value) || 1;
+    const lbl = byId('previewZoomVal');
+    if (lbl) lbl.textContent = `${val}x`;
+    const fr = byId('frame');
+    if (fr) {
+      fr.style.transform = val === 1 ? '' : `scale(${val})`;
+      fr.style.transformOrigin = 'top center';
+    }
+  });
   byId('toggleRulesBtn')?.addEventListener('click', () => {
     const curOpen = state.rulesOpen !== undefined && state.rulesOpen !== null
       ? Boolean(state.rulesOpen)
