@@ -2297,15 +2297,15 @@ ${safeJs}
         mood: 'happy',
       },
       {
-        selector: state.homeView === 'stages' ? '#stageGrid' : '#questPath, #worldTabs',
-        title: 'Tu camino de aventuras',
-        desc: 'Cada círculo es un reto corto de 3 minutos. Cada 5 niveles se abre un cofre con puntos extra.',
+        selector: state.homeView === 'stages' ? '#stageGrid' : '#worldTabs, #questPath',
+        title: 'Tus 5 Mundos y el Mapa de Islas',
+        desc: 'Cada mundo cambia el bioma y el monitor vivo. Cada 5 niveles se abre un cofre con +75 XP.',
         mood: 'celebrate',
       },
       {
         selector: '#homeModeSwitchBtn',
-        title: 'Cambia de estilo cuando quieras',
-        desc: 'En Modo Aventura jugamos con fichas y símbolos fáciles. En Modo Pro usas el panel técnico completo.',
+        title: 'Modo Aventura o Modo Pro',
+        desc: 'En Modo Aventura tienes mapa de isla, fichas puzzle y vista limpia. En Modo Pro activas el panel técnico completo.',
         mood: 'idle',
       },
     ];
