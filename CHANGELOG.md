@@ -2,6 +2,15 @@
 
 Todos los cambios importantes de **Lab Animaciones** se documentan aquí. El proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
+## [6.2.0] - 2026-12-11
+
+### Agregado
+- **Animaciones GSAP y micro-interacciones en todas las pantallas (`app/game/ui-fx.js`, `app/v6-theme.css`):**
+  - **Inicio:** tarjetas de los 5 Mundos con miniatura ilustrada del bioma (`assets/map-world-1..5.jpg`), destello luminoso animado sobre los botones 3D protagonistas y entrada escalonada con GSAP.
+  - **Pantalla 1 (Teoría):** flotación suave de Bit y el cuaderno de analogía, rebote elástico en las 2 tarjetas de concepto y transición animada al voltear hacia Vista Previa Antes/Meta.
+  - **Pantalla 2 (Práctica):** fichas puzzle multicolores con rebote elástico al tocar o arrastrar, foco brillante en el Editor del Capitán, indicador pulsante vivo en el monitor y explosión real de confeti GSAP (`burstConfetti`) al lograr pruebas o reparar bugs.
+  - **Caza el Bug, Grimorio RPG, Victoria y Cofres:** sacudida lúdica al fallar línea, pulso radar coral en el bug, cascada GSAP en cartas del Grimorio, resplandor animado en cartas Legendarias, secuencia elástica de 3 estrellas en Victoria y animación de sacudida + explosión dorada en Cofres de Hito.
+
 ## [6.1.0] - 2026-12-11
 
 ### Agregado

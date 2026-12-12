@@ -411,6 +411,7 @@
       byId('chestDesc').textContent = `Completaste los 5 retos hasta el nivel ${milestoneId}. ¡Sigue acumulando poder!`;
       byId('chestXpBadge').textContent = '+75 XP';
       modal.classList.remove('hidden');
+      LAB.fx?.animateChestModal(modal);
     }
     if (!byId('home').classList.contains('hidden')) renderHome();
   }
@@ -601,7 +602,7 @@
           ? LAB.art.renderWorldIslandBadge(w.id, 56)
           : `<span class="wt-icon">${w.icon}</span>`;
         tb.innerHTML = `
-          <span class="world-island-wrap">${islandArt}</span>
+          <span class="world-island-wrap" style="--wthumb:url('assets/map-world-${w.id}.jpg')">${islandArt}</span>
           <span class="wt-meta">
             <strong>Mundo ${w.id}: ${w.name}</strong>
             <small>${wDone}/${wLevels.length} niveles</small>
@@ -706,7 +707,11 @@
     byId('home').classList.toggle('hidden', name !== 'home');
     byId('level').classList.toggle('hidden', name !== 'level');
     byId('arena').classList.toggle('hidden', name !== 'arena');
-    if (name === 'home') renderHome();
+    if (name === 'home') {
+      LAB.fx?.killMapTweens();
+      renderHome();
+      LAB.fx?.animateHomeEntrance();
+    }
     if (name === 'arena') LAB.arena.open();
     renderSidebar();
   }
@@ -1335,6 +1340,7 @@ ${safeJs}
       : { html: currentLevel.html || '', css: currentLevel.css || '', js: currentLevel.js || '' };
     workingCode = { html: shown.html || '', css: shown.css || '', js: shown.js || '' };
     runPreview(true);
+    LAB.fx?.popElement(byId('liveMonitor'));
   }
 
   function renderQuestStep(idx, speak = true) {
@@ -2111,6 +2117,7 @@ ${safeJs}
     }
 
     byId('winModal').classList.remove('hidden');
+    LAB.fx?.animateVictoryModal(byId('winModal'));
     if (spell) {
       LAB.voice.speak(`¡Genial! Desbloqueaste el hechizo ${spell.name}.`);
     } else {
@@ -2653,6 +2660,7 @@ ${safeJs}
     if (xpEl) xpEl.textContent = xpLabel;
     el.classList.remove('hidden');
     LAB.fx?.popElement(el);
+    LAB.fx?.burstConfetti(byId('liveMonitor') || el, 20);
     clearTimeout(liveCelebrationTimer);
     liveCelebrationTimer = setTimeout(() => el.classList.add('hidden'), 2400);
   }
