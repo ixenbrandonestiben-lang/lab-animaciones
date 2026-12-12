@@ -351,8 +351,283 @@
     { x: 396, y: 382 }
   ];
 
+  function buildSmoothPath(points) {
+    if (!points || points.length === 0) return '';
+    if (points.length === 1) return 'M ' + points[0].x + ' ' + points[0].y;
+    var d = 'M ' + points[0].x + ' ' + points[0].y;
+    for (var i = 1; i < points.length; i++) {
+      var prev = points[i - 1];
+      var curr = points[i];
+      var midX = Math.round((prev.x + curr.x) / 2);
+      var midY = Math.round((prev.y + curr.y) / 2);
+      d += ' Q ' + prev.x + ' ' + prev.y + ' ' + midX + ' ' + midY;
+    }
+    var last = points[points.length - 1];
+    d += ' L ' + last.x + ' ' + last.y;
+    return d;
+  }
+
+  function renderMiniFlagSvg(u) {
+    return (
+      '<svg class="island-node-flag" width="22" height="24" viewBox="0 0 22 24" aria-hidden="true">' +
+        '<defs>' +
+          '<linearGradient id="' + u + '-fl" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#fb7185"/>' +
+            '<stop offset="100%" stop-color="#e11d48"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        '<rect x="4" y="3" width="2.2" height="19" rx="1.1" fill="#fde047"/>' +
+        '<circle cx="5.1" cy="2.8" r="2" fill="#fef08a"/>' +
+        '<path d="M6.2 4.2 Q13 2.5 19 6.5 Q13.5 10.5 6.2 12 Z" fill="url(#' + u + '-fl)"/>' +
+        '<circle cx="11.5" cy="7.5" r="1.4" fill="#fde047"/>' +
+      '</svg>'
+    );
+  }
+
+  function renderMiniLockSvg() {
+    return (
+      '<svg class="island-node-lock" width="16" height="16" viewBox="0 0 18 18" aria-hidden="true">' +
+        '<path d="M5.5 8 V5.5 A3.5 3.5 0 0 1 12.5 5.5 V8" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>' +
+        '<rect x="3.5" y="8" width="11" height="8" rx="2" fill="#475569" stroke="#94a3b8" stroke-width="1.2"/>' +
+        '<circle cx="9" cy="12" r="1.3" fill="#cbd5e1"/>' +
+      '</svg>'
+    );
+  }
+
+  function renderStageIslandMap(stage, stageLevels, opts) {
+    var options = opts && typeof opts === 'object' ? opts : {};
+    var levels = Array.isArray(stageLevels) ? stageLevels.slice(0, 10) : [];
+    var doneIds = Array.isArray(options.doneIds) ? options.doneIds : [];
+    var starsMap = options.starsMap && typeof options.starsMap === 'object' ? options.starsMap : {};
+    var currentLevelId = options.currentLevelId != null ? options.currentLevelId : 1;
+    var isUnlockedFn = typeof options.isUnlockedFn === 'function' ? options.isUnlockedFn : null;
+    var chestsOpened = Array.isArray(options.chestsOpened) ? options.chestsOpened : [];
+    var worldId = clampWorld(options.worldId != null ? options.worldId : (stage && stage.worldId != null ? stage.worldId : 1));
+    var stageId = stage && stage.id != null ? String(stage.id) : 'w' + worldId;
+
+    var biome = BIOMES[worldId] || BIOMES[1];
+    var u = nextUid();
+
+    var doneSet = {};
+    for (var dIdx = 0; dIdx < doneIds.length; dIdx++) {
+      doneSet[String(doneIds[dIdx])] = true;
+    }
+
+    var openedSet = {};
+    for (var cIdx = 0; cIdx < chestsOpened.length; cIdx++) {
+      openedSet[String(chestsOpened[cIdx])] = true;
+    }
+
+    var activePoints = NODE_COORDS.slice(0, Math.max(levels.length, 1));
+    var fullPathD = buildSmoothPath(activePoints);
+
+    // Find progress index for illuminated path
+    var litEndIndex = 0;
+    for (var i = 0; i < levels.length; i++) {
+      var lvCheck = levels[i] || {};
+      var idCheck = lvCheck.id != null ? lvCheck.id : (i + 1);
+      if (doneSet[String(idCheck)] || String(idCheck) === String(currentLevelId)) {
+        litEndIndex = i;
+      }
+    }
+    var litPathD = litEndIndex > 0 ? buildSmoothPath(activePoints.slice(0, litEndIndex + 1)) : '';
+
+    // Biome decorative elements inside the SVG
+    var biomeDecor = '';
+    if (worldId === 1) {
+      biomeDecor =
+        '<g opacity="0.9">' +
+          '<circle cx="96" cy="176" r="14" fill="#15803d"/>' +
+          '<circle cx="108" cy="168" r="10" fill="#22c55e"/>' +
+          '<circle cx="496" cy="274" r="13" fill="#15803d"/>' +
+          '<circle cx="508" cy="266" r="9" fill="#22c55e"/>' +
+          '<circle cx="164" cy="390" r="11" fill="#16a34a"/>' +
+        '</g>';
+    } else if (worldId === 2) {
+      biomeDecor =
+        '<g opacity="0.85">' +
+          '<circle cx="102" cy="172" r="11" fill="#ec4899"/>' +
+          '<circle cx="118" cy="184" r="6" fill="#22d3ee"/>' +
+          '<circle cx="492" cy="282" r="12" fill="#facc15"/>' +
+          '<circle cx="478" cy="296" r="6" fill="#ec4899"/>' +
+          '<polygon points="154,392 162,376 170,392" fill="#22d3ee"/>' +
+        '</g>';
+    } else if (worldId === 3) {
+      biomeDecor =
+        '<g opacity="0.7">' +
+          '<ellipse cx="300" cy="235" rx="228" ry="140" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="8 8"/>' +
+          '<circle cx="104" cy="182" r="8" fill="#6366f1"/>' +
+          '<circle cx="498" cy="276" r="8" fill="#22d3ee"/>' +
+        '</g>';
+    } else if (worldId === 4) {
+      biomeDecor =
+        '<g>' +
+          '<path d="M98 188 L128 206 L116 226 M484 260 L458 286 L474 308 M210 144 L232 162" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>' +
+          '<path d="M98 188 L128 206 L116 226 M484 260 L458 286 L474 308" fill="none" stroke="#fef08a" stroke-width="0.9" stroke-linecap="round"/>' +
+        '</g>';
+    } else {
+      biomeDecor =
+        '<g>' +
+          '<polygon points="104,164 107,172 115,175 107,178 104,186 101,178 93,175 101,172" fill="#fde047"/>' +
+          '<polygon points="496,268 499,276 507,279 499,282 496,290 493,282 485,279 493,276" fill="#fef08a"/>' +
+          '<circle cx="152" cy="396" r="4" fill="#38bdf8" opacity="0.8"/>' +
+          '<circle cx="468" cy="96" r="3.5" fill="#fde047" opacity="0.85"/>' +
+        '</g>';
+    }
+
+    // Build interactive HTML nodes
+    var nodesHtml = '';
+    for (var idx = 0; idx < levels.length; idx++) {
+      var lv = levels[idx] || {};
+      var lvId = lv.id != null ? lv.id : (idx + 1);
+      var lvKey = String(lvId);
+      var lvNum = lv.num != null ? lv.num : lvId;
+      var lvTitle = lv.title != null ? String(lv.title) : ('Nivel ' + lvNum);
+      var isDone = Boolean(doneSet[lvKey]);
+      var isCurrent = String(currentLevelId) === lvKey;
+      var isUnlocked = isUnlockedFn ? Boolean(isUnlockedFn(lvId, lv, idx)) : (isDone || isCurrent || idx === 0);
+      var isLocked = !isUnlocked && !isDone && !isCurrent;
+      var stars = Math.max(0, Math.min(3, parseInt(starsMap[lvKey] != null ? starsMap[lvKey] : starsMap[lvId], 10) || 0));
+
+      var coord = NODE_COORDS[idx] || { x: 300, y: 240 };
+      var leftPct = ((coord.x / 600) * 100).toFixed(2);
+      var topPct = ((coord.y / 520) * 100).toFixed(2);
+
+      var cls = 'island-node';
+      if (isDone) cls += ' done';
+      if (isCurrent) cls += ' current';
+      if (isLocked) cls += ' locked';
+
+      var mascotHtml = '';
+      if (isCurrent && typeof window !== 'undefined' && window.LAB && window.LAB.mascot && typeof window.LAB.mascot.renderSvg === 'function') {
+        mascotHtml = '<span class="island-node-mascot">' + window.LAB.mascot.renderSvg('happy', 40) + '</span>';
+      }
+
+      var flagHtml = isDone ? renderMiniFlagSvg(nextUid()) : '';
+      var lockHtml = isLocked ? renderMiniLockSvg() : '';
+
+      var starsHtml = '';
+      if (isDone) {
+        starsHtml = '<span class="island-node-stars" aria-hidden="true">';
+        for (var st = 1; st <= 3; st++) {
+          starsHtml += '<span class="island-mini-star' + (st <= stars ? ' on' : '') + '">&#9733;</span>';
+        }
+        starsHtml += '</span>';
+      }
+
+      nodesHtml +=
+        '<button type="button" class="' + cls + '" data-level-id="' + escHtml(lvId) + '" ' +
+          'style="left:' + leftPct + '%;top:' + topPct + '%;" ' +
+          'aria-label="' + escHtml(lvTitle) + '">' +
+          mascotHtml +
+          flagHtml +
+          '<span class="island-node-num">' + (isLocked ? lockHtml : escHtml(lvNum)) + '</span>' +
+          starsHtml +
+        '</button>';
+    }
+
+    // Build interactive chests at 5th and 10th positions
+    var chestsHtml = '';
+    var milestones = [
+      { milestone: 5, index: 4, x: 492, y: 214 },
+      { milestone: 10, index: 9, x: 472, y: 382 }
+    ];
+    for (var mIdx = 0; mIdx < milestones.length; mIdx++) {
+      var m = milestones[mIdx];
+      if (levels.length >= m.milestone) {
+        var mLv = levels[m.index] || {};
+        var mLvId = mLv.id != null ? mLv.id : m.milestone;
+        var chestId = stageId + '-m' + m.milestone;
+        var isOpened = Boolean(openedSet[chestId] || openedSet[String(m.milestone)]);
+        var isReady = !isOpened && Boolean(doneSet[String(mLvId)]);
+        var cCls = 'island-chest ' + (isOpened ? 'opened' : (isReady ? 'ready' : 'locked'));
+        var cLeft = ((m.x / 600) * 100).toFixed(2);
+        var cTop = ((m.y / 520) * 100).toFixed(2);
+
+        chestsHtml +=
+          '<button type="button" class="' + cCls + '" ' +
+            'data-chest-id="' + escHtml(chestId) + '" ' +
+            'data-milestone="' + m.milestone + '" ' +
+            'style="left:' + cLeft + '%;top:' + cTop + '%;" ' +
+            'aria-label="Cofre hito ' + m.milestone + '">' +
+            renderTreasureChest(isOpened ? 'open' : 'closed', 44) +
+          '</button>';
+      }
+    }
+
+    var svgBg =
+      '<svg class="stage-island-svg" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+        '<defs>' +
+          '<linearGradient id="' + u + '-sea" x1="0%" y1="0%" x2="0%" y2="100%">' +
+            '<stop offset="0%" stop-color="' + biome.seaTop + '"/>' +
+            '<stop offset="100%" stop-color="' + biome.seaBot + '"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + u + '-land" x1="0%" y1="0%" x2="0%" y2="100%">' +
+            '<stop offset="0%" stop-color="' + biome.landTop + '"/>' +
+            '<stop offset="55%" stop-color="' + biome.landMid + '"/>' +
+            '<stop offset="100%" stop-color="' + biome.landEdge + '"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + u + '-bridge" x1="0%" y1="0%" x2="0%" y2="100%">' +
+            '<stop offset="0%" stop-color="#b45309"/>' +
+            '<stop offset="100%" stop-color="#78350f"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + u + '-gold" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#fef08a"/>' +
+            '<stop offset="100%" stop-color="#d97706"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        '<rect x="0" y="0" width="600" height="520" rx="22" fill="url(#' + u + '-sea)"/>' +
+        '<path d="M36 74 Q74 64 112 74 M470 64 Q514 54 556 64 M42 444 Q90 434 138 444 M468 456 Q516 446 562 456" fill="none" stroke="' + biome.foam + '" stroke-width="2" stroke-linecap="round" opacity="0.28"/>' +
+        '<path d="M72 110 C110 42 260 32 394 46 C512 58 558 134 548 232 C540 326 514 416 410 438 C294 462 126 448 82 362 C44 288 42 162 72 110 Z" fill="' + biome.foam + '" opacity="0.22"/>' +
+        '<path d="M84 128 C120 64 260 52 390 64 C500 76 540 146 530 238 C522 326 496 408 398 428 C288 450 136 436 94 356 C58 286 58 176 84 128 Z" fill="' + biome.cliff + '"/>' +
+        '<path d="M84 114 C120 52 260 40 390 52 C500 64 540 134 530 226 C522 312 496 392 398 412 C288 434 136 420 94 342 C58 274 58 164 84 114 Z" fill="url(#' + u + '-land)" stroke="' + biome.foam + '" stroke-width="2.2" stroke-opacity="0.45"/>' +
+        biomeDecor +
+        (fullPathD ? '<path d="' + fullPathD + '" fill="none" stroke="#0f172a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>' : '') +
+        (fullPathD ? '<path d="' + fullPathD + '" fill="none" stroke="#e2e8f0" stroke-width="4.5" stroke-dasharray="9 9" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>' : '') +
+        (litPathD ? '<path d="' + litPathD + '" fill="none" stroke="' + biome.pathGlow + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' : '') +
+        // Decorative compass in bottom-left corner
+        '<g transform="translate(64,454)">' +
+          '<circle cx="0" cy="0" r="28" fill="#0f172a" fill-opacity="0.72" stroke="url(#' + u + '-gold)" stroke-width="2.4"/>' +
+          '<circle cx="0" cy="0" r="21" fill="none" stroke="#fde047" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.6"/>' +
+          '<polygon points="0,-18 4.5,0 0,4 -4.5,0" fill="#fb7185"/>' +
+          '<polygon points="0,18 4.5,0 0,-4 -4.5,0" fill="#e2e8f0"/>' +
+          '<polygon points="-18,0 0,-4 4,0 0,4" fill="#94a3b8"/>' +
+          '<polygon points="18,0 0,-4 -4,0 0,4" fill="#fde047"/>' +
+          '<circle cx="0" cy="0" r="3" fill="#fef08a"/>' +
+        '</g>' +
+        // Locked bridge at the bottom leading to next stage / world
+        '<g class="island-locked-bridge" transform="translate(262,424)">' +
+          '<rect x="6" y="0" width="64" height="86" rx="4" fill="url(#' + u + '-bridge)" stroke="#451a03" stroke-width="1.5"/>' +
+          '<path d="M6 16 H70 M6 32 H70 M6 48 H70 M6 64 H70 M6 80 H70" stroke="#451a03" stroke-width="2"/>' +
+          '<rect x="0" y="0" width="8" height="86" rx="3" fill="#92400e"/>' +
+          '<rect x="68" y="0" width="8" height="86" rx="3" fill="#92400e"/>' +
+          '<path d="M4 22 L72 62 M72 22 L4 62" stroke="#cbd5e1" stroke-width="3.2" stroke-dasharray="6 4"/>' +
+          '<circle cx="38" cy="42" r="14" fill="#1e293b" stroke="url(#' + u + '-gold)" stroke-width="2.4"/>' +
+          '<path d="M33 41 V38 A5 5 0 0 1 43 38 V41" fill="none" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<rect x="31" y="41" width="14" height="10" rx="2.2" fill="#f59e0b"/>' +
+          '<circle cx="38" cy="46" r="1.6" fill="#1e293b"/>' +
+        '</g>' +
+      '</svg>';
+
+    return (
+      '<div class="stage-island-map stage-world-' + worldId + '" data-world-id="' + worldId + '" data-stage-id="' + escHtml(stageId) + '">' +
+        '<div class="stage-island-canvas" style="position:relative;width:100%;aspect-ratio:600/520;">' +
+          svgBg +
+          '<div class="stage-island-overlay" style="position:absolute;inset:0;">' +
+            nodesHtml +
+            chestsHtml +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // 3. renderMonitorDecor(worldId = 1)
+  // ---------------------------------------------------------------------------
   window.LAB = window.LAB || {};
   window.LAB.art = {
-    renderWorldIslandBadge
+    renderWorldIslandBadge,
+    renderStageIslandMap
   };
 })();
