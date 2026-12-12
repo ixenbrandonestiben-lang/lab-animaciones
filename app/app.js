@@ -512,10 +512,33 @@
     }
   }
 
+  function syncRulesSection() {
+    const sec = byId('rulesSection');
+    const btn = byId('toggleRulesBtn');
+    if (!sec) return;
+    const shouldOpen = state.rulesOpen !== undefined && state.rulesOpen !== null
+      ? Boolean(state.rulesOpen)
+      : state.done.length < 3;
+    sec.classList.toggle('rules-collapsed', !shouldOpen);
+    if (btn) {
+      btn.textContent = shouldOpen ? '✕ Ocultar reglas' : '❓ Cómo se juega (3 reglas)';
+    }
+    if (LAB.art) {
+      for (let i = 1; i <= 3; i++) {
+        const box = byId(`ruleIcon${i}`);
+        if (box && !box.dataset.mounted) {
+          box.innerHTML = LAB.art.renderRuleIcon(i);
+          box.dataset.mounted = '1';
+        }
+      }
+    }
+  }
+
   function renderHome() {
     const hr = new Date().getHours();
     const greet = hr < 12 ? 'Buenos días ☀️' : hr < 19 ? 'Buenas tardes ⚡' : 'Buenas noches 🌙';
-    byId('greeting').textContent = `${greet} · Tu laboratorio offline`;
+    byId('greeting').textContent = `${greet} · Tu laboratorio offline 🛡️`;
+    syncRulesSection();
 
     const nextId = nextPendingLevel();
     const nextLv = getLevel(nextId);
@@ -539,16 +562,23 @@
         const wUnlocked = isWorldUnlocked(w.id);
         const wLevels = LAB.levels.filter(l => w.stages.includes(l.stage));
         const wDone = wLevels.filter(l => state.done.includes(l.id)).length;
+        const wPct = wLevels.length ? Math.round((wDone / wLevels.length) * 100) : 0;
+        const wStars = wLevels.reduce((acc, l) => acc + (state.stars[l.id] || 0), 0);
+        const wStarTier = wPct >= 90 ? 3 : wPct >= 45 ? 2 : wDone > 0 ? 1 : 0;
         const tb = document.createElement('button');
         tb.className = 'world-tab' + (w.id === activeHomeWorld ? ' active' : '') + (wUnlocked ? '' : ' locked');
         tb.style.setProperty('--wc', w.color);
+        const islandArt = LAB.art?.renderWorldIslandBadge
+          ? LAB.art.renderWorldIslandBadge(w.id, 56)
+          : `<span class="wt-icon">${w.icon}</span>`;
         tb.innerHTML = `
-          <span class="wt-icon">${w.icon}</span>
+          <span class="world-island-wrap">${islandArt}</span>
           <span class="wt-meta">
             <strong>Mundo ${w.id}: ${w.name}</strong>
-            <small>Nv. ${w.levelRange[0]}–${w.levelRange[1]}</small>
+            <small>${wDone}/${wLevels.length} niveles</small>
+            <span class="wt-bar"><i style="width:${wPct}%"></i></span>
           </span>
-          <span class="wt-state">${wUnlocked ? `${wDone}/${wLevels.length}` : `🔒 Nv.${w.unlockReq}`}</span>
+          <span class="wt-state">${wUnlocked ? `<span class="wt-stars">${'★'.repeat(wStarTier)}${'☆'.repeat(3 - wStarTier)}</span>` : `🔒`}</span>
         `;
         tb.addEventListener('click', () => {
           if (!wUnlocked) {
@@ -2355,6 +2385,14 @@ ${safeJs}
     brandBit.innerHTML = LAB.mascot.renderSvg('happy', 34);
   }
   byId('homeToggleSidebarBtn')?.addEventListener('click', toggleSidebar);
+  byId('toggleRulesBtn')?.addEventListener('click', () => {
+    const curOpen = state.rulesOpen !== undefined && state.rulesOpen !== null
+      ? Boolean(state.rulesOpen)
+      : state.done.length < 3;
+    state.rulesOpen = !curOpen;
+    save();
+    syncRulesSection();
+  });
   LAB.mascot?.mount(byId('mentorAvatar'), { size: 42, withWaves: true });
   LAB.voice.init({
     enabled: state.opts.voice !== false,
