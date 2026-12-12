@@ -562,16 +562,23 @@
         const wUnlocked = isWorldUnlocked(w.id);
         const wLevels = LAB.levels.filter(l => w.stages.includes(l.stage));
         const wDone = wLevels.filter(l => state.done.includes(l.id)).length;
+        const wPct = wLevels.length ? Math.round((wDone / wLevels.length) * 100) : 0;
+        const wStars = wLevels.reduce((acc, l) => acc + (state.stars[l.id] || 0), 0);
+        const wStarTier = wPct >= 90 ? 3 : wPct >= 45 ? 2 : wDone > 0 ? 1 : 0;
         const tb = document.createElement('button');
         tb.className = 'world-tab' + (w.id === activeHomeWorld ? ' active' : '') + (wUnlocked ? '' : ' locked');
         tb.style.setProperty('--wc', w.color);
+        const islandArt = LAB.art?.renderWorldIslandBadge
+          ? LAB.art.renderWorldIslandBadge(w.id, 56)
+          : `<span class="wt-icon">${w.icon}</span>`;
         tb.innerHTML = `
-          <span class="wt-icon">${w.icon}</span>
+          <span class="world-island-wrap">${islandArt}</span>
           <span class="wt-meta">
             <strong>Mundo ${w.id}: ${w.name}</strong>
-            <small>Nv. ${w.levelRange[0]}–${w.levelRange[1]}</small>
+            <small>${wDone}/${wLevels.length} niveles</small>
+            <span class="wt-bar"><i style="width:${wPct}%"></i></span>
           </span>
-          <span class="wt-state">${wUnlocked ? `${wDone}/${wLevels.length}` : `🔒 Nv.${w.unlockReq}`}</span>
+          <span class="wt-state">${wUnlocked ? `<span class="wt-stars">${'★'.repeat(wStarTier)}${'☆'.repeat(3 - wStarTier)}</span>` : `🔒`}</span>
         `;
         tb.addEventListener('click', () => {
           if (!wUnlocked) {
