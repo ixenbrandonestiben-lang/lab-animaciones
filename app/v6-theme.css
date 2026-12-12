@@ -2970,3 +2970,20 @@ body.phase-theory #theoryLeftPanel {
     animation: none;
   }
 }
+
+/* ---------- Candados visuales en niveles bloqueados (v6.2.1) ---------- */
+#sidebar .dot.locked {
+  background: rgba(15, 25, 42, 0.72);
+  border-color: rgba(100, 116, 139, 0.34);
+  color: #64748b;
+  opacity: 0.78;
+  cursor: not-allowed;
+}
+#sidebar .dot.locked .dot-lock {
+  font-size: 0.72rem;
+  line-height: 1;
+}
+#sidebar .dot.locked small {
+  font-size: 0.62rem;
+  color: #64748b;
+}
