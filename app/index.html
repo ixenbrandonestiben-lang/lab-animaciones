@@ -54,33 +54,48 @@
   <main id="home" class="view">
     <button class="ghost small home-sidebar-btn" id="homeToggleSidebarBtn" title="Mostrar u ocultar menú lateral de etapas">☰ Etapas</button>
     <section class="hero">
-      <p class="eyebrow" id="greeting">Hola 👋</p>
-      <h1>Aprende desde <span class="grad">cero absoluto</span> hasta maestría total.</h1>
-      <p class="lead">300 niveles prácticos en 5 mundos evolutivos, 100% offline. Dominas HTML, CSS con código limpio obligatorio, animación, JS y librerías Pro.</p>
+      <p class="eyebrow" id="greeting">Buenos días ☀️ · Tu laboratorio offline 🛡️</p>
+      <h1>¡Aprende desde <span class="grad">cero absoluto</span> hasta maestría total! 🚀</h1>
+      <p class="lead">300 niveles prácticos en 5 mundos evolutivos, 100% offline. Dominas HTML, CSS, animación, JS y librerías Pro jugando.</p>
       <div class="hero-actions">
         <button class="primary big" id="continueBtn" data-tour="play">▶ Empezar misión de hoy</button>
         <button class="ghost" id="homeGrimorioBtn">📖 Mi Grimorio</button>
-        <button class="ghost" id="homeArenaBtn">🧪 Arena Libre</button>
-        <button class="mode-switch-pill" id="homeModeSwitchBtn" data-tour="mode" title="Cambiar entre Modo Aventura y Modo Estudio Pro">🧒 Modo Aventura</button>
+        <button class="ghost" id="homeArenaBtn">⚔️ Arena Libre</button>
+        <button class="mode-switch-pill" id="homeModeSwitchBtn" data-tour="mode" title="Cambiar entre Modo Aventura y Modo Estudio Pro">👑 Modo Pro</button>
       </div>
       <p class="hint" id="continueHint"></p>
     </section>
 
-    <section class="method">
-      <div class="method-card">
-        <div class="num">1<small>👀</small></div>
-        <h3>Ronda 1 · Descubrir</h3>
-        <p>Tocas la vista previa con controles en vivo para entender el efecto en 30 segundos.</p>
+    <section class="rules-section" id="rulesSection">
+      <div class="rules-head">
+        <h3 class="rules-title">🎯 Las 3 Reglas del Juego</h3>
+        <button type="button" class="ghost tiny" id="toggleRulesBtn">❓ Ocultar reglas</button>
       </div>
-      <div class="method-card">
-        <div class="num">2<small>👻</small></div>
-        <h3>Ronda 2 · Calco Limpio</h3>
-        <p>Escribes código limpio con sangría de 2 espacios sobre la guía fantasma progresiva.</p>
-      </div>
-      <div class="method-card">
-        <div class="num">3<small>⚔️</small></div>
-        <h3>Ronda 3 · Sin Red</h3>
-        <p>Sin calco y sin guía. Solo tú, tu Grimorio y sensores reales en pantalla por las 3⭐.</p>
+      <div class="method" id="rulesGrid">
+        <div class="method-card">
+          <div class="rule-icon-box" id="ruleIcon1"></div>
+          <div class="rule-copy">
+            <div class="num">1<small>👀</small></div>
+            <h3>Explora con Bit</h3>
+            <p>Descubres cada concepto en 30 segundos con tarjetas visuales y el Antes vs. Meta en vivo.</p>
+          </div>
+        </div>
+        <div class="method-card">
+          <div class="rule-icon-box" id="ruleIcon2"></div>
+          <div class="rule-copy">
+            <div class="num">2<small>🧩</small></div>
+            <h3>Fichas, Huecos y Código Limpio</h3>
+            <p>Armas piezas, cazas bugs y escribes con barra de símbolos y sangría limpia paso a paso.</p>
+          </div>
+        </div>
+        <div class="method-card">
+          <div class="rule-icon-box" id="ruleIcon3"></div>
+          <div class="rule-copy">
+            <div class="num">3<small>⚔️</small></div>
+            <h3>Sin Red por 3⭐</h3>
+            <p>Sin calco ni guía. Solo tú, tu Grimorio y sensores reales en pantalla por el Escudo Dorado.</p>
+          </div>
+        </div>
       </div>
     </section>
 
