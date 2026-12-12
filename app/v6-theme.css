@@ -2580,3 +2580,213 @@ body[data-world="5"] .live-monitor {
 .stage-island-overlay .island-chest.ready {
   filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.8));
 }
+
+/* ==========================================================================
+   V6.1.0 · MAPA DE ISLA FULL-BLEED ILUSTRADO + PARTÍCULAS + GSAP ZERO-OVERLAP
+   ========================================================================== */
+body.phase-theory #theoryLeftPanel {
+  padding: 0;
+  border-radius: 22px;
+  border: 2px solid rgba(56, 189, 248, 0.38);
+  box-shadow: 0 24px 48px -22px rgba(0, 0, 0, 0.9), 0 0 28px -12px var(--w-glow);
+  overflow: hidden;
+  position: relative;
+}
+
+#stageIslandMapHost {
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.stage-island-map {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #0b2239;
+}
+
+.stage-island-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.map-fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.island-map-overlay-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 28px;
+  background: linear-gradient(180deg, rgba(6, 18, 34, 0.88) 0%, rgba(6, 18, 34, 0.42) 65%, transparent 100%);
+  pointer-events: none;
+}
+
+.island-head-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #34f5c5;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.island-head-copy h3 {
+  margin: 2px 0 0;
+  font-size: 1.06rem;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+}
+
+.island-head-copy small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #bae6fd;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+}
+
+.island-compass-svg {
+  flex: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+}
+
+.stage-island-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+/* Nodos 3D táctiles sin ningún solapamiento de bandera ni mascota */
+.stage-island-overlay .island-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 0.96rem;
+  color: #ffffff;
+  background: linear-gradient(180deg, #254870 0%, #10243d 100%);
+  border: 2.5px solid #e0f2fe;
+  box-shadow: 0 5px 0 rgba(5, 14, 28, 0.9), 0 8px 18px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  z-index: 4;
+}
+
+.stage-island-overlay .island-node:hover:not(.locked) {
+  filter: brightness(1.12);
+}
+
+.stage-island-overlay .island-node.done {
+  background: linear-gradient(180deg, #34f5c5 0%, #0d9488 100%);
+  color: #04222c;
+  border-color: #ecfeff;
+  box-shadow: 0 5px 0 #065f46, 0 8px 18px rgba(0, 0, 0, 0.5);
+}
+
+.stage-island-overlay .island-node.current {
+  width: 50px;
+  height: 50px;
+  font-size: 1.05rem;
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  color: #ffffff;
+  border: 3px solid #fef08a;
+  box-shadow: 0 5px 0 #075985, 0 0 24px rgba(254, 240, 138, 0.85);
+  z-index: 6;
+}
+
+.stage-island-overlay .island-node.locked {
+  background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+  border-color: #94a3b8;
+  opacity: 0.9;
+  box-shadow: 0 4px 0 rgba(10, 15, 25, 0.88);
+}
+
+.island-active-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 3px solid #fef08a;
+  pointer-events: none;
+}
+
+.stage-island-overlay .island-node .island-mascot-wrap {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.65));
+  z-index: 8;
+}
+
+.stage-island-overlay .island-node .island-flag-svg {
+  position: absolute;
+  top: -19px;
+  right: -13px;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6));
+  z-index: 7;
+}
+
+.stage-island-overlay .island-node .island-node-stars {
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(6, 18, 34, 0.78);
+  font-size: 0.66rem;
+  line-height: 1.1;
+}
+
+.island-next-pill {
+  position: absolute;
+  right: 12%;
+  bottom: 7%;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #f8fafc;
+  background: rgba(9, 20, 35, 0.84);
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
