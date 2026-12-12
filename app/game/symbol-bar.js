@@ -192,6 +192,29 @@
           const btnEl = e.target.closest('.sym-btn');
           if (btnEl) btnEl.classList.remove('is-dragging');
         });
+
+        // Permitir soltar la ficha puzzle directamente sobre el editor CodeMirror
+        if (cmInstance && typeof cmInstance.getWrapperElement === 'function') {
+          const wrap = cmInstance.getWrapperElement();
+          if (wrap && !wrap.dataset.v6PuzzleDropBound) {
+            wrap.dataset.v6PuzzleDropBound = '1';
+            wrap.addEventListener('dragover', (e) => {
+              e.preventDefault();
+              if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+            });
+            wrap.addEventListener('drop', (e) => {
+              const payload = e.dataTransfer?.getData('text/plain');
+              if (!payload) return;
+              e.preventDefault();
+              if (payload === '</>') {
+                applyButtonAction({ action: 'smartCloseTag' }, cmInstance, opts);
+              } else {
+                insertTextAtCursor(cmInstance, payload, 0);
+                cmInstance.focus();
+              }
+            });
+          }
+        }
       }
     }
 

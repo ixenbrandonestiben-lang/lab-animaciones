@@ -1653,6 +1653,7 @@ ${safeJs}
           renderSidebar();
           runPreview(false);
           const unlockedWorld = isFirstWin ? checkWorldUnlock(currentLevel.id) : null;
+          flashLiveCelebration(`+${xpGain} XP 🏆`);
           showWinModal({ stars: earnedStars, xpGain, spell: null, fromRound: 3, unlockedWorld });
           return;
         }
@@ -1737,6 +1738,7 @@ ${safeJs}
     renderSidebar();
 
     if (goldenBonus > 0) toast('🛡️ ¡Escudo Dorado! +50 XP extra');
+    flashLiveCelebration(`+${xpGain} XP 🏆`);
     if (isFirstWin && currentLevel.id % 5 === 0) {
       toast(`🎁 ¡Cofre del Nivel ${currentLevel.id} listo en el Camino!`);
     }
@@ -2147,6 +2149,13 @@ ${safeJs}
     }
     byId('lvTitle').textContent = lv.title;
     byId('xrayToggle').checked = state.opts.xray !== false;
+    const zRange = byId('previewZoomRange');
+    const zVal = byId('previewZoomVal');
+    const frEl = byId('frame');
+    if (zRange) zRange.value = '1';
+    if (zVal) zVal.textContent = '1x';
+    if (frEl) frEl.style.transform = '';
+    byId('liveCelebrationBanner')?.classList.add('hidden');
 
     showView('level');
     if (state.mode === 'pro') {
@@ -2288,15 +2297,15 @@ ${safeJs}
         mood: 'happy',
       },
       {
-        selector: state.homeView === 'stages' ? '#stageGrid' : '#questPath, #worldTabs',
-        title: 'Tu camino de aventuras',
-        desc: 'Cada círculo es un reto corto de 3 minutos. Cada 5 niveles se abre un cofre con puntos extra.',
+        selector: state.homeView === 'stages' ? '#stageGrid' : '#worldTabs, #questPath',
+        title: 'Tus 5 Mundos y el Mapa de Islas',
+        desc: 'Cada mundo cambia el bioma y el monitor vivo. Cada 5 niveles se abre un cofre con +75 XP.',
         mood: 'celebrate',
       },
       {
         selector: '#homeModeSwitchBtn',
-        title: 'Cambia de estilo cuando quieras',
-        desc: 'En Modo Aventura jugamos con fichas y símbolos fáciles. En Modo Pro usas el panel técnico completo.',
+        title: 'Modo Aventura o Modo Pro',
+        desc: 'En Modo Aventura tienes mapa de isla, fichas puzzle y vista limpia. En Modo Pro activas el panel técnico completo.',
         mood: 'idle',
       },
     ];
@@ -2592,6 +2601,9 @@ ${safeJs}
       if (e.key === 'Escape') {
         byId('frameWrap').classList.remove('full');
         $$('.modal').forEach(m => m.classList.add('hidden'));
+        if (levelPhase === 'theory' && !byId('theoryBackToMapBtn')?.classList.contains('hidden')) {
+          setLevelPhase('theory');
+        }
       }
       if (e.altKey && e.key === 'ArrowLeft' && currentLevel && currentLevel.id > 1) {
         e.preventDefault();

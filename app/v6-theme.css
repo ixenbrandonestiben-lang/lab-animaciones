@@ -2150,3 +2150,70 @@ body.phase-practice .panel.preview {
   }
 }
 
+
+/* ---------- Accesibilidad: focus-visible en controles clave v6 ---------- */
+.island-node:focus-visible,
+.island-chest:focus-visible,
+.world-tab:focus-visible,
+.grimorio-world-pill:focus-visible,
+.sym-btn--puzzle:focus-visible,
+#checkCodeCta:focus-visible,
+#toggleRulesBtn:focus-visible,
+#openTheoryBtn:focus-visible,
+#homeToggleSidebarBtn:focus-visible {
+  outline: 2.5px solid #34f5c5;
+  outline-offset: 3px;
+}
+
+/* ---------- Accesibilidad: reducir movimiento si el sistema lo prefiere ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .world-island-svg,
+  .island-node,
+  .island-chest,
+  .sym-btn--puzzle,
+  .live-celebration,
+  .chest-burst,
+  .wb-layer {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ---------- Micro-animaciones suaves de marca islas y cofres v6 ---------- */
+.world-tab:hover .world-island-wrap {
+  transform: translateY(-3px) scale(1.04);
+  transition: transform 0.22s ease;
+}
+
+.brand:hover .brand-stars {
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.72);
+}
+
+.chest-modal-card .chest-burst svg {
+  filter: drop-shadow(0 12px 24px rgba(251, 191, 36, 0.34));
+}
+
+.bughunt-detective-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(15, 29, 48, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  margin-bottom: 10px;
+}
+
+.bughunt-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fbbf24;
+}
+
+.bughunt-line-badge {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+}
