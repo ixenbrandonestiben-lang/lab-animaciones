@@ -1,6 +1,6 @@
 {
   "name": "lab-animaciones",
-  "version": "6.1.0",
+  "version": "6.2.0",
   "description": "Videojuego offline de aprendizaje frontend (Modo Aventura + Modo Pro) con 300 niveles, 5 biomas SVG, Mapa de Isla, Editor del Capitán, Monitor Vivo y Grimorio RPG",
   "main": "main.js",
   "scripts": {
