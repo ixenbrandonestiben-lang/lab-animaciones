@@ -2,6 +2,12 @@
 
 Todos los cambios importantes de **Lab Animaciones** se documentan aquí. El proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
+## [6.2.1] - 2026-12-12
+
+### Corregido
+- **Progresión secuencial estricta con candados (`🔒`) desde Nivel 1:** ahora solo el **Nivel 1** inicia desbloqueado (`lab_animaciones_v6`), y los niveles `2..300` (y Mundos `2..5`) aparecen bloqueados con candado visual (`🔒`) en la barra lateral, el Camino Visual, el Mapa de Isla y la vista de Etapas; completar cada nivel `N` desbloquea únicamente el nivel `N + 1`.
+- **Protección directa en `openLevel()` y feedback táctil:** ningún acceso directo puede saltar niveles bloqueados, y pulsar un nivel con candado dispara una sacudida GSAP con el aviso del nivel previo requerido.
+
 ## [6.2.0] - 2026-12-11
 
 ### Agregado

@@ -1,6 +1,7 @@
 (() => {
   'use strict';
 
+  const STORAGE_KEY_V6 = 'lab_animaciones_v6';
   const STORAGE_KEY_V5 = 'lab_animaciones_v5';
   const STORAGE_KEY_V4 = 'lab_animaciones_v4';
   const STORAGE_KEY_V3 = 'lab_animaciones_v3';
@@ -91,9 +92,9 @@
   function loadState() {
     try {
       const d = defaultState();
-      const rawV5 = localStorage.getItem(STORAGE_KEY_V5);
-      if (rawV5) {
-        const parsed = JSON.parse(rawV5);
+      const rawV6 = localStorage.getItem(STORAGE_KEY_V6);
+      if (rawV6) {
+        const parsed = JSON.parse(rawV6);
         return {
           ...d,
           ...parsed,
@@ -108,52 +109,15 @@
           chestsOpened: Array.isArray(parsed.chestsOpened) ? parsed.chestsOpened : [],
         };
       }
-      const rawV4 = localStorage.getItem(STORAGE_KEY_V4);
-      if (rawV4) {
-        const parsed = JSON.parse(rawV4);
-        return {
-          ...d,
-          ...parsed,
-          opts: { ...d.opts, ...(parsed.opts || {}) },
-          done: Array.isArray(parsed.done) ? parsed.done : [],
-          unlockedSpells: Array.isArray(parsed.unlockedSpells) ? parsed.unlockedSpells : [],
-          stars: parsed.stars && typeof parsed.stars === 'object' ? parsed.stars : {},
-          roundCode: parsed.roundCode && typeof parsed.roundCode === 'object' ? parsed.roundCode : {},
-          challenges: parsed.challenges && typeof parsed.challenges === 'object' ? parsed.challenges : {},
-          arenaProjects: Array.isArray(parsed.arenaProjects) ? parsed.arenaProjects : [],
-        };
-      }
-      const rawV3 = localStorage.getItem(STORAGE_KEY_V3);
-      if (rawV3) {
-        const v3 = JSON.parse(rawV3);
-        const shiftV3 = id => id + 100;
-        return {
-          ...d,
-          xp: v3.xp || 0,
-          streak: v3.streak || 0,
-          lastDay: v3.lastDay || null,
-          arenaProjects: Array.isArray(v3.arenaProjects) ? v3.arenaProjects : [],
-          opts: { ...d.opts, ...(v3.opts || {}) },
-          done: Array.isArray(v3.done) ? v3.done.map(shiftV3) : [],
-          unlockedSpells: Array.isArray(v3.unlockedSpells) ? v3.unlockedSpells.map(shiftV3) : [],
-          stars: normalizeMigratedKeys(v3.stars, shiftV3),
-        };
-      }
-      const rawV2 = localStorage.getItem(STORAGE_KEY_V2);
-      if (rawV2) {
-        const v2 = JSON.parse(rawV2);
-        const shiftV2 = id => remapV2Id(id) + 100;
-        return {
-          ...d,
-          xp: v2.xp || 0,
-          streak: v2.streak || 0,
-          lastDay: v2.lastDay || null,
-          arenaProjects: Array.isArray(v2.arenaProjects) ? v2.arenaProjects : [],
-          opts: { ...d.opts, ...(v2.opts || {}) },
-          done: Array.isArray(v2.done) ? v2.done.map(shiftV2) : [],
-          unlockedSpells: Array.isArray(v2.unlockedSpells) ? v2.unlockedSpells.map(shiftV2) : [],
-          stars: normalizeMigratedKeys(v2.stars, shiftV2),
-        };
+      // Inicio limpio desde Nivel 1 para la campaña v6 (conservando solo proyectos de Arena Libre si existían)
+      const rawV5 = localStorage.getItem(STORAGE_KEY_V5);
+      if (rawV5) {
+        try {
+          const prev = JSON.parse(rawV5);
+          if (Array.isArray(prev.arenaProjects) && prev.arenaProjects.length) {
+            d.arenaProjects = prev.arenaProjects;
+          }
+        } catch {}
       }
       return d;
     } catch {
@@ -163,7 +127,7 @@
 
   let state = loadState();
   const save = () => {
-    try { localStorage.setItem(STORAGE_KEY_V5, JSON.stringify(state)); } catch {}
+    try { localStorage.setItem(STORAGE_KEY_V6, JSON.stringify(state)); } catch {}
   };
 
   // ---------- Audio (Web Audio API 100% offline) ----------
@@ -231,15 +195,20 @@
 
   function highestUnlocked() {
     if (state.opts.unlock) return TOTAL_LEVELS;
-    const maxDone = state.done.length ? Math.max(...state.done) : 0;
-    return Math.min(TOTAL_LEVELS, maxDone + 1);
+    let cur = 1;
+    while (cur < TOTAL_LEVELS && state.done.includes(cur)) {
+      cur++;
+    }
+    return cur;
   }
   function isUnlocked(id) {
-    return state.opts.unlock || id <= highestUnlocked() || state.done.includes(id);
+    if (state.opts.unlock) return true;
+    const numId = Number(id);
+    if (numId <= 1) return true;
+    return state.done.includes(numId - 1);
   }
   function nextPendingLevel() {
-    for (const l of LAB.levels) if (!state.done.includes(l.id)) return l.id;
-    return LAB.levels[LAB.levels.length - 1]?.id || 1;
+    return highestUnlocked();
   }
 
   // ---------- Mundos progresivos y tema animado ----------
@@ -249,9 +218,8 @@
     if (state.opts.unlock) return true;
     const w = getWorld(worldId);
     if (!w || w.id === 1 || !w.unlockReq) return true;
-    if (state.done.includes(w.unlockReq)) return true;
-    const [minId, maxId] = w.levelRange || [1, 1];
-    return highestUnlocked() >= minId || state.done.some(id => id >= minId && id <= maxId);
+    const minId = w.levelRange ? w.levelRange[0] : 1;
+    return state.done.includes(w.unlockReq) && highestUnlocked() >= minId;
   }
 
   const WORLD_EDITOR_TITLES = {
@@ -525,11 +493,14 @@
           const isCurrent = currentLevel && currentLevel.id === lv.id && !byId('level').classList.contains('hidden');
           const b = document.createElement('button');
           b.className = 'dot' + (done ? ' done' : '') + (isCurrent ? ' current' : '') + (unlocked ? '' : ' locked') + (lv.id % 10 === 0 ? ' boss' : '');
-          b.innerHTML = `<span>${lv.id}</span>${stCount ? `<small>${'★'.repeat(stCount)}</small>` : ''}`;
-          b.title = `${lv.id}. ${lv.title}` + (unlocked ? '' : ' (bloqueado)');
+          b.innerHTML = unlocked
+            ? `<span>${lv.id}</span>${stCount ? `<small>${'★'.repeat(stCount)}</small>` : ''}`
+            : `<span class="dot-lock" aria-hidden="true">🔒</span><small>${lv.id}</small>`;
+          b.title = `${lv.id}. ${lv.title}` + (unlocked ? '' : ` (bloqueado · completa Nivel ${lv.id - 1})`);
           b.addEventListener('click', () => {
             if (!unlocked) {
-              toast('Completa el nivel anterior o activa "Modo libre" en Ajustes.');
+              LAB.fx?.shakeElement?.(b);
+              toast(`🔒 Completa primero el Nivel ${lv.id - 1} para desbloquear el Nivel ${lv.id}.`);
               return;
             }
             openLevel(lv.id);
@@ -680,14 +651,16 @@
       card.style.setProperty('--c', st.color);
       const pct = stLevels.length ? Math.round((doneCount / stLevels.length) * 100) : 0;
       card.innerHTML = `
-        <span class="tag">Etapa ${st.id} · ${st.tag}</span>
+        <span class="tag">${unlocked ? `Etapa ${st.id} · ${st.tag}` : `🔒 Bloqueada · Etapa ${st.id}`}</span>
         <h3>${st.name}</h3>
         <p>${st.goal}</p>
         <div class="mini-bar"><i style="width:${pct}%"></i></div>
       `;
       card.addEventListener('click', () => {
         if (!unlocked) {
-          toast('Desbloquea esta etapa avanzando o activa "Modo libre" en Ajustes.');
+          LAB.fx?.shakeElement?.(card);
+          const prevReq = Math.max(1, (stLevels[0]?.id || 2) - 1);
+          toast(`🔒 Completa el Nivel ${prevReq} para desbloquear ${st.name}.`);
           return;
         }
         const first = stLevels.find(l => !state.done.includes(l.id)) || stLevels[0];
@@ -1282,7 +1255,8 @@ ${safeJs}
         btn.addEventListener('click', () => {
           const targetId = Number(btn.dataset.levelId);
           if (!isUnlocked(targetId)) {
-            toast('Completa el nivel anterior para desbloquear esta parada.');
+            LAB.fx?.shakeElement?.(btn);
+            toast(`🔒 Completa primero el Nivel ${targetId - 1} para desbloquear el Nivel ${targetId}.`);
             return;
           }
           if (targetId !== currentLevel?.id) openLevel(targetId);
@@ -2129,6 +2103,10 @@ ${safeJs}
   function openLevel(id) {
     const lv = getLevel(id);
     if (!lv) return;
+    if (!isUnlocked(id)) {
+      toast(`🔒 Completa primero el Nivel ${id - 1} para desbloquear el Nivel ${id}.`);
+      return;
+    }
     currentLevel = lv;
     currentPlan = LAB.steps.getGamePlan(lv);
     questPlan = LAB.quest ? LAB.quest.buildQuestPlan(lv, state.mode || 'adventure') : [];
@@ -2597,6 +2575,7 @@ ${safeJs}
     };
     byId('resetAll').onclick = () => {
       if (!confirm('¿Seguro que quieres borrar todo tu progreso, estrellas y hechizos?')) return;
+      localStorage.removeItem(STORAGE_KEY_V6);
       localStorage.removeItem(STORAGE_KEY_V5);
       localStorage.removeItem(STORAGE_KEY_V4);
       localStorage.removeItem(STORAGE_KEY_V3);
