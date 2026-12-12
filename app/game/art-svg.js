@@ -903,12 +903,287 @@
   // ---------------------------------------------------------------------------
   // 6. renderTreasureChest(state = 'closed', size = 120)
   // ---------------------------------------------------------------------------
+  function renderTreasureChest(state, size) {
+    var isOpen = String(state) === 'open';
+    var s = safeNum(size, 120);
+    var u = nextUid();
+
+    if (!isOpen) {
+      return (
+        '<svg class="treasure-chest-svg chest-closed" width="' + s + '" height="' + s + '" viewBox="0 0 120 120" aria-hidden="true">' +
+          '<defs>' +
+            '<linearGradient id="' + u + '-wd" x1="0%" y1="0%" x2="0%" y2="100%">' +
+              '<stop offset="0%" stop-color="#b45309"/>' +
+              '<stop offset="55%" stop-color="#78350f"/>' +
+              '<stop offset="100%" stop-color="#451a03"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + u + '-lid" x1="0%" y1="0%" x2="0%" y2="100%">' +
+              '<stop offset="0%" stop-color="#d97706"/>' +
+              '<stop offset="100%" stop-color="#78350f"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + u + '-gd" x1="0%" y1="0%" x2="100%" y2="100%">' +
+              '<stop offset="0%" stop-color="#fef08a"/>' +
+              '<stop offset="50%" stop-color="#f59e0b"/>' +
+              '<stop offset="100%" stop-color="#b45309"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<ellipse cx="60" cy="98" rx="44" ry="9" fill="#020617" opacity="0.45"/>' +
+          '<rect x="20" y="56" width="80" height="40" rx="6" fill="url(#' + u + '-wd)" stroke="#451a03" stroke-width="2"/>' +
+          '<line x1="22" y1="70" x2="98" y2="70" stroke="#451a03" stroke-width="1.6" opacity="0.65"/>' +
+          '<line x1="22" y1="83" x2="98" y2="83" stroke="#451a03" stroke-width="1.6" opacity="0.65"/>' +
+          '<path d="M18 58 C18 35 32 28 60 28 C88 28 102 35 102 58 Z" fill="url(#' + u + '-lid)" stroke="#451a03" stroke-width="2"/>' +
+          '<rect x="18" y="53" width="84" height="8" rx="2.5" fill="url(#' + u + '-gd)"/>' +
+          '<rect x="30" y="30" width="9" height="66" rx="2" fill="url(#' + u + '-gd)"/>' +
+          '<rect x="81" y="30" width="9" height="66" rx="2" fill="url(#' + u + '-gd)"/>' +
+          '<rect x="51" y="48" width="18" height="22" rx="4" fill="url(#' + u + '-gd)" stroke="#fef9c3" stroke-width="1.4"/>' +
+          '<circle cx="60" cy="57" r="3" fill="#451a03"/>' +
+          '<path d="M58.5 58 L61.5 58 L62.5 64.5 L57.5 64.5 Z" fill="#451a03"/>' +
+          '<circle cx="34.5" cy="40" r="1.6" fill="#fef9c3"/>' +
+          '<circle cx="85.5" cy="40" r="1.6" fill="#fef9c3"/>' +
+          '<circle cx="34.5" cy="86" r="1.6" fill="#fef9c3"/>' +
+          '<circle cx="85.5" cy="86" r="1.6" fill="#fef9c3"/>' +
+        '</svg>'
+      );
+    }
+
+    return (
+      '<svg class="treasure-chest-svg chest-open" width="' + s + '" height="' + s + '" viewBox="0 0 120 120" aria-hidden="true">' +
+        '<defs>' +
+          '<radialGradient id="' + u + '-gl" cx="50%" cy="54%" r="48%">' +
+            '<stop offset="0%" stop-color="#fef9c3" stop-opacity="0.95"/>' +
+            '<stop offset="50%" stop-color="#facc15" stop-opacity="0.5"/>' +
+            '<stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>' +
+          '</radialGradient>' +
+          '<linearGradient id="' + u + '-wd" x1="0%" y1="0%" x2="0%" y2="100%">' +
+            '<stop offset="0%" stop-color="#b45309"/>' +
+            '<stop offset="100%" stop-color="#451a03"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + u + '-gd" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#fef08a"/>' +
+            '<stop offset="50%" stop-color="#f59e0b"/>' +
+            '<stop offset="100%" stop-color="#b45309"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        '<circle cx="60" cy="52" r="52" fill="url(#' + u + '-gl)"/>' +
+        '<ellipse cx="60" cy="102" rx="44" ry="8.5" fill="#020617" opacity="0.45"/>' +
+        // Open tilted lid behind
+        '<path d="M22 52 L18 28 C28 16 92 16 102 28 L98 52 Z" fill="#78350f" stroke="#451a03" stroke-width="2"/>' +
+        '<path d="M24 48 L22 30 C32 21 88 21 98 30 L96 48 Z" fill="#451a03"/>' +
+        '<rect x="30" y="22" width="8" height="30" fill="url(#' + u + '-gd)"/>' +
+        '<rect x="82" y="22" width="8" height="30" fill="url(#' + u + '-gd)"/>' +
+        // Glowing treasure interior
+        '<ellipse cx="60" cy="58" rx="36" ry="11" fill="#fef08a"/>' +
+        '<path d="M30 58 L46 18 L60 54 L74 16 L90 58 Z" fill="#fef9c3" opacity="0.55"/>' +
+        // Chest base
+        '<rect x="20" y="58" width="80" height="40" rx="6" fill="url(#' + u + '-wd)" stroke="#451a03" stroke-width="2"/>' +
+        '<rect x="18" y="56" width="84" height="7" rx="2" fill="url(#' + u + '-gd)"/>' +
+        '<rect x="30" y="58" width="9" height="40" rx="2" fill="url(#' + u + '-gd)"/>' +
+        '<rect x="81" y="58" width="9" height="40" rx="2" fill="url(#' + u + '-gd)"/>' +
+        '<rect x="52" y="56" width="16" height="16" rx="3.5" fill="url(#' + u + '-gd)" stroke="#fef9c3" stroke-width="1.2"/>' +
+        '<circle cx="60" cy="63" r="2.4" fill="#451a03"/>' +
+        // Jumping cyan and gold stars + sparkles
+        '<polygon points="60,12 63,20 71,21 65,26 67,34 60,29 53,34 55,26 49,21 57,20" fill="#fde047" stroke="#fef9c3" stroke-width="1"/>' +
+        '<polygon points="34,26 36,31 41,32 37,35 38,40 34,37 30,40 31,35 27,32 32,31" fill="#22d3ee"/>' +
+        '<polygon points="86,25 88,30 93,31 89,34 90,39 86,36 82,39 83,34 79,31 84,30" fill="#38bdf8"/>' +
+        '<circle cx="46" cy="40" r="3" fill="#fef08a"/>' +
+        '<circle cx="75" cy="41" r="2.6" fill="#67e8f9"/>' +
+      '</svg>'
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // 7. renderSpellBookIcon(size = 44) & renderSpellCrest(rarity, shortTag)
+  // ---------------------------------------------------------------------------
+  function renderSpellBookIcon(size) {
+    var s = safeNum(size, 44);
+    var u = nextUid();
+
+    return (
+      '<svg class="spellbook-icon-svg" width="' + s + '" height="' + s + '" viewBox="0 0 48 48" aria-hidden="true">' +
+        '<defs>' +
+          '<linearGradient id="' + u + '-cov" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#6366f1"/>' +
+            '<stop offset="55%" stop-color="#4338ca"/>' +
+            '<stop offset="100%" stop-color="#1e1b4b"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + u + '-gd" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#fef08a"/>' +
+            '<stop offset="100%" stop-color="#d97706"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        '<rect x="9" y="6" width="30" height="36" rx="4.5" fill="url(#' + u + '-cov)" stroke="url(#' + u + '-gd)" stroke-width="2"/>' +
+        '<rect x="12" y="6" width="4" height="36" fill="#1e1b4b" opacity="0.6"/>' +
+        '<path d="M12 40 H36" stroke="#e0f2fe" stroke-width="2.6" stroke-linecap="round"/>' +
+        '<polygon points="26,14 28,20 34,22 28,24 26,30 24,24 18,22 24,20" fill="#38bdf8"/>' +
+        '<circle cx="26" cy="22" r="2.4" fill="#fef08a"/>' +
+        '<path d="M31 40 V46 L34 43.5 L37 46 V40 Z" fill="#fb7185"/>' +
+        '<circle cx="40" cy="11" r="2" fill="#fde047"/>' +
+        '<circle cx="7" cy="15" r="1.6" fill="#22d3ee"/>' +
+      '</svg>'
+    );
+  }
+
+  function renderSpellCrest(rarity, shortTag) {
+    var r = String(rarity || 'comun').toLowerCase();
+    var tag = shortTag != null ? String(shortTag) : '</>';
+    var u = nextUid();
+
+    if (r === 'locked') {
+      return (
+        '<svg class="spell-crest-svg crest-locked" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">' +
+          '<defs>' +
+            '<radialGradient id="' + u + '-bg" cx="50%" cy="40%" r="55%">' +
+              '<stop offset="0%" stop-color="#334155"/>' +
+              '<stop offset="100%" stop-color="#0f172a"/>' +
+            '</radialGradient>' +
+          '</defs>' +
+          '<circle cx="32" cy="32" r="28" fill="url(#' + u + '-bg)" stroke="#64748b" stroke-width="3"/>' +
+          '<path d="M12 20 L52 44 M52 20 L12 44" stroke="#94a3b8" stroke-width="3.2" stroke-dasharray="5 3" opacity="0.75"/>' +
+          '<path d="M25 31 V26 A7 7 0 0 1 39 26 V31" fill="none" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/>' +
+          '<rect x="22" y="31" width="20" height="15" rx="3.5" fill="#475569" stroke="#cbd5e1" stroke-width="1.6"/>' +
+          '<circle cx="32" cy="38" r="2.2" fill="#0f172a"/>' +
+        '</svg>'
+      );
+    }
+
+    var styles = {
+      comun: { c1: '#67e8f9', c2: '#0284c7', bg1: '#0e7490', bg2: '#0f172a', text: '#e0f2fe' },
+      raro: { c1: '#6ee7b7', c2: '#059669', bg1: '#047857', bg2: '#064e3b', text: '#ecfdf5' },
+      epico: { c1: '#d8b4fe', c2: '#7c3aed', bg1: '#6d28d9', bg2: '#1e1b4b', text: '#f5f3ff' },
+      legendario: { c1: '#fef08a', c2: '#d97706', bg1: '#b45309', bg2: '#451a03', text: '#fefce8' }
+    };
+    var st = styles[r] || styles.comun;
+    var fontSize = tag.length > 5 ? 11 : (tag.length > 3 ? 13 : 15);
+    var extra = r === 'legendario'
+      ? '<polygon points="32,2 34.5,7 32,10 29.5,7" fill="#fef08a"/><polygon points="32,62 34.5,57 32,54 29.5,57" fill="#fde047"/>'
+      : '';
+
+    return (
+      '<svg class="spell-crest-svg crest-' + escHtml(r) + '" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">' +
+        '<defs>' +
+          '<radialGradient id="' + u + '-bg" cx="50%" cy="38%" r="58%">' +
+            '<stop offset="0%" stop-color="' + st.bg1 + '"/>' +
+            '<stop offset="100%" stop-color="' + st.bg2 + '"/>' +
+          '</radialGradient>' +
+          '<linearGradient id="' + u + '-rim" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="' + st.c1 + '"/>' +
+            '<stop offset="100%" stop-color="' + st.c2 + '"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        '<circle cx="32" cy="32" r="28" fill="url(#' + u + '-bg)" stroke="url(#' + u + '-rim)" stroke-width="3.4"/>' +
+        '<circle cx="32" cy="32" r="22.5" fill="none" stroke="' + st.c1 + '" stroke-width="1" stroke-dasharray="4 3" opacity="0.65"/>' +
+        extra +
+        '<text x="32" y="37" text-anchor="middle" fill="' + st.text + '" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="800" font-size="' + fontSize + '">' + escHtml(tag) + '</text>' +
+      '</svg>'
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // 8. renderHeroStars(earned = 3, total = 3, size = 160)
+  // ---------------------------------------------------------------------------
+  function renderHeroStars(earned, total, size) {
+    var tot = Math.max(1, Math.min(5, parseInt(total != null ? total : 3, 10) || 3));
+    var earn = Math.max(0, Math.min(tot, parseInt(earned != null ? earned : 3, 10) || 0));
+    var w = safeNum(size, 160);
+    var h = Math.round(w * 0.42);
+    var u = nextUid();
+
+    var starsSvg = '';
+    var spacing = 54;
+    var vbW = Math.max(160, tot * spacing + 16);
+    var vbH = 74;
+    var startX = (vbW - (tot - 1) * spacing) / 2;
+
+    for (var i = 0; i < tot; i++) {
+      var lit = i < earn;
+      var cx = startX + i * spacing;
+      var isCenter = tot === 3 && i === 1;
+      var cy = isCenter ? 32 : 40;
+      var scale = isCenter ? 1.18 : 0.96;
+
+      var starShape =
+        '<g transform="translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ') scale(' + scale + ')">' +
+          '<polygon points="0,-24 6.8,-8.4 23.6,-7.2 10.6,3.8 14.6,20.2 0,11.2 -14.6,20.2 -10.6,3.8 -23.6,-7.2 -6.8,-8.4" ' +
+            'fill="' + (lit ? 'url(#' + u + '-gold)' : 'url(#' + u + '-off)') + '" ' +
+            'stroke="' + (lit ? '#fef9c3' : '#64748b') + '" stroke-width="1.6" stroke-linejoin="round" ' +
+            (lit ? '' : 'opacity="0.45"') + '/>' +
+          (lit
+            ? '<polygon points="0,-24 6.8,-8.4 0,0 -6.8,-8.4" fill="#fef9c3" opacity="0.55"/>' +
+              '<polygon points="0,0 23.6,-7.2 10.6,3.8" fill="#d97706" opacity="0.35"/>'
+            : '') +
+        '</g>';
+      starsSvg += starShape;
+    }
+
+    return (
+      '<svg class="hero-stars-svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + vbW + ' ' + vbH + '" aria-hidden="true">' +
+        '<defs>' +
+          '<linearGradient id="' + u + '-gold" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#fef9c3"/>' +
+            '<stop offset="45%" stop-color="#facc15"/>' +
+            '<stop offset="100%" stop-color="#b45309"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + u + '-off" x1="0%" y1="0%" x2="0%" y2="100%">' +
+            '<stop offset="0%" stop-color="#475569"/>' +
+            '<stop offset="100%" stop-color="#1e293b"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        starsSvg +
+      '</svg>'
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // 9. renderBugBadge(size = 34)
+  // ---------------------------------------------------------------------------
+  function renderBugBadge(size) {
+    var s = safeNum(size, 34);
+    var u = nextUid();
+
+    return (
+      '<svg class="bug-badge-svg" width="' + s + '" height="' + s + '" viewBox="0 0 40 40" aria-hidden="true">' +
+        '<defs>' +
+          '<linearGradient id="' + u + '-sh" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#fda4af"/>' +
+            '<stop offset="50%" stop-color="#fb7185"/>' +
+            '<stop offset="100%" stop-color="#e11d48"/>' +
+          '</linearGradient>' +
+          '<radialGradient id="' + u + '-lens" cx="35%" cy="35%" r="65%">' +
+            '<stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.85"/>' +
+            '<stop offset="100%" stop-color="#38bdf8" stop-opacity="0.3"/>' +
+          '</radialGradient>' +
+        '</defs>' +
+        // Legs & antennae
+        '<path d="M9 18 L5 15 M8 23 L4 23 M9 28 L5 31 M25 18 L29 15 M26 23 L30 23 M25 28 L29 31" stroke="#fecdd3" stroke-width="1.8" stroke-linecap="round"/>' +
+        '<path d="M14 12 Q11 7 8 8 M20 12 Q23 7 26 8" fill="none" stroke="#fda4af" stroke-width="1.6" stroke-linecap="round"/>' +
+        // Head & coral shell
+        '<circle cx="17" cy="14" r="5" fill="#4c0519"/>' +
+        '<circle cx="15.3" cy="13.2" r="1.2" fill="#ffffff"/>' +
+        '<circle cx="18.7" cy="13.2" r="1.2" fill="#ffffff"/>' +
+        '<ellipse cx="17" cy="24" rx="9.5" ry="10.5" fill="url(#' + u + '-sh)" stroke="#ffe4e6" stroke-width="1"/>' +
+        '<line x1="17" y1="14" x2="17" y2="34.5" stroke="#881337" stroke-width="1.3"/>' +
+        '<circle cx="13" cy="21" r="1.8" fill="#881337"/>' +
+        '<circle cx="21" cy="21" r="1.8" fill="#881337"/>' +
+        '<circle cx="13.5" cy="28" r="1.6" fill="#881337"/>' +
+        '<circle cx="20.5" cy="28" r="1.6" fill="#881337"/>' +
+        // Small magnifying glass
+        '<line x1="31" y1="30" x2="36.5" y2="35.5" stroke="#fde047" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<circle cx="26.5" cy="25.5" r="6.8" fill="url(#' + u + '-lens)" stroke="#e2e8f0" stroke-width="2"/>' +
+      '</svg>'
+    );
+  }
+
   window.LAB = window.LAB || {};
   window.LAB.art = {
-    renderWorldIslandBadge,
-    renderStageIslandMap,
-    renderMonitorDecor,
-    renderRuleIcon,
-    renderAnalogyNotebook
+    renderWorldIslandBadge: renderWorldIslandBadge,
+    renderStageIslandMap: renderStageIslandMap,
+    renderMonitorDecor: renderMonitorDecor,
+    renderRuleIcon: renderRuleIcon,
+    renderAnalogyNotebook: renderAnalogyNotebook,
+    renderTreasureChest: renderTreasureChest,
+    renderSpellBookIcon: renderSpellBookIcon,
+    renderSpellCrest: renderSpellCrest,
+    renderHeroStars: renderHeroStars,
+    renderBugBadge: renderBugBadge
   };
 })();
