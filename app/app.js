@@ -512,10 +512,33 @@
     }
   }
 
+  function syncRulesSection() {
+    const sec = byId('rulesSection');
+    const btn = byId('toggleRulesBtn');
+    if (!sec) return;
+    const shouldOpen = state.rulesOpen !== undefined && state.rulesOpen !== null
+      ? Boolean(state.rulesOpen)
+      : state.done.length < 3;
+    sec.classList.toggle('rules-collapsed', !shouldOpen);
+    if (btn) {
+      btn.textContent = shouldOpen ? '✕ Ocultar reglas' : '❓ Cómo se juega (3 reglas)';
+    }
+    if (LAB.art) {
+      for (let i = 1; i <= 3; i++) {
+        const box = byId(`ruleIcon${i}`);
+        if (box && !box.dataset.mounted) {
+          box.innerHTML = LAB.art.renderRuleIcon(i);
+          box.dataset.mounted = '1';
+        }
+      }
+    }
+  }
+
   function renderHome() {
     const hr = new Date().getHours();
     const greet = hr < 12 ? 'Buenos días ☀️' : hr < 19 ? 'Buenas tardes ⚡' : 'Buenas noches 🌙';
-    byId('greeting').textContent = `${greet} · Tu laboratorio offline`;
+    byId('greeting').textContent = `${greet} · Tu laboratorio offline 🛡️`;
+    syncRulesSection();
 
     const nextId = nextPendingLevel();
     const nextLv = getLevel(nextId);
@@ -2355,6 +2378,14 @@ ${safeJs}
     brandBit.innerHTML = LAB.mascot.renderSvg('happy', 34);
   }
   byId('homeToggleSidebarBtn')?.addEventListener('click', toggleSidebar);
+  byId('toggleRulesBtn')?.addEventListener('click', () => {
+    const curOpen = state.rulesOpen !== undefined && state.rulesOpen !== null
+      ? Boolean(state.rulesOpen)
+      : state.done.length < 3;
+    state.rulesOpen = !curOpen;
+    save();
+    syncRulesSection();
+  });
   LAB.mascot?.mount(byId('mentorAvatar'), { size: 42, withWaves: true });
   LAB.voice.init({
     enabled: state.opts.voice !== false,
