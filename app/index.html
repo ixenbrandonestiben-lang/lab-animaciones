@@ -526,12 +526,19 @@
   <div class="modal hidden" id="grimorioModal">
     <div class="modal-card grimorio-card left">
       <div class="grimorio-head">
-        <div>
-          <h2>📖 Grimorio de Hechizos</h2>
-          <p class="muted" id="grimorioCount">0 / 300 hechizos</p>
+        <div class="grimorio-title-wrap">
+          <span id="grimorioBookIcon" class="grimorio-book-icon">📖</span>
+          <div>
+            <h2>MI GRIMORIO · 300 HECHIZOS</h2>
+            <div class="grimorio-prog-row">
+              <p class="muted" id="grimorioCount">0 / 300 hechizos</p>
+              <div class="grimorio-progress-bar"><i id="grimorioProgressFill" style="width:0%"></i></div>
+            </div>
+          </div>
         </div>
         <button class="ghost small" data-close>✕ Cerrar</button>
       </div>
+      <div class="grimorio-world-pills" id="grimorioWorldTabs" role="tablist" aria-label="Filtrar hechizos por mundo"></div>
       <div class="grimorio-filters">
         <input type="search" id="grimorioSearch" placeholder="Buscar hechizo o propiedad (ej. flex, cubic-bezier, gsap)...">
         <select id="grimorioStageFilter"></select>

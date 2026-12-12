@@ -2642,6 +2642,7 @@ ${safeJs}
 
   LAB.grimorio.init({
     catalog: grimorioCatalog,
+    worlds: LAB.worlds,
     stages: LAB.stages,
     getUnlocked: () => new Set(state.unlockedSpells),
     onToast: toast,
