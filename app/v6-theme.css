@@ -826,3 +826,383 @@ select:focus-visible,
   padding: 16px 20px;
 }
 
+/* ==========================================================================
+   3. PANTALLA 1: TEORÍA + MAPA DE ISLA (body.phase-theory)
+   ========================================================================== */
+.topbar {
+  background: linear-gradient(180deg, rgba(16, 33, 54, 0.96) 0%, rgba(12, 24, 41, 0.96) 100%);
+  border-bottom: 1px solid var(--v6-border);
+  padding: 10px 16px;
+  gap: 10px;
+}
+
+body.phase-theory .workspace {
+  display: grid;
+  grid-template-columns: minmax(360px, 0.96fr) minmax(440px, 1.14fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 16px 16px;
+}
+
+body.phase-theory .workspace .editor {
+  display: none;
+}
+
+body.phase-theory .workspace .lesson {
+  grid-row: auto;
+  grid-column: 2;
+  order: 2;
+}
+
+body.phase-theory #theoryLeftPanel {
+  grid-column: 1;
+  grid-row: 1;
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: linear-gradient(180deg, rgba(19, 35, 56, 0.94) 0%, rgba(12, 24, 41, 0.98) 100%);
+  border: 1.5px solid var(--v6-border);
+  border-radius: 20px;
+  padding: 16px;
+  gap: 12px;
+  box-shadow: 0 20px 44px -26px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+/* En caso de que .preview sea reutilizada como panel izquierdo en teoría */
+body.phase-theory .workspace > .preview:not(.hidden) {
+  grid-column: 1;
+  grid-row: 1;
+  order: 1;
+}
+
+/* Archipiélago SVG (.stage-island-map) */
+.stage-island-map {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--w-accent) 18%, #0d2238) 0%, #091729 74%);
+  border: 1px solid color-mix(in srgb, var(--w-accent) 34%, transparent);
+  overflow: hidden;
+}
+
+.island-map-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 2;
+}
+
+.island-map-head h3 {
+  font-size: 0.98rem;
+  color: var(--v6-text);
+}
+
+.island-map-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--w-accent);
+  background: rgba(9, 20, 35, 0.72);
+  border: 1px solid color-mix(in srgb, var(--w-accent) 45%, transparent);
+}
+
+.island-svg-stage {
+  position: relative;
+  flex: 1;
+  min-height: 280px;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.island-svg-stage > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Nodos 3D pulsables del Archipiélago */
+.island-node {
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.island-node:hover {
+  transform: translateY(-4px) scale(1.07);
+  filter: drop-shadow(0 8px 14px var(--w-glow));
+}
+
+.island-node:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.island-node.is-done {
+  filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.55));
+}
+
+.island-node.is-current {
+  animation: v6IslandPulse 2.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 16px var(--v6-mint-glow));
+}
+
+.island-node.is-locked {
+  opacity: 0.48;
+  cursor: not-allowed;
+  filter: grayscale(0.5);
+}
+
+.island-node.is-boss {
+  filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.6));
+}
+
+@keyframes v6IslandPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+/* Cofre de isla y puente al siguiente tramo */
+.island-chest {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 6px 14px rgba(251, 191, 36, 0.5));
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.island-chest:hover {
+  transform: translateY(-4px) scale(1.09);
+}
+
+.island-chest.is-unlocked {
+  animation: v6ChestGlow 2s ease-in-out infinite;
+}
+
+@keyframes v6ChestGlow {
+  0%, 100% { filter: drop-shadow(0 4px 12px rgba(251, 191, 36, 0.45)); }
+  50% { filter: drop-shadow(0 4px 22px rgba(251, 191, 36, 0.9)); }
+}
+
+.island-bridge,
+.island-next-bridge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(9, 20, 35, 0.72);
+  border: 1px dashed color-mix(in srgb, var(--w-accent) 44%, transparent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--v6-muted);
+}
+
+.island-bridge strong,
+.island-next-bridge strong {
+  color: var(--w-accent);
+}
+
+/* Columna Derecha Teoría: Bit guía + Concept Cards + Analogía + Trofeos + CTA */
+body.phase-theory .panel.lesson {
+  background: linear-gradient(180deg, rgba(19, 35, 56, 0.95) 0%, rgba(13, 25, 42, 0.98) 100%);
+  border: 1.5px solid var(--v6-border);
+  border-radius: 20px;
+  box-shadow: 0 20px 44px -26px rgba(0, 0, 0, 0.85);
+}
+
+body.phase-theory .mentor-box {
+  padding: 16px 18px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--w-accent) 12%, #142740) 0%, #112238 100%);
+  border-bottom: 1px solid rgba(34, 211, 238, 0.22);
+}
+
+body.phase-theory .lesson-body {
+  padding: 18px 20px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.concept-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 4px 0;
+}
+
+.concept-card {
+  background: linear-gradient(180deg, rgba(24, 45, 71, 0.92) 0%, rgba(16, 32, 52, 0.96) 100%);
+  border: 1.5px solid var(--v6-border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 10px 24px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.concept-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--v6-border-strong);
+}
+
+.concept-card .cc-tag,
+.concept-card code,
+.concept-card .concept-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--v6-mint-a);
+  background: rgba(52, 245, 197, 0.12);
+  border: 1px solid rgba(52, 245, 197, 0.36);
+}
+
+.concept-card h4,
+.concept-card strong {
+  font-size: 0.96rem;
+  color: var(--v6-text);
+  margin: 0;
+}
+
+.concept-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--v6-muted);
+}
+
+.analogy-card-v6 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.16) 0%, rgba(19, 35, 56, 0.94) 100%);
+  border: 1.5px solid rgba(167, 139, 250, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+#analogyIconHost {
+  width: 54px;
+  height: 54px;
+  flex: none;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(167, 139, 250, 0.18);
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  color: var(--v6-violet);
+}
+
+#analogyIconHost svg {
+  width: 32px;
+  height: 32px;
+  display: block;
+}
+
+.analogy-card-v6 .analogy-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.analogy-card-v6 span,
+.analogy-card-v6 small {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--v6-violet);
+  margin-bottom: 3px;
+}
+
+.analogy-card-v6 p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--v6-text);
+}
+
+/* Barra Trofeo: Ver Antes (Inicio) / Ver Meta (Terminado) */
+.before-meta-trophy-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(9, 20, 35, 0.65);
+  border: 1px solid var(--v6-border);
+}
+
+.before-meta-trophy-bar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 16px;
+  border-radius: 13px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--v6-text);
+  background: linear-gradient(180deg, #1b314e 0%, #13243b 100%);
+  border: 1.5px solid rgba(34, 211, 238, 0.3);
+  box-shadow: 0 4px 0 rgba(5, 12, 24, 0.72);
+  transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.before-meta-trophy-bar button:hover {
+  transform: translateY(-2px);
+  border-color: var(--v6-gold);
+  box-shadow: 0 6px 0 rgba(5, 12, 24, 0.72), 0 12px 22px -12px rgba(251, 191, 36, 0.4);
+}
+
+.before-meta-trophy-bar button.active {
+  background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%);
+  color: #1f1302;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 0 var(--v6-gold-edge), 0 12px 24px -10px rgba(251, 191, 36, 0.55);
+}
+
+#goR2Btn {
+  width: 100%;
+  padding: 16px 24px;
+  font-size: 1.06rem;
+  font-weight: 900;
+  border-radius: 16px;
+  margin-top: auto;
+  background: linear-gradient(180deg, var(--v6-mint-a) 0%, var(--v6-mint-b) 100%);
+  color: var(--v6-ink-dark);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 5px 0 var(--v6-mint-edge), 0 16px 32px -12px var(--v6-mint-glow);
+}
+
+#goR2Btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--v6-mint-edge), 0 20px 36px -12px var(--v6-mint-glow);
+}
+
+#goR2Btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--v6-mint-edge);
+}
+
