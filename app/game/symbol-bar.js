@@ -152,10 +152,11 @@
     const visibleButtons = puzzleMode ? buttons.slice(0, 8) : buttons;
     const buttonsHtml = visibleButtons.map((b, i) => {
       const extraCls = b.cls ? ` ${esc(b.cls)}` : '';
+      const colorCls = puzzleMode ? ` puz-c${i % 4}` : '';
       const puzzleInner = puzzleMode
         ? `<span class="sym-puz-ico" aria-hidden="true">🧩</span><span class="sym-puz-lbl">${esc(b.label)}</span><span class="sym-puz-grip" aria-hidden="true">⋮⋮</span><span class="sym-puz-star" aria-hidden="true">★</span>`
         : esc(b.label);
-      return `<button type="button" class="sym-btn${extraCls}${puzzleMode ? ' sym-btn--puzzle' : ''}" data-sym-idx="${i}" ${puzzleMode ? 'draggable="true"' : ''} title="${esc(b.title || b.label)}" aria-label="${esc(b.title || b.label)}">${puzzleInner}</button>`;
+      return `<button type="button" class="sym-btn${extraCls}${puzzleMode ? ' sym-btn--puzzle' : ''}${colorCls}" data-sym-idx="${i}" ${puzzleMode ? 'draggable="true"' : ''} title="${esc(b.title || b.label)}" aria-label="${esc(b.title || b.label)}">${puzzleInner}</button>`;
     }).join('');
 
     containerEl.innerHTML = `<div class="symbol-bar symbol-bar--${esc(normLang)}" role="toolbar" aria-label="Barra rápida de símbolos ${esc(normLang.toUpperCase())}">${buttonsHtml}</div>`;
@@ -174,6 +175,7 @@
         const idx = Number(btnEl.getAttribute('data-sym-idx'));
         const btn = visibleButtons[idx];
         if (!btn) return;
+        window.LAB?.fx?.popElement?.(btnEl);
         applyButtonAction(btn, cmInstance, opts);
       });
 
