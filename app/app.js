@@ -1850,6 +1850,7 @@ ${safeJs}
       updateEditorStatusBar(null);
       return;
     } else if (roundNum === 2) {
+      setLevelPhase('practice');
       setEditorSurfaceMode('code');
       questIdx = Math.max(0, questPlan.length - 1);
       renderQuestProgress();
@@ -1888,6 +1889,7 @@ ${safeJs}
         mentorSay(prefix + activeStep.instruction, prefix + activeStep.voiceLine, speak);
       }
     } else {
+      setLevelPhase('practice');
       setEditorSurfaceMode('code');
       const savedR3 = state.roundCode[currentLevel.id]?.r3;
       const bg = LAB.quest ? LAB.quest.getBackgroundCode(currentLevel, { forBuild: false }) : { html: '', css: '', js: '' };
@@ -2096,7 +2098,12 @@ ${safeJs}
     byId('xrayToggle').checked = state.opts.xray !== false;
 
     showView('level');
-    setRound(1, true);
+    if (state.mode === 'pro') {
+      setLevelPhase('practice');
+      setRound(1, true);
+    } else {
+      renderTheoryStage(lv, true);
+    }
 
     byId('prevBtn').disabled = !getLevel(id - 1);
     byId('nextBtn').disabled = !getLevel(id + 1) || !isUnlocked(id + 1);
@@ -2552,6 +2559,19 @@ ${safeJs}
     brandBit.innerHTML = LAB.mascot.renderSvg('happy', 34);
   }
   byId('homeToggleSidebarBtn')?.addEventListener('click', toggleSidebar);
+  byId('openTheoryBtn')?.addEventListener('click', () => {
+    if (!currentLevel) return;
+    if (levelPhase === 'theory') {
+      setLevelPhase('practice');
+      if (questPlan.length) renderQuestStep(questIdx, false);
+      else setRound(2, false);
+    } else {
+      renderTheoryStage(currentLevel, false);
+    }
+  });
+  byId('theoryBeforeBtn')?.addEventListener('click', () => showTheoryPreview('before'));
+  byId('theoryMetaBtn')?.addEventListener('click', () => showTheoryPreview('meta'));
+  byId('theoryBackToMapBtn')?.addEventListener('click', () => setLevelPhase('theory'));
   byId('toggleRulesBtn')?.addEventListener('click', () => {
     const curOpen = state.rulesOpen !== undefined && state.rulesOpen !== null
       ? Boolean(state.rulesOpen)
