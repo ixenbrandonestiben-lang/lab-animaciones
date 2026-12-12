@@ -418,11 +418,13 @@
     <div class="modal-card win explain-modal">
       <div class="burst" id="burst"></div>
       <div class="win-top">
+        <div class="win-mascot" id="winMascot"></div>
         <div class="win-stars" id="winStars">☆☆☆</div>
         <h2 id="winTitle">¡Nivel superado!</h2>
         <p id="winText"></p>
         <div class="win-badges">
           <span class="win-xp" id="winXP">+100 XP</span>
+          <span class="win-shield-bonus hidden" id="winShieldBonus">🛡️ Escudo Dorado +50 XP</span>
           <span class="win-spell hidden" id="winSpell"></span>
         </div>
         <div class="win-vocab hidden" id="winVocabCard">
@@ -434,7 +436,7 @@
 
       <div class="explain-section" id="explainSection">
         <div class="explain-head">
-          <h3>🧠 ¿Qué hace cada cosa que escribiste y para qué sirve?</h3>
+          <h3>🧠 Explicador · ¿Qué aprendiste hoy?</h3>
           <button class="ghost small" id="explainSpeakBtn">🔊 Escuchar explicación</button>
         </div>
         <div class="explain-grid" id="explainGrid"></div>
@@ -496,6 +498,7 @@
 
   <div class="modal hidden" id="chestModal" role="dialog" aria-modal="true" aria-label="Cofre de recompensa">
     <div class="modal-card chest-modal-card">
+      <span class="pill chest-milestone-pill" id="chestMilestonePill">Nivel 5 · Hito</span>
       <div class="chest-burst" id="chestIcon">🎁</div>
       <small class="wu-eyebrow">✨ COFRE DE HITO DESBLOQUEADO</small>
       <h2 id="chestTitle">¡Cofre del Nivel 5!</h2>
@@ -504,7 +507,7 @@
         <span class="win-xp" id="chestXpBadge">+75 XP</span>
       </div>
       <div class="modal-actions">
-        <button class="primary" id="chestCloseBtn">¡Genial! Seguir →</button>
+        <button class="primary" id="chestCloseBtn">¡Reclamar Recompensa!</button>
       </div>
     </div>
   </div>
