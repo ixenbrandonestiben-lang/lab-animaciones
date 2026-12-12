@@ -564,6 +564,7 @@
         lineBtn.classList.add('is-wrong-flash');
         feedbackEl.className = 'bughunt-feedback is-err';
         feedbackEl.textContent = `La línea ${picked + 1} está sana. Busca pistas de cierres, ";" o sangría.`;
+        window.LAB?.fx?.shakeElement?.(lineBtn);
         if (typeof onWrongPick === 'function') onWrongPick({ phase: 'find', pickedLine: picked });
       }
     });
@@ -579,6 +580,7 @@
       if (choice.correct) {
         solved = true;
         phase = 'solved';
+        window.LAB?.fx?.burstConfetti?.(container, 20);
         const fixedLineBtn = codeEl.querySelector(`.bughunt-line[data-line="${challenge.bugLine}"]`);
         if (fixedLineBtn) {
           fixedLineBtn.classList.remove('is-bug-found');

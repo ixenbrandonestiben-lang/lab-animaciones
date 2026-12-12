@@ -156,6 +156,8 @@
         if (sp && window.LAB?.voice) window.LAB.voice.speak(sp.speak, { force: true });
       });
     });
+
+    window.LAB?.fx?.animateGrimorioCards?.(grid);
   }
 
   function open(stageFilter) {
