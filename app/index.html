@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="vendor/codemirror/codemirror.css">
   <link rel="stylesheet" href="vendor/codemirror/material-darker.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="v6-theme.css">
 </head>
 <body data-world="1">
   <!-- ============ ESCENARIO ANIMADO DEL MUNDO ============ -->
@@ -20,8 +21,11 @@
   <!-- ============ BARRA LATERAL ============ -->
   <aside id="sidebar">
     <button class="brand" id="goHome" title="Inicio">
-      <span class="brand-logo"><i></i><i></i><i></i></span>
-      <span class="brand-text">LAB<b>ANIM</b> <small class="ver-badge">v5</small></span>
+      <span class="brand-logo" id="brandBitHost"><i></i><i></i><i></i></span>
+      <span class="brand-meta">
+        <span class="brand-text">LAB<b>ANIM</b> <small class="ver-badge">v6</small></span>
+        <span class="brand-stars" aria-hidden="true">★★★★</span>
+      </span>
     </button>
 
     <div class="rank-pill" id="rankBadge">🌱 Novato</div>
@@ -591,8 +595,9 @@
   <script src="levels/stage-29.js"></script>
   <script src="levels/stage-30.js"></script>
 
-  <!-- Módulos de juego v5 -->
+  <!-- Módulos de juego v6 -->
   <script src="game/voice.js"></script>
+  <script src="game/art-svg.js"></script>
   <script src="game/mascot.js"></script>
   <script src="game/onboarding.js"></script>
   <script src="game/path-map.js"></script>
