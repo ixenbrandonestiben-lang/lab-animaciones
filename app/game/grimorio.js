@@ -161,9 +161,17 @@
   function open(stageFilter) {
     if (stageFilter) {
       filterStage = String(stageFilter);
+      const wMatch = (worldsList || []).find(w => Array.isArray(w.stages) && w.stages.includes(Number(stageFilter)));
+      filterWorld = wMatch ? String(wMatch.id) : 'all';
       const sel = document.getElementById('grimorioStageFilter');
       if (sel) sel.value = filterStage;
+    } else {
+      filterStage = 'all';
+      filterWorld = 'all';
+      const sel = document.getElementById('grimorioStageFilter');
+      if (sel) sel.value = 'all';
     }
+    renderWorldTabs();
     render();
     document.getElementById('grimorioModal')?.classList.remove('hidden');
   }
